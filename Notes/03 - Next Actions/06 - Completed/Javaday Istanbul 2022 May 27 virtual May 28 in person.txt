@@ -1,0 +1,7 @@
+# 2022-08-15 | Javaday Istanbul 2022 May 27 virtual May 28 in person
+-on calendar
+-contact: Altuğ Bilgin Altıntaş <altug@javaday.istanbul>
+
+
+## Changelog
+- 2022-08-15 3:14:20 - 

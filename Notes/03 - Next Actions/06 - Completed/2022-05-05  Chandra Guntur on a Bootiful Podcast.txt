@@ -1,0 +1,21 @@
+# 2022-05-05 | Chandra Guntur on a Bootiful Podcast
+
+## Title 
+Java Champion and Spring Katas legend Chandra Guntur 
+
+## Description 
+Hi, Spring fans! In this installment Josh Long (@starbuxman) talks to fellow Java Champion and Java ecosystem luminary Chandra Guntur (@cguntur) about Java, Spring, and the Spring Katas, among other things.
+
+
+## Intro
+
+- Hi Spring fans! Welcome to another installment of a bootiful podcast! 
+- im about to the cloud native show with Cora Iberkleid and DaShaun Carter 
+- im pretty nervous but excited about the chance to go to lord, uk next week fro the epic Devoxx Uk show. U gonna be there?
+- im spending the next 40+ days on the road starting in the Uk. I cant wait! Ill be at Spring IO, ill be at JNation, ill be at SpringOne Tour in Toronto and then back to Berlin for We Are Developers. Its going to be amazing! 
+- im kinda b bummed to be leaving san Francisco right now tho. Its spring time. This is my favorite time of the year - warm weather, long, long days, etc. and we have a jacuzzi! Nothing like a little jacuzzi action and some iced coffee. 
+- also, there are things happening here. The why is a story for another day, but there are a handful of spring team members here in San Francisco this week! It was so great to reconnect with them all and give them socially distant hugs. I love this group so much. They bring me joy and it warmed my heart to see them. Ive missed them so. This stupid plagues stupid. This little community of ours is one to cherish. There are os many people that punch above their weightless in quality and quantity of contributions tot he general good. One such member of course is my friend Chandra Guntur, todays guest,
+-  who I gladly helped co-nominate as a java champion a few years ago. Hes a leader in the community, leading two different java user group, a top tier technologist, a teacher, an engineer, and an open source enthusiast. And he knows a thing or two about spring, as well see shortly. hes one of the folks I want to have on this show for a long time. So imagine my joy when he finally agreed to do it 
+## Changelog
+- 2022-05-05 17:28:36 - recording today 
+- 2022-05-05 18:4:9 - published

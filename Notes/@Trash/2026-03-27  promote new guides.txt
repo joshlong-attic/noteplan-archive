@@ -1,0 +1,11 @@
+# 2026-03-27 | promote new guides 
+
+
+
+
+Hola, it has been brought to my attention that there are new modules on Spring Enterprise Guides and Courses for Spring Advisor along with a Spring AI workshop that we will be hosted on the Spring Academy site if you want to take a look! might be helpful in some things you are working on currently.
+[https://spring.academy/guides/app-advisor-intro](https://spring.academy/guides/app-advisor-intro)
+[https://github.com/spring-academy/spring-enterprise-guides](https://github.com/spring-academy/spring-enterprise-guides)
+[https://spring-staging.academy/guides/enterprise-guide-advisor-install](https://spring-staging.academy/guides/enterprise-guide-advisor-install)
+## Changelog
+- 2026-03-27 11:52:34 - 

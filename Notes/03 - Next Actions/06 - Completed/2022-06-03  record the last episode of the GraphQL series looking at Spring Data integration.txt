@@ -1,0 +1,4 @@
+# 2022-06-03 | record the last episode of the GraphQL series looking at Spring Data integration 
+
+## Changelog
+- 2022-06-03 8:22:26 - I need to do this asap as im starting to release the others already 

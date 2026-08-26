@@ -1,0 +1,6 @@
+# 2022-09-30 | update spring integration mqtt example to use spring aot
+
+
+## Changelog
+- 2022-09-30 17:25:55 - I did a spring tips video _way_ back in February of this year and the example used spring native. obviously, now we can use spring aot. I created an `aot` branch [in the spring tips github repository ](https://github.com/spring-tips/spring-integration-mqtt-and-hivemq/tree/aot)
+- 2022-09-30 17:26:49 - I also filed an issue on github asking for the hints to be merged into spring integration https://github.com/spring-projects/spring-integration/issues/3900

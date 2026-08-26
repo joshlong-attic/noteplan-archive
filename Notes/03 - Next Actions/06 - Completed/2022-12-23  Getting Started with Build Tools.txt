@@ -1,0 +1,59 @@
+# 2023-01-15 | maven / gradle
+
+
+I think each video should cover a handful of common things, like building, compiling, changing the dependencies for a project, multi module builds, exclusions, dependencyManagment, properties, etc. 
+
+
+## maven -  4921201
+The thumbnail could be me standing small looking up at mountain of xml 
+
+## gradle - 5205527
+
+The thumbnail could be me being confused by the different ways to do the same thing in gradle 
+For Gradle see [[2022-12-23 | Learn Gradle]] 
+I should also figure out how to do everything in Kotlin 
+
+
+## ChatGPT enters the Chat
+
+### chatgpt script
+Sure, managing dependencies can be a real pain, especially if you're pulling your hair out trying to resolve conflicting versions or dealing with exclusion rules. But fear not, my friends, for there are tools like Apache Maven and Gradle that can help us navigate these treacherous waters.
+
+Let's start with Maven. To declare a dependency in Maven, you'll need to add it to your pom.xml file. The dependency is declared in the <dependencies> section, and you'll need to specify the group ID, artifact ID, and version of the dependency you want to use. For example, if you want to use version 1.0 of the commons-math library, you would add the following to your pom.xml:
+
+Copy code
+
+<dependency>
+  <groupId>org.apache.commons</groupId>
+  <artifactId>commons-math</artifactId>
+  <version>1.0</version>
+</dependency>
+
+But what happens when you have multiple dependencies that depend on different versions of the same library? This is where things can start to get hairy. Maven uses a nearest-wins strategy to resolve version conflicts, which means that the version of a dependency that's closest to your project in the dependency tree will be used. You can also use the <dependencyManagement> section of your pom.xml to explicitly specify which version of a library should be used, or you can use the <exclusions> element to exclude transitive dependencies.
+
+Now, let's talk about Gradle. Declaring dependencies in Gradle is very similar to Maven, you just use the dependencies block in your build.gradle file. For example, if you want to use version 1.0 of the commons-math library, you would add the following to your build.gradle:
+
+Copy code
+dependencies {
+    implementation 'org.apache.commons:commons-math:1.0'
+}
+Gradle also has a mechanism for managing version conflicts, which is called dependency resolution. By default, Gradle will use the latest version of a dependency, but you can specify a version constraint to control which version of a library is used. You can also use the exclude method to exclude transitive dependencies, or you can use the dependencyConstraints block to specify version constraints for specific libraries.
+
+In the end, managing dependencies is a delicate balance between getting the libraries you need and avoiding conflicts and other headaches. It may result in lost nights and frustration but with the help of tools like Maven and Gradle, you can keep your hair and sanity intact. And when all else fails, there's always Reddit to provide you with hours of entertainment and distraction.
+
+### chatgpt jokes
+please write five jokes for seasoned java developers about software compilation, long build times, dependency management, and continuous integration
+"Why did the Java developer cross the road? To get to the other side of the long build time."
+
+"Why did the Java developer go bald? Too much time spent managing dependencies."
+
+"Why was the Java developer's computer always hot? Continuous integration was burning up the CPU."
+
+"Why did the Java developer wear sunglasses to work? The constant screen flashing from compilation errors was too bright."
+
+"Why did the Java developer start drinking coffee? To stay awake during the long waits for the software to compile."
+
+## Changelog
+- 2022-12-23 1:20:56 - had the idea 
+- 2023-01-15 3:10:12 - see [[2023-01-15 | write a blog detailing the nonsense journey I had with the esper-spring-boot-starter]]
+- 2023-01-15 16:35:26 - added some chatgpt insight 

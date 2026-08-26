@@ -1,0 +1,9 @@
+# 2023-05-11 | James Ward on a Bootiful Podcast
+
+Hi, Spring fans! In this installment Josh Long talks to James Ward, Kotlin Product Manager at Google 
+
+<iframe title="James Ward, Kotlin Product Manager at Google, live from Kotlin Conf 2023" allowtransparency="true" height="150" width="100%" style="border: none; min-width: min(100%, 430px);" scrolling="no" data-name="pb-iframe-player" src="https://www.podbean.com/player-v2/?i=8j37v-14066c3-pb&from=pb6admin&share=1&download=1&rtl=0&fonts=Arial&skin=1&font-color=&logo_link=episode_page&btn-skin=7"></iframe>
+
+## Changelog
+- 2023-05-11 10:29:11 - he was on the show during Kotlin Conf 2023 in April 2023
+- 2023-05-11 10:45:7 - published

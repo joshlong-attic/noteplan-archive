@@ -1,0 +1,181 @@
+# 2024-03-15 |  ST | No Hit Run 
+
+
+spring tips 
+## Demo Ideas that could possibly hope to demonstrate all of the stuff below? On a single running machine?
+
+
+
+
+---
+
+Now that i can wear my green shirt for the entire run, what would a 3.5h master class looking at Spring Boot look like ? 
+## Getting Started 
+- Spring CLI
+- Start.spring.io 
+- Your favorite IDE
+## Java 
+- Modern java from the perspective of a java developer from the distant distant past
+- Data oriented programming 
+## Kotlin 
+- Modern kotlin from the perspective of a java developer from the distant distant past
+## What a framework is 
+## Dependency Injection 
+- Proxies
+## Portable Service Abstractions 
+## Application Events
+## The Spring Environment 
+## Spring Boot AutoConfiguration 
+## AOP
+## IO
+- Reactive 
+- Virtual threads
+## Containerization
+- Docker with Buildpacks 
+## Startup time
+- AppCDS
+- CRAC
+- GraalVM 
+
+## Data access 
+- PostgreSQL, JDBC, Spring Data JDBC, etc.
+- Auditing 
+- 1:N relationships 
+- Repositories 
+- Finder methods 
+- Docker Compose 
+- Testcontainers
+
+## Testing
+- testing itself
+- Testcontainers 
+## Batch Processing
+## Spring Retry
+## Web  
+- REST
+- GraphQL 
+- SSE
+## Messaging 
+- Introduce the RabbitMQ Listener or the KafkaListener 
+## Modulith 
+- ApplicationModuleListener
+- Show the Externalized application events with messaging 
+## Integration 
+- Inbound file adapters, surely 
+## AI 
+- RAG (could we mix Batch and Vectorstores here? Reading TONS of .pdf files, perhaps?)
+- LLMs
+- Some example where somebody drops a new pdf in a folder, integration picks it up (JobLaunchingMessageHandler), and spring batch is used to iterate through all the new files and add them to the vector store, only making the AI smarter. 
+
+## Spring Cloud 
+- Config Server 
+- Eureka 
+- Gateway 
+- Bus (for reloadable config)
+- Function for a lambda 
+- Task
+## Security 
+- Basics
+- OAuth
+- Spring Authorization Server (should security come really early, so we have an authentication success listener that installs a `Customer` in the context when an OAuth credential visits? Or something? Like im doing with Mogul auth)
+## Observability 
+- Actuator
+- Zipkin 
+- Prometheus 
+- Grafana 
+## Spring Shell
+## Dataflow 
+
+
+---
+
+How would i register a Spring Shell app as an OAuth redirect so that it can get the token and do the right thing? Here’s an example of how to register an app as a custom schema handler in macOS 
+
+## 
+
+Certainly! Setting up your Java CLI (Command-Line Interface) program to be triggered by a custom URL schema on macOS involves a few steps. This process allows your program to be executed in response to URLs formatted specifically for your application. For this explanation, let's use a made-up schema: `myapp://`.
+
+Here’s a step-by-step guide to achieve this:
+
+### 1. Create Your Java Program
+
+Assuming you have a Java program that currently prints "Hello, world", ensure it is capable of accepting arguments. Modify your `main` method to print out any arguments it receives, which will be the data passed through your custom URL schema.
+
+```java
+public class MyApp {
+    public static void main(String[] args) {
+        System.out.println("Hello, world");
+        for (String arg : args) {
+            System.out.println("Received arg: " + arg);
+        }
+    }
+}
+```
+
+### 2. Package Your Java Application
+
+Package your Java application into a JAR file. If you're using a build tool like Maven or Gradle, they can handle this for you. Otherwise, you can package your application using the `jar` command line tool provided with the JDK:
+
+```shell
+jar cvfe MyApp.jar MyApp MyApp.class
+```
+
+### 3. Create an App Wrapper for Your JAR
+
+macOS requires applications to be in the `.app` bundle format to work with URL schemes. You can create a simple app wrapper around your JAR file using Automator or a tool like Platypus.
+
+- **Using Automator:**
+  1. Open Automator and create a new "Application".
+  2. Add a "Run Shell Script" action.
+  3. In the script text area, input something like: `java -jar /path/to/your/MyApp.jar "$@"`. Replace `/path/to/your/MyApp.jar` with the actual path to your JAR file.
+  4. Save the Automator application as `MyApp.app` in your Applications folder.
+
+- **Using Platypus:**
+  1. Download and open Platypus.
+  2. Set the Script Type to "Shell" and script path to a shell script that runs your JAR file, similar to the Automator step.
+  3. Set the output to "None", and then create the app.
+
+### 4. Register Your Custom URL Scheme
+
+To register the `myapp://` scheme, you need to modify the `Info.plist` file inside your `MyApp.app` package to declare the URL scheme so that macOS knows your application should be launched when URLs with that scheme are opened.
+
+1. Right-click on `MyApp.app` in Finder and choose "Show Package Contents".
+2. Navigate to `Contents` and open `Info.plist` in a text editor.
+3. Add the following inside the `<dict>` tag:
+
+```xml
+<key>CFBundleURLTypes</key>
+<array>
+    <dict>
+        <key>CFBundleURLName</key>
+        <string>com.example.myapp</string>
+        <key>CFBundleURLSchemes</key>
+        <array>
+            <string>myapp</string>
+        </array>
+    </dict>
+</array>
+```
+
+Replace `com.example.myapp` with an identifier for your application.
+
+### 5. Testing Your Schema
+
+After setting up your application, you should test the URL scheme. First, ensure your application (`MyApp.app`) is closed. Then, open a web browser or Terminal and try to open your URL scheme:
+
+```shell
+open myapp://test
+```
+
+This command should launch your application, and you should see your program print out "Received arg: myapp://test" or something similar, depending on what you've programmed it to do with the arguments.
+
+### 6. Handling Running Instances
+
+To allow your application to handle new URLs without restarting, your application needs to be modified to listen for new instances or commands. This can be complex, as Java CLI applications don't naturally listen for such events. One approach is to have your application check for and communicate through a local socket, file, or another IPC mechanism, restarting or passing new commands as necessary. However, implementing this is highly specific to your application's architecture and needs.
+
+### Summary
+
+By following these steps, you've created a macOS application capable of being launched via a custom URL schema, passing data from that URL to your Java program. This setup can be very useful for integrating web applications with desktop functionality, among other use cases.
+
+## Changelog
+- 2024-03-15 4:56:27 - 

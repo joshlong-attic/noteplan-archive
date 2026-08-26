@@ -1,0 +1,8 @@
+# 2024-09-22 | ST | @Easymock 
+
+do a spring tips on @EasyMock per sam brannaen https://x.com/sam_brannen/status/1836424172408279406?s=61
+
+Follow up and show the @EasyMockBean  example from Sam Brannan (see screenshot shot on iPhone )
+
+## Changelog
+- 2024-09-22 2:27:14 - 

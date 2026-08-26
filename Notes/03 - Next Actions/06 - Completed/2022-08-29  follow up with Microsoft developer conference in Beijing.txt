@@ -1,0 +1,17 @@
+# 2022-09-05 | follow up with Microsoft developer conference in Beijing
+Nice to meet you. You know you have a lot of Java developer fans in China. To your reply, I also thank you on behalf of Chinese Java developers and Microsoft. It's a pleasure to have you at this Microsoft Love Java Developer Day. This conference will focus on Cloud Native, I hope you can give a Keynote content on Spring Cloud, especially in combination with Azure / the latest Spring to develop cloud native mode. This meeting will be an online meeting. The time is 09:30-16:30 in the morning of September 24th, Beijing time, and your class is 09:30-10:40. I know jet lag is a big problem, you can pre-record if it's inconvenient. Can you give me a few points in advance because of the need for publicity
+ 
+1. Keynote's Title, and an overview
+ 
+2. Your personal introduction and photo
+ 
+Thanks again for your participation this time
+
+## Changelog
+- 2022-08-29 16:26:21 - a conference in Beijing asked me to speak 
+
+---
+
+![image](2022-08-29%20%20follow%20up%20with%20Microsoft%20developer%20conference%20in%20Beijing_attachments/0B29B2B4-3931-4E6E-AAF7-546E3A87E8E9.png)
+- 2022-09-05 18:54:46 - I sent him the abstract and bio 
+

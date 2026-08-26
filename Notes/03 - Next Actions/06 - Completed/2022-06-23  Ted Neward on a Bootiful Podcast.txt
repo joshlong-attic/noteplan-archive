@@ -1,0 +1,30 @@
+# 2022-06-23 | Ted Neward on a Bootiful Podcast
+
+- Talked about smalltalk, seaside, live objects, web assembly, .NET, naked objects, object orientation, serialization, graalvm, and so much more 
+
+### Title 
+JVM and .NET legend Ted Neward on... just about everything 
+
+### Description 
+Hi, Spring fans! In this installment, [I (@starbuxman)](https://twitter.com/starbuxman) talk to my old friend, world-famous polyglot, code curmudgeon, software philosopher, industry veteran, and legend of ecosystems aplenty, [Ted Neward (@tedneward)](https://twitter.com/tedneward)
+
+### Introduction
+Hi, spring fans! Welcome to another installment of a A Bootiful Podcast! This week im home. 
+ - But not for long. This week im headed to nyc! I love nyc. Its my favorite US city. Its big, chaotic, brimming with energy and awesomeness, and it suits me just fine.
+ - I got my second covid booster here in San Francisco so now im just that much more prepared for that horrid virus. I got my vaccine on Monday, but felt lethargic and ache-y on Tuesday. By wednesday I had swollen armpit glands, and  now today, thursday - I feel fine. Mercifully. Good thing too, because ive been _busy_ this week! I spent the whole week working on content and code, as always.
+ - im working on the last two installments in my series looking at Spring for GraphQl, stay tuned for those! 
+ - ive been working on two other codebases and they've been fun but taken quite a bit of time 
+ - both of these projects have one thing in common: theyre fragile, multistep processes that benefit from the regimentation enforced by something like a spring batch or a workflow engine 
+ - I love workflow. I love the idea that we can have well understood state management. Workflow and batch processing exists in all but the simplest of code, the question Is whether we embrace and maximize it, or whether we ignore it 
+ - these two entirely unrelated things im building are system integration projects. Theyre all about taking data from one thing (that doesn't necessarily want to give us the data int he form we want it) and getting it to another thing, in the way we want it. But of course once u have two network services u run the risk of network service failures. U run the risk of running afoul of the fallacies of distributed computing. So u need state to handle things like retries and gracefully failing if part, but not all, of the operation has failed for whatever reason. Workflow, broadly, and batch processing, in particular, have suited me well in these scenarios. I love spring batch. you can build interesting things with it in mere minutes. Get data from there and move it to there. 
+ - needless to say, these two unrelated efforts have been very satisfying to work on. even in spite of my sore arm. 
+ - I guess thats as good a segue as anything for todays guest, my friend, Ted Neward. Ted's an institution. He's been around the industry for decades, and has helped all of us in one way or another if youre using java or .net or any of a number of other languages. i love bumping into him at various conferences. This time, we didnt get to meet at the same show, as he was in Poland and I am home ins san Francisco. But he was still kind enough tot take the time to meet with me for this episode, a fact for which im very grateful. Thank you, Ted! 
+ - I have so missed hanging out with this legend and it was great to get to talk to him, even if only online, for the first time in at least half a year. I dont think ive seen im in person since before the pandemic. So, as u can imagine, we had a lot to catch up on. And thats why this conversation is so indescribable... and inscrutable.
+ - my hope, when I invited him on, was to have a little fun and talk up some of the interesting advancements in java and .net. I cal ted a daywalker, like the marvel comics character Blade, who is a vampire that is able to exist in the sunlight. Teds pretty uniformly famous in bot the .NET *and* Java communities. And others still, Im sure. And its always been that way. I can remember reading his stuff in both communities more than a decade ago! so I was hoping wed sorta touch on things the communities could learn from each other. 
+ - now bare in mind that I dont actually care where a conversation takes us. But I dont go into a conversation completely oblivious to where we *could* go, either. I want there to be a conversation after all! But with ted. Well, thats a terrible idea. Even an inkling of a direction is a terrible idea. Because ted's already been where we might try to lead him. He's been and he got the t-shirt and he's back. so this conversation took whatever form it was going to take and it was, honestly, one of my favorite conversations in a long while. We covered smalltalk, visual programming, 4gls, live objects, web assembly, .NET, naked objects, object orientation, serialization, graalvm, and so so so SOO much more. And btw, we didnt just cover graalvm's native image machinery. No no. not in a ted Neward joint. We talked about trufflevm! 
+ - trust me you dont wanna miss this. So, do as I do: get something in which you can scrawl your notes and then... just... press.... PLAY.
+
+
+
+## Changelog
+- 2022-06-23 2:7:35 - recorded today

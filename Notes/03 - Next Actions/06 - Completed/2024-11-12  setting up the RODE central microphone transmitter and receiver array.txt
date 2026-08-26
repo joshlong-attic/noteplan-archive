@@ -1,0 +1,7 @@
+# 2024-11-12 | setting up the RODE central microphone transmitter and receiver array 
+
+https://help.rode.com/hc/en-us/articles/7708424722319-How-to-Pair-the-Wireless-PRO-Transmitter-to-the-Receiver
+
+
+## Changelog
+- 2024-11-12 15:1:33 - 

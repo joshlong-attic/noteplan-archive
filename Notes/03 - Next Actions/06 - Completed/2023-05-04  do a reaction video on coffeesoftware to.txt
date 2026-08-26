@@ -1,0 +1,9 @@
+# 2023-05-04 | cloud native roundup 2023-05-05 
+
+- https://www.heavybit.com/library/article/success-for-open-source-startups
+- https://docs.spring.io/spring-framework/reference/ the new spring docs are _gorgeous_ 
+- https://microservices.io/post/architecture/2023/02/09/assemblage-architecture-definition-process.html
+-  https://aim42.github.io
+
+## Changelog
+- 2023-05-04 19:21:59 - 

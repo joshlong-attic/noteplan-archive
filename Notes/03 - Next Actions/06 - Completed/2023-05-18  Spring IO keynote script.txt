@@ -1,0 +1,25 @@
+# 2023-05-18 | Spring IO keynote script
+
+# notes
+- start.spring.io but change the banner on start.spring.io to reflect Spring IO
+- build a new project 
+- java 17
+- development time goes even faster 
+- testcontainers, postgres, data jdbc, devtools, web 
+- add docker compose as `testImplementation`
+- records , schema.sql, data.sql , controller, application.properties (initsql), needs a DB, bring in `docker-compose.yml`
+- add docker-compose.yml 
+- super fast, add an endpoint , cmd + shift + f9 (show in IntelliJ IDEA what im doing)
+- remove spring-boot-docker-compose 
+- add a test main class 
+- add `@ServiceConnection` and a `@Bean`
+- turn devtools into testImplementation
+- add `@RestartScope`
+- make a change, notice that  its even faster
+- ConnectionDetails
+- lots of interestong possibilities for things like passwordless connections
+- https://docs.spring.io/spring-boot/docs/3.1.x-SNAPSHOT/reference/htmlsingle/#features.ssl
+- https://docs.spring.io/spring-boot/docs/3.1.x-SNAPSHOT/reference/htmlsingle/#web.security.oauth2.authorization-server
+
+## Changelog
+- 2023-05-18 10:17:50 - 

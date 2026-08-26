@@ -1,0 +1,9 @@
+# 2024-03-14 | exposed Kotlin spring native issue and spring tips
+
+
+[Please support Spring Native hints to make it easy to turn your Exposed + Spring Boot application into GraalVM images · Issue #1274 · JetBrains/Exposed · GitHub](https://github.com/JetBrains/Exposed/issues/1274)
+
+## Changelog
+- 2022-04-18 2:14:48 - I jjst got a reply after ten months 
+- 2024-03-13 23:45:10 - it's been YEARS since the original one, and spring aot is now derigeur. so ive encouraged them to use the spring boot 3 aot component model. and it works. nice.
+- 2024-03-14 1:14:34 - just recorded a video ; it's going to be dope

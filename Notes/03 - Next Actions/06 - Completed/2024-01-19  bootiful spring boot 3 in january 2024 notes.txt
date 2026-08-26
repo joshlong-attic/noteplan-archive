@@ -1,0 +1,57 @@
+# 2024-01-19 | bootiful spring boot 3 (older version) in january 2024 notes 
+
+
+* talk about the coffeesoftware show 
+* some new baselines, have to use java 17 
+* start.spring.io (actuator, devtools, postgres, web, actuator, jdbc, graalvm)
+* note that were using gradle; i have two new years resolutions: learn gradle and lose weight ...
+* calling it 'service': i'm great with names (dad, dog, )
+* java 8 is long since old and deprecated, not appropriate in any context
+* morally superior 
+* java 21 is just around the corner 
+* java 17 may seem agressive... 
+* a record for our customer entity (yay records! look ma, no lombok!)
+* use spring data jdbc
+* `CustomerService#all` and `CustomerService#byName(String name)` with `jdbcTemplate`
+* all stock standard stuff, faster, better, but stock standard stuff. 
+* not everything is the same, of course: we've got Ai these days. lets take advnatage of it. 
+* bring in testcontainers and postgres  
+* `schema.sql` and `data.sql` && tell spring boot to initialize the sql since its not embedded 
+* build an http (`@Controller` / `@ResponseBody`) endpoint (its not a rest endpoint!)
+* ready to take it to production 
+* buildpacks. works with all sorts of languages including a,b,c, PH...PH... PH...I cant say it's not a language!
+* I want to make the app as productive and efficient as possible.
+* worth remembering that java is already super efficient (show old thenewstack link on language)
+* the automatic garbage collector is the storied stuff od legends. that said, theres somebody who has a claim to being the OG java garbage collector
+* the other thing is the JIT, which takes ur code and turns it into graalvm native images 
+* but it only works if u dont have fun 
+* graalvm can do this for the whole app, but u have to appease it. referencable types. 
+* java is a very dynamic language 
+* u need to account for dynamic stuff; spring is in a good position to do that accounting for u 
+* theres a new AOT engine in spring boot 3. 
+* stand up a new beanfactory with beandefinitions at compile time 
+* gradlew nativeCompile 
+* this takes some time!
+* now I finally understand this famous amazing xkcd cartoon 
+* its long enough to dump u out of the flow, but not long enough to do anythign useful 
+* now I start to hear elevator music 
+* so I asked the oracle graalvm projec to play elevator music (goldeneye music , beeps , fabio) 
+* it starts up quick! but unless ur doing serverless, who cares
+* check out the memory tho! 
+* want to learn more about graalvm native images? check out this video OR this ebook I did for free. either way, enjoy!
+* create a client service
+* reactive web, graphql, gateway, graalvm 
+* port 9999 @done(2023-04-06 12:00)
+* declarative http client
+* spring cloud gateway 
+* graphql (has 3 verbs, much simpler than the restafarian debate)
+* field: `customers: [Customer]`
+* field: `customersByName(name:String): [Customer]`
+* add a profile entity 
+* N+1 bad! but batchmapping
+* check out spring.academy / spring.io/guides 
+* happy to answer questions!
+
+ 
+## Changelog
+- 2024-01-19 0:52:43 - 

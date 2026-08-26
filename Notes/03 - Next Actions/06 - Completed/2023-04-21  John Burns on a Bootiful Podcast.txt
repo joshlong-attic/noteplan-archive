@@ -1,0 +1,9 @@
+# 2023-04-21 | John Burns on a Bootiful Podcast
+
+https://github.com/JLLeitschuh/ktlint-gradle <- he creatd this
+mastodon: @wakingrufus@bigshoulders.city
+twitter: @wakingrufus
+
+
+## Changelog
+- 2023-04-21 13:21:13 - gong live now

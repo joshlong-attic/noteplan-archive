@@ -1,0 +1,20 @@
+# 2024-08-19 | springone spring ai talk with dr. pollack, dr. johnson 
+
+## sample code 
+https://github.com/tzolov/ai-observability-demo
+
+**doc in which we're working** 
+https://docs.google.com/document/d/1p73dixTSrqBzGH0yGoVUiZl873aORLLg_qcu4vjECg0/edit
+
+
+## ideation 
+- audiences are unfamiliar with even the basics
+- there's a temptation to do super duper cool things. *resist*
+- maybe evaluation with confidence scores are b$? 
+- maybe run a junit test parameterized with two models 
+- one thing thats improtant to stress is that there are costs to choosing a model. dr. pollack had issues running some observability tests and got a surprise $60 bill! 
+
+
+
+## Changelog
+- 2024-08-19 12:6:52 - 

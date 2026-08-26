@@ -1,0 +1,6 @@
+# 2022-12-30 | CS | building native images on github actions  
+Raible already did a [_fantastic_ blog](https://developer.okta.com/blog/2022/04/22/github-actions-graalvm#automate-the-wait-with-jhipsters-cicd) looking at how to configure github actions for graalvm native images. God I love that guy!
+
+## Changelog
+- 2022-12-30 0:35:25 - this would be dope 
+- 2022-12-30 0:36:2 - Raible beat me to it! https://developer.okta.com/blog/2022/04/22/github-actions-graalvm#automate-the-wait-with-jhipsters-cicd

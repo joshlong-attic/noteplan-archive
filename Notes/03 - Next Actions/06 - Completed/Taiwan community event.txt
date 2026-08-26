@@ -1,0 +1,6 @@
+# 2023-06-14 | Taiwan community event 
+
+Da jia hao ! Guan ying san xia xingqi Wu wan shang de huodong. Wo Hui jieshao spring boot san yu spring framework liu. Zai jian and see you there! 
+
+## Changelog
+- 2023-06-14 13:17:3 - I recorded this for the event 

@@ -1,0 +1,6 @@
+# 2023-02-02 | figure out the contentful JSON / REST API so I can automate posting blogs to spring.io/blog 
+
+Talk with Madhura; she's gonna help me get an access token 
+
+## Changelog
+- 2023-02-02 12:53:17 - we talked some yesterday, the system is now live. In order to get to it I need to go Parallels and then login via the HUB app.

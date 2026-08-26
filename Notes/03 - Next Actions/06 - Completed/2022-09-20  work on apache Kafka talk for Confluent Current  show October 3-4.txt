@@ -1,0 +1,224 @@
+# 2022-10-11 | Spring Kafka Spring Tips
+
+
+---
+## getting James' permission sketch for the video 
+
+I need an animation of James wards pearl snaps and hat and glasses that spins like the batman logo from the 1960s. I also need that music from the 1960s when the batman logo spins 
+
+I need to re-record some audio to make the segue to James ward more clean 
+
+Part 1 - im gonna defer to some concepts in James ward amazing video from 2017 (5 years ago!) to lay down some foundations 
+
+Part 2 - (show the adobe premiere timeline and then talk while the video of my desktop is frozen) “I should call James and figure out if hes cool if I can borrow some of his stuff”
+
+Part 3 show the spinning pearl snap / batman logo and music 
+
+Part 4 show the video of us talking 
+
+Part 5 freeze the video and then do a voiceoeer suggesting that, hey, looks like were in the clear lets move on 
+
+Then back to me on camera  
+
+---
+
+
+I want to turn this talk into two things: 
+- a Spring Tips talk on Apache Kafka 
+- a talk at the Confluent Current show on October 3-4, 2022 
+
+## images and animations required 
+
+### intro 
+- show a topic with more than one partition. show the same topic absorbing writes to the topic from producers and then show consumers pulling data from a partition in the topic. As they do, their offset gets moved forward. Maybe a red consumer and a red offset. A green consumer and a green offset, etc? Each moving independently of the others? Render as a pipe of pipes 
+### basics 
+### integration 
+- an image showing an Enveloper (`Message<T>`) going through some Gregor-grams, an adapter, a channel, etc. I can use the icons from the book? And then animated them. Just show a message going through some channels to pass from an adapter, to a transformer, to a router, etc.
+
+## intro script 
+- hi spring fans 
+- welcome 
+- today were gonna see how spring meets kafka ate very level of abstraction, which is important b/c kafka is a multifaceted piece of infrastructure. 
+- if theres one feature that I so love about apache kafka, besides its incredible ecosystem, the richeness of integrations, the opern soruce licensing, the focus on production-worthiness, the load balancing, the speed, and the paradigmatic shift from queues to logs, , its the flexibility 
+- apache kafka is all things to all people, somehow 
+- today were going to take a look at the foundational pieces of how kafka works, ever so briefly. 
+- To do so, im gonna borrow some of the incredibly well articulated points from my friend James ward's video introducing apache kafka from Devoxx us in 2017. he goes into a lot more detail than we have time for in this video, so I hope you'll watch that, too. 
+- <show Devoxx US video>
+- James is a good friend. I'm sure he won't mind me borrowing some of his points from his presentaton. It's probably gonna be fine. Yah.
+- so kafka is not a messaging system, not in the traditional sense, anyway. 
+- traditional messaging systems are great but if youre dealing with data integration scenarios - ETL, data pipelines in a big data context, etc - then you might need things like ordering, horizontal scale, and client-side pull (instead of server-side push) 
+- kafka is actually a distributed log 
+	- it enjoys amazing scale characteristics, scaling nearly linearly the more nodes you add 
+- that's a good point! Yah. I got that from James ward's talk. You know, I really should ask his permission. 
+- Let's call him
+- that's such a relief! Cuz this next point is lifted straight from his video... which you should watch! 
+- <show Devoxx US video>
+- kafka seems like a messaging system, so its conceptually easy to use if you know about those APIs, and its integration in Spring looks and feels similar to the integrations we offer to other more traditional messaging systems like JMS and RabbitMQ 
+- clustering is core to kafka. Its weird to run just one node. Some features do't even work unless you have three nodes! 
+- in kafka, producers send messages, or _records_ to topics which in turn contains partitions.
+- messages are addressed to topics. Topics have 1 or more partitions. Partitions are what are replicated across to other nodes 
+- ordering is guaranteed within a partition 
+- each client maintains its own offset - how far its read with in that partition and multiple clients can read from the same partition 
+- this has some interesting implications: you can reset the offset to 0 and replay all the messages! This makes kafka very useful for things like CQRS and CDC. 
+- records are immutable. They can be appended to the log, only. Theres no way to delete them afterwards 
+- each record has a key a value and a timestamp 
+- these records are persisted on disk; not in memory. A lot of traditional messaging systems have In-memory and on-disk backups 
+- a key insight in the architecture of apache kafka is that operating systems read caches are plenty fast enough and there's no need to main a hot in-memory copy.
+- consumers pull data from the broker; they control the speed and cadence at which data is read. Put another way: the server does not _push_ the data to the client, like in some traditional messaging systems.
+- this is just like the idea of back pressure you have probably heard me talk about when using reactive programming and project Reactor in Spring 
+- the nice thing here is that each client controls the rate of consumption; they won't get overwhelmed if theyre reading slower than the producer is producing, b/c kafka is a big buffer. Its able to soak up and persist lots of data, quickly 
+- again, this owes to Kafkas heritage as a big data backbone 
+- consumer groups in kafka are how we scale out consumption 
+	- messages are load balanced across consumers in the same group 
+	- so, if a client A is in group A and client B is in group B. And they both are reading from the `foo` topic, then theyll both get the same messages. if theyre in the same group, then only one instance will get any one message 
+- hopefully, now you've got a working grasp of the fundamentals, now we can dive into the demo and see how all of this looks and works from Spring
+- and were going to do that, as we always do, by writing some code.
+- 
+
+## demo script 
+- run the Docker Compose instance 
+	- show people where I got it from (the Spring Cloud
+- start.spring.io 
+	- add `kafka`, `cloud stream`, `integration`, and `Lombok`
+	- change the Spring Cloud version to be `SNAPSHOT` : 		`<spring-cloud.version>2022.0.0-SNAPSHOT</spring-cloud.version>`
+- build out the basic Kafka demo in `KafkaConfiguration`
+	- `NewTopic`
+	- `JsonMessageConverter`
+	- `KafkaTemplate<Object,Object>` with map of `ProducerConfig.VALUE_SERIALIZER_CLASS_CONFIG` to `JsonSerializer.class`
+	- `@KafkaListener` specifying both topic and group id 
+		- extract the topic to a final `String` variable in the main class somewhere 
+		- show the custom headers like `KafkaHeaders.OFFSET` and `KafkaHeaders.PARTITION`
+		- show how to use the `Acknowledgment` and make sure to setup the property `...kafka.ack-mode=manual`
+		- Write a method to log a `Message<PageView>`  
+- build out a `RunnerConfiguration`
+- build a single bean of type `ApplicationListener<ApplIcationReadyEvent>` that invokes other methods for each demo 
+- build a method called `kafka(KafkaTemplate<Object,Object>` that sends a message using `KafkaTemplate<T,T>`
+- This is low-level stuff, but its a great way to hang messaging off an existing Spring application without fanfare or issues 
+- if you need to think in more event driven terms, integration is a great way to go 
+- EAI is an age old art, and something i care about a lot. It’s why i mention Dave Chapelle in my abstract 
+- EAI has changed a lot over the years but the basic motivation and approach remains te same: 
+	- As the surface area of systems, date and software grows, so too does the demand for integration 
+	- EAI encourages decoupled integration. 
+		- You can fake sync with async, but not the other way around. It makes sense to standardize on async 
+		- EAI encourages a SEDA style, where you have components with well known pre and post conditions. It’s a functional style, where data is conducted from one component to another over a conduit, which is called a `MessageChannel` 
+		- In an EAI flow, you often need to originate data from external systems and terminate data in some external system. The components that handle this are called inbound and outbound adapters. 
+	- Were going to write a trivial integration flow that takes data we stuff into a channel and sends it to Kafka via an outbound adapter.
+- I love spring integration because it makes it trivial to connect disparate systems and services, no matter the complexity of that integration. I can isolate all that code in terms of the inbound and outbound adapters (or gateways, a topic for another day, surely) 
+- I love spring integration and you can too. 
+- Its great b/c now, finally, you have the power and expressiveness of an enterprise application server like axway integrator, MQ series, webmethods, tibco rendezvous, Microsoft biz talk, etc., and you don’t have to play golf games with vendors to get it. Get your copy at your local winning-at-life store today for the low low cost of open source. 
+- Hashtag NoESB
+- Hey! I hear you say! Spring Integration looks all well and good, but you have a different problem. Your services don’t hate each other and aren’t hostile to integration. They _want_ to play together! In that case, maybe you don’t need the flexibility and the complexity of something admittedly a little lower in the abstraction stack like Spring Integration. 
+- Lets move up the stack and look at Spring Cloud Stream. 
+- Spring Cloud Stream lets me think of the world in terms of abstract destinations, insulating you from the tedious plumbing involved and letting you think about the data and its routing. Its ideal for what were trying to do here. 
+- well register two functions: a producer and a quick logging consumer
+- Setup a demo that uses the `StreamBrige` to send a message to the destination 
+- Setup a `Consumer<Message<T>>` that handles incoming requests and then logs them out just as we did earlier in the `@KafkaListener`
+- not bad! Now of course we’ve got a working application. I think it’s high time we got this thing to production. Let’s use Spring Boot 3’s new AOT support to build a GraalVM native image. 
+- GraalVM and closed worlds 
+- Build a native image and show the RAM
+- Couldn’t get easier! Now of course, with all this `PageView` data, it would be nice to build some analytics. And we have, as far as i see it, two choices: we could deploy a whole warehouse of computers and Apache Spark just to do word count, or we could use Apace Kafka Streams via Spring Cloud Stream Apache Streams 
+- http://start.spring.io and add `spring cloud stream` and `Kafka streams` and `lombok`
+- Specify the function as FUNC_A;FUNC_B
+- specify the bindings as  `bindings.FUNC_A-in-0.destination=page_views` 
+- specify the bindings as `bindings.FUNC_A-out-0.destination=page_count` and `bindings.FUNC_B-in-0.destination=page_count`
+- build  a `Consumer<KStream<String,PageView>>` 
+- Build a `Consumer<KTable<String,Long>>`
+
+
+ 
+
+---
+Can I use some examples from James wards Devoxx us talk? Maybe inspire some animations ? [Introduction to Apache Kafka by James Ward](https://youtu.be/UEg40Te8pnE)
+---
+## spring tips video 
+- Could this also be a _Spring Tips_ video? https://github.com/spring-tips/kafka
+
+## demo 
+As the demo exists, it works but it's complicated 
+
+Is there a script where I could publish data from a producer app, showing Kafka, integration, and basic spring cloud stream? (And transactions?) 
+
+Then on the consumer side have s-c-kafka streams? 
+
+---
+## topics to cover 
+- there's a nice Docker Compose file you could use: 
+	- https://developer.confluent.io/quickstart/kafka-docker/ 
+	- run with `docker-compose up -d` 
+- u could use spring for apache Kafka separately, but don't 
+- boot is the least natural place to start. Builds things like `KafkaAdmin` for you  
+- `KafkaTemplate` uses `ProducerFactory<?,?>` behind the scenes to create a producer. You can provide your own bean of type `ProducerFactory` and it'll get used instead o you can customize how the Producer behind the KafkaTemplate gets created 
+- you can create a topic for your application thusly: 
+```
+docker exec broker \
+     kafka-topics --bootstrap-server broker:9092 \
+             --create  --topic quickstart
+```
+- send message: 
+```
+docker exec --interactive --tty broker \
+kafka-console-producer --bootstrap-server broker:9092  --topic quickstart
+```
+- read message 
+```
+docker exec --interactive --tty broker \
+kafka-console-consumer --bootstrap-server broker:9092 \
+                       --topic quickstart \
+                       --from-beginning
+```
+- use `ConcurrentKafkaMessageListenerContainer` from spring for apache kaka 
+- use `@KafkaListener` o both the method and on the class. On the class, it can be used with `@KafkaHandler`-annotated methods that are selected by the type of their input parameters: if the incoming message is a `String`, use one method. If an `Integer`, use another, etc. 
+	- `@KafkaListener` lets you specify very fine grained details, like from which `@TopicPartition` and `@PartitionOffset` you'd like to read
+	- you can also get injected very fine grain details like:
+		- `@Header(KafkaHeaders.OFFSET) int offset`
+		- `@Header(KafkaHeaders.RECEIVED_PARTITION_ID) int part` 
+		- `@Header(KafkaHeaders.RECEIVED_MESSAGE_KEY) Long key` 
+- what if you want to manually acknowledge the messages? You can. Simply change the properties and inject an `Acknowledgment` instance.  But you need to make sure you specify the right property in spring boot properties: `spring.kafka.listener.ack-mode=manual` 
+- testing is rich, and there are two good options, as this balding blog makes clear https://www.baeldung.com/spring-boot-kafka-testing
+	- testcontainers 
+	- `@Autowired EmbeddedKafkaBroker` in a unit test 
+	- for some reason, I needed to add 
+	-  `org.junit.platform`: `junit-platform-launcher` :  `test`
+- there's even support for  transactions https://docs.spring.io/spring-kafka/docs/current/reference/html/#transactions ; to make it work you'll need to set up `spring.kafka.producer.transaction-id-prefix` to a non-empty string with some randomness in it 
+---
+### on AOT, Soby said:
+Hey Josh - you can take a look here: https://github.com/spring-projects/spring-aot-smoke-tests
+basically, Spring Kafka, Spring Kafka with Kafka Streams and Spring Cloud Stream Kafka binder all support AOT.
+https://github.com/spring-projects/spring-aot-smoke-tests/tree/main/cloud-stream-kafka
+https://github.com/spring-projects/spring-aot-smoke-tests/tree/main/spring-kafka
+Basic Kafka Streams app with plain Spring Kafka: https://github.com/spring-projects/spring-aot-smoke-tests/tree/main/spring-kafka-streams
+We had issues with using rocksdb native libraries in Spring Cloud Stream binder for Kafka Streams. there is an open issue in the binder to address that.
+
+You may want to check with Gary on the spring kafka level native support.
+---
+## Kafka streams
+Soby said this Spring Cloud Stream Kafka Streams example is an example of the latest-and-greatest in Kafka Streams
+https://github.com/spring-tips/spring-cloud-stream-kafka-streams/blob/master/src/main/java/com/example/analytics/AnalyticsApplication.java#L62 
+
+The s-c-kaka streams doesn't work w/ AOT. 
+s-c-kafka does work w/ AOT tho. 
+So, I need to do everything in the first half , but then start a new 2.x demo (no AOT) and do Kafka streams there 
+This domain works well, soba said 
+https://github.com/spring-tips/spring-cloud-stream-kafka-streams 
+---
+Great conversation with Sony : 
+
+https://vmware.slack.com/archives/D110CS9RR/p1663620929966239
+yep, absolutely. Ya, I saw that you are talking, that is very awesome.
+1:55
+I did a Spring/Kafka stack talk at the London Kafka Summit this year.
+1:57
+Here was the talk if you need to use any reference from this: https://www.confluent.io/events/kafka-summit-london-2022/walking-through-the-spring-stack-for-apache-kafka/
+1:57
+Forgive my presentation skills - I am nothing compared to the pro that is you :slightly_smiling_face:
+1:59
+this talk basically tries to capture all the latest in Spring and Kafka at a very higher level.
+
+
+## Changelog
+- 2022-09-20 0:37:33 - I got this nifty refresher talk from Soby
+- 2022-10-05 15:23:44 - i spoke at Confluent Current yesterday and had the most tweeting thing 
+- 2022-10-06 14:11:5 - I got James ward to give me permission to borrow some of his stuff for the video! 
+- 2022-10-09 14:26:34 - i finished production; now ive got to export the video 
+- 2022-10-09 14:26:48 - as of this moment there's still 2h4m16s left. worse: that number is _increasing_! 
+- 2022-10-11 2:4:15 - this is now published

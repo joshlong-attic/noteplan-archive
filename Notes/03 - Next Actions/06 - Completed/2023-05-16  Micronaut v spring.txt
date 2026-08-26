@@ -1,0 +1,25 @@
+# 2023-05-16 | Micronaut v spring 
+
+- He seems confused about coroutines in spring; they’re supported witu reactive and support suspend functions out of the box 
+- He doesn’t think sprint can do coroutine says it’s not default to use netty 
+- he doesn’t know about spring cloud function and aws lambda
+- Does he not know about spring.io/guides he says we started doing this as well ??? Lol wat we had it in 2013 
+- He says micronaut calls it a singleton instead of a service; he doesn’t know about component and the uml stereotype annotations?  It’s not what it is, it’s what it IS business logic 
+- he doesn’t know about declarative http clients with interfaces 
+- No mention of Docker ?? LOL wat 
+- No other dependencies that don’t start witu micronaut lol wat why would that be a good thing spring integrates the best of breed results from ecosystem 
+- He mentioned we mvc ships jsf as if that was a problem - it doesn’t do anything by default 
+- Mentions spring security as bloated but oauth is just a few key props in boot 3.1 
+
+
+
+
+
+
+
+
+
+
+
+## Changelog
+- 2023-05-16 13:25:58 - discussion at VW in Wolfsburg 

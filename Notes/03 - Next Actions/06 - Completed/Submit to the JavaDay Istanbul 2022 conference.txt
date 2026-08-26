@@ -1,0 +1,4 @@
+# 2022-02-09  | Submit to the JavaDay Istanbul 2022 conference 
+
+- [PaperCall.io - Java Day Istanbul 2022](https://www.papercall.io/javadayistanbul2022)
+- from an email altug@javaday.istanbul received on 2022-02-08 

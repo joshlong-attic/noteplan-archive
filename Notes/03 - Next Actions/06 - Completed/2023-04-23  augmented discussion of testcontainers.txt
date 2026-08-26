@@ -1,0 +1,7 @@
+# 2023-04-23 | augmented discussion of testcontainers 
+
+- `@RestartScope` 
+- using SpringApplication.from(`main`).with(`MyConfig.class`) 
+
+## Changelog
+- 2023-04-23 19:21:41 - 

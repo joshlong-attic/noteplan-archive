@@ -1,0 +1,10 @@
+# 2023-06-22 | Tommy Ludwig on a Bootiful Podcast
+## title 
+Micrometer lead Tommy Ludwig
+
+## description 
+Hi, Spring fans! In this installment, Josh Long (https://youtube.com/@coffesoftware) talks to Micrometer (https://micrometer.io) lead Tommy Ludwig, recorded live from beautiful Barcelona, Spain at Spring IO! 
+
+
+## Changelog
+- 2023-06-22 11:40:27 - 

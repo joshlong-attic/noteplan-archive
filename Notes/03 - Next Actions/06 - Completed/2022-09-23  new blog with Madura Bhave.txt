@@ -1,0 +1,24 @@
+# 2022-09-23 | new spring.io blog discussion with Madhura Bhave
+
+
+---
+## Things I Want
+- were replatforming, backend not the frontend is being replace
+- an API I can use to publish blogs even if that API is GH PR's 
+	- webhooks for when new content is published so I can automatically trigger a tweet :) 
+	- contentful.com/developers/docs/references 
+- An API for the team members 
+- ideally surface blog post entries on the front page? 
+- analytics on blog performance 
+- proper scheduling 
+- a way to find content by author or tag going way back in time 
+- **x** make cloudflare fuck off its ruining everything 
+- asciidoctor?
+	- supports **markdown** 
+- dont barf on valid markup
+- images! I hate having to use github to store images 
+- a way to convert `.docx` files into posts? (Super optional) 
+
+## Changelog
+- 2022-09-23 12:54:21 - she kindly agreed to meet with me to discuss the new features in the new blog
+- 2022-09-23 13:54:14 - had a great meeting. Things like links and navigation on spring.io itself are out of scope. The work Madhura is doing is focused on the backend 

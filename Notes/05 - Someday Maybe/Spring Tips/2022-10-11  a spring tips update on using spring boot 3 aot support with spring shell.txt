@@ -1,0 +1,4 @@
+# 2022-10-11 | spring shell + spring boot 3 aot support with spring shell 
+
+## Changelog
+- 2022-10-11 1:57:49 - do a quick spring tips video showing the fancy new spring boot 3 aot support for spring shell applications https://github.com/spring-tips/spring-shell-native/commit/9e2d48576c4aa25b96cd930738813e3a9057ee48

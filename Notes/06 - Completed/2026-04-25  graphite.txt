@@ -1,0 +1,7 @@
+# 2026-04-25 | graphite 
+
+Node based vector art application 
+[GitHub - GraphiteEditor/Graphite: Open source comprehensive 2D content creation tool suite for graphic design, digital art, and interactive real-time motion graphics — featuring node-based procedural editing · GitHub](https://github.com/GraphiteEditor/Graphite)
+
+## Changelog
+- 2026-04-25 15:18:26 - 

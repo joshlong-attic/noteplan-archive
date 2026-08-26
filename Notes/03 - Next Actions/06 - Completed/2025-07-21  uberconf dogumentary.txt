@@ -1,0 +1,12 @@
+# 2025-07-21 | uberconf dogumentary
+
+- Data jdbc 
+- Modulith 
+- Web
+- GraphQL 
+- GRPC 
+- AI 
+- Scalability 
+
+## Changelog
+- 2025-07-21 0:23:24 - 

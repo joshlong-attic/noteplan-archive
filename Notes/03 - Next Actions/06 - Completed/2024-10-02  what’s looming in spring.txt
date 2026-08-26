@@ -1,0 +1,37 @@
+# 2024-10-02 | what’s looming in spring 
+
+* Is Java scalable? Function of speed 
+* Other languages Kotlin and other languages . Great result
+* reactive programming / 3 benefits 
+* RSA spring security issue 
+* Problems with threads being infinitely cheap? Threadlocals and structured values 
+* start a new project start.spring.io 
+* I’ll show Mark Paluch’s 2022 blog introducing hooks to override the executor even before the property was added https://spring.io/blog/2022/10/11/embracing-virtual-threads 
+* they'll have seen the `Executor`; show the boot property`spring.threads.virtual.enabled=true`
+* wait a minute? why is it not the default. wellllll.. 
+* when should we not use it? when doing work. as venkat said. so, spring security, cryptography, fibonacci, etc.
+* where does Spring use `Executor`? webmvc, integration, connection pooling, batch, `@Async`, `TaskScheduler`, etc.
+* CSP, Tony Hoare, billion dollar mistake 
+	* use different paradigms for threading. threads are painful. 
+* I’m gonna show a demo that launches thousands of threads and then sleeps, and show that the thread is different before and after the sleep (jose paumard’s demo)
+* I’ll show a demo using a tomcat (configured w/ only ten threads) endpoint that invokes [httpbin.org/delay/5](http://httpbin.org/delay/5) and does so under load both with and without virtual threads (cora Iberkleid’s demo)
+* server.tomcat.threads = 10 because i have an amazing computer
+* I’ll show Mark Thomas’ 2023 blog saying basically we found reactive and virtual threads to be about the same https://spring.io/blog/2023/02/27/web-applications-and-project-loom
+* Using reactive? There r properties for you; too, to also run on VT:  `reactor.schedulers.defaultBoundedElasticOnVirtualThreads` (`ReactiveEnvironmentPostProcessor`)
+* what are some of the implications for this? well, suddenly things that would've required asynchronous programming can be written synchronously. 
+* want to run a Spring Batch job? maybe you can just run it in the webmvc layer instead of a separate service fronted by queues 
+* want to do some image resizing in a http request? maybe its fine. because its actual cpu bound work and weve got more threads.
+ 
+
+
+```
+/        System.setProperty("reactor.schedulers.defaultBoundedElasticOnVirtualThreads", "true");
+	 System.setProperty("reactor.schedulers.defaultBoundedElasticSize","200");
+        SpringApplication.run(DemoApplication.class, args);
+        System.out.println("vt enabled? " + Schedulers.DEFAULT_BOUNDED_ELASTIC_ON_VIRTUAL_THREADS);
+```
+
+
+
+## Changelog
+- 2024-10-02 9:19:54 - 

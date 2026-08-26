@@ -1,0 +1,53 @@
+# 2023-11-13 | CS | could not find a valid docker environment 
+
+---
+I just got this error:
+ org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1778) ~[spring-beans-6.1.0-SNAPSHOT.jar:6.1.0-SNAPSHOT]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:601) ~[spring-beans-6.1.0-SNAPSHOT.jar:6.1.0-SNAPSHOT]
+	... 28 common frames omitted
+Caused by: java.lang.IllegalStateException: Could not find a valid Docker environment. Please see logs and check configuration
+	at org.testcontainers.dockerclient.DockerClientProviderStrategy.lambda$getFirstValidStrategy$7(DockerClientProviderStrategy.java:277) ~[testcontainers-1.19.1.jar:1.19.1]
+	at java.base/java.util.Optional.orElseThrow(Optional.java:403) ~[na:na]
+	at org.testcontainers.dockerclient.DockerClientProviderStrategy.getFirstValidStrategy(DockerClientProviderStrategy.java:268) ~[testcontainers-1.19.1.jar:1.19.1]
+	at org.testcontainers.DockerClientFactory.getOrInitializeStrategy(DockerClientFactory.java:152) ~[testcontainers-1.19.1.jar:1.19.1]
+	at org.testcontainers.DockerClientFactory.client(DockerClientFactory.java:193) ~[testcontainers-1.19.1.jar:1.19.1]
+	at org.testcontainers.DockerClientFactory$1.getDockerClient(DockerClientFactory.java:106) ~[testcontainers-1.19.1.jar:1.19.1]
+	at com.github.dockerjava.api.DockerClientDelegate.authConfig(DockerClientDelegate.java:109) ~[docker-java-api-3.3.3.jar:na]
+	at org.testcontainers.containers.GenericContainer.start(GenericContainer.java:333) ~[testcontainers-1.19.1.jar:na]
+	at java.base/java.lang.Iterable.forEach(Iterable.java:75) ~[na:na]
+	at org.springframework.boot.testcontainers.lifecycle.TestcontainersStartup$1.start(TestcontainersStartup.java:43) ~[spring-boot-testcontainers-3.2.0-SNAPSHOT.jar:3.2.0-SNAPSHOT]
+
+---
+
+[spring - Test Container test cases are failing due to "Could not find a valid Docker environment" - Stack Overflow](https://stackoverflow.com/questions/61108655/test-container-test-cases-are-failing-due-to-could-not-find-a-valid-docker-envi)
+
+sudo ln -s $HOME/.docker/run/docker.sock /var/run/docker.sock
+Share
+Follow
+answered Mar 19 at 13:10
+Wanderson Xesquevixos de Sique's user avatar
+Wanderson Xesquevixos de Sique
+1,29311 gold badge99 silver badges1010 bronze badges
+7
+This worked for me (Mac M1) – 
+code veda
+ Mar 20 at 12:55
+5
+works for M1 Pro too. – 
+Inanc Cakil
+ Apr 7 at 12:58
+1
+Worked for an Intel Mac as well – 
+gbear605
+ May 3 at 13:48
+3
+One addition is that Mac seems to remove this ln between upgrades (I've had to bookmark this answer for that reason) – 
+paulpdaniels
+ Jul 20 at 4:24
+2
+In my case (Rancher Desktop) the command was: sudo ln -s $HOME/.rd/docker.sock /var/run/docker.sock – 
+volkovs
+ Sep 4 at 14:11
+
+## Changelog
+- 2023-11-13 12:0:40 - do a YT short on this error after a fresh macos installation

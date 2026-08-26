@@ -1,0 +1,5 @@
+# 2023-01-15 | turn the script of each video into a blog 
+…or at least a release announcement post on joshlong.com 
+
+## Changelog
+- 2023-01-15 3:32:5 - I’m gonna do this with the maven dependency resolution blog

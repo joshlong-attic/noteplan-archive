@@ -1,0 +1,6 @@
+# 2023-09-15 | CS |  openapi livestream aggregator 
+
+ for [GitHub - spring-projects-experimental/spring-openapi-aggregator](https://github.com/spring-projects-experimental/spring-openapi-aggregator)
+
+## Changelog
+- 2023-09-15 11:9:15 - 

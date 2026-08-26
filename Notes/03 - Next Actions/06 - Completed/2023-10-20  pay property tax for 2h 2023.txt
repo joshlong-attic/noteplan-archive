@@ -1,0 +1,44 @@
+# 2024-03-20 | pay property tax for 2h 2023
+![image](2023-10-20%20%20pay%20property%20tax%20for%202h%202023_attachments/property-tax-bill.png)
+
+Proof of payment
+![image](2023-10-20%20%20pay%20property%20tax%20for%202h%202023_attachments/proof%20of%20payment.png)
+
+
+NB: the website now admonishes that I *should* use the ACH/wire transfer mechanism. which is tedious. but im going to try to setup a valid recipient on chase website so then in the following years i can just select it and send a payment and be done with it. no credit card charge, too! 
+
+here's what the official sf property tax page says about wire transfers 
+
+![image](2023-10-20%20%20pay%20property%20tax%20for%202h%202023_attachments/wiring-info.png)
+
+
+so:
+
+20230382534
+
+ABA/Routing Number: FedWire: **021000021** (i talked to the rep from chase and he advised me to use that fedwire number)
+Bank Account Number: **20000043472203**
+bank account name: **City and County of San Francisco**
+general bank reference address: **JPMorgan Chase, New York, NY 10017**
+for credit to : **Property tax (ttx)**
+
+the bill is a **SECURED** bill, so specify in memo and routing 
+
+**SEC block 3765 lot 475**
+
+Mail payments to: 
+
+Office of the Treasurer & Tax Collector
+P.O. Box 7426
+San Francisco, CA
+94120-7426
+
+---
+I initiated the payment just now and we shall soon see if it’s worked 
+![image](2023-10-20%20%20pay%20property%20tax%20for%202h%202023_attachments/CC9B52BF-58EA-4F8D-9934-8EB3A2757886.png)
+
+
+## Changelog
+- 2023-10-20 13:28:55 - 
+- 2023-10-29 17:46:10 - I just paid property tax; here's proof of receipt. Ill need to pay back the united card for this tho 
+- 2024-03-20 13:17:29 - paid! until next time in november lol...

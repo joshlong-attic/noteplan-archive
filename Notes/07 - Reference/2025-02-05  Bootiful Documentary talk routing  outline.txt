@@ -1,0 +1,63 @@
+# 2025-02-05 | Bootiful DOGumentary talk routing / outline 
+
+
+---
+take a breath!
+important: make sure to add `OpenAiChatOptions.class` to graalvm in addition to the `DogAdoptionSuggestion.class`!
+use `run_docker.sh`
+
+---
+## Route
+
+start.spring.io: `web`, `data jdbc`, `pgvector`, `openai`, `modulith`, `devtools`, `graalvm`
+
+put together an `adoptions` package with `Dog` (_data oriented programming_), `DogRepository`, `AdoptionController`, and `AdoptionService`
+
+``` 
+curl -d'{"name": "jlong"}' -XPOST -H"content-type: application/json" http://localhost:8080/dogs/45/adoptions
+```
+
+great but it's coupled. refactor to use events. ('what do you mean by event driven?')
+
+remove `public`. ('just use C!')
+
+outbox pattern with Modulith 
+
+its modular. but how do we know? write a test!
+
+how did we find Prancer? We knew about him from the news! 
+
+but most people have questions. let's build an AI assistant.
+
+configure the openai client. 
+
+add `actuator` (manually!)
+
+"do you have any neurotic dogs?"
+
+it needs a system prompt (use `dog`, not `cat`)
+
+better, but it doesn't know about the data in our DB. time to use RAG (`var dogument = ...`)
+
+I want to get a typesafe representation of the functionality. 
+
+`...client...entity(AdoptionSuggestion.class)`
+
+great we have a modular, and intelligent, dog adoption service. are we ready for production? 
+
+four questions we must answer: 
+
+- is our code observable (show actuator, SBOMs, git commit id plugins, etc)
+- is our code energy efficient ? 
+- is our code scalable? (cora's demo)
+- is our code fast? (1BRC, GraalVM) Make sure to add the `@RegisterForReflectiveBinding(AdoptionSuggestion.class, OpenAiChatOptions.class)` 
+- there's a bug in the OpenAi module!!! add the right type for graalvm!!
+- elevator music 
+- show the maven plugin 
+- build an image using graalvm and buildpacks! 
+- i added a script called `run_docker.sh` in `~/Desktop/talk/`
+
+
+
+## Changelog
+- 2025-02-05 6:28:3 - 

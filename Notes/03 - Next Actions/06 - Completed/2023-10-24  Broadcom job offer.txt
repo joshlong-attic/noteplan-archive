@@ -1,0 +1,35 @@
+# 2023-12-15 | Broadcom job offer
+
+I got accepted!!! 
+
+
+I’d get 1700 RSUs. Those are currently valued at NASDAQ: AVGO 862.22USD as of this writing. So 
+
+New base salary: ~$230k 
+Target bonus: 40% of $230k: $91,600
+Inducement grant of 1700 * $862.22 = $1,465,774
+Take that number and I’d get 6.25% * 1,465,774 = $91,610.00 every 3 months 
+
+So: 230 + 91.6 + (4 * 91.6) = $688k/year 
+
+$688 / 12 = $57.3k a month 
+
+Ben Hale said P7s are equivalent to distinguished engineers [Levels.fyi | Salaries & Tools to Level Up Your Career](https://www.levels.fyi/?compare=VMware,Broadcom&track=Software%20Engineer) 
+
+Talked to Ryan Morgan and he said I got the golden package only given to PEs and executives and such which 
+
+
+
+![image](2023-10-24%20%20Broadcom%20job%20offer_attachments/C066F316-926F-4C2A-8541-EB78F826D8EA.png)
+![image](2023-10-24%20%20Broadcom%20job%20offer_attachments/60E4B131-884B-40D5-9A13-752417368926.png)
+![image](2023-10-24%20%20Broadcom%20job%20offer_attachments/261860AB-34E1-4394-8170-4B13D84922E7.png)
+![image](2023-10-24%20%20Broadcom%20job%20offer_attachments/AD679D5D-AF8B-4BC8-A2A3-C2329CD2AD15.png)
+![image](2023-10-24%20%20Broadcom%20job%20offer_attachments/54AC459D-91C6-48E9-8533-7DCF65E24620.png)
+
+## Changelog
+- 2023-10-24 12:3:3 - got a letter! Holy crap thank goodness 
+- 2023-10-25 13:42:34 - i got access to the HR portal yesterday [[2023-11-23 | Broadcom HR Portal Integration]] 
+- 2023-10-26 19:5:40 - talked to Ryan Morgan and Ben Hale today 
+- 2023-10-26 19:6:7 - Tasha told me yesterday that I could add a signature to the doc and then ‘sign’ it, allowing me to ‘finish’ the DocuSign. Seemed prudent even if it’s not obviously required so I did it 
+- 2023-10-29 1:36:8 - I did a simple budget forecasting income if I get this job [[2023-10-26 | budget 2024+]] - there's no reason this condo couldn't be paid off in 4 years time if I just stay quiet and do a great job 
+- 2023-12-15 15:16:1 - https://www.prnewswire.com/news-releases/broadcom-announces-inducement-grants-under-nasdaq-listing-rule-5635c4-302017093.html

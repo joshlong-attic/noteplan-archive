@@ -1,0 +1,118 @@
+# 2024-03-14 | JobRunr and Spring Boot 3 AOT
+
+I've long wanted to work on this, and now's my chance! 
+
+## Demo Routine
+
+- hi spring fans! u know i once worked ona. system that i still, to this day, would love to rebuild it. i think of it a lot as we move forward in time, with new and amazing technologies consistently at our fingerprints.
+- i once worked on a system where a central node would kick off workflows using a business process management engine. no, not flowable. that's what i would use today, but this was almost 20 years ago. it was a homegrown thing. the most important of the workflow engine was the explicit handling of wait-states; that is - things that could run and take a long time to finish. things that causes the human beings and other automatic processes alike to wait for some result. 
+- the workflow engine would string together a series of steps in a given workflow in whatever order they were prescribed and keep track with a SQL database. then there was an API we could use to collect information about which tasks were 
+- ths was all important; the work we wanted to do was too CPU (and GPU) intensive to be done on a single node! we wanted work to bwe distributed acros a cluster. so, we built in such a way that hundreds of grid nodes would spin up, pol for their outstanding tasks (by querying the workflow engine), and then start to work on them, using the API ot update the orchestrator that the work had finally finished, and allowing the workflow state to advance to the next state.
+- it was critical that there be an easy way to queue up, and track, outstanding work and then dole that work out to nodes in a system to be done. 
+- ive always been fascinated with technologies that suported this basic requirement, in whatever way they did.
+- Erlang has its own OTP technology allowing for multithreaded apps to become multi-node apps with naught but a flip of configuration, and to guarantee state with the magic of super visor hierarchies. supervisory hierarchies are amazing because they resubmit the job. which means the thing may faily, but itll be given another shot to run. a knock on effect of this was that you had to think about your workers as being idempotent. you dont want to design the system in such a way that the state involved int he work ends up corrupted just because you ran the same task more than once. Akka, an actor engine written in scala, delivers some of the same benefits and the same paradigms. 
+- tuple spaces, like JINI (RIP!), provided for clusters of active nodes that could handle requests across a cluster. it even had its own security module. 
+- i even just showed Remote Parititoning in a Sprin Batch application in a recent sping tips video! 
+-  implementing such an arrangement with flowable would be fairly trivial today, though you would still need a simple loop to poll for new work on each node.  ive done a spring tips video on flowable.
+	- fun fact! both jobrunr and flowable are lead by folks in belgium, not too far from each other, even. if youve ever used itext, flowable, or jobrunr youre using something being led either partly or wholely by folks in belgium.
+- and of course spring cloud task, working in concert with spring cloud dataflow, can do the same thing, and it will even spin up the kubernetes nodes or cloudfoundry tasks on your cloud computing infrastructure, too! amazing. 
+- youve no doubt heard me talk about 
+- there are so many reasons where you would want to fairly distribute work across a cluster. maybe you need to resize images. maybe you need to send emails. maybe you need to transcode an audio or video. maybe you need to run a report computing the days' sales figures for a given region. maybe you need to update every persons' timeline to incorporate more suggestions for their next purchase. whatever it is, u probably dohn't want it running in the same process space as your main front end webservice. you could, of course.  heck, with spring's support for virtual threads, one of the reasons why you wouldn't - that it would jeapordize the scalability of the service itself - isn't exactly as big a threat as it would've been without virtual threads. but you might want to do this if for no other reason than to have sepate, logically specific codebases! 
+- and then there's the question of scheduling. maybe you get a request now, but don't want to run it until 3am pacific time, next thursday. 
+- scheduling is hard! same problkem as weve just discussed, but with the extra complexity that now it's happening at some far flung interval in the future, often with specific and business critical timelines involved. 
+- and here, my friends, is why i think JobRunr is a really amazing technology. it is a way to schedule and run jobs, on a cluster. 
+- why not Quartz, you might ask? No reason. and maybe ill even do a video on that someday. but JobRunr is new, clean, quickly responding to the community, and very powerful. i liked it so much i ended up hacking on it with its founder Ronald Dehuysser a few years ago. we built the graalvm native image support together! 
+- so, well start, as always, at start.spring.io... 
+- new project: call this node `leader`. add `graalvm`, `postgres`, `docker compose`, `jdbc`, `web`, and java 21. hit generate. open it in ur ide. add the following dependency `org.jobrunr:jobrunr-spring-boot-3-starter:6.3.5`
+- disable docker compose; add the extra exposed port ; make sure to specify the sql propertie sfor conectivity 
+```
+spring.datasource.url=jdbc:postgresql://localhost/mydatabase
+spring.datasource.username=myuser
+spring.datasource.password=secret
+```
+- set `server.port=0` so that we don't get conflicting ports
+- well create an application runner in which to launch some jobs 
+- heres the simplest versiohn of an execution. and it works well. on the jre. 
+	- `var job = BackgroundJob.<Foo>qneueu ( foo → foo.doSomething())`
+	- look at the sql database. new tables were created.
+	- `job` will have the execution status of the app.  
+	- alll well and good, but wheres the ouptu we were expecting?
+	- notice nothing ran? we are acting as a leder node, but we're not a background node 
+	- flip a switch. 
+	- now we are! there's our work.
+- dig into the fact that the jobs dont run unless we ahve that property. disable the background serve, restart the job , launching 3 instances. notice theres no output. 
+- restart the app with the background server, and it catchs up with the outstanding work. just what we like to see! 
+- you can also schedule things. use the schedule method to schedule something 10  seconds in the future. 
+	- you can also schedule things in a recurrent fashion, like `Cron.hourly()`
+- now, one wonders, what happens when you have failing request? let's set the rety policy. we can do it per job, or globablly, using eiter a property or a bean of type `RetryPolicy`. Set it to `3`. 
+- schedule something that throws an exception.
+- something's going to go wrong! but how are we to know. well, there are a couple of obvious answers to this. we could look at the dashboard. 
+- show dashboard `org.jobrunr.dashboard.enabled=true` and then visit `http://localhost:8000/`
+- or, we could looka tthe Actuator endpoints, too. 
+- show actuator 
+```
+org.jobrunr.jobs.metrics.enabled=true
+management.endpoint.health.show-details=always
+management.endpoint.health.probes.enabled=true
+management.endpoints.web.exposure.include=*
+```
+- we can see what went wrong like this `http://localhost:8080/actuator/metrics/jobrunr.jobs.failed` now that the actuator is up and running. nice!
+- remember that'sll tied p with Micrometer, which means you could in turn forward those metrics to something like Prometheus, Grafana, Netflix Atlas, ElasticSearch, etc. You could trigger alerting based off it, too.
+- being able to communite feedback on the state of the job is critical. theres an easy way to do this called the `JobRequestHandler` which is a bit more contribed, and rewquires the use of the `JobRequestScheduler`. the benefit about this is in my mind that there's just less magic going on. and, i get access to the `JobContext`, which ic an then use to inspect the current job and even emit information on the relative progress of a given job. nice!  
+- its important to remember we are till deaing with two conceptually different things. these things dont even need to run on the same server. wanna see? lets refctor the code so wehave two apps, a leadre and a worker. were going to put our job rquest code central, in a packag above both of them and now youll see that even though wer are launchng two separate applications theyre stil talking to each other.
+- conceptually its as if i had put the JobRequest implementation and the JobRwequestHandler in a separate jar and put them on the classpath of two separate spring boot jars
+- theres serialization going on here. the data u put in that JobRwquest has to be seiralized. so, youre encouraged to send as little as possible. rather than send the data to be worked, send the ID ofg the data. that's the claimcheck pattern. not new. but still applicable. 
+- the data is turned into JSON using either Jackson or GSON. u can customize which you use. and u can use annotations on the entity, if u like 
+- sendihng this data across the wire is a lot easier for me, at least, to understand. at least compared to the naked lambda its otherwise sending. and, it turns out, its _also _ easier in a graavlm context to send the JobRequest than the lambda. im a big fan of the graalvm support. JobRunr Ronald Dehuysser and i worked oin it together way in 2022! and i think on the spring native code even before tht, if memory serves. needless to say, its pretty darned good. in order to get this to run i needed to add some hints to the code. 
+```
+ Set.of(
+            // jobrunr
+            CachingJobDetailsGenerator.class,
+            PostgresStorageProvider.class
+        )
+        .forEach(cn ->
+                hints.reflection().registerType(cn, MemberCategory.values())
+        );
+
+```
+- make sure to import those hints for both the leader and the worker node. 
+ - lets turn this into two separate apps. ill comment out the man method on one side and compile the other. and then switch. this will take a few minutes, so ill see u after the compilation. 
+ - alright, weve got two native binaries. let's spin them up - first the `leader`, then the `worker` - and see what we get. 
+ - NICE! vroom. 
+
+## Notes 
+im thinking a little about how remote partitioning would work with JobRunr. 
+
+would be dope if there was a message handler to send the requests from the leader node to any of the background/worker nodes in our system. 
+
+the batch job leader step would eventually launch the message handler which would in turn enqueue a request for us containing, basically, the contents of the `StepExecutionContext` sent to the worker nodes.
+
+but over on the worker side, where all we have are some Handlers and filters on the JobRunr API side, would we then respond to the leader node about the status of the work? does JobRunr let us encode state and package it up to be delivered to the enqueuing thing? 
+
+* `/actuator/health`: shows the details of the jobRunr, assuming you have enabled it (health show details in the `application.properties`)
+* `localhost:8000`: shows dashboard, which is super useful
+
+* what if I don't have a background server online? buy Pro!
+* what if I want to participate in the same `DataSource` transaction as JobRunr is? buy Pro!
+
+- show the fluent APi
+- Then introduce the spring boot starter and the numerous properties
+- show a main and a background worker node 
+- Show the dashboard 
+- `StorageProvider` 
+- Show the SQL DB and the new files
+- Retryability 
+- The filters (u can be notified when some things happen with job lifecycle )
+- Graalvm (show that i even helped with this work!)
+- Actuator endpoints 
+- Also remind people that you could secure these job runs in the same style as i showed in the spring authorization server series, looking at how u could secure a messaging flow with the spring integration api. I could just as easily send a token in the serialized request. But of course id need to encrypt it and read it on the other side and decrypt it 
+- 
+- Remember that video we just did where we looked at spring batch remote partitioning? Batch is great at running long running jobs. And, if u r using java 21, then u get virtual threads for any IO bound work, and things r better for it. we looked at using remote partitioning to distribute the work across worker nodes via rabbitmq, but who runs the job in the first place? How does the web app or some microservices signal that you want to run a batch jog in the first place. U could run the Job in the context of ur webservice, certainly, but if for other reason than more logical modularity , u prolly want to tease out embarrassingly parallel jobs into their own codebases, which necessitates some way to get a job going in the first place. U can use JobRunr! Enqueue a lambda that gets parameters in the JobRequest and then in turn launches a `Job` 
+	- You could go even further here by using the Spring Batch Integration `JobLaunchingMessageHandler`? Not sure how
+- U can go even further tho; no reason u couldn’t create `MessageHandler`s that enqueue work and then runs it on the background node and in the lambda or the handler on the background node, sends the replies via the worker node channels, in effect negating the need for rabbitmq in my last example. That would be a batch + integration + jobrunr demo for the ages.
+- 
+
+## Changelog
+- 2022-10-11 1:46:57 - follow up w/ Ronald Dehuysser 
+- 2022-10-11 1:46:57 - follow up w/ Ronald Dehuysser # 2022-10-11 | JobRunr and Spring Boot 3 AOT
+- 2024-03-14 21:38:9 - adding a demo script for a spring tips episodwe

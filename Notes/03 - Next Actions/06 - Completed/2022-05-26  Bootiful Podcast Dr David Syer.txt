@@ -1,0 +1,18 @@
+# 2022-05-30 | Bootiful Podcast: Dr. David Syer
+
+
+## Introduction 
+Hi, Spring fans! Welcome to another installment of _A bootiful podcast_! This week ive been on a bit of a holiday in Ibiza, Spain, and now im back in Bella Barcelona for the fantastic Spring IO conference. I lvoe this show. We all love this show. The Spring team are pleased to be here and we're pleased to be able to finally get a chance to connect with others in person, albeit with some obviously necessary and easy to abide precautions like masks. Either way,  its so wonderful to be back. we kicked off the event this morning with a keynote that looked at the latest and greatest in Spring Framework and Spring boot, as usual. The keynote kicked off with Spring framework lead Juergen Hoeller looking at Spring Framework 6. Stephan Nicoll and Brian Clozel then moved things forward, showing us the fantastic new AOT support in Spring Framework 6 and Spring Boot 3. This work will supersede the Spring Native support for building GraalVM native images. And then finally, Cora Iberkleid and I took the stage with a focus on showing some of this stuff and showing how to get things into production. We wanted people to know how easy it is to get your services out there so we demonstrated Tanzu Community Edition with Application Toolkit to create a ready-to-use end-to-end software supply chain. The supply chain looks at the source code, turns it into an image, then deploys that image to production on Kubenretes. While we were waiting for that pipeline to complete, I created a client that talked to the service we'd just build and started to deploy. This first client used Spring Boot 2.7's new GraphQL support. Then we saw that the service was deployed. Then I previewed the new Spring Boot 3 support for declarative HTTP clients using interfaces. It was dope! Did I mention that Cora and I did all this in 18 minutes ,total? Live? From a Google Chrome browser shell? Yah. Tell me again how complicated Kubernetes is! I dare you. This was epic. Later in the day, I did my talk Kubernetes native Java to a packed auditorium. It was such an amazing feeling to be in such a big auditorium with so many people for the first time in so long. Thanks so much everybody for coming out. I really appreciate it. Tomorrow, I look forward to working with Cora Iberkleid, again, this time for a joint keynote at javaday Istanbul, but virtually/over the internet. She and I will then do another presentation, in person, at Spring IO here in Barcelona. It's been a lot of fun working with, and learning from, Cora in these last few days. I think im lucky to work with such an amazing team. One such member of that team, that I revere, respect and adore, is the good, the great, Dr. Dabe Syer. Dave is one of my favorite doctors , along with Doctors  Strange, Seuss, Subramaniam and Who. He's also a friend who's been exceedingly kind to me over the years. So, I was overjoyed when he agreed to return to this show to talk about the latest and greatest, the new and novel, in the Spr9ing and Kubernetes ecosystems. I learned a metric ton, and - as always - hope you do too. 
+
+
+## Title 
+The good Dr. David Syer on the new and novel in Spring and Kubernetes 
+
+## Description 
+
+Hi, Spring fans! In this installment, Josh Long talks to Spring Boot and Spring Cloud luminary, the good Dr. @David_Syer, about the latest and greatest on Spring and Kubernetes 
+
+
+## Changelog
+- 2022-05-26 13:48:52 - started to write the script
+- 2022-05-30 21:1:39 - this got published last week

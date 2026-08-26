@@ -1,0 +1,15 @@
+# 2022-08-04 | jonatan ivanov on a Bootiful Podcast
+
+ 
+## introduction 
+
+Aloha, Spring fans! It's thursday the 4th of august, 2022. First of all - how did we already get here? It's the 8th month of the year, people! It was freaking march like a week ago, it feels like. The spring and summer seasons have really gotten away from me! At least things are winding down a little, now. Just before recording this, my family and I packed our luggage and ate some breakfast. We're preparing to head for the airport for the long, hopefully-not-too-turbulent ride back to reality, and the mainland, from Maui, Hawaii, where we've spent an idyllic couple of weeks maxing and relaxing by the planet's swankiest pool - the ocean. My family and I really love it here, but it'll be exciting to get home and back at my desk. Ive had some good ideas while ive been suntanning that I am eager to try out. The first step, I think, on that road to recovery is to get today's episode out. And todays guest is a good one. Today, were talking to observability guru Jonatan Ivanov about the latest and greatest in all things observability in Spring Boot. Things are already pretty great where they stand for the current generation of Spring Boot 2.x But what does the future hold, specifically around Spring Boot 3, due later this year, 2022? Jonatan's just the person to help orient us. I learned a lot from this episode, as always, and I hope you do, too. 
+
+## title 
+Observability guru Jonatan Ivanov on the future of observability in Spring Boot 
+
+## description 
+Hi, Spring fans! In this installment, Josh Long (@starbuxman) talks to Spring observability guru Jonatan Ivanov (@jonatan_ivanov) 
+
+## Changelog
+- 2022-08-04 11:24:59 - Just published this this morning

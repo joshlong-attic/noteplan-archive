@@ -1,0 +1,12 @@
+# 2023-11-26 | CS | make sure you're using --parameters!
+
+The gist is: 
+
+```
+LocalVariableTableParameterNameDiscoverer has been removed in 6.1. Compile your Java sources with the common Java 8+ -parameters flag for parameter name retention (instead of relying on the -debug compiler flag) in order to be compatible with StandardReflectionParameterNameDiscoverer. With the Kotlin compiler, we recommend the -java-parameters flag.
+
+
+```
+
+## Changelog
+- 2023-11-26 23:4:18 - see this epic tweet: [Link](https://twitter.com/sam_brannen/status/1728019644802384343?s=61&t=s398QsrG7y6arDc__a8kiA) 

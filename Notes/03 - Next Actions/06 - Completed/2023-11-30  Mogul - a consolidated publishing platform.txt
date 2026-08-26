@@ -1,0 +1,8 @@
+# 2023-11-30 | mogul | follow up with podbean publication and reconcile the state locally 
+
+[Link](https://github.com/bootiful-media-mogul/.github/tree/main/profile)
+
+I need to add a way to track, control, and kill spring integrant flows that look for outstanding podcasts on podbean and mark them as published 
+
+## Changelog
+- 2023-11-30 12:34:28 - this would help me reduce spend on GKE _and_ greatly simplify things

@@ -1,0 +1,24 @@
+# 2024-09-03 | transcription in mogul
+
+build out the sketch of what it would look like to generate a transcript. a buttn that invokes a gateway and returns with a transcript? what if the ting i want to transcribe is too long? do i need to write python code?
+
+and then how would i in turn use that when publishing a podcast? or get the transcript used in publushing the episoe?
+
+how about the rss/atom feed?
+///// 
+
+about the backend subsystem itself. how would this work? i think transcription should be a system wide service. givcen a `<T extends Transcribable>`, how would we model transcription? 
+Right now i can see the transcription happening in the same codebase. but we want the requests to be duable and replayed. so, this assumes messaging like rmq. which means we cant deal only ion strict object references. we have to assume some serialization and deserialization as the data flows over rabbitmq and back into a system. today that system is the same java progam. itll in turn call OpenAIs transcription endpoint. tomorrow it could be our own python service using whisper. 
+we have Transcribable. could we derive some sort of key that could be used to resolve the record given its class and a key? 
+so, given a Transcribable, return identity that we use as a correlation key. message comes back. we have the transcription service look up a given type via a 
+collection of registered TranscribableResolvers? eg, given a key 242327 and PodcastEpisode.class, there's a TranscribableResolver whihc knows how to look up that
+Transcribable (call PodcastService#getPodcastEpisode(key)) and then call Transcribable#onTranscription(String transcript)? does this mean we'd 
+  have to have transactional logic in the entity itself tho? otherwise how would the updated state hit the sql db? 
+  No, maybe each package could contribute a bean of type TranscriptResolver (which would be a root type) and when the message comes back, we'd look up the 
+ TranscriptResolver by its key and class type. It in turn could be a service (lets say PodcastService implements TranscriptResolver, or something). So what
+ would it need? it'd need the key for the thing that's been transcribed. the ID, if nothing else. So maybe Transcribable should have a `Serialiazable key()`, as well?
+ 
+## Changelog
+- 2024-09-01 10:16:27 - 
+- 2024-09-03 17:57:24 - it’s working, so far. Basically it looks at the audio from each podcast segment’s audio file. It divides the audio along silence gaps. Pretty sure. It’s divided along milliseconds. Do I need to prove that silence gaps are correctly turned into milliseconds correctly? Anyway, it divides files, transcribes all of the gaps, and then sets the transcript on the the segment. Then, in theory, our system could show all the transcripts from all the segments in the order they’re positioned and allow users to update them. We’d need to invalidate (null out and resubmit) the segment transcript if the audio managed file is updated (written) 
+- 2024-09-03 18:4:11 - could we have a text editor pop open when a user clicks on a segment’s "transcript" icon? 

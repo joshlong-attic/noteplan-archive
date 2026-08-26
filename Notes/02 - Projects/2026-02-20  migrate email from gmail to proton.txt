@@ -1,0 +1,18 @@
+# 2026-02-23 | migrate email from gmail to proton
+
+ see if u can go through and find all starbuxman@gmail.com accounts in bitwarden and migrate them to @coffeesoftware 
+
+i finally fixed the weirdness preventing me from sending emails to domains like google.com fuck that process was _stupid_. 
+
+
+---
+
+### outstanding errands
+
+* i need to call 8556336447 to change my doctor on demand email 
+* xforce (i emailed them because it doesnt seem like i can change email from within the site. i could just as easilt delete my account;  i never use this..)
+* every  time i try to change email and verify by entering a code on docusign.com it gives me crap
+
+## Changelog
+- 2026-02-20 0:12:45 - 
+- 2026-02-23 20:35:30 - spent hours. still hundreds to go...

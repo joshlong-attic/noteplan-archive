@@ -1,0 +1,37 @@
+# 2025-07-15 | State of the Web Business use cases
+
+ i need to put together a few examples of how orgs use Spring Boot 
+
+I think I could pull together alibaba and Netflix easily 
+
+Here are some notes for me
+
+- tickemaster ? 
+- Netflix  - 
+- 
+  [https://netflixtechblog.com/netflix-oss-and-spring-boot-coming-full-circle-4855947713a0](https://netflixtechblog.com/netflix-oss-and-spring-boot-coming-full-circle-4855947713a0)   and 
+  [https://www.youtube.com/watch?v=XpunFFS-n8I](https://www.youtube.com/watch?v=XpunFFS-n8I) 
+- 
+  [https://www.cloudfoundry.org/blog/with-cloud-foundry-fiserv-migrates-to-java-and-spring-boot-with-zero-downtime/](https://www.cloudfoundry.org/blog/with-cloud-foundry-fiserv-migrates-to-java-and-spring-boot-with-zero-downtime/) 
+- Uber 
+  [https://www.codingshuttle.com/blogs/why-do-the-big-tech-companies-choose-spring-boot-to-build-their-microservice-application/?utm_source=chatgpt.com](https://www.codingshuttle.com/blogs/why-do-the-big-tech-companies-choose-spring-boot-to-build-their-microservice-application/?utm_source=chatgpt.com)
+  Short answer: Uber does use Spring Boot—but mostly through an internal framework called JFX, which standardizes how Java services are built and wired at Uber.
+Here’s the shape of it:
+- JFX (Uber’s Java framework) sits on Spring Boot. Uber describes JFX as “the application framework built on top of Java Spring Boot,” used to help thousands of engineers build 5,000+ backend services with consistent dependency injection, lifecycle, and bootstrap patterns. It pairs with UberFx for Go services.  
+- Why they do it: JFX removes per-service boilerplate, eliminates global state, and ships common components out-of-the-box during service startup, improving developer productivity and standardizing service construction across teams.  
+- Scale/context: Public summaries of Uber’s stack also note Spring Boot for Java-based services, alongside Uber’s eventing and orchestration tooling (e.g., uAct, Cadence/Temporal). (This is a secondary aggregation, but aligns with Uber’s own posts.)  
+- Evidence of a large Java estate at Uber: Uber regularly blogs about Java-specific engineering work (e.g., reducing flaky Java tests; an internal GenAI tool to auto-fix Java resource leaks), which reinforces that Java—and thus Spring Boot via JFX—is a significant part of their backend.  
+If you’re curious about specifics (DI style, module wiring, service startup), the JFX blurb in Uber’s Sparkle/ETL post is the clearest public mention so far. Want me to break down how you could mirror that setup in a Spring Boot microservice (DI, config layering, observability, and service templates)?
+  
+  
+- intuit - 
+  [https://www.codingshuttle.com/blogs/why-do-the-big-tech-companies-choose-spring-boot-to-build-their-microservice-application/?utm_source=chatgpt.com](https://www.codingshuttle.com/blogs/why-do-the-big-tech-companies-choose-spring-boot-to-build-their-microservice-application/?utm_source=chatgpt.com) 
+- alibaba, linkedin, Wix - 
+  [https://medium.com/%40storybydhanush/top-companies-using-spring-boot-0ccfb6a63eb5?utm_source=chatgpt.com](https://medium.com/%40storybydhanush/top-companies-using-spring-boot-0ccfb6a63eb5?utm_source=chatgpt.com)
+- broadleaf commerce - 
+  [https://en.wikipedia.org/wiki/Broadleaf_Commerce?utm_source=chatgpt.com](https://en.wikipedia.org/wiki/Broadleaf_Commerce?utm_source=chatgpt.com) 
+- 
+  [https://www.codingshuttle.com/blogs/why-do-the-big-tech-companies-choose-spring-boot-to-build-their-microservice-application/?utm_source=chatgpt.com](https://www.codingshuttle.com/blogs/why-do-the-big-tech-companies-choose-spring-boot-to-build-their-microservice-application/?utm_source=chatgpt.com)
+  
+## Changelog
+- 2025-07-15 0:7:30 - 

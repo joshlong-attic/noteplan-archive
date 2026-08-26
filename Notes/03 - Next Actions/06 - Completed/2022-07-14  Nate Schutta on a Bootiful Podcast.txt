@@ -1,0 +1,20 @@
+# 2022-07-14 | Nate Schutta on a Bootiful Podcast
+
+
+- im in seattle 
+- just did a preso for a large tech consultancy in the Netherlands from the comfort of my Seattle hotel room 
+- a apropos of nothing, well be in Amsterdam for the SpringONe Tour Amsterdam event later this year October 11 - 12th 
+- ive really enjoyed traveling a little bit this year. Not nearly to the extent of years past, that's for sure. But enough to feel connected to old and new friends again. 
+- this trip in Seattle has been heartwarming. I was received by friends old and new, as I always seem to be. It was such a delight to hang out with Microsofts Theresa Nguyen and Asir Selvasingh, who took me and my family (my kid and her grandma; my partner Tammies back home in SF working) out to lovely dinners and experiences in Seattle and beyond well never forget. It was a delight to se my pal Will Zhang, over at AWS. We met online during the pandemic when he was doing backstage management for a devrel con edition. It was great to see so many of my colleagues from vmware, in amazing Seattle. We took in this city and really learned a lot from it 
+- I also spent a goodly amount of time with my buddy and teammate Dashaun, who also brought his two kiddos. My kid and his kids got along great. We toured Seattle - the space needle, the aquarium, miners landing, and so much more - together as a group. and of course I loved hanging out with some local Seattle teammates and friends like Tiffany Jernigan and Jonatan Ivanonov. 
+- broadly, its been a ton of fun and im sad to have to go. But go I must. And soon, so lets dive right into todays episode. Todays guest is teammate and friend (im saying that a lot in this installment, ive noticed!), Nate Schutta. Nates my idea of great mind paired with a great soul. Hes the only guy I know who can make slides with just a few words read in rapid succession work. Hell bench press 100s of slides In less than an hour. Thats how you know he knows what hes doing: I dont think he ever really needs the slides. Theyre just there so u have something to look at while he tells a fascinating story about this that or the other thing. I love Nate. We have known each other for a long time - even before he joined the team - and I was so happy to hear he'd agree to be on this show with me. Whenever we bump into each other IRL, he tweets out a 'harbinger of doom' photo with us doing a selfie. I love it and live for it. So, without further ado, the thinking person's architect, the one, the only Nate Schutta. 
+
+## title 
+Nate Schutta: The Thinking Person's Architect, My Friend, and Teammate
+## description 
+Hi, Spring fans! In this installment Josh Long (@starbuxman) talks to his friend, teammate, and architect extraordinaire, Nate Schutta (@ntschutta)
+
+
+
+## Changelog
+- 2022-07-14 11:36:21 - starting the post-production now 

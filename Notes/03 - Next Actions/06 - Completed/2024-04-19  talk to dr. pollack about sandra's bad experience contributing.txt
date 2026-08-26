@@ -1,0 +1,7 @@
+# 2024-04-19 | talk to dr. pollack about sandra's bad experience contributing 
+
+she said she had trouble with contributing to Spring AI 
+https://github.com/spring-projects/spring-ai/pull/308 
+
+## Changelog
+- 2024-04-19 12:43:34 - 

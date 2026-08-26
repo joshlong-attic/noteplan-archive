@@ -1,0 +1,5 @@
+# 2025-08-08 | CS | video on spring service loader 
+[The Spring Pattern That Impressed My Manager (and Dumps if-else) | by Umesh Kumar Yadav | Jun, 2025 | Medium](https://medium.com/@umeshcapg/the-spring-pattern-that-impressed-my-manager-and-dumps-if-else-ba29e0b80ad5)
+
+## Changelog
+- 2025-08-08 13:49:3 - 

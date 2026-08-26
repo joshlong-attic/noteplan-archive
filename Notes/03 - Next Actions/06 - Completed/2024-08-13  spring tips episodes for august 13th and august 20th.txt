@@ -1,0 +1,19 @@
+# 2024-08-13 | spring tips episodes for august 13th and august 20th
+
+* record spring tips on using passkeys + auth server 
+* record spring tips on spring security + auth0 
+
+## auth0 
+https://github.com/spring-tips/auth0
+
+* show how to sign up for auth0.com 
+* generous free tier
+* the trouble with the okta starter 
+* 
+
+## passkeys & auth server
+
+
+
+## Changelog
+- 2024-08-13 9:31:59 - 

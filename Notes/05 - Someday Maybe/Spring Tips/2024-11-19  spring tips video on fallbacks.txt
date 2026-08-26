@@ -1,0 +1,8 @@
+# 2024-11-19 | spring tips video on fallbacks
+![image](2024-11-19%20%20spring%20tips%20video%20on%20fallbacks_attachments/Screenshot%202024-11-19%20at%2010.32.31%E2%80%AFAM.png)
+
+Here's the series of blogs I did on all the different things [Link](https://spring.io/blog/2024/11/25/bootiful-34-index) 
+And heres the code git@github.com:joshlong-attic/spring-boot-34-roundup.git
+
+## Changelog
+- 2024-11-19 15:31:10 - 

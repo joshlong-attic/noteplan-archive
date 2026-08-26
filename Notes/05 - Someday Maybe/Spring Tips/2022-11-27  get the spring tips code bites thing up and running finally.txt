@@ -1,0 +1,4 @@
+# 2022-11-27 | get the spring tips code bites thing up and running finally 
+
+## Changelog
+- 2022-11-27 17:33:0 - I need to put together little recipes and just get this thing a tweeting

@@ -1,0 +1,4 @@
+# 2022-06-15 | update joshlong.com to reflect the latest and greatest changes and document what I should check next time things get out of sync. I always forget where all the moving parts are and it's tedious. 
+
+## Changelog
+- 2022-06-15 8:1:18 - I just did this this morning. [The readme](https://github.com/developer-advocacy/joshlong-api/blob/main/README.md) tells the story correctly 

@@ -1,0 +1,11 @@
+# 2023-12-15 | CS | reified generics in java 
+
+
+-- the super type token pattern
+-- parameterizedTypeReference
+-- kotlin's support 
+-- tagir valeev tweet 
+ -- limitations: doesnt support nested generics
+
+## Changelog
+- 2023-12-15 12:25:25 - 

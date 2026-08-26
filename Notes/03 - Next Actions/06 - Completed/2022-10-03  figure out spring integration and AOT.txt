@@ -1,0 +1,10 @@
+# 2022-10-11 |  spring integration Matt and AOT
+
+I’ve got an ask to eclipse paho
+[Support GraalVM native images · Issue #963 · eclipse/paho.mqtt.java · GitHub](https://github.com/eclipse/paho.mqtt.java/issues/963)
+
+What about smtp, amqp, feed, zookeeper, mongodb, zeromq, Redis, etc? 
+
+## Changelog
+- 2022-10-03 12:51:33 - they already have some support (see the `integration` folder in the spring aot smoke tests project.
+- 2022-10-11 1:42:15 - i reached out to andy piper who was briefly involved w/ the project

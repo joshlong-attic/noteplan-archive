@@ -1,0 +1,4 @@
+# 2023-01-11 | openrewrite rules to convert spring webmvc to Spring GraphQL 
+
+## Changelog
+- 2023-01-11 19:37:37 - could this be done?

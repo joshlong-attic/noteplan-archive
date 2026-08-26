@@ -1,0 +1,76 @@
+# 2022-03-01 | Deploy to Maven Central
+(How can I deploy projects to maven central?)
+
+https://jenkov.com/tutorials/maven/publish-to-central-maven-repository.html
+https://central.sonatype.org/publish/
+https://central.sonatype.org/publish/#individual-projects-open-source-software-repository-hosting-ossrh
+
+ Look into JReleaser.? It does not seem to support releasing to Maven central, just things like github releases 
+
+https://issues.sonatype.org/browse/OSSRH-78477 Ive filed asking for the permission to publish under this maven groupID (`com.joshlong`) 
+
+It needs to be handled manually, tho 
+
+---
+There' s a video showing how to [publish to maven central ](https://www.youtube.com/watch?v=N8_2-hpTnFA&t=2s )
+
+https://www.youtube.com/watch?v=N8_2-hpTnFA&t=2s 
+
+---
+### GPG Digression 
+You need to install `gpg` to be able to do this build. Also, set up the gpg passphrase by looking at this configuration here 
+If `gpg --list-keys` returns nothing, `gpg --generate-key` solves the problem.
+This confusing error message wasted me days of time. I deploy my maven project to maven central, which was always working, but suddenly it gives this message without prompting the passcode. Searched through all the answers didn't solve my problem. Eventually, I found out my key is expired.
+So I need to change the expiration by using `gpg --edit key`
+And make sure to update both keys.
+https://maven.apache.org/plugins/maven-gpg-plugin/usage.html
+You have to backup everything GPG. 
+The most critical are your secret/private keys: `gpg --export-secret-keys> secret-backup.gpg`.  `secret-backup.gpg` is then the file to keep safe. Otherwise the ~/.gnupg/ directory contain all private and public keys (secring.gpg and pubring.gpg respectively) as well as configuration and trustdb which could be convenient to have stored. 
+
+Uploading my key to hkp://keyserver.ubuntu.com worked for me for the close stage, uploading it to hkp://keys.openpgp.org worked for the release one.
+
+### my steps with gpg 
+I had to follow these steps https://central.sonatype.org/publish/requirements/gpg/#signing-a-file 
+I had to distribute y key to the key server:
+`gpg --keyserver keyserver.ubuntu.com --send-keys A213F4455EF60305C0D1DECD1C6DE01DC75C6292 ` 
+
+It worked! Sorta. It published to osrhh lets see if its in maven central 
+
+### settings 
+I also have to configure the maven central username/password in my `~/.m2/settings.xml` 
+
+<settings>
+  <servers>
+    <server>
+      <id>ossrh</id>
+      <username>joshlong</username>
+      <password>PASSWORD FROM LASTPASS FOR SONATYPE</password>
+    </server>
+  </servers>
+</settings>
+
+---
+## doing the actual deployment 
+
+You'll need to make sure your build looks [something like this `pom.xml`](https://github.com/developer-advocacy/bootiful-scheduler/blob/main/pom.xml)
+
+Then, do the deploy itself, like this.
+
+```shell
+#!/usr/bin/env bash
+
+echo "this script will prompt you for the GPG passphrase"
+export GPG_TTY=$(tty)
+mvn -DskipTests=true clean deploy
+```
+
+if you want to publish a release, make sure the version number in the project is a whole integer, not a `-SNAPSHOT` build. Otherwise the build will be deployed to the staging repo
+
+When you run the script, it'll prompt you for a `gpg` key passphrase, which I keep in LastPass under `joshlong.com maven gpg` 
+
+From https://central.sonatype.org/publish/publish-guide/: "Upon release, your component will be published to Central: this typically occurs within 30 minutes, though updates to search can take up to four hours."
+
+
+
+## Changelog
+- 2022-03-01 21:36:41 - 

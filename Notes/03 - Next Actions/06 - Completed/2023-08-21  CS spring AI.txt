@@ -1,0 +1,6 @@
+# 2023-08-21 | CS spring AI
+
+[GitHub - Azure-Samples/acme-fitness-store: Sample - how to deploy Spring Boot apps to Azure?](https://github.com/Azure-Samples/acme-fitness-store)
+
+## Changelog
+- 2023-08-21 23:32:8 - 

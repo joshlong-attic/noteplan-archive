@@ -1,0 +1,6 @@
+# 2022-07-30 | swagger spring native 
+
+Work on swagger spring native at 15:00 maybe I could put this in my github.com/bootiful-spring-native/hints project?
+
+## Changelog
+- 2022-07-30 19:51:23 - this is a good idea, but at this point I think I should just wait for `spring-aot` to be more real 

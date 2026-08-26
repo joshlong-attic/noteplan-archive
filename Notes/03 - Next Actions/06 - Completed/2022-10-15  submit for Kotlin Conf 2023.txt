@@ -1,0 +1,6 @@
+# 2022-10-18 | submit for Kotlin Conf 2023
+
+
+## Changelog
+- 2022-10-15 14:21:26 - hadi from jetbrains reached out to me and asked if id be interested in presenting at Kotlin Conf 2023, presumably on the content that James Ward & I did at Devoxx 2023. I've submitted a little talk, just as a strawman submission
+- 2022-10-18 12:19:4 - I did this and notated that James ward and I should co-present this together

@@ -1,0 +1,12 @@
+# 2026-07-07 | CS | show how transactions work with spring and datasources and show the new lazy datasource support in spring boot 4.1
+
+I dont think ive done a datasources video for coffee software itself. 
+
+Maybe this video could include all that stuff plus:
+ - DelefgatingDataSource (to show how to do multitenancy) such as in 
+ - AbstractRoutingDataSource
+ - LazyDataSource (and the new 4.1 boot property)
+ - 
+
+## Changelog
+- 2026-07-07 13:58:1 - 

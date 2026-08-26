@@ -1,0 +1,26 @@
+# 2022-10-11 | Kubernetes Native Java Course on Teachable
+
+## outline 
+
+- what it means to use Kubernetes 
+- I should look for ways to craft this as dozens of little 6-min long videos that I upload on teachable one at a time. I could do one of those a day, surely? I'd write the outline and then subsequent scripts each week. Do 5 videos a week until I've got a whole lessons. Then I just need to get a handle on the number of lessons. 20 lessons = 20 weeks? 4 months. That's January. That's not so bad. 
+
+## Production Practices 
+### video 
+- green screen 
+- floor lights and front lights 
+- close all blinds 
+### audio 
+- use the Yeti for everything 
+- sit down for everything - don't stand up 
+- make sure u speak past the Yeti, not directly into it, because you'll get pops and such 
+
+
+## kubernetes things to look at and cover
+
+- autoscaling based on message queues, KEDA: https://keda.sh/docs/2.8/scalers/
+
+## Changelog
+- 2022-10-10 18:6:18 - I got an exemption from Julie Phifer 
+- 2022-10-11 0:33:43 - interesting insight I learned yesterday; people like videos that are about 6 minutes in length. 
+- 2022-10-11 0:56:41 - I've had to abort the conversions b/c im out of disk space! lol im moving stuff to the NAS. Ill try kicking off conversion once that's finished, tho this does beg the question: where's all my damn space!?? 

@@ -1,0 +1,6 @@
+# 2024-04-02 | follow up with this kubernetes java client issue 
+
+https://github.com/rj93/k8s-cli-native-example/blob/master/src/main/java/com/rj93/cli/commands/GetPodsCommand.java
+
+## Changelog
+- 2024-04-02 18:20:59 - 

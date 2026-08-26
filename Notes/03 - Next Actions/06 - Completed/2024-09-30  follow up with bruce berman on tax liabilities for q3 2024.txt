@@ -1,0 +1,6 @@
+# 2024-09-30 | follow up with bruce berman on tax liabilities for q3 2024
+
+![file](2024-09-30%20%20follow%20up%20with%20bruce%20berman%20on%20tax%20liabilities%20for%20q3%202024_attachments/Realized_Gain_Loss_Account_Z30241991.csv)
+
+## Changelog
+- 2024-09-30 6:46:34 - i sent him an email asking him to estimate y liability. he said id ow basically 100%. i think he's got to be trippin'. i called fidelity and they pointed me to this document which i got by going to fidelity.com -> accounts and trade -> tax forms -> view your YTD tax activity 

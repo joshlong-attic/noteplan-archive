@@ -1,0 +1,9 @@
+# 2024-02-15 | nicolai parlog on a bootiful podcast
+
+
+## Oracle Java Developer Advocate Nicolai Parlog on the latest and greatest in Java 
+Hi, Spring fans! In this installment, I talk to Oracle Java Developer Advocate Nicolai Parlog on the latest and greatest in Java. 
+
+
+## Changelog
+- 2024-02-15 13:3:27 - 

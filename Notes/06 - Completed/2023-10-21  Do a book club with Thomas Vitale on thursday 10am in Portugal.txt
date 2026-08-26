@@ -1,0 +1,54 @@
+# 2023-11-08 | Thomas Vitale book club on thursday 10am in Portugal
+
+The event got rescheduled to friday (tomorrow) 
+——-
+ Josh 
+
+That works. Here is the meeting invite. See you tomorrow 9am CET and midnight your time! 
+
+https://us05web.zoom.us/j/4719683025?pwd=ZFJnQUIwaTYxVVRyZ2tMVXN4SVBEdz09&omn=81597986983
+
+Meeting ID: 471 968 3025
+Passcode: tGBm4T
+
+
+I'm going to interview him about topics in the book. Well have a bunch of questions regarding what's in the book 
+
+
+
+
+---
+
+Interview topics: 
+
+
+## the majestic monolith 
+
+## testcontainers, docker-compose: how's a dev supposed to pick-and-choose 
+
+## building for the cloud 
+- 15 factor vs 12 factor
+- configuration 
+
+## resilience 
+- reactor, loom, scalability oh-my 
+
+# infrastructure 
+- the gateway
+
+## ## continuous delivery & gitops 
+
+## observability
+
+## deployment and scale-to-zero 
+- knative 
+- lambda 
+
+
+
+
+
+## Changelog
+- 2023-10-21 13:29:44 - this is not today, the 21st, but instead the 26th i think 
+- 2023-11-08 23:28:8 - I had to reschedule and they reached out to me about sometime soon. 
+- 2023-11-08 23:29:36 - its happening around this time in 24h

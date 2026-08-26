@@ -1,0 +1,17 @@
+# 2022-06-27 | pay Hawaii electric bill 
+Aloha,
+
+Thank you for using the Hawaiian Electric Online Customer Service Center. Please click here to view your new bill.
+
+Account Information
+Account Number:
+********6602
+Due Date:
+07/16/2022
+Amount Due:
+$180.26
+
+If you have already paid your bi
+
+## Changelog
+- 2022-06-27 18:37:35 - Got this hill today 

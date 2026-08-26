@@ -1,0 +1,9 @@
+# 2023-11-08 | CS | appwrite a baas for different app workloads 
+
+![image](/var/mobile/Containers/Data/Application/C700570D-EB5E-4E91-8C2E-1112F8EAEE85/Documents/Notes/01%20-%20Inbox/New%20Note%20-%2057.7270_attachments/Screenshot%202023-11-08%20at%204.30.09%E2%80%AFPM.png)
+It's all open source!! [Appwrite · GitHub](https://github.com/appwrite)
+
+Reach out to Vincent (Wen Yu) Ge at Vincent@appwrite.io for more dumb questions and hand holding 
+
+## Changelog
+- 2023-11-08 23:18:25 - 

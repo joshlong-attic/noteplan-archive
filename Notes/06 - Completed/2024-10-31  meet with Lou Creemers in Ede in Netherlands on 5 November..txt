@@ -1,0 +1,6 @@
+# 2024-10-31 | meet with Lou Creemers in Ede in Netherlands on 5 November. 
+
+@adalovelacecoding on twitter, i think. she's coming from the .NET ecosystem. i bet she'd make an awesome addition to our JVM community.
+
+## Changelog
+- 2024-10-31 13:17:25 - 

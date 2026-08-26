@@ -1,0 +1,9 @@
+# 2024-05-13 | AI with John Davies
+
+i should go to the apple store and see about downloading as many models as i can handle in LM studio
+
+- `crusoeai/dolphin-2.9-llama3-70b-GGUF` ? 
+
+
+## Changelog
+- 2024-05-13 14:10:17 - crusoeai/dolphin-2.9-llama3-70b-GGUF

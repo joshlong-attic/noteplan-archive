@@ -1,0 +1,62 @@
+# 2022-09-15 | Tim Spann on a Bootiful Podcast
+
+- apache pulsar 
+- we have a spring project https://github.com/spring-projects-experimental/spring-pulsar  
+- some of Tim's demos: 
+	- https://github.com/tspannhw/airquality-amqp-consumer 
+- https://github.com/spring-projects-experimental/spring-pulsar
+- https://github.com/spring-projects-experimental/spring-pulsar/tree/main/tools/pulsar/docker
+- sample app https://github.com/tspannhw/spring-pulsar-airquality
+- https://github.com/tspannhw/airquality-mqtt-consumer
+- https://github.com/tspannhw/airquality-amqp-consumer
+- https://pulsar.apache.org/docs/
+- 
+There's even an OSS manager (inside Apache!) for apache pulsar built w/ Spring Boot! https://github.com/apache/pulsar-manager 
+
+## Introduction 
+- hi spring fans!
+- crazy busy week preparing a ton of new content for you 
+- I cant wait until you see the new videos im cooking up 
+- the whole team is busily prepping for the arrival of spring boot 3 and the incredible possibilities itll realize. 
+- AOT is going to be huge 
+- but I can tell you that I have my work cut out for me. My job, as I see it, is to work on beautiful ASCII art for my applications. Its slow going. So in between my chefs d'oevres, my master pieces, I release blogs and videos and do talks about spring. Some of it's not terrible! At least, I like to imagine it isn't.. 
+- basically, I use spare time between ascii artworks to try to help people learn Spring. And ive done a lot of that with Spring Native. Spring Native is the forerunner to the AOT support that'll live n Spring Boot 3. 
+- but a lot of assumptions that make sense in Spring Native dont make sense in Boot3. U have to _unlearn_ some of the ideas for this to make sense. The component model in spring framework 6 / Spring Boot 3 just works out of the box in a lot of scenarios. Suddenly, work becomes _easier_, and you dont have to account for it like you might have had to do in spring boot 2 and spring native. 
+- there are countless little examples of this.
+	- are u using the `ProxyFactory` to create a CGLIB proxy? Spring already knows about that proxy. No need to register a hint. 
+	- Want to contribute code, beyond mere JSON configuration files? No problem., theres a whole new phase dedicated just to this 
+		- y does this matter? Because in SN there was code generation happening, but it wasnt clear how somebody consuming the framework - as opposed to building it - could tap into that mechanism. Now its open for all. The things we used to build spring boot are the same mechanisms you can use to build your apps. Its more consistent. 
+- fundamentally, the things that do work work better now. Theyre more robust and basically piggy back on the application context itself. The component model *is* Spring. 
+- there are somethings that don't and won't work: profiles and some of the intuition around conditions don't work. 
+- the basic frame of mind u have to have is that spring freezes the object graph at runtime. Theres no way to add objets to the application that already defined and present at compile time 
+- so things that dont meet with that worldview - like conditionals and profiles - are limited or dont work at all in the world of aot. 
+- to kind of understand why u need to know how spring works. It doesnt care where u get ur configuration. That is, at the end of the day, it manages a big bunch of objects for you and makes them available to each other so your code is free of construction/initialization and acquisition logic. Decouple, done in terms of interfaces 
+- you can tell it how to wire your objects in any number of ways. Xml, component scanning, java configuration, spring fu explicit wiring, functional configuration, etc.
+- //// fix me
+- ultimately all of these mechanisms congeal into a meta model full of `BeanDefinition`s and the like 
+- at this point your `BeanFactoryPostProcessors` get invoked 
+- then once everything has been normalized into BeanDefinitions, Spring goes about instantiating all the objects, calling constructors and setting properties and the like 
+- at this point your `BeanPostProcessor`s and bean-specific initialization logic gets invoked
+- in the native world theres the risk of some of this dynamic reflection and component scanning and proxy creating not working for lack of appropriate configuration. 
+- in the spring boot maven plugin we have a new phase that in turn creates the application context and gets the meta model working and then gives all the AOT-phase listeners (`RuntimeHintsRegistrar`, `BeanRegistrationAotProcessor`, `BeanFactoryInitializationAotProcessor`, etc. a chance to inspect and contribute hints for beans in this meta state.
+- so the state f the application context as it exists during compilation has to be the state of the application context at runtime, as no hints have been contributed for anything else. It wont work. 
+- so, this is going to make profiles untenable. The whole idea is that you dynamically tag different objects with a string and then run the app w/ those beans. But that won't work unless all those beans are present during compilation. this probably wont be what you need. After all its very common for folks to have mutually exclusive profiles where either one set of beans or the other - but never both - are expected. So best to just avoid then all together.
+- likewise, conditionals are evaluated at compile time. Most conditionals will continue to work. Certainly the classics like conditionslOnClass, ConditinalOBean, etc. but custom conditions that check for ambient state? Those wont work unless that ambient state exists at compile time. So a good example is the `@ConditinoalOnCloudPlatform` support. normally that condition evaluates the environment in which the application runs to determine if its in a docker container in a cloud platform like Kubernetes or cloud foundry. Well, that test will be performed at compile time now. So unless youre compiling ur code in a Kubernetes cluster (which, thinking about it, does happen a lot now w/ things like KPack and FluXCD and ArgoCD) then youre code wont behave when deployed. In this case, u can manually set the property spring.maincloudplatform to  whatever cloud ur targeting during compilation and then all code targeting that environment will be present and work at runtime. But, such easy workarounds wont always be the case.
+- anyway, look at me ramble. U can tell ive been swimming in AOT of late, I guess.
+- I know slightly more than nothing. 
+- u know who knows a LOT? Todays guest. 
+- Tim spann is a pivot. He joined pivotal super early on and quickly garnered my attention cuz he was always doing these great and interesting demos bridging apps and big data use cases. He moved on to other things and I thought I hd a sense of some of the stuff he was doing but boy was I wrong, as this episode should make clear. 
+- Tim is a veteran authority on all things big data and this episode was one where I couldn't take notes fast enough. It was a master class in data, led by one of its friendliest teachers. Thank you Tim, for taking the time. I learned a ton and had a ton of fun. 
+- enjoy everyone! 
+
+## Description 
+Hi, Spring fans! In this installment, Josh Long (@starbuxman) talks to big data legend, former Pivot, and friend to the Spring community, Tim Spann (@PaaSDev), about big data, StreamNative, and Apache Pulsar. Get your notebooks ready for this one, class! 
+
+## Title 
+
+Big data legend, former Pivot, and friend to the Spring community, Tim Spann 
+
+## Changelog
+- 2022-09-14 11:48:30 - on call
+- 2022-09-14 12:0:20 - started call  
+- 2022-09-15 15:22:57 - the episode has been published

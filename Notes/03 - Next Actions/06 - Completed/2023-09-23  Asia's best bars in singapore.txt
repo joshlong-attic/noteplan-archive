@@ -1,0 +1,32 @@
+# 2023-09-23 | Asia's best bars in singapore 
+
+## here's the list of bars in order as they appear in the ranking 
+
+* [x] https://www.worlds50bestbars.com/asia/the-list/jigger-pony.html
+* [x] https://www.worlds50bestbars.com/asia/the-list/nutmeg-clove.html
+* [x] https://www.worlds50bestbars.com/asia/the-list/sago-house.html
+* [x] https://www.worlds50bestbars.com/asia/the-list/analogue-initiative.html
+* [x] https://www.worlds50bestbars.com/asia/the-list/republic.html
+* [x] https://www.worlds50bestbars.com/asia/the-list/manhattan.this 
+* [x] https://www.worlds50bestbars.com/asia/the-list/28-hongkong-street.html
+- https://www.worlds50bestbars.com/asia/the-list/atlas.html
+* [x] https://www.worlds50bestbars.com/asia/the-list/employees-only.html
+* [x] https://www.worlds50bestbars.com/asia/the-list/stay-gold-flamingo.html
+* [x] https://www.worlds50bestbars.com/asia/the-list/native.html
+
+## here's the list of bars ranked by distance from the MBS 
+
+- https://www.worlds50bestbars.com/asia/the-list/republic.html 2.0km
+- https://www.worlds50bestbars.com/asia/the-list/28-hongkong-street.html 2.8km
+- https://www.worlds50bestbars.com/asia/the-list/atlas.html 3.0km 
+- https://www.worlds50bestbars.com/asia/the-list/nutmeg-clove.html 3.1km  
+- https://www.worlds50bestbars.com/asia/the-list/jigger-pony.html - 3.2km
+- https://www.worlds50bestbars.com/asia/the-list/analogue-initiative.html 3.2km
+- https://www.worlds50bestbars.com/asia/the-list/employees-only.html 3.2km
+- https://www.worlds50bestbars.com/asia/the-list/stay-gold-flamingo.html 3.2km
+- https://www.worlds50bestbars.com/asia/the-list/native.html 3.2km
+- https://www.worlds50bestbars.com/asia/the-list/sago-house.html  4.0km 
+- https://www.worlds50bestbars.com/asia/the-list/manhattan.html 5.4km 
+
+## Changelog
+- 2023-09-23 22:0:36 - 

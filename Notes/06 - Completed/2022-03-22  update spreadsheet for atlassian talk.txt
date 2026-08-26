@@ -1,0 +1,20 @@
+# 2022-03-22 | update spreadsheet for atlassian talk 
+Hey Josh,
+
+The Zoom details for next week are:
+	•	Please click this URL to join. https://atlassian.zoom.us/j/91915790992?pwd=VjV3TW5xcmNNdmhuUytZK1AwbE5WQT09
+	•	Passcode: 945965
+I will make you and +Andreas Marek as co-hosts on the meeting.
+
+We can use the in-built Zoom Q&A features. The typical approach is that people ask questions via Zoom, and then either +Andreas Marek or myself will read them out. But you may prefer a different approach Josh - let me know.
+
+The agenda will be:
+	•	5m (max) - Oliver to introduce the presentation
+	•	remainder of the two hours is the Josh Long show.
+I will connect 5 minutes early in case you want to test your setup first.
+
+Regards,
+Oliver
+
+## Changelog
+- 2022-03-22 16:40:5 - I got an email from oliver burns today

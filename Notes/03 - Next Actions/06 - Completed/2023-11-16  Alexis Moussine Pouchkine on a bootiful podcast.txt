@@ -1,0 +1,27 @@
+# 2023-11-16 | Alexis Moussine Pouchkine on a bootiful podcast
+
+
+- Hi spring fans
+- yesterday dashaun taught me a cool thing: direnv. Super neat. Hope ur trying it out. 
+- next week is thanksgiving 
+- you know what that means? New spring boot 3.2 release! Get the bits now! Try them out 
+	- reloadable SSL 
+	- initial crac support 
+	- loom support 
+	- the new clients 
+	- java 21 support 
+	- kotlin 1.9 
+
+## title 
+Google Developer Advocate, Java legend, Alexis Moussine Pouchkine
+
+### description 
+Hi, Spring fans! Happy Thanksgiving to those who celebrate! 
+
+Have you tried out Spring Boot 3.2? It comes out NEXT week on the 23rd! Get the bits and try them out now!  https://start.spring.io 
+
+This week I am joined by Google Developer Advocate, Java legend, Alexis Moussine Pouchkine
+
+
+## Changelog
+- 2023-11-16 10:24:32 - going to publish today

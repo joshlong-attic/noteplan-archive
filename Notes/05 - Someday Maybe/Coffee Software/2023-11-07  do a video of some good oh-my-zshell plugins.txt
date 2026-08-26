@@ -1,0 +1,4 @@
+# 2023-11-07 | CS | some good oh-my-zshell plugins 
+
+## Changelog
+- 2023-11-07 23:26:16 - I could take this blog as inspiration, while adding some of my own  [Top 10 Oh My Zsh Plugins For Productive Developers](https://travis.media/top-10-oh-my-zsh-plugins-for-productive-developers/#20210719-osx)

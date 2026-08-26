@@ -1,0 +1,11 @@
+# 2025-07-21 | office desk layout refactor
+
+
+Move the office monitor mount to the left side of the table and keep the laptop front and center. When I want to look at monitor I can move screen back in the center but when I’m recording videos it’ll just be me, the camera, and the laptop
+
+Shame I just figured this out now as we take off 
+
+## Changelog
+- 2025-07-01 14:45:19 - 
+- 2025-07-21 0:24:21 - done - now theres less confusion around cables, the monitor is set WAAAY further back on the desk, and i can move the monitor if i want off to the left. but i don't need to since the camera is now able to get me just fine mounted to the monitor and i can whip out the old laptop and put it in front of the monitor. the camera doesnt see the laptop, and the screen ratio is right on the laptop.
+- 

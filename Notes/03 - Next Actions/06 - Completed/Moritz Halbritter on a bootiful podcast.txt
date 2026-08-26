@@ -1,0 +1,12 @@
+# 2023-06-01 | Moritz Halbritter on a bootiful podcast
+
+# title
+Spring Boot team member Moritz Halbritter (@m_halbritter)
+
+## introduction 
+
+## description 
+Hi, Spring fans! In this installment Josh Long (YouTube.com/@coffeesoftware.com) talks to Spring Boot team member Moritz Halbritter (@m_halbritter)
+
+## Changelog
+- 2023-06-01 20:43:41 - 

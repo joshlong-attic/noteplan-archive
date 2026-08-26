@@ -1,0 +1,6 @@
+# 2023-02-23 | alerting for the twitter gateway! Pageduty ? idk
+
+Integrate alerting for that cursed twitter gateway service! Its down more than its not and its IRRITATNG! I just want an email whenever an exception occurs anywhere in the pipeline, please! 
+
+## Changelog
+- 2023-02-23 14:4:39 - 

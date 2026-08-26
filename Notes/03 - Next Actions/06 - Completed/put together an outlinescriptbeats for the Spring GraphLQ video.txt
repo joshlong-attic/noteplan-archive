@@ -1,0 +1,51 @@
+# 2022-03-01 | outline Spring GraphLQ video and share w Andy + Rossen
+- make sure to find opportunities for breaking them into smaller bits 
+Try to get the first draft to andi and rosin >2022-02-18
+---
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+---
+## Followup on Some Features I asked about 
+There features I asked about: 
+ - getting easy way to specify the `Resource` implementations that works on graalvm and JRE has been addressed. They've modified the data structure so that behind the scenes it deduces the `Resources` so that if u add the same one twice it won't cause issues. This means I won't get the error when the native code runs in addition to the default JRE logic and ends up discovering the same resource more than twice. I can contribute a `GraphqlSourceCUstomizer`  
+ - rossen got Brian to look into adding the explorer from the [Explorer - GitHub Docs](https://docs.github.com/en/graphql/overview/explorer)
+
+https://docs.google.com/document/d/1UDteyzPcL5RxQjw4dOdJcai08N2kYVnNeLwgcUxkYBU/edit#heading=h.jdxf2wqse7qa 
+
+The players 
+Andi 
+Rossen 
+Josh 
+
+
+Resources 
+https://docs.spring.io/spring-graphql/docs/1.0.0-SNAPSHOT/reference/html/ 
+Sample APIs
+https://docs.github.com/en/graphql/overview/explorer (I think we agree the github one is easiest/most relatable to start using out of the gate)
+https://api.spacex.land 
+https://api.atlassian.com/graphql 
+The different target audiences 
+Focus on the backend, don't indulge too much in the details for the clients since theyre different worlds. 
+
+---
+## Resources 
+Here's the google doc turned into an embedded `.docx` that I can read
+![file](put together an outlinescriptbeats for the Spring GraphLQ video_attachments/GraphQL FTW.docx)
+
+## Changelog
+- 2022-03-01 21:42:3 - 

@@ -1,0 +1,19 @@
+# 2023-09-12 | get reimbursed for my travel costs
+
+* [x] javazone @done(2023-10-03 08:34)
+* [x] trip to dallas  @done(2023-09-14 00:55)
+* [x] trip to singapore  @done(2023-09-14 00:55)
+* [x] trip to seattle  @done(2023-09-14 00:55)
+
+
+
+
+## javazone 2023 in oslo, Norway 
+
+I emailed the organizers who had sent me a refund form. They want proper invoices but I booked the flight with points, so now im not sure what to do. 
+I sent them the following attachments 
+![image](2023-09-12%20%20get%20reimbursed%20for%20my%20travel%20costs_attachments/Screenshot%202023-09-12%20at%2008.51.31.png)![file](2023-09-12%20%20get%20reimbursed%20for%20my%20travel%20costs_attachments/Receipt%20-%20United%20Airlines.pdf)
+
+## Changelog
+- 2023-09-12 8:59:44 - created this
+- 2023-09-12 9:26:21 - started back-and-forths with javazone organizers

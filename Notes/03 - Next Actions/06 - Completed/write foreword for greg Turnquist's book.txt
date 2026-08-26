@@ -1,0 +1,16 @@
+# 2022-12-01 | write foreword for greg Turnquist's book
+
+Foreword for Greg's Learning Spring Boot
+External
+Inbox
+
+Bhavya Rao <bhavyar@packt.com>
+12:40 AM (10 hours ago)
+to Josh@joshlong.com, Greg
+
+Heres the pdf and a sample foreword 
+
+![file](write%20foreword%20for%20greg%20Turnquist's%20book_attachments/B18012%20Book.pdf)![file](write%20foreword%20for%20greg%20Turnquist's%20book_attachments/Foreword%20Sample.docx)
+
+## Changelog
+- 2022-12-01 11:18:41 - 

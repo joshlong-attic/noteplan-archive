@@ -1,0 +1,17 @@
+# 2024-05-10 | service connections for the various vector DBs in Spring AI
+
+Mortiz wont add docker compose definitions for the various vector databases unless there are service connectiond definitions in Spring AI 
+
+which is fine. but its going to be a pain to make work. but i should try. 
+
+```
+Docker Compose for pgvector works because of the ServiceConnection support in Boot, which knows how to handle Postgres. Even if start.spring.io would add ghcr.io/chroma-core/chroma:latest, there would be no auto-configuration for it because the ServiceConnection bits are missing, AFAIU. So you have to ask the Spring AI team first to add ServiceConnection support, and when that's done, we can add something to start.spring.io.
+
+```
+
+sigh. it would be good to have this stuff land before spring ai goes GA, too. damn. 
+
+
+## Changelog
+- 2024-05-06 11:8:46 - 
+- 2024-05-10 10:47:18 - they already have testcontainers support. how hard would it be to add docker compose support?

@@ -1,0 +1,23 @@
+# 2023-04-06 | rabbitmq streams 
+
+hi my friend do u have an example of spring integration and rabbitmq streams I can steal? :slightly_smiling_face:
+New
+
+
+Artem Bilan
+:flag-ua:  1:03 PM
+Hi, Josh!
+1:03
+See RabbitStream DSL factory
+1:04
+and here is something in the docs: https://docs.spring.io/spring-integration/docs/current/reference/html/amqp.html#rmq-streams
+1:07
+Of course, you need start from here: https://docs.spring.io/spring-amqp/reference/html/#stream-support
+
+
+
+
+
+
+## Changelog
+- 2023-04-06 13:43:36 - 

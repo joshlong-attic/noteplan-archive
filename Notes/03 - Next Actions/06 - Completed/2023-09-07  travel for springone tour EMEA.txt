@@ -1,0 +1,20 @@
+# 2023-09-07 | travel for springone tour EMEA
+
+I need to respond to:
+---
+**Charlotte Comber**: Hey Josh, hope you're well. Just wanted to reach out about my SpringOne Tour events in Amsterdam and London that you have kindly agreed to speak at. I'm really pleased you'll be able to attend.
+I'll be sending out some calendar blockers shortly and also some prep calls ahead of the events themselves. But in the meantime, see below links to the event registration pages so you can get a feel for what's planned. The agenda isn't 100% confirmed yet but we're most of the way there:
+London: https://connect.tanzu.vmware.com/EMEA_P7_DG_FE_Q324_Event_S1TourLondon_TanzuLP-AltS1TBanner.html?confirmation
+Amsterdam: https://connect.tanzu.vmware.com/EMEA_P7_DG_FE_Q324_Event_S1TourAmsterdam_TanzuLP-AltS1TBanner.html
+In terms of expenses, could you possibly send me a rough estimate for your travel and accomodation for 6-13th Oct?
+I know you have a lot of other travel booked in that week across EMEA, so if we work out the full cost of your trip (minus Devoxx) then Elena, Ulrike and I can work out the division at a later date.
+---
+
+
+
+
+
+
+
+## Changelog
+- 2023-09-07 18:9:13 - 

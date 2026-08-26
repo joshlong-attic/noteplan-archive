@@ -1,0 +1,10 @@
+# 2023-11-30 | CS | direnv 
+
+Easy tool to automatically create contexts for any shell. I love this, and I love it even more with bitwarden 
+
+
+
+## Changelog
+- 2023-11-28 21:59:33 - 
+- 2023-11-28 23:29:5 - just finished recording this. There are a _TON_ of spots where sensitive information is shown in Bitwarden. Make sure to edit this THOROUGHLY and only show the _very_ last few screens of Bitwarden. !!!
+- 2023-11-30 12:33:3 - recorded but not edited.

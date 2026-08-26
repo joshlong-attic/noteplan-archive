@@ -1,0 +1,4 @@
+# 2022-03-01 | rationalize how to use the cool date feature in NotePlan. Maybe I could put dates on any of the relevant things that have them that I then stash into waiting-for? So, conferences et? Just look at Review 
+
+## Changelog
+- 2022-03-01 21:43:3 - 

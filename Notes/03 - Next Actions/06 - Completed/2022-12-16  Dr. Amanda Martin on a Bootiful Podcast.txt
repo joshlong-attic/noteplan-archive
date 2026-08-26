@@ -1,0 +1,36 @@
+# 2023-01-19 | Dr. Amanda Martin on a Bootiful Podcast
+
+
+
+# title 
+
+Dr. Amanda Martin, Gradle developer advocate 
+
+## description 
+Hi, Spring fans! In this installment, Josh Long (@starbuxman) talks with Gradle developer advocate Dr. Amanda Martin (@DrAmandaLMartin)
+
+## introduction
+
+- just got back from Finland 
+- atlanta 
+- going to nyc fr the watch parties 
+- I started a new YouTube channel youtube.com/@coffeesoftware 
+	- gonna have lots of exciting new spring stuff there, as you'd expect 
+- I am working on an update to my book reactive spring. There's a lot of good new stuff there. If nothing else, the book is an update to boot 3 
+- I published a library called com.joshlong: hints which provides hints for Rome, Eclipse Paho, Fabric8 kUbernetes client, liquidate, and more  
+- ive also just recently published a new library com.joshlong : esper-spring-boot-starter 0.0.1 which makes it easy to integrate the Esper Complex Event Processing engine with Spring Boot 
+- ive also been coding a lot; just recently added google analytics and comments to my site joshlong.com ; i used talkyard which was super easy. in my case since my pages are just static pages anyway, I literally added the scripts to the header of the document and then added the js to the vue.js component that renders the blog posts and nothing else needed to be done. If my page accepted parameters, then I could provide a canonical string to the script that would tell it which comments to load for this page. It works like a charm. Brilliant! It's OSS so you could host your own server, but I will just pay them to host it. Less is more.  
+- I also updated the gdpr opt in stuff to work with that, of course, now that I have cookies on the page. There are a number of solutions here, but I just use one from terms feed.com which is super easy to use. Just add that script and then make the other scripts plain/text and then add an attribute indicating their cookie uses to them. The terms feed widget will load those scripts if u opt in to the relevant levels of cookies in the termsfeed widgets. noice. 
+- and what else? Well, I co-nominated m friend Hans doctor to be a java champion some months ago and today jus before this recording I happy to report he was confirmed and announced as a java champion. 
+- its a crime that he wasnt thus far a JC. Hes way more than deserving! He created gradle for Petes sake! im really doing my best to learn the ins and outs of gradle these days. heck all the videos im doing for the new channel have thus far been with gradle 
+- its got some serious potential as just a standalone build tool. Im starting to appreciate it even more. 
+- but where I see it really stands on its own well ahead of the pack is with the Gradle Enterprise service. That thing is the AI your builds need. Anyway, suffice it to say, im a huge gradle and Gradle Enterprise fan and have always been a big Hans doctor fan. 
+- and Hans, well he doesnt hire dummies. we had Justin Reock on this show to talk about developer productivity engineering, gradle, and Gradle Enterprise, and today my friends, today im so excited to welcome Dr. Amanda Martin, a developer advocate for gradle. Shes one of my new heroes.  I learned a ton from her in this episode and I hope you do too. Enjoy! 
+- 
+
+
+## Changelog
+- 2022-12-16 13:4:14 - logged in 
+- 2022-12-16 15:2:14 - she's an amazing guest!
+- 2023-01-19 13:8:54 - publishing now 
+- 2023-01-19 13:22:18 - published on the spring blog

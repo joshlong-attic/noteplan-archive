@@ -1,0 +1,14 @@
+# 2025-04-29 | spring IO BCN talk w Thomas weurthinger 
+
+Let’s run the gamut ! I see it as sort of: we both introduce ourselves. I introduce the basics of GraalVM and the spring aot component model. Then u tag in, and remind the audience that the stuff I (josh) just showed is old. That GraalVM has moved forward by leaps and bounds. Then u show a bunch of amazing demos (im happy to be keyboard jockey if u want), including the webassembly stuff and truffle and whatever. Maybe we could run your 1BRC challenge entry and the one with the vector store + new GraalVM support on my machine and establish that it’s now #1 :-) it’d be funny lol 
+
+I’d love to poke fun at JavaScript and say stupid troll things about it and then have u remind the world that u actually worked on v8 so I look like an idiot :-)  
+
+Any chance we can joke about PHP I’m all for it 
+
+We have the same shoes! Oncloud for life 
+
+U should wear a spring T-shirt and I’ll wear a GraalVM tshirt :-)
+
+## Changelog
+- 2025-04-29 0:51:55 - 

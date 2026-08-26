@@ -1,0 +1,5 @@
+# 2024-02-25 | submit expense reports for trip to dallas, tx the week of 22 february 2024
+
+## Changelog
+- 2024-02-25 13:33:24 - mainly get the hotel and the flight paid back 
+- 2024-02-25 15:45:35 - submitted, and notified tasha. had to use concur, accessible via vmware hub (_not_ Okta!)

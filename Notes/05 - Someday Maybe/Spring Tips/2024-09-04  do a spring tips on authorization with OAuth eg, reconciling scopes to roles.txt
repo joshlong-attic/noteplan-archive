@@ -1,0 +1,13 @@
+# 2024-09-04 | ST | on authorization with OAuth (eg, reconciling scopes to roles)
+
+heres my original prompt 
+hi. ive got an oauth  client that gets a token from an OAuth IDP (i'm using Spring Authorization Server, but could be anything). The Principal in the OAuth client has the scopes. But there's no real granted authorities of interest there. Every user of the same client would have the same scope, right? So, it doesn't help me in my application trying to limit access to parts of the application based on the authorities for a given user. 
+
+Clearly, there's got to be some way to enrich the understanding of a given user to encompass authorities. I learned about my new friend GrantedAuthoritiesMapper, and its great because it lets me map scopes to granted authorities. I can reach into a local database where I keep authorities, match to the username of the OAuth token, and then return those. But what about my OAuth resource server? Do i need to do the same thng there? And give it access to the same database? It seems redundant and imperformant.  
+
+I feel like I'm missing something and there's actually a better solution. Just don't know what...
+
+https://chat.google.com/room/AAAAzdMwWVw/5IL8bW4m308/5IL8bW4m308?cls=10
+
+## Changelog
+- 2024-09-04 12:19:43 - 

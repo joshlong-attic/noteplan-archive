@@ -1,0 +1,6 @@
+# 2025-12-13 | AWS Bedrock Native Image hints
+![file](2025-12-08%20%20AWS%20Bedrock%20Native%20Image%20hints_attachments/BedrockRuntimeHintsComprehensive.java)![file](2025-12-08%20%20AWS%20Bedrock%20Native%20Image%20hints_attachments/BedrockRuntimeHints.java)
+
+## Changelog
+- 2025-12-08 12:15:57 - 
+- 2025-12-13 16:45:11 - i got this submitted and added into Spring AI 

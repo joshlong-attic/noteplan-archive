@@ -1,0 +1,7 @@
+# 2024-08-22 | ST | transaction synchronization in spring
+
+based on the ManagedFileService in Mogul and how im using it as a natural hook in which to do some smart caching/batching.
+https://github.com/bootiful-media-mogul/mogul-service/blob/638e9659d7f97e6f079d53112aedc284f30ba0e1/src/main/java/com/joshlong/mogul/api/managedfiles/DefaultManagedFileService.java#L27 
+
+## Changelog
+- 2024-08-22 2:10:53 - 

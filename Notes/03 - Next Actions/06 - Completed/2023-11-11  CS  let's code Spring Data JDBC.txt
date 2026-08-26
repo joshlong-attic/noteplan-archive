@@ -1,0 +1,108 @@
+# 2023-11-11 | CS |  Spring Data JDBC 
+
+
+---
+Here's the code were going to look at
+```
+package com.example.demo;
+
+import org.springframework.boot.ApplicationRunner;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.cache.CacheManager;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
+import org.springframework.cache.annotation.EnableCaching;
+import org.springframework.cache.concurrent.ConcurrentMapCacheManager;
+import org.springframework.context.annotation.Bean;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.relational.core.mapping.Table;
+import org.springframework.data.repository.ListCrudRepository;
+import org.springframework.lang.NonNull;
+import org.springframework.util.Assert;
+
+import java.io.Serializable;
+import java.util.HashSet;
+import java.util.Optional;
+import java.util.Set;
+
+@EnableCaching
+@SpringBootApplication
+public class DemoApplication {
+
+    public static void main(String[] args) {
+        SpringApplication.run(DemoApplication.class, args);
+    }
+
+    @Bean
+    CacheManager cacheManager() {
+        var cmch = new ConcurrentMapCacheManager();
+        cmch.setStoreByValue(true);
+        cmch.setAllowNullValues(true);
+        return cmch;
+    }
+
+    @Bean
+    ApplicationRunner runner(CustomerRepository repository) {
+        return args -> {
+
+            var customer = repository.save(new Customer(null, "A", new HashSet<>(),
+                    new Profile(null, "jlong", "password")));
+
+            for (var i = 0; i < 3; i++) {
+                customer.orders().add(new CustomerOrder(null, customer.name() + "order_" + i));
+            }
+
+            repository.save(customer);
+
+            repository.findById(customer.id())
+                    .ifPresent(cache -> {
+                        Assert.state(cache != customer, "the customers do not match");
+                        System.out.println("got the cache: " + cache.toString());
+                        Assert.state(cache.orders().size() == customer.orders().size(), "the two references don't share the same collection, either");
+                        customer.orders().clear();
+                        Assert.state(cache.orders().size() != customer.orders().size(), "the two references don't share the same collection, either");
+                    });
+
+
+        };
+    }
+}
+
+interface CustomerRepository extends ListCrudRepository<Customer, Long> {
+
+    String CUSTOMER_CACHE_KEY = "customers";
+
+    @Override
+    @NonNull
+    @CacheEvict(value = CUSTOMER_CACHE_KEY, key = "#result.id")
+    <S extends Customer> S save(S entity);
+
+
+    @Cacheable(CUSTOMER_CACHE_KEY)
+    @NonNull
+    @Override
+    Optional<Customer> findById(Long aLong);
+}
+
+@Table("customer_orders")
+record CustomerOrder(@Id Long id, String name) implements Serializable {
+}
+
+@Table("customer")
+record Customer(@Id Long id, String name, Set<CustomerOrder> orders, Profile profile)
+        implements Serializable {
+}
+
+@Table("customer_profile")
+record Profile(@Id Long id, String username, String password) implements Serializable {
+}
+
+
+```
+ ---
+
+- show that you can actually do relationships see [GitHub - coffee-software-show/spring-data-jdbc: learn some amazing tips-and-tricks related to the use of Spring Data JDBC](https://github.com/coffee-software-show/spring-data-jdbc)
+
+## Changelog
+- 2023-11-11 14:38:44 - 

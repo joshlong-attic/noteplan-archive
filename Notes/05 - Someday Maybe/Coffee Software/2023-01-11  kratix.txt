@@ -1,0 +1,7 @@
+# 2023-01-11 | kratix
+
+- Colin humphreys 
+- https://github.com/syntasso/kratix 
+
+## Changelog
+- 2023-01-11 17:29:51 - provides a way to defined platforms as a product. It allows you to export the definition of a platform as a product (SLAs, etc)  on Kubernetes 

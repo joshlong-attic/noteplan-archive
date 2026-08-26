@@ -1,0 +1,41 @@
+# 2024-11-01 | publishing blogs to spring.io from here on down 
+
+
+we're moving to a PR based system on github for this repo https://github.com/spring-io/spring-website-content
+
+---
+
+here's what Madhura's email said: 
+
+Hi everyone,
+
+As discussed on the Spring OSS All Hands yesterday, we will be migrating away from Contentful to Github as the CMS for [spring.io](http://spring.io/). 
+
+
+Here are the details:
+
+
+Content repo: [https://github.com/spring-io/spring-website-content](https://github.com/spring-io/spring-website-content)
+Instructions for authoring content: [https://github.com/spring-io/spring-website-content/wiki](https://github.com/spring-io/spring-website-content/wiki)
+Projects API repo: [https://github.com/spring-io/projects-api](https://github.com/spring-io/projects-api)
+Google Space for questions/issues: spring-website
+Google Space for build messages: spring-website-ci
+
+
+Based on feedback from today's call, I added a branch protection rule to prevent direct pushes to main. Updating published content isn't a very frequent occurrence so using PRs for that shouldn't be a huge overhead. We've made spring-operator an admin so that it can bypass that rule when using the API. 
+
+
+We will be switching over to Github on Monday, November 4th. Please do not make any changes to Contentful after Friday, November 1st, 6pm Pacific Time. 
+
+
+We will send out a follow-up email to the team once the migration is done and the repo is ready for use. 
+
+
+Thanks,
+Madhura
+---
+
+
+
+## Changelog
+- 2024-11-01 23:5:51 - 

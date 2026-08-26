@@ -1,0 +1,57 @@
+# 2024-01-19 | Devoxx uk collabs (Loom virtual threads with Dr. Venkat Subramaniam )
+
+## abstract
+
+With Java 21 supporting Virtual Threads as part of the Project Loom initiative, developers can see a direct impact on scaling their servers with little effort. What better way to realize this than seeing the power of virtual threads in action in one of the most popular and highly used frameworks? In this talk, Dr. Venkat Subramaniam and Josh Long will discuss the power of virtual threads and illustrate how your services implemented on top of Spring Boot will directly reap the benefits.
+
+## venkat shows virtual threads
+
+
+
+
+## Stupid jokes
+
+### Intro 
+
+“I am so glad to do this talk with you, doc. I think Project Loom is very tantalizing and this talk well worth doing!”
+“Me too. But it wasn’t easy, was it? It took a lot of extra effort that neither of us anticipated…”
+“That’s right. But it wasn’t the technology itself. Instead, it was our preparation that was difficult, since we both travel and had to work remotely..”
+“Over Zoom.”
+“Yah, over Zoom.” 
+“So it was a Loom Zoom.”
+“Right.” 
+“Well, what was the problem?”
+“I couldn’t find a room for our  first meeti…” 
+“You couldn’t find a Loom Zoom room??” 
+“No. I was working out of a working space and couldn’t find a Loom Zoom room…” 
+“Why not?”
+“The janitorial staff were busy cleaning.. they were all tile floors and for some reason they weren’t using a mop, which would’ve been efficient. This took forever!”
+“What were they using?” 
+“A broom.”
+“A LOOM ZOOM ROOM BROOM?”
+
+
+:: the room groans in agony :: 
+
+“A joke is a joke, and we don’t judge the quality but it was definitely a…”
+“…long Josh Long joke?” 
+“Right.” 
+
+Then we could introduce ourselves, or u could introduce us while i drive the opening text file slide thingy 
+
+“That .WAR criminal is Josh Long, and I’m Dr. Venkat Subramaniam, or Dr. Subramaniam to my friends.”
+
+
+
+---
+
+- Trish 
+- Venkat 
+- Laurentiu spilca 
+- Sandra algrihmm 
+- Cora Iberkleid 
+- Raible 
+- James Ward 
+
+## Changelog
+- 2024-01-19 21:38:28 - 

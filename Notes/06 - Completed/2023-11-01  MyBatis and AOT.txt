@@ -1,0 +1,7 @@
+# 2023-11-01 | CS | MyBatis and AOT
+
+I want this to work, and so do evidently a ton of folks on the MyBatis project. 
+
+## Changelog
+- 2023-11-01 1:5:53 - I sent messages to Kabuki Shimizu on twitter showing him what I've done, which is: https://github.com/joshlong/mybatis-and-spring-boot-3-aot
+- 2023-11-01 1:7:42 - I also responded to https://github.com/mybatis/spring-boot-starter/issues/776 its appears there's already been some work; I'd love to see what else is required to just create a module and go with it 

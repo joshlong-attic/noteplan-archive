@@ -1,0 +1,40 @@
+# 2023-04-21 | review Andreas marek's book / pdf
+
+Here's the book he sent
+![file](2023-02-27%20%20look%20at%20Andreas%20marek's%20book%20%20pdf_attachments/gj-book.pdf)
+## reviews
+- would it be possible to include `curls` incantations for the various start.spring.io calls?
+- please don't make controllers and controller handler methods `public` - it overly complicates the code and makes java look more verbose than other languages while gaining the developer precisely nothing from a technical perspective; nobody will inject or use a `*Controller`  save Spring itself, and it will even if the types are package private
+- p3 the `PetsController` could use `List.of` instead
+- p20 I love that you called attention to the Spring convention of using pure camel case naming - `GraphQl`, not `GraphQL` , on page 20
+- p21 part of me wishes people could understand how much hope had to die to get schema resource loading working correctly :( 
+- p22 "fields everywhere" - some sort of joke about how fields are fine in graphql but every time u use field injection a unit test dies :D 
+- p29 I love that we mention description. It's so very very important here. Just try it with JSON! Douglas Crockford who created JSOn said he worried people would store directives there, that it should be data only. I like the idea that this is schema only, so data in a sense, but it DOES have rich support for both comments and directives, as two separate things 
+- p39 I love the discussion of unions and fragments, and I think this is one of the reasons why its more natural to start schema-first: how would a java program (which has no `unions`) even map to a union, anyway? 
+- p46 _please_ don't use `@Autowired` and field injection anywhere except maybe tests and even there... there are alternatives that don't make angels weep. I'm glad the class is not `public`, please make it so that they methods aren't either :) 
+- p50 - less of an issue here, but just a friendly reminder that the word `public` doesn't need to be used when doing java configuration either
+- p50 no need for `public` here...
+- p53 looks like theres a new release of graphql extended scalars https://github.com/graphql-java/graphql-java-extended-scalars/releases/tag/20.2 
+- im so used to using the `WebClient.Builder` I didnt even realize you could call `WebClient.create(String baser)` - brilliant! Thanks 
+- p83 - my favorite java code so far: no `public` and there are some `private` fields :D 
+- p93 the output exceeds the boundaries of the margin, should be wrapped
+- p98 a line needs to be wrapped towards the bottom, exceeds margin
+- p108 I love the discussion 'schema elements are cheap` 
+- p115 I love the connection around pagination with Relay! This is awesome! As someone who is slightly allergic to javascript and javascript developers, I had NO Idea about any of this. Fantastic! 
+- p126 this method does not use `public` T_T it's so beautiful 
+- p129 `public` and non-`private` 
+- p133 it feels weird that were only now answering the question 'reactive or not' since we have used reactive types much earlier on. Also, I think the discussion deserves a little more depth. Reactive gives you an easy way to compose data, it gives you scalability, and it gives u easy ways to deal w errors (back pressure, retries, etc.) but Loom will also give us at least scalability. From the looks of things, only the virtual threads are slated to be in java 21. The component model - providing the composition that reactive does - wont. This may change. Either way, loom doesnt help anybody using java below 21.
+- pps 53,56,65,66,67,69,70,72,75,78, 94, 100, 101, 129, 130, 131,135, 149, 153, 155, 167, 176, 180, , 185, 194 , 197 , 198 , 200, 201, 206, 207, : `public`; generally I'd love to see every field in a java class made `private final` and the word `public` basically disappear. Right now some fields are `private`, others are package private, and all classes and methods seem to be `public`. Lots of examples with `Webclient` where the field is not `private` or `final`
+- p150 could the `new GraphQLTypeVisitorStub()` be turned into a cleaner lambda ?
+- p172 `DataLoaderDispatcherInstrumentaAtiuontomatically` needs to wrap, it bumps into the column on the right in the table. Ditto `MaxQueryComplexityInstrumentation`
+- p175/176 `@Autowired` is used instead of `private final` and constructors
+- p175/176 the `class Person` could easily be a `record`
+- p180 - makes `Person` a record, make the `personService` `private`, remove `public`
+- p 208 the `Order` could be a `record`
+- p 209 maybe it should be `Testing Authentication` instead of `Testing auth`?
+- p210 `Order` could be a `record`
+
+
+## Changelog
+- 2023-02-27 23:18:27 - it's only 222 pages. Read / review and move on. 
+- 2023-04-21 12:31:14 - sent this over along with an endorsement if theyd care for it or not 

@@ -1,0 +1,59 @@
+## 2022-03-03 | Microsoft/RedDoor Podcast Sponsorship 2022/02
+
+Duration of sponsorship: five weeks from the 17th, so 17th, then 4 more episodes, for a total of five 
+
+First episode under Microsoft sponsorship >2022-02-17
+Scott and I talked 14:30 on friday 4th, 2022
+I need to know what they're thinking for tagging and what all 
+Hello Josh!  Im adding @Allison Cordle from our chat on Friday.  Josh here are my notes, feel free to add or change and we can confirm tomorrow or next day our pilot agreement.  Thanks so much and looking forward to working with you on this 😊
+---
+### ordering 
+ - the banked 2 (Sharat chandler(MS sponsored) and Alex Blewitt(MS sponsored)), then the one w Viktor Klang (but no MS sponsorship), then Mark Heckler (MS sponsored). and then I was going to do Redis (MS sponsored), Elastic (MS sponsored) and Confluent (not MS sponsored). He'll connect me with the guests from Redis, Elastic, and Confluent 
+Microsoft's Scott Soine wants the episodes to release in a certain order, per a twitter thread 2022-02-10.
+
+ 
+- Sharat chandler (MS sponsored) 
+- Alex Blewitt (MS sponsored)
+- Viktor Klang (not MS sponsored) 
+- Mark Heckler (MS sponsored)
+- Elastic (MS sponsored) 
+
+
+
+
+---
+Notes:
+ 
+	•	Sponsorship will start on 2/17 with the banked sessions (3)
+	◦	4th Session with be Mark Heckler and last tweet will be someone that Josh picks.
+	•	Josh will tweet the Podcast info as well as a relevant links each week for each episode
+	•	He will not promote on Spring IO blog because of promotion in that community is not smart 😊.
+	•	Josh will mention “Microsoft Azure is sponsoring the hosting of these podcasts and helping this reach the Java Spring Community”  @Josh Long thoughts o
+
+---
+ - [here is the link to the page](https://aka.ms/ads/JoshLong)
+
+
+# add [this link to Podcasts for Microsoft](￼)
+ - [here is the link to the page](https://aka.ms/ads/JoshLong)
+
+## Microsoft/RedDoor Podcast Sponsorship 2022/02
+
+First episode under Microsoft sponsorship >2022-02-17
+Scott and I talked 14:30 on friday 4th, 2022
+I need to know what they're thinking for tagging and what all 
+Hello Josh!  Im adding @Allison Cordle from our chat on Friday.  Josh here are my notes, feel free to add or change and we can confirm tomorrow or next day our pilot agreement.  Thanks so much and looking forward to working with you on this 😊
+ 
+Notes:
+ 
+	•	Sponsorship will start on 2/17 with the banked sessions (3)
+	◦	4th Session with be Mark Heckler and last tweet will be someone that Josh picks.
+	•	Josh will tweet the Podcast info as well as a relevant links each week for each episode
+	•	He will not promote on Spring IO blog because of promotion in that community is not smart 😊.
+	•	Josh will mention “Microsoft Azure is sponsoring the hosting of these podcasts and helping this reach the Java Spring Community”  @Josh Long thoughts o
+
+
+---
+
+## Changelog
+- 2022-03-03 15:24:33 - I published the episode w Viktor Klang today no sponsorship 

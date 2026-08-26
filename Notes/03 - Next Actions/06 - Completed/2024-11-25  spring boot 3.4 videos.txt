@@ -1,0 +1,18 @@
+# 2024-11-25 | spring boot 3.4 videos 
+
+
+* [x] framework
+	- fallback
+	- mvc 
+		- fragments
+		- assertj testing 
+	- dynamicproperyregistrar
+* [x] data
+* [x] batch
+* [x] security
+* [x] integration
+* [x] modulith
+* [x] ai 
+
+## Changelog
+- 2024-11-25 16:45:12 - 

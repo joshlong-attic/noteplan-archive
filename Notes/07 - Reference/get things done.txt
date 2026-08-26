@@ -1,0 +1,75 @@
+# 2022-03-03 | Get Things Done
+* [x] Dave Allens book sold more than 1.5 million copies [Getting Things Done Summary- Four Minute Books](https://fourminutebooks.com/getting-things-done-summary/) @done(2022-03-01 14:37)
+
+
+Here's the workflow for the folders on the left
+![image](get%20things%20done_attachments/476308D0-8A5D-4BD8-A806-F7E9E6013E3C.png)
+
+There are 3 major takeaways : 
+- create a collection bucket, which serves as a means to collect all interruptions, whether they come in the form of thoughts in your mind or to-do’s handed over to you by coworkers.
+- create a next actions list for all your projects to avoid thinking in the moment 
+	- Create a “next actions” list, where you list out all the specific tasks (= takes less than 30 minutes) of your current projects.
+- do a weekly review of everything and throw stuff out! 
+- [Getting Things Done: Your Step-By-Step Guide](https://todoist.com/productivity-methods/getting-things-done)
+
+Getting things done or gtd for short is a popular task management system created by prodcticty consultant David Allen. The methodology is based on a simple truth: the more information bouncing around inside your head, the harder it is to decide what needs attention. As a result, you spend more time thinking about your tasks than actually doing them. When information poles up in your head, it leads to stress, overwhelm, and uncertainty. Allen observed that our brains are much better at processing information than storing it. (Your head is a crappy office) his gtd method lays out how to dump all your mental clutter into an external system and then organize it so you can focus on the right things at the right times. When you gtd workflow is setup right, you'll be able not confidently answer "what should di be working?" At any given moment without worrying that you might forget something important you need to do later. 
+
+![image](get%20things%20done_attachments/E7DA7598-DD46-454E-A6B9-07DAAFB8FDD1.png)
+
+[How to Use NotePlan for GTD | NotePlan Blog](https://noteplan.co/blog/how-to-use-noteplan-for-gtd/#gtd-a-recap) 
+
+### Capturing
+**Capturing** refers to an easy way to collect ideas or to-do items when they come up. That means having an inbox where you can quickly get ideas off of your mind. And into your system.
+
+### Clarify
+In the **Clarify** stage, you’ll need to decide where the “stuff” you collect fits. For everything in your inbox, you ask yourself: is the item ”actionable”? In other words, can you do something with it?
+
+If the answer is NO, the item ends up in one of three locations.
+- The Trash, if it’s simply something you can’t, won’t, or don’t want to do.
+- On a Someday/Maybe list, if you may want to get to it in the future.
+- In a Reference system, so you can easily refer to it when needed.
+
+If you can act on an item, the the next question is: what is the next action? There are three options when it comes to a next action: 
+- **do it.** If t attack takes less than 2 minutes, do it right there and then 
+- **delegate it**. If it takes more Ethan 2 minutes, ask yourself whether it should not first be delegate to someone else. 
+- **defer it**. Is a task longer than 2 minutes and are you the best one to do it? Then it goes on your list of **next actions** 
+
+## Organize: The Lists in a GTD System 
+- a projects list 
+- a project reference list 
+- a calendar list
+- a waiting for list 
+- a reference list
+- a someday/maybe list
+
+### Choosing Actions: Context, Time, Energy, Priority
+So with all your lists ready, how do you choose the next task? For the engage stage, David Allen recommends looking at a few dimensions: context, time, energy, and/or priority. Those should guide you in deciding what to do next. A context could be a particular place or location, e.g. “home” or “on my computer”, time refers to how much time is available for a task, energy to how much energy you have to complete a task, and priority to how urgent/import you judge a task to be.
+
+## Review
+The weekly review is one of the cornerstones of GTD. A dedicated time of the week where you put some time aside to make sure all your tasks and projects are going well. Typically it may also include a look at 5 horizons that guide your entire life:
+
+Horizon 5: Purpose and principles
+Horizon 4: Vision
+Horizon 3: Goals
+Horizon 2: Areas of focus and accountabilities
+Horizon 1: Current projects
+David Allen calls reviewing a “critical factor for success” since it forces you to make sure you’re on top of things, nothing slips through the cracks, and you’re always current.
+
+### Working with GTD Contexts
+NotePlan comes with a lot of flexibility for contexts thanks to its tagging and mentions systems. Tagging lets you assign anything you want to a task, paragraph, or list item using a #. You can assign tags for a variety of parameters that match GTD dimensions or any label you want to come up with:
+
+For contexts: #home, #office, #store, #computer, #iPhone
+For time: #evening, #15minutes, #1hour
+For energy: #focus, #low-energy, #quick
+Priority: #urgent, #important
+For people, you can use an @: @spouse, @boss, @Jen
+
+
+
+
+## Resources
+- [Part 4: Project Notes Best Practices](https://araneoides.eomail7.com/web-version?ep=2&lc=968c505f-7d5f-11ec-96e5-06b4694bee2a&p=add64ced-8e47-11eb-a3d0-06b4694bee2a&pt=automation&t=1643580221&s=240a890b737fca8115321766d65a9417ba92763422b87d881e0242fc4d74e985)
+
+
+## Changelog
+- 2022-03-03 15:27:20 - i first started using this system maybe a month ago 

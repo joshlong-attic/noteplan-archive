@@ -1,0 +1,91 @@
+# 2025-03-09 | spring boot tutorial  speed run 2025
+
+---
+
+
+Here's the code: [GitHub - joshlong-attic/2025-a-walking-tour-of-spring-boot: Hi, Spring fans! In this installment we're going to take a look at some of the amazing opportunities that lay ahead when using Spring Boot in 2025](https://github.com/joshlong-attic/2025-a-walking-tour-of-spring-boot)
+
+Here's the outline. 
+
+- tons of stuff to show ya
+- prancer
+- beans
+- autoconfig
+- environment
+- start.spring.io - `config` - (config server, web)
+- introduce `~/Desktop/talk/dogs-simplified-schema.sql`
+- introduce `~/Desktop/talk/dogs.csv`
+- Start.spring.io - config server 
+	- config server, web 
+	- Port `8888`
+- start.spring.io - (docker compose, rabbitmq, postgresql)
+	- get `compose.yml`, change exported ports
+	- `docker compose up -d `
+- star.spring.io - `batch`  (config client, postgresql, jdbc, batch)
+	- config
+	- move `~/Desktop/talk/dogs-simplified-*sql` to `src/main/resources/schema.sql`
+	- read config from `~/Desktop/talk/dogs.csv` into `dogs` table
+	- `Job` with `incremented`
+	- `Step` with `<Dog,Dog>chunk`, `reader`, `writer` 
+	- `FlatFileItemReader<Dog>` with `linesToSkip`, `resource`, `name`, `fieldSetMapper`, `delimited`, `names`
+	- `JdbcBatchItemWriter<Dog>` with `dataSource`, `assertUpdates`, `itemPreparedStatementSetter`, `sql` 
+- start.spring.io - `service` (web, webflux, amqp, config client, PostgreSQLl, grpc, dev tools, modulith, data jdbc, open ai, graphql, resource server, graalvm, Actuator, integration)
+	- config 
+	- Make sure to then add snapshots and move spring grpc to 0.5.0 snapshots 
+	- Comment out resources server 
+	- define a `WebClient`
+	- new package called `adoptions` 
+	- spring data repository (show its possible to define custom finder methods), entity 
+	- another package called `vet`
+	- republish outstanding events / schema
+	- write a test confirming structure
+	- nice but how do we execute the business logic in this service?
+	- http controller
+	- `http localhost:8080/all `
+	- `http -form POST localhost:8080/adoptions name==jlong`
+	- externalization with spring integration
+	- add  `org.springframework.modulith`:`spring-modulith-events-messaging` to `pom.xml`
+	- define `MessageChannel` called `adoptionsOutboundMessageChannel`
+	- add `@Externalized("adoptionsOutboundMessageChannel")` to the `DogAdoptionEvent` class.
+	- define `IntegrationConfiguration`
+	- define AMQP `Binding`, `Exchange`, `Queue`
+	- define  `IntegrationFlow` that uses `AmqpOutboundAdapter` with `exchangeName` / `routingKey` value of `adoptions`
+- start.spring.io - `integration` (integration, config, amqp)
+	- write an AMQP inbound adapter
+	- `Ampq.inboundAdapter`
+	- `transform(new JsonToObjectTransformer(Dog.class))`
+	- `handle(GenericHandler<Dog>)`
+	- so far its terminated at `null`, but add `s-i-file` to `pom.xml`, then show writing out to a `File`
+		- `.transform(new ObjectToJsonTransformer())`
+		- `.handle(Files.outboundAdapter(resource.getFile()))`
+- back to `service`
+	- AI assistant to help understand dogs using Spring ai and the chat client
+	- those requests take a long time. We want to make sure that during that time, we're not blocking the thread. Let's use virtual threads. How good are virtual threads? Lets do a quick demo that my friend Cora Iberkleid first did
+	- HTTP controllers: `/all`, `/assistant?question=…`, and `/dogs/{id}/adoptions?name=jlong`
+	- `http GET  http://localhost:8080/assistant question=="how do you deal with neurotic dogs?"`
+	- how many requests have we made? Check actuator! 
+	- observability (health, info, git-commit-id, sbom )
+	- GraphQL  
+	- gRPC `grpcurl --plaintext localhost:8080 Adoptions.All `
+	- security? Add resource server back 
+- `scheduler`  (config client, mcp service)
+	- move dogscheduler there 
+- start.spring.io - `auth` (auth server, config client, web)
+	- config 
+	- add `webauthn` maven dependency 
+	- config  
+	- filter chain with : `authorizedHttpEndpoints`, `webAuthn`, `formLogin`, `with(authorizationServer())`
+	- `PasswordEncoder`
+	- `UserDetailsService`
+- start.spring.io - `client` (mvc gateway, config client, web, oauth client)
+	- config 
+	- `RouterFunction` and `RestClient` (one of the many useful http clients)
+	- `RouterFunction` and `route` with `TokenRelayFilterFunctions`
+	- `127.0.0.1:8081/dogs`
+- performance graalvm 
+- virtual threads
+
+
+## Changelog
+- 2025-03-07 23:44:11 - 
+- 2025-03-09 0:33:14 - I did it. exporting it now.

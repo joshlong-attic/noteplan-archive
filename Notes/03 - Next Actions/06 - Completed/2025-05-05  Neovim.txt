@@ -1,0 +1,14 @@
+# 2025-05-05 | Neovim 
+
+Im going through vim's `:Tutor`
+
+![image](New%20Note%20-%2028.0720_attachments/lesson-6-summary.png)
+![image](New%20Note%20-%2028.0720_attachments/lesson-5-summary.png)
+![image](New%20Note%20-%2028.0720_attachments/lesson-4-summary.png)
+![image](New%20Note%20-%2028.0720_attachments/lesson-3-summary.png)
+![image](New%20Note%20-%2028.0720_attachments/lesson-2-summary.png)
+![image](New%20Note%20-%2028.0720_attachments/lesson-1-summary.png)
+
+
+## Changelog
+- 2025-05-05 20:31:40 - 

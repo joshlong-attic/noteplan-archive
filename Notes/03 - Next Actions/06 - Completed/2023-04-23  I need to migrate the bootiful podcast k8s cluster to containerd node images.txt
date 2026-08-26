@@ -1,0 +1,6 @@
+# 2023-04-23 | I need to migrate the bootiful podcast k8s cluster to containerd node images
+
+https://cloud.google.com/kubernetes-engine/docs/how-to/migrate-containerd
+
+## Changelog
+- 2023-04-23 17:34:59 - its being stopped from migrating automatically 

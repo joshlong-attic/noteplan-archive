@@ -1,0 +1,10 @@
+# 2022-03-04 | add coverage on kotlin and on multi tenancy to reactive spring book
+Suggestions 
+Hey Josh
+I have a copy of @ReactiveSpring 
+May I suggest adding from reactor to Kotlin coroutines in it and discussing the two approaches. 
+Secondly, we have relied on using ThreadLocal and AbstractRoutingDataSource for multitenancy in the imperative world but haven't found an example that would work based of Reactor Context and AbstractRoutingConnectionFactory. If you'd consider adding that, it would be much appreciated.
+
+## Changelog
+- 2022-03-01 21:43:39 - init receipt of the email 
+- 2022-03-04 3:39:44 - I dont plan on looking into multitenancy but ill happily look into kotlin so ive added that as a `todo_` chapter

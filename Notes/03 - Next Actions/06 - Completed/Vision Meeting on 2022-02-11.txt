@@ -1,0 +1,6 @@
+# 2022-02-11 | Redis Days Talk Vision Meeting on 2022-02-11
+
+- spend some time on ease of setup for Redis Stack 
+
+## Changelog
+- 2022-02-11 4:8:42 - working with Brian sam bodden

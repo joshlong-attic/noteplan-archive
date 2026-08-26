@@ -1,0 +1,6 @@
+# 2025-10-04 |  CS | Jackson 3 in Spring Boot 4
+
+the upgrade is pretty substantial. i need to see what's new and novel. 
+
+## Changelog
+- 2025-10-04 2:58:9 - CS | Jackson 3 in Spring Boot 4

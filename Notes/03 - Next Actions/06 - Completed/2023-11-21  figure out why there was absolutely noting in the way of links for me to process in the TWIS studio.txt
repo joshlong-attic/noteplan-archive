@@ -1,0 +1,5 @@
+# 2023-11-28 | TWIS studio was empty; no links appeared. Why?
+
+## Changelog
+- 2023-11-21 4:54:50 - 
+- 2023-11-28 13:8:32 - fixed it. turns out there was an erant pipeline i needed to prune to stop it from impeding everything else.

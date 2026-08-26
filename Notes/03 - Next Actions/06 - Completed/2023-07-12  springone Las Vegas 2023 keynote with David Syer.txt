@@ -1,0 +1,27 @@
+# 2023-07-12 | springone Las Vegas 2023 keynote with David Syer
+
+
+## reels 
+
+The idea is that well have animations and stuff that play concurrent with what were saying on stage that'll help illustrate certain key things happening in the background as we're talking about 
+
+### 0.0.0.0
+So we open the scene with me in a dark and gloomy 2014, working by candle light. like bob cratchet in scrooge in victorian England. Maybe theres a Voice of God (VOG) who says something like "our story begins in the distant, distant past, with Josh hard at work trying to get his archaic code to production." 
+- https://www.storyblocks.com/video/stock/ancient-book-and-paper-on-a-desk-lit-by-lantern-347346985
+- https://www.storyblocks.com/video/stock/top-down-view-of-candle-in-candle-holder-burning-at-night-347377706
+- https://www.storyblocks.com/video/stock/the-storm-with-horizontal-lighnings-above-city-at-night-rdkagjztpkh5ald24
+
+But of course I dont actually live in victorian England, I live in Silicon Valley, so my home is probably a bit more modern. So maybe Dave says something super on the nose, like, "this was 2013, not 1813!" And then the background changes to something more vibrant and brilliant and clean and sterile. It'd be cool if we could super impose images of people doing the Harlem shake and the ice bucket challenge in screens behind me lol 
+- https://www.storyblocks.com/video/stock/dolly-shot-home-interior-design-modern-clean-living-room-with-soft-cozy-sofa-4k-347539067
+
+Dave: "What're you doing?"  
+Josh "Just trying to get this anachronism to production!" 
+D "Oh yah, what's your stack?" 
+J "XML and hope!" 
+D "You know, there's a better way.. we've been working on this thing called Spring Boot. Try it out." 
+J: "OK, I will." 
+
+ 
+
+## Changelog
+- 2023-07-12 23:44:23 - 

@@ -1,0 +1,16 @@
+# 2026-02-13 | Synology external access
+
+Per this thread,  [Reddit - Dive into anything](https://www.reddit.com/r/synology/s/vz8tuKUjud)
+
+
+Apparently the right thing to do is disable
+Port forwarding and quickconnect 
+
+The video below shows how to setup tail scale 
+
+
+[Remotely access your Synology from anywhere with Tailscale](https://youtu.be/0o2EhK-QvmY?si=xj2h6eLpJdawgd_O)
+
+## Changelog
+- 2025-03-01 20:48:33 - 
+- 2026-02-13 16:22:36 - done

@@ -1,0 +1,10 @@
+# 2022-04-23 | ask somebody (Juergen?) to do a ‘what's new in spring’ talk at oredev in November 2022
+
+Hey man, hope you're doing well :)
+I'm helping out with organizing Øredev (Malmö, Sweden), an in-person conference in Nov 8th-10th, and the JVM track. Of course, it would be nice to have some Spring, so would you or someone from your team be able to give a talk, maybe on some new things that are on the horizon (they always tend to have the "new / what's the next thing" themes)?
+
+
+
+## Changelog
+- 2022-03-25 18:17:32 - I got this request last night from Sebastien Daschner on twitter 
+- 2022-04-23 12:27:30 - I just sent juergen an email

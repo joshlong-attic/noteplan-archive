@@ -1,0 +1,9 @@
+# 2023-11-09 | setup Azure Account
+
+Ryan Clair just gave that user the new access:
+ust gave you god access on my GPT-4 instance in Canada (limited availability for 4).
+It's a bit kludgey UI though. Go to Model deployments and manage deployments to get to the Open AI studio.
+
+
+## Changelog
+- 2023-11-09 18:50:19 - for some reason my azure account is locked out. I just created my own at josh@coffeesoftware.com and Ryan Clair gave me access, but it's all moot because Anish will do the ASA demos 

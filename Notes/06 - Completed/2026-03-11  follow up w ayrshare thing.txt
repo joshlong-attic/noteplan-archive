@@ -1,0 +1,9 @@
+# 2026-03-15 | follow up w ayrshare thing
+
+Major Change to X API: Action Required
+
+![image](2026-03-11%20%20follow%20up%20w%20ayrshare%20thing_attachments/EA814E06-9619-45CB-83A2-097B6086DFA5.jpg)
+
+## Changelog
+- 2026-03-11 18:51:29 - 
+- 2026-03-15 13:39:14 - i filed an issue on github for msyelf. moving this to the right bin for now.

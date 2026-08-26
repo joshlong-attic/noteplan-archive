@@ -1,0 +1,7 @@
+# 2022-09-03 | CS | dagger.io 
+
+There are instructions on the dagger.io website on how to use it from github actions too 
+
+
+## Changelog
+- 2022-09-03 21:30:19 - this looks like a portable CI env 

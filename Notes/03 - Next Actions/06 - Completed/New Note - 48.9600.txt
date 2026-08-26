@@ -1,0 +1,6 @@
+# 2022-03-01 | add Felix’s elastic link to show notes for his episode
+
+Thanks for the chat, Josh. Do you know when this will be published?
+Afterwards I noticed that I forgot to tell you about https://www.elastic.co/guide/en/ecs-logging/overview/current/intro.html which makes log onboarding easier and https://www.elastic.co/blog/from-distributed-tracing-to-distributed-profiling-with-elastic-apm to get slow methods to show up in the trace.
+
+ 

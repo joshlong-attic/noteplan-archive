@@ -1,0 +1,4 @@
+# 2022-03-03 | what was that email about the SpringSource developer YouTube channel ?
+
+## Changelog
+- 2022-03-03 17:15:53 - got an email from hootsuite saying marissa walker had transferred  springsource deveoper to vmware or something

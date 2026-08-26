@@ -1,0 +1,20 @@
+# 2023-06-09 | Cloud Native Roundup - June 9th, 2023
+
+* [x] https://ui.rilldata.com/danthelion/governments-on-github-dashboard/repos_with_orgs_model_dashboard @done(2023-06-09 10:33)
+* [x] https://vived.substack.com/p/the-compact-overview-of-jdk-21s-frozen @done(2023-06-09 10:48)
+* [x] https://github.com/css4j/echosvg @done(2023-06-09 10:48)
+* [x] https://egahlin.github.io/2023/05/30/views.html @done(2023-06-09 10:50)
+* [x] https://www.reddit.com/r/java/comments/143mqtz/idk_if_this_is_allowed_but_i_drew_duke_i_love_him/ @done(2023-06-09 10:51)
+* [x] https://spring.io/blog/2023/06/07/securing-spring-boot-applications-with-ssl @done(2023-06-09 10:58)
+* [x] https://twitter.com/snicoll/status/1666772244461236226?cxt=HHwWhMC9idChyKEuAAAA @done(2023-06-09 10:58)
+* [x] https://medium.com/@truongbui95/spring-boots-application-events-36ebe09e9313 @done(2023-06-09 11:02)
+* [x] https://tanzu.vmware.com/content/josh-blog/this-month-in-spring-june-2023 @done(2023-06-09 11:02)
+* [x] https://www.baeldung.com/spring-boot-properties-canonical-form @done(2023-06-09 11:02)
+* https://medium.com/@corradodebari/how-to-use-chatgpt-openai-apis-from-oracle-backend-for-spring-boot-parse-5fcc0ffa4bcd
+* [x] https://tanzu.vmware.com/developer/tv/golden-path/39/ @done(2023-06-09 10:18)
+* [x] https://www.atomicjar.com/2023/05/spring-boot-3-1-0-testcontainers-for-testing-and-local-development/ @done(2023-06-09 10:26)
+* [x] https://twitter.com/snicoll/status/1666772244461236226?cxt=HHwWhMC9idChyKEuAAAA @done(2023-06-09 10:31)
+* [x] ill be in asia!  @done(2023-06-09 10:18)
+
+## Changelog
+- 2023-06-09 10:9:21 - 

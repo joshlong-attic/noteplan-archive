@@ -1,0 +1,38 @@
+# 2025-03-02 | format the old synology NAS disks
+
+i went to `Disk Utility` on macOS and chose `Erase` and then chose `ex-fat` and then chose the 1st (not 0th!) formatting option.
+
+----
+
+feb 23 @ 12:34 - disk 1: naming it `Untitled 1`, doing ex-fat with security options level 1 (not 0!) of 4 w/ GUID Partition Map. says: 'Erasing “ST6000NE 0023-2EX110 Media” and creating “Untitled 1”' 
+feb 24 @ 02:10 - disk has finished erasing. starting disk 2. 
+
+feb 24 @ 02:17 - disk 2: naming it `Untitled 2`, doing ex-fat with security options level 1 (not 0!) of 4 w/ GUID Partition Map. says: 'Erase “ST6000NE 0023-2EX110 Media”' and creating “Untitled 2”' 
+feb 24 @ 14:51 - disk has finished erasing. starting disk 3. 
+
+
+feb 24 @ 14:53 - disk 3: naming it `Untitled 3`, doing ex-fat with security options level 1 (not 0!) of 4 w/ GUID Partition Map. says: 'Erase “ST6000NE 0023-2EX110 Media”' and creating “Untitled 3”' 
+feb 24 @ 00:36 - disk has finished erasing.  
+
+no time to start disk 4 (the right most one under the tv console), have to go to canada!
+
+---
+![image](2025-02-25%20%20format%20the%20old%20synology%20NAS%20disks_attachments/Screenshot%202025-03-02%20at%203.53.57%E2%80%AFPM.png)
+![image](2025-02-25%20%20format%20the%20old%20synology%20NAS%20disks_attachments/Screenshot%202025-03-02%20at%203.54.02%E2%80%AFPM.png)
+---
+That's Claude. Here's chatgpt:
+
+![image](2025-02-25%20%20format%20the%20old%20synology%20NAS%20disks_attachments/Screenshot%202025-03-02%20at%203.54.45%E2%80%AFPM.png)
+
+
+
+
+
+## Changelog
+- 2025-02-25 0:39:17 - 
+- 2025-02-25 0:44:47 - i got through 3/4 and did two pass formats on them. need to do the 4th one!
+- 2025-03-01 12:22:4 - just started the 4th one!
+- 2025-03-02 1:54:26 - finished the last disk!
+- 2025-03-02 10:5:56 - all of these have been formatted with 2 passes. 
+- 2025-03-02 15:52:1 - it should be fine. I asked both claude and chatgpt about the implications of  formatting the disks, using security option 2, and the tpe of disk. And both said that short of nation state resources, nobody would be able to get anything off of them. And if they did, it'd be fragments. And anyway the sensitive stuff is encrypted anyway, so nbd.
+- 2025-03-02 15:55:12 - i gave tammie the amazon product page and asked her to sell 4 of them

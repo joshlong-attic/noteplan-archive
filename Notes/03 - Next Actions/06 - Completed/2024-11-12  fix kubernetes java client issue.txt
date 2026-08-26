@@ -1,0 +1,8 @@
+# 2024-11-12 | fix kubernetes java client issue 
+
+there's a bug i need to take a look at.
+
+kubernetes-client/java #3277 
+
+## Changelog
+- 2024-11-12 13:4:23 - 

@@ -1,0 +1,220 @@
+# 2022-06-26 | Spring Tips: Spring GraphQL Redux Meeting
+---
+
+
+## Final Production 
+
+### To Do: 
+
+- ensure that all audio tracks are -20 dB 
+- ensure that all videos have a background track 
+- ensure that all videos have an opening animation with the right series installment name 
+- ensure that all audio tracks have crossfades on both sides 
+- generate transcripts and subtitles 
+- 
+ 
+
+
+
+
+
+
+
+
+
+
+---
+## Script for Various Prompts from me
+
+### 0-Engine
+#### Josh 
+Hi, Spring fans! Welcoime to anotehr isntallmetn of Spring Tips! This time we're going to dive deep in this multipart series exploring the depths of the spring for graphql project. this episode, in particular, the first of the series, will start with a look at the foundation graphql java project. graphql java is an implemetnation of the graphql specification created by Andi Marek, who now works at Atlasssian. Andi has worked closely with the Spring team to bring Spring for Graphql 1.0 to fruition. Andi was also on the podcast! 
+
+IMAGE: Andi on the podcast 
+
+Andi can tell us better about what motivated GraphQl java, so lets ask him! 
+
+#### Andi 
+He talks about the history of graphql java and its core designs 
+
+#### Josh 
+That's amazing! To have the insight that the engine would need to be as decoupled as possible nearly half a decade before the Spring team would come along and fully exploit that flexibility? Thats a wisdom you dont often see! And I loved hearing from Andi about some f the organizations using GraphQL Java successfully. Twitter even came out and talked about their use of GraphQL Java and detailed how it helped them to scale to greater heights than they'd managed before with their own stack.  
+
+IMAGE:  screenshot of twitters use  / discussion of graphql java 
+
+Im convinced! Lets dive right into it and see it in action. 
+
+### 1-Queries
+#### Josh 
+Hi, Spring fans! Welcome to another installment of Spring Tips! Were continuing our look a the groovy and grand world of graphql. In the last episode we looked at the low-level graphql java engine but did so in terms of the spring boot stater that comes in Spring 27. In this installment well continue our exploration, focusing on the Spring for Grapqhl component model. 
+
+One of the most amazing aspects of Spring for Graphql is the flexible way it integrates both reactive and imperative IO styles. To hear more about this, lets talk to Spring for GraphQL lead Rossen Stoyanchev. You've probably heard that name a few times on the show bu this point. Hes been a guest on the podcast a few times. 
+
+IMAGE: the podcast appearances with him 
+
+Hes also in all the code youre using in production, and thats all but guaranteed! Hes greatly improved  - or started and lead the work to develop  - things like the RSoocket integration in Spring, Spring MVC, Spring Webflux, the WebSocket support in Spring Framework 4, Spring Webflow, and so much more.  
+
+IMAGE: a montage of some of the code he's written lol. Maybe javadocs with his author tag? Maybe documentation where his name figures prominently in the projects list of authors? i prefer the javadocs tho cuz he works on spring framework a lot and does amazing things in individual places even tho hes rarely the project lead 
+
+Rossen, what say you? 
+
+#### Rossen 
+He can talk about the reactive/non-reactive nature of Spring graphql and how the component model complements the lower-level graphql java engine. The synchronous and asynchronous nature of reacrive/non-reactive, etc. basically some of the amazing things that spring for graphql does for free  
+
+### 2-Batch Mapping 
+
+Hi Spring fans! In the last two examples we looked at how to support queries - possibly the most common operation in a graphql application - that return data u ask for. U can even weave data from different sources into one coherent graph of objects. Graphql makes it trivial to do this seamlessly, so that the client is oblivious to the provenance of the data its requesting. And, if u use reactive types, u can even get concurrent reads for relationships, which is nice because the total time to first byte for a collection of entities each of which has another relationship is not a function of N+1, but 2. (Or maybe a little more). But, there could still be N+1 network calls! This is a problem because its inefficient (its the principle of the thing!) and because its expensive if ur network usage is metered (as is typical in a lot of cloud providers)
+
+image: Jeff Bezos grubbing money or something? 
+
+Thankfully the core graphql java engine comes with a solution here. Lets have graphql java founder and lead andi marek tell us a bit about it. 
+
+:andi:
+
+Sounds good! Could things get any better? Yep! the spring for graphql project makes leveraging this facility as easy as possible in a Spring for GraphQL application. Heres Spring for GraphQL lead Rossen Stoyancev with the deets. 
+
+:rossen: 
+
+
+
+
+Hi, Spring fans! GraphQL Java is a bit embarrassing for me. I have spent so much time teaching people how to seamlessly build reactive processing pipelines over the last few years, teaching them how to do reactive service orchestration and composition. I love reactive programming. But graphql is sort of SQL, in that it lets me describe what I want and it will usually choose the most optimal path to get what I want for me. I say I want data from these various services and it gives me callbacks, and I dont need to worry about whether I run concurrently or not. GraphQL makes it even more trivial to maximize the benefits of reactive programing. I only wish I'd learned it years ago! Graphql and reactive types offer the biggest wins. and, because mutations are basically the same as queries, youre most of the way home when dealing with mutations, too. Lets take a look at the demo! 
+
+### 3-Mutations 
+
+Hi, Spring fans! In the last several videos we've focused primarily on queries - reads - of data from the server-side, but graphql can also support updating data. Indeed, one of the things I most love about graphql is that updates are so darned simple! 
+
+note: do I mention the ease of updates anywhere int he screencast itself? How in rest u need to discuss put/post, 200, 201, 202, etc? 
+
+In graphql , updates are only slightly different from queries, and everything u have learned so far will look very familiar.  Andi Marek, founder of the graphql java engine, can help us understand 
+
+::ANDI:: 
+
+Now, of course, there are some subtle things to know beyond the order of execution when dealing with the Spring for Graphql engine. Rossen Stoynchev, lead of the Spring for graphql java project, can illuminate some of those details 
+
+::ROSSEN:: 
+
+### 4-Streaming with Subscriptions and RSocket
+Hi, Spring fans! In this installment, were going to look at some of the things that most disrtinguish Graphql from other protocols: first, that it supports long-lived, streaming data like censor data, chats, stock ticker feeds, etc., as well as short-lived request/response type interactions out of the box. Weve already looked at queries and mutations, and in this video well look at the third type of interaction in GraphQL: subscriptions. Subscriptions are explicitly designed to be conducted over a streaming protocol. GraphQLJava lead Andi Marek has the 411 on the intentions and nuances
+
+::ANDI::
+
+Thankfully, graphql is protocol agnostic ny design. It doesnt specify how to support the streaming semantics of subscriptions. This flexibility is an ideal fit for something like Spring Boot, which has tons of infrastructure out-of-the-box. Spring for Graphql works with HTTP, but also WebSockets and - as well see in this video - with RSocket. Let's see what Spring for grapqhl lead rossen stoyanchev can tell us about the profound possibilities and benefits building on such flexible infrastructure implies for us, the users. 
+ROSSEN: how Spring for graphql was able to easily layer on subscriptions on top of RSocket because its a dope protocol and its worth a look. 
+Interestingly, Rossen also did most of the work to integrate RSocket into Spring itself. RSocket's a fully integrated option with support in Spring Security, Spring Integration, Spring Boot, etc. Check out his Spring Tips video for more on RSocket. Now, let's dive into it and see how graphql and rsocket simplify streaming. 
+
+### 5-clients 
+
+Hi, spring fans! So far we've looked at how to build services that expose information to clients with graphql. But we haven't looked at clients, per se. weve looked at using the /graphiql console to manipulate graphql data. We've looked at using the amazing `rsc` client to talk to the RSocket graphql endpoint, as well. But we have done all this at a level either too high - a UI is not a programmatic client. Or we have done this at too low a level. we dont wanna work in terms of HTTP or RSocket, but instead at the level of graphql exchanges. So, in this chapter, we'll look at clients. And in the next installment, we'll look at testing, because the two are orthogonal. For more, lets turn to spring for graphql lead Rossen Stoyanchev 
+::rossen:: 
+Weve no time to waste! Lets dive into it. 
+
+::screencast::
+
+In this video we have looked at the programmatic java clients that ou can use for java service-to-service invocations. Obviously, graphql is really all about building a better service layer for the client-side, and there are any number of other clients - IOS, HTML 5, Android, etc., - that will want to talk to your graphql endpoints. And there are any number of useful clients that you can use from those platforms. It feels like there are a dozen implementations for javascript alone! The nice thing about graphql is that clients only need you to point them at the right endpoint and - assuming they speak the protocol youre using to communicate - the rest is just about finding the one method you need to submit a graphql query. you dont worry about headers, about protocol specific aspects of the exchange. Just send a graphql request and get a response. Maybe, in the absolute worst case, you might have two functions or methods to call: one for the common cases of mutations and queries, and another for the special case scenario of subscriptions. Either way, these two methods tend to be pretty similar! its a good time to take a walk on the client side. 
+
+But how do you know that if your graphql client makes a request, it'll work? Its an age old philosophical question first by Socrates, I believe. He was a big fan of graphql. And the answer of course is you don't. You need to prove it. That's where testing comes in! And well cover that, in the next installment in our series.
+
+### 6-testing 
+
+Hi, Spring fans! In this installment, continuing our series looking at Spring for GraphQL, we look at testing. In the last installment we looked at the Java client support for graphql and the various protocols over which Spring supports clients - RSocket, HTTP, and WebSockets. The clients are designed to work in terms of a live-fire, on-network protocol and payload. But what if I want to exercise my graphql logic in the same way that I can with the Mock HTTP test support in Spring Webflux? Have no fear, we've got you covered here, as well. And, in the same way that the reactive WebClient feels very similar to the WebTestClient, so too does the graphql test client feel similar to the actual graphql clients. Spring for grapql lead Rossen Stoyanchev can give us the details on the differences motivating each. 
+
+
+::ROSSEN:: 
+
+That sounds good to me! But of course we won't actually know until we try it out. Or, should I say, test it out. Get it? Test it is kind of an analog to trying something? Test it out? Guys? Hello? Are you... anybody there? 
+
+::slide wipe the screencast slowly across the screen as im rambling:: 
+
+Not bad eh? Now you can build and deploy graphql services, confident that what youre building is what your clients want. whos to say if thats what your customer wants, of course. That's an entirely different story and even Spring can't help you if you get that question wrong! Good luck out there, Spring fans. You want to make your service as useful to your customers as possible and as useless as possible to those who would do your service harm. To help, we can use Spring Security to secure our services. Well look at that in the next video.
+
+
+
+### 7-security 
+
+Hi, Spring fans! were continuing our multipart series on the new and novel Spring for grapqhl 1.0 release, now bundled with Spring Boot 2.7, which went GA in May 2022. The goal of this series is to help you build production-worthy Grapqhl services, and you can't go to production if you haven't considered security. Its super important. Even the most innocuous data consumption and production can have dire ramifications if not carefully counted for. And this is more true than ever in a data-centric protocol and paradigm like grapqhl. Its critical that you know which clients - who and what - have the ability to read or write data in your system. 
+
+Thankfully, we have the Spring Security projec.t Spring Security is a project that's as old as the hills. it dates back to the early naughties when XML was Turing complete and security was less important than selling application servers with utterly inconsistent and lacking security stacks. Spring Security was originally called Acegi security, and - eventually - the project was brought into the fore as Spring Security. Its rich, and can meet your application where it is - at the business logic layer, the protocol layer, and via any number of different application clients. Spring for graphql is no exception, but it presents some interesting challenges, because its a protocol that is inextricably tied to your data domain.  
+
+Spring for Graphql lead Rossen Stoyanchev has the 411 on the implications for a Spring for grapqhl developer 
+
+::rossen:: 
+
+So, security is easy and approachable, in theory. What's it look like in practice? Lets find out! 
+
+
+::screencast::
+
+Easy! If you've ever used Spring Security, then you'll recognize these idioms. Obviously, in this example I was using Spring Security and spring for graphql in a reactive context, but you could also use it an imperative IO context. In that case, you'd just use the non-reactive variants of the `UserDetailsService` and filter chain. 
+
+Security is important. Its the last barrier between you, your data, and your world. But its also a big opportunity. spring for grapqhl makes getting the data you want in the shape you want it as easy as possible. The trick is to not make it TOO easy for clients to get it if they shouldn't have it. Spring Security helps here.
+
+### 8-data 
+Hi spring fans! In this installment were going to focus on grapqhl's data drive roots and look at the fantastic integration made possible with spring data and spring for graphql. Spring data provides easy ways to resolve records by queries, and spring for graphql provides this concept of a `DataFetcher`, which we looked at way back in the very beginning of this series. In this episode, we're going to look at some of the ways Spring Data can provide the `DataFetchers` for parts of your object graph. I think this stuff in particular is super cool because it blurs the lines between what is an endpoint framework and what's a data access tier. 
+
+There are some interesting possibilities both in the implementation and component model, as Spring for graphql lead Rossen Stoyanchev can tell us: 
+
+Fantastic! Spring data gives u the ability to weave repositories, whether theyre normal or querybydsl -style, into parts of your graphql object graph. graphql makes it trivial to weave together data from other network services using (for example, using reactive programming) or from databases, and the client doesnt need to be any the wiser. lets see how it works in practice 
+
+
+::screen:: 
+
+Well wha do you think spring fans? weve come a long way. Buy this point you should be Able to easily build effici3ent graphql services while making short work of data integration. 
+Weve looked at the fundamentals of the graphql java engine. 
+Weve looked at the spring for graphql component model and how to query data. 
+We've looked at optimizations like batch mapping via the data loader 
+We've looked at mutations, and how to do streaming with subscriptions and rsocket in particular. 
+We've looked at the various grapqhl clients that let you work blessedly unaware of the underlying protocols, and we looked how to test grapqhl services. 
+We looked at how to validate that our services are doing wha theyre supposed to do with spring graphql's rich testing support 
+We looked at how to integrate data into our applications at an even higher level with spring data. 
+we looked at how to lock down our services so that we dont end up giving away too much with spring security  
+And weve only begun to scratch the surface here, but hopefully u have a sense of what's possible and where to begin looking. 
+
+
+
+I wanna thank my special guests and inspirations, spring for grapqhl lead rossen and grapqhl java founder andi marek, without whose time and contributions this effort would be infinitely less interesting. 
+As always spring fans, thanks for watching, and well see you next time. 
+
+
+---
+## `@BatchMapping`  prompts
+ - andi: data loader and the need for it ; caching ; avoiding the N+1 many requests per entity scenario 
+ - rossen: u get flexibility to use batch mapping or creating a data loader itself 
+
+## @Mutations 
+- andi: basically the same as queries except multiple requests are serialized where queries are executed are parallel; more of a convention for changing data 
+- rossen: added something make sure to splice his two contributions together cuz we had to add something to the last bit 
+
+## RSocket + Subscriptions + Streaming
+- rossen: grapqhl int just thought of as being part of http; graphql does websockets too. rsocket and websockets can do multiplexing ; rsocket is completely detached from web; can be used over tcp; ensures our abstractions are solid; rsocket is a protocol thats dedicated to streaming  
+- rossen: subscriptions 
+- rossen: talk about all 3 protocols and how rsocket isn't required 
+- andi: subscriptions ? 
+
+## Clients 
+Rosen : spoke at length 
+
+## Tests 
+Rossen on tests 
+
+## Security 
+rossen: 
+
+## Data ? 
+Rossen: 
+
+
+
+
+
+
+## Changelog
+- 2022-05-18 9:12:30 - talking with R and A 
+- 2022-05-18 10:27:0 - starting discussions 
+- 2022-05-18 10:39:10 - record a data video using querydsl per this example https://github.com/spring-projects/spring-graphql/tree/main/samples/webmvc-http/src/main/java/io/spring/sample/graphql/repository
+- 2022-05-18 10:40:40 - https://docs.spring.io/spring-graphql/docs/current-SNAPSHOT/reference/html/#data
+- 2022-05-18 10:42:26 - we talk about data in the beginning. maybe use that in a new video on data
+- 2022-06-02 11:48:20 - uploaded two of the videos today Ive uploaded two of the videos : https://spring.io/blog/2022/06/02/spring-tips-learn-spring-for-graphql-parts-1-and-2-of-an-ongoing-series  
+- 2022-06-10 19:18:11 - published episodes 3 and 4 of 8 or 9 today
+- 2022-06-10 19:18:26 - published episodes 1 and 2 last week
+- 2022-06-26 13:11:53 - the last of these episodes went up and i was able to archive the old assets on the NAs

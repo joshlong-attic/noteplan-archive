@@ -1,0 +1,12 @@
+# 2024-12-22 | ST | MCP and spring ai
+
+Here’s a cool list of MCP servers
+
+[PulseMCP | Keep up-to-date with MCP ](https://www.pulsemcp.com/) ￼
+
+Christian is supposed to work on a server side implementation 
+
+Do a spring tips video on this 
+
+## Changelog
+- 2024-12-22 15:22:5 - 

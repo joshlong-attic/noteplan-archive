@@ -1,0 +1,15 @@
+# 2022-09-08 | rosemary wang at Hashicorp
+
+## Title 
+Hashicorp's Rosemary Wang on securing the intersection of apps and ops with Hashicorp Vault 
+
+
+
+## Description 
+
+Hi, Spring fans! In this episode Josh Long (@starbuxman) talks to Hashicorp Developer Advocate Rosemary Wang (@joatmon08) about a few Hashicorp technologies and their integrations with Spring Boot. 
+
+
+## Changelog
+- 2022-09-07 12:53:46 - starting to record
+- 2022-09-08 10:32:6 - we finished on time. this was a great episode in which we dove heavily into Hashicorp Vault 

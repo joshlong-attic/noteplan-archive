@@ -1,0 +1,27 @@
+# 2026-07-08 | record list
+
+* [x] beans to boot 
+* [x] batch + mongodb autoconfig
+* [x] JobRunr!
+* jbang quick intro
+* javafx + graalvm + security  [GitHub - coffee-software-show/2026-08-18-bootiful-native-javafx: hi Spring fans! In this installment we look at the awesome power of JavaFX and GraalVM · GitHub](https://github.com/coffee-software-show/2026-08-18-bootiful-native-javafx)
+* JTE / KTE [[2026-04-04 | CS | JTE/KTE]]
+* lazy datasource connections with spring boot 4.1 and their impact on transactions
+* could I use tadayas datasource proxy to _observe_ transactions being taken out?
+* show how transactions work with spring [[2026-07-07 | CS | show how transactions work with spring and datasources and show the new lazy datasource support in spring boot 4.1]]
+* webatuhn + persistence 
+* mfa + AMF + the new conditional _when_ attribute 
+* [x] Vectors 
+* spring for builders [[2026-06-18 | CS | Spring for builders video]]
+* secure all the things (devnexus talk: Kafka, amqp, mcp, cli, etc. ) [[2026-06-18 | CS | secure all the things video]]
+* [x] multitenancy [[2023-11-25 | CS | multitenant spring]]
+	* [x] db per tenant with arconia [[2026-08-10 | arconia tenant per db video]]
+	* [x] tenant per schema 
+	* [x] tenant by row
+* [x] idempotency 
+* Brian sam bidden's veectstore project called Vectors or something like this  [[2026-07-31 | CS | Brian Sam Bodden's Vectors]]
+* [x] event targeting 
+* type safe property in spring data [[2026-07-07 | CS | type safe property paths in Spring Data]]
+
+## Changelog
+- 2026-07-08 8:42:22 - 

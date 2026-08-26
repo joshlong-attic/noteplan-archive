@@ -1,0 +1,19 @@
+# 2025-03-25 | enroll MacBook Pro Broadcom ticket SR2305910
+```
+
+Hello Joshua,
+We are following up on your Post config ticket (SR2305910). This ticket is to ensure you are in compliance with Broadcom's [Acceptable Encryption Policy](￼) (3.2.1) and our security standards. 
+The following will only take a few minutes of your time and can be done simultaneously while you work on your old mac:
+1. Follow the [MDM Self Enrollment](￼) instructions.
+2. [Log into BOX](￼) to comply with Broadcom's [Backup Policy](￼).
+3. More information for your Mac can be found [here](￼).
+
+```
+
+```
+
+## Changelog
+- 2025-03-11 9:40:10 - got the text above in regards to ticket SR2305910
+- 
+## Changelog
+- 2025-03-25 14:51:57 - it's enrolled. still waiting on help with the phone tho. ill do that now.

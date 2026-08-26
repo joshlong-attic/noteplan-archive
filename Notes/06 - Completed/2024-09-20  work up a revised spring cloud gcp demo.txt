@@ -1,0 +1,17 @@
+# 2024-09-20 | work up a revised spring cloud gcp demo
+
+### josh
+* spring cloud gcp (storage, spanner, etc)
+* spring ai + gemini 
+
+### dashaun 
+* takes the code to production on gke maybe?
+* continuous evolution 
+* spring application advisor 
+* tanzu spring platform essentials 
+
+### michelle sebek 
+* will be the emcee and such. not sure. 
+
+## Changelog
+- 2024-09-20 13:5:51 - i want to show a smorgasboard of cool thing sfor the webinar that dashaun, michelle and i will be doing 

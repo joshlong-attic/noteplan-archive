@@ -1,0 +1,43 @@
+#@ node_ports = [30000 + i for i in range(4)]
+
+#@ def labels():
+app: simple-app
+channel: dev-unstable
+#@ end
+
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: simple-app-node
+spec:
+  type: NodePort
+  ports:
+  #@ for node_port in node_ports:
+  - port: 80
+    targetPort: echo-port
+    nodePort: #@ node_port
+  #@ end
+  selector: #@ labels()
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: simple-app
+spec:
+  selector:
+    matchLabels: #@ labels()
+  template:
+    metadata:
+      labels: #@ labels()
+    spec:
+      containers:
+      - name: simple-app
+        image: hashicorp/http-echo:1.0.0
+        args:
+          - -text
+          - this is a demo
+        ports:
+          - containerPort: 5678
+            name: echo-port

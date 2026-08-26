@@ -1,0 +1,12 @@
+# 2022-07-15 | rework tanzu developer portal feed processor thing
+
+Rebuild the `tanzu-developer-portal-feed-processor` so that everything including the feed ingest URI and author name to filter on can be parameterized in `application.properties` 
+- the production of the blogPosts should live external to the `JoshLongClient` so that its easier to parameterize that generically. Should I publish that client as a jar somewhere and just reuse it? Do I have anything else that uses those APIs? Surely I must!
+
+Get it deployed on Kubernetes and have it run daily
+
+get a different yt token!! Different gmail user; it’s painful to test ATM. Need a token from josh@joshlong.com and from starbuxman@gmail.com
+
+## Changelog
+- 2022-07-11 22:8:49 - got these ideas today 
+- 2022-07-15 9:30:15 - finished this

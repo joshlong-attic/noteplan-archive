@@ -1,0 +1,9 @@
+# 2024-05-09 | content to record 
+
+X Oleg Shelajev
+X Sandra Ahlgrimm
+- Doton horovitz 
+- Guy roise (Redis vector store)
+
+## Changelog
+- 2024-05-09 8:59:0 - 

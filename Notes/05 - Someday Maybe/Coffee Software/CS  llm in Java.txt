@@ -1,0 +1,9 @@
+# 2023-11-30 | CS | llm in Java ?
+This uses the JDK incubator  api 
+[Link](https://x.com/stephan007/status/1729839941134193128?s=46&t=n-UflcIbnx1lage-TBk0Cg)
+See also his post on how it works sorta Thought this might be of interest here
+https://www.linkedin.com/pulse/running-llm-locally-using-java-stephan-janssen-g4mue
+
+
+## Changelog
+- 2023-11-30 2:28:16 - thanks to Stephen for sharing 

@@ -1,0 +1,6 @@
+# 2024-08-22 | things to do with rob winch after springone 
+
+ping rob about the conveyance of token attributes from gateway to api via token relay 
+
+## Changelog
+- 2024-08-22 15:20:12 - 

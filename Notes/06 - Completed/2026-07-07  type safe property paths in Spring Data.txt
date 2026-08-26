@@ -1,0 +1,5 @@
+# 2026-07-07 | CS | type safe property paths in Spring Data
+
+
+## Changelog
+- 2026-07-07 13:18:23 - 

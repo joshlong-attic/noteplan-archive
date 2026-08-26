@@ -1,0 +1,10 @@
+# 2022-09-30 | Joshua Suereth on OpenTelemetry, build tools, and so much more
+
+He's awesome, used to work on Scala, `sbt`, build-tools,  and more at TypeSafe/Lightbend. 
+
+He works on open telemetry at google now
+
+## Changelog
+- 2022-09-20 17:12:8 - 1 of his his 2 daughters died of cancer earlier this year :(
+- 2022-09-30 11:50:41 - started
+- 2022-09-30 17:13:49 - had a great episode with him 

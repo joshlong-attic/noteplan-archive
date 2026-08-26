@@ -1,0 +1,222 @@
+# 2026-02-17 | agent skills 
+
+this is the canonical video [Claude Agent Skills Explained](https://www.youtube.com/watch?v=fOxC44g8vig)
+
+
+there's a huge directory of skills here [Overview - Agent Skills](https://agentskills.io/home) and 
+https://skills.sh 
+---
+and our blog is here [Link](https://spring.io/blog/2026/01/13/spring-ai-generic-agent-skills)
+importantly, we make it so u can consume skills with _any_ model, not just anthropic. and our integration works with other capabilities, too: 
+**Related Spring AI Tools:** Agent Skills work well with other Spring AI tool-based features like [Dynamic Tool Discovery](https://spring.io/blog/2025/12/11/spring-ai-tool-search-tools-tzolov) for efficient tool selection and [Tool Argument Augmentation](https://spring.io/blog/2025/12/23/spring-ai-tool-argument-augmenter-tzolov) for capturing LLM reasoning during skill execution.
+
+!! [here is our blog](https://spring.io/blog/2026/01/13/spring-ai-generic-agent-skills#how-spring-ai-skills-work)!!
+
+---
+
+i asked chatgpt what it thought of anthropic 
+
+---
+#### What Makes a Good Skill?
+Strong skills:
+- Constrain reasoning
+- Reduce hallucination
+- Impose structure
+- Specify output format
+- Encode domain heuristics
+Weak skills:
+- Vague (“Be helpful.”)
+- Just personality tweaks
+- Duplicate base model behavior
+- Too narrow to matter
+---
+
+#### How This Differs from Tools
+Skill:
+- Governs *how the model thinks*
+Tool:
+- Lets the model *act*
+Function:
+- Structured API call
+Skills = cognitive discipline
+Tools = environmental capability
+If you’re building Spring AI agents, skills are basically:
+> Domain-specific reasoning overlays.
+If you want to go deeper, we can:
+- Design a clean skills system for Java agents
+- Discuss skill routing and selection logic
+- Or compare Anthropic’s skill model vs OpenAI’s tool + system prompt model
+Where do you want to take this?
+---
+
+chatpgt then gave some examples of various skills:
+
+---
+#### debugging skill
+```
+# Debugging Skill
+
+## Purpose
+Diagnose software failures systematically.
+
+## Process
+1. Restate the problem clearly.
+2. Identify assumptions.
+3. List possible root causes.
+4. Propose minimal experiments.
+5. Narrow down cause before suggesting fixes.
+```
+
+#### financial modelnig skill
+```
+# Financial Analysis Skill
+
+## Purpose
+Evaluate financial projections and risks.
+
+## Process
+1. Identify revenue assumptions.
+2. Identify cost structure.
+3. Stress-test inputs.
+4. Model best/worst case.
+5. Highlight hidden risks.
+```
+
+#### strategic advisor skill
+```
+# Strategic Decision Skill
+
+## Purpose
+Evaluate major life or business decisions.
+
+## Process
+1. Clarify goal.
+2. Identify constraints.
+3. List upside scenarios.
+4. List downside risks.
+5. Evaluate reversibility.
+6. Recommend next action.
+``` 
+
+
+#### agent advisor skill
+```
+# Task Decomposition Skill
+
+## Purpose
+Break complex goals into executable subtasks.
+
+## Process
+1. Restate objective.
+2. Identify dependencies.
+3. Identify required tools.
+4. Sequence tasks.
+5. Identify validation checkpoints.
+```
+
+---
+
+i asked chatgpt what about the references to scripts in teh various skills ive seen? it said:
+
+---
+skills arent just `skills.md`, they can have a directory structure, like:
+
+```
+skills/
+  code-review/
+    skills.md
+    templates/
+      review_format.md
+    scripts/
+      analyze_diff.py
+    examples/
+      example_input.md
+      example_output.md
+```
+
+#### `skills.md` = behavior contract 
+it defines purpose, when to activate, required steps, output format, guardrails 
+
+This defines:
+- Purpose
+- When to activate
+- Required steps
+- Output format
+- Guardrails
+It tells the model how to reason.
+
+#### `templates` 
+give the model structured output scaffolding
+
+```
+## Summary
+{{summary}}
+
+## Issues
+{{issues}}
+
+## Suggested Fixes
+{{fixes}}
+```
+
+#### scripts 
+scripts are not for model reasoning, they are deterministic helpers. examples:
+- parse a git diff
+- normalize json 
+- extract code blocks 
+- calcualte financial metrics 
+- chunk documents 
+- preprocess user input 
+the model doesnt 'thinkn' about these, it calls them 
+
+#### so...
+Skill = reasoning discipline
+Script = deterministic computation
+Tool = external system interaction
+
+---
+
+#### 🔁 How They Work Together
+Example flow for a debugging skill:
+1. Skill activated.
+2. Model asks to analyze stacktrace.
+3. Script parses stacktrace into structured JSON.
+4. Model reasons over structured output.
+5. Template formats final response.
+That’s layered cognition.
+---
+
+#### ⚙️ Why Scripts Exist
+Because LLMs are bad at:
+- Precise parsing
+- Arithmetic
+- Deterministic transformations
+- Stateful operations
+Scripts handle that cleanly.
+---
+
+#### 🏗 Conceptually
+Anthropic skills are like:
+> Prompt + reasoning protocol + structured outputs + deterministic helpers
+It’s closer to a **cognitive module system** than prompt engineering.
+
+---
+#### If You’re Thinking Architecturally
+In your world (Spring AI, Java, agent orchestration), this maps to:
+- Skill → reasoning strategy class
+- Script → local deterministic service
+- Tool → external system adapter
+- Template → structured output renderer
+Very clean separation of concerns.
+
+--- 
+#### The Subtle but Important Point
+Skills with scripts are trying to solve:
+- Prompt sprawl
+- Context pollution
+- Uncontrolled reasoning
+- Reusability
+- Determinism
+It’s about making agents composable and predictable.
+## Changelog
+- 2026-02-17 13:51:29 - 

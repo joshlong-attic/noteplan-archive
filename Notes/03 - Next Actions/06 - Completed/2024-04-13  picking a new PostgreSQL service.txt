@@ -1,0 +1,53 @@
+# 2024-04-13 | picking a new PostgreSQL service
+
+i need to start using a PostgreSQL as-a-service thingy, and soon.
+
+so far the most interesting and easiest to get going with is supabase. going to try that out. 
+
+
+## Research 
+
+### cloud options 
+**Microsoft Azure** not sure why i'd use this. i have infrastructure on AWS and GCP. Don't know that I need even more dependencies. [here's the Azure Database for PostgreSQL](https://azure.microsoft.com/en-us/products/postgresql/)
+
+**Google Cloud**  i love google cloud. works nicely, it's clean, easy to stand up. [here r the docs](https://cloud.google.com/sql/docs/postgres) i wanted to use this but the cheapest viable configuration is still like $25 more expensive than the AWS RDS option, _and_ the PostgreSQL instance is only v15, not the current GA v16. wtf. BUT, it seems to have a [truly insane number of extensions!](https://cloud.google.com/sql/docs/postgres/extensions#postgis). so, if all of those run on PostgreSQL 15, then why do i need 16 yet anyway? and surely when that eventually becomes available they'll just move me to 16 anyway? There's some nuance around connecting to the instance: https://cloud.google.com/sql/docs/postgres/connect-admin-ip i had to add my home network IP address to the list of authorized IPs: `gcloud sql instances patch joshlong --authorized-networks=136.24.230.90`  **this is a destructive call!** Don't call this until you've noted the existing authorized networks abd resubmitted them as a comma delimited list 
+
+**Amazon Web Services** The AWS client SDK works really nicely w/ GraalVM, but I effin' hate using the AWS permissions models and stuff. indeed, it might make sense to move my S3 stuff to gcp instead lol [here](https://aws.amazon.com/rds/postgresql/)
+
+**Digital Ocean** [another hosted cloud infra provider.](https://docs.digitalocean.com/products/databases/postgresql/)
+
+**Crunchy Data** apparently this is from the same folks who created Heroku PostgreSQL? [Looks good. ](https://www.crunchydata.com) looks quite good. i can get something for $10 a month using AWS with a single node and the 'hobby' tier. i created an account, but a single db in the 'hobby' tier can cost $50 or more per month. yikes. i'd prefer to give it to supabase, i think. i setup an account and have an entry in bitwarden here: `crunchydata-mogul-db-production`
+
+
+**Heroku** here's Heroku [PostgreSQL's product landing page](https://elements.heroku.com/addons/heroku-postgresql) they have free tiers, but those have insane limitations like how many rows you can have (10k) which i think makes 'em unreasonable. there are super cheap tiers - `Mini` and `Basic` - but those too have issues. the first real tier is `Standard 0`, and that's quite a bit more expensive, at $50/month.
+
+**Neon Database** they [have a free tier](https://neon.tech) and i have the ability to cheaply setup a new DB schema and see all of them from the same console. nice. 
+
+
+
+**Nile Database** this looks interesting, but it's only in beta preview. need to be on a waitlist https://NileDatabase.com
+
+**DigitalOcean** https://www.digitalocean.com/products...
+
+* CitusDB https://www.citusdata.com/
+
+
+### backends for frontends 
+**Supabase** the pricing [is slightly less competitive](https://supabase.com/pricing). but i wonder if there's more value in all the extensions and such?  i've got an account github `joshlong`. I've got a single project under there. the really nice thing is that there are, like, 100 different extensions that i can simply tick a checkbox to enable. but, i can't have more than 2 free tier projects at a time. so i need the expensive projects. it then goes up to $25 a month. quite a bit more. but, well worth it. it's also confusing figuring out where the [supabase database url is](https://www.restack.io/docs/supabase-knowledge-supabase-database-url-guide)
+
+**Appwrite** https://appwrite.io/ looks interesiting, but supabase has this insane catalog of extensions that makes it a lot more interesting to me.
+
+
+
+### scalable 
+* EnterpriseDB (EDB) https://www.enterprisedb.com/products...
+* CockroachDB https://www.cockroachlabs.com
+* YugabyteDB https://yugabyte.com
+* Greenplum https://greenplum.org/
+* Google Cloud AlloyDB https://cloud.google.com/alloydb
+
+
+## Changelog
+- 2024-04-13 0:7:55 - 
+- 2024-04-13 3:4:45 - 
+- 2024-04-13 12:19:8 - created the crunchydata hobbyist level 2 instance for my Mogul DB. it's $20 a month just like the pretty panda plan i was using for everythign over on elephantsql.com 

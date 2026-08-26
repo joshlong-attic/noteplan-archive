@@ -1,0 +1,15 @@
+# 2023-03-15 | make spring boot into an acronym 
+
+S pring
+P ostgreSQL
+R edis
+I nversion of Control
+N ative
+G raphQL
+B 
+O pensource
+O bject oriented
+T omcat
+
+## Changelog
+- 2023-03-15 8:32:27 - 

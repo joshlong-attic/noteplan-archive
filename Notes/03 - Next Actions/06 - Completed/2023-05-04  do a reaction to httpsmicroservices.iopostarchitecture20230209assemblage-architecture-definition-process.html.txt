@@ -1,0 +1,4 @@
+# 2023-05-04 | do a reaction to https://microservices.io/post/architecture/2023/02/09/assemblage-architecture-definition-process.html
+
+## Changelog
+- 2023-05-04 20:12:47 - Chris Richardson has a good post on some cool software practices 

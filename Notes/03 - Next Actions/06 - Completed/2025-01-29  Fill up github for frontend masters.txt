@@ -1,0 +1,17 @@
+# 2025-01-29 | Fill up github for frontend masters 
+Got an email from Dustin Tauer at josh@joshlong.com 
+—- 
+
+Hey Josh!
+
+I wanted to touch base with a couple of resources for you leading up to the workshop. All the details are on our [teacher prep page](https://frontendmasters.com/teachers/prep/). But here are the highlights:
+📝 **Workshop Details & Bio**: I have two YAML files for you in [our teacher repo](https://github.com/FrontendMasters/teachers/tree/main/long) (you can accept the invitation to that repo [here](https://github.com/FrontendMasters/teachers/invitations)). Can you drop in your workshop details and any bio info (I stubbed some general details out). Then I'll push those details out to your teacher and workshop pages on our site.
+
+📐**Slides**: If you are using any slides, the aspect ratio/dimensions should be **16:10 (2880x1800 or 1440x900), NOT 16:9**
+
+💻 **Podium Setup**: Are there any special hardware requests (monitor, external keyboard, etc.)? We'll connect your laptop to a giant TV for the in-person audience to see, and the image will also go out to the stream. Let me know if you need anything else at the podium.
+
+Don't hesitate to reach out if you have any questions!
+
+## Changelog
+- 2025-01-29 10:2:13 - 

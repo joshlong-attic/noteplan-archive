@@ -1,0 +1,26 @@
+# 2022-12-22 | Justin Reock on a bootiful podcast
+
+## introduction 
+
+
+## description 
+Hi, Spring fans! In this installment Josh Long talks to Field CTO and Chief Evangelist at Gradle Justin Reock 
+
+## title
+
+- hi spring fans!
+- by this time next week a lot of important dates will have passed
+- happy Chanukah and merry Christmas and a blessed kwanzaa to you all! 
+- the new year is going to be exciting, amazing 
+- 
+
+ 
+
+
+
+## Notes
+- https://jellyfish.co/blog/what-is-the-space-framework/
+## Changelog
+- 2022-11-18 12:0:56 - just joined 
+- 2022-11-18 12:26:41 - talking starts
+- 2022-12-22 11:54:5 - published! 

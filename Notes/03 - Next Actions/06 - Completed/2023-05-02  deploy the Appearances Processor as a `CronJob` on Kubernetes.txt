@@ -1,0 +1,38 @@
+# 2023-05-05 | deploy the Appearances Processor as a `CronJob` on Kubernetes
+
+Deploy the Appearances Processor as a `CronJob` on Kubernetes!
+
+```
+python3 -m pip freeze > requirements.txt
+pack build -B heroku/builder:22 $APP_NAME
+```
+
+```
+web: ./run_k8s.sh
+```
+
+
+
+
+```
+#!/usr/bin/env python3
+import requests
+
+if __name__ == '__main__':
+    url = 'https://jsonplaceholder.typicode.com/posts'
+    response = requests.get(url)
+    if response.status_code == 200:
+        json_response = response.json()[0]
+        print(json_response)
+    else:
+        print(f'Request failed with status code {response.status_code}')
+
+```
+
+
+
+
+## Changelog
+- 2023-05-02 5:11:7 - im exploring using the new Heroic 22 builder... ive got it successfully packaging a simple `hello.py` into a Docker image. Now let's get the real deal going and deployed. I think im going to have add a TON of new environment variables? Maybe, or are there org-wide env variables I can use to get this thing running on K8s? 
+- 2023-05-02 5:12:4 - first step is to get the thing running locally in my local K8s cluster. Once that's working, then well get it deployed to Github Actions and to GCP
+- 2023-05-05 11:31:40 - this is done; even got a livestream out of it! 

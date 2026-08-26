@@ -1,0 +1,24 @@
+# 2023-02-05 | CS actuator endpoint for dependencies  short
+
+
+
+The Spring Boot Actuator module makes it easy to surface information about the Spring Boot application. You've got your usual suspects: health, metrics, etc. These endpoints are there, pre-configured for you, out of the box when you build a spring boot application. Theyre the easy button for observability. The spring boot actuator is also extensible. I always wonder which dependencies a given module or service has on its classpath, so I built a spring boot actuator endpoint to help. 
+
+Generate a new project on the Spring initializr. Make sure to add a web runtime - either reactive or not - and to add the spring boot actuator module itself. Click generate and open it in your IDE of choice. 
+Add my custom dependencies actuator module to your your classpath, like this. Make sure you havent hidden he actuator endpoint. Here, im exposing *ALL* actuator endpoints. if youre running on the JRE using a typical Spring Boot fat jar construction, itll just work with both maven and gradle. See? 
+
+Things get trickier when you want to create a native image. The `java.class.path` System property the actuator endpoint depends on on the JRE isn't there in an AOT/graalvm native image context.
+
+You'll need to configure your build tool to capture the build time information and write it to a file.  Which is perfect, if you think about it. In a graavlm native image context, your dependencies are fixed. Your build time classpath is _also_ your runtime classath, where as that may not be true on the JRE. 
+
+Both maven and gradle have mechanisms for capturing the build time classpath and dumping it out to a text file. Well just reuse those. The syntax im using here for gradle is the groovy language DDSL but there is an example using kotlin on the github repository, and anyway it's basically the same, varying only where the language syntaxes for a distinction. 
+Configure your build, then kick off a graalvm native image build. Easy.
+Heres how it would work with apache maven. 
+Here's how it would work with gradle. 
+Then, compile to a native image. 
+When you start either application up, the information should be visible. 
+
+
+## Changelog
+- 2023-02-01 0:46:51 - starting the script for this now 
+- 2023-02-05 11:35:8 - published

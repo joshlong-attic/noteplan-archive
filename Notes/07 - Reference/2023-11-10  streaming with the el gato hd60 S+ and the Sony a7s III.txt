@@ -1,0 +1,44 @@
+# 2023-11-10 | recording and streaming with the el gato hd60 S+ and the Sony a7s III 
+
+Ok there's an issue where if I use the El Gato to stream from my camera, it sometimes freezes if it's plugged into the CalDigit hub. So, the solution it turns out is just to plug it into the laptop directly. So there are now Two black cables to plug into in the background to do any kid of streaming: the CalDigit and the El Gato
+
+## filming 
+- close blinds, turn on el gato lights, turn on backlights, pull up el gato green screen 
+- turn on camera 
+	- try recording from QuickTime. If it doesn't show up or if it's flaky, make sure to unplug the el gato usb c and replug it in. Make sure the el gato is plugged directly into the laptop. 
+- from QuickTime make sure to choose the el gato and the yeti microphone for your AV
+- make sure u have the green screen up
+- during the day it works pretty well if there's a meter of space between greens green and the closest part of the desk 
+- setup clear zoom to max and bring green screen forward 
+- turn on lights
+- set side lights so that two legs are perpendicular to the extents of the green screen and the lights are parallel with the green screen, with the lights facing upwards at a 45* angle. 
+- the backlights should be 20% and 5000k on both left and right. 
+- see the picture below for how I've configured the el gato lights 
+- use the smallest Display size if you're using your Apple Studio Display on macOS. 
+- make sure you have specified the yet microphone for both the QuickTime movie and screen recordings! You can't sync the video without audio on both!
+
+![image](2023-11-10%20%20streaming%20with%20the%20el%20gato%20hd60%20S+%20and%20the%20Sony%20a7s%20III_attachments/IMG_5107.png)
+
+## recording   
+- record a movie with QuickTime choosing the El Gato and the Yeti microphone as sources 
+- record Screen Capture with Quicktime, specifying Studio display microphone as input source for audio 
+- name each file appropriately: `gs.mov` for the green screen, and `screen.mov` for the screen capture 
+- make sure to choose the LARGEST display in macOS `System Settings`. That is, you want the fonts on the screen to be as BIG as possible when you change your resolution. Choose the display all the way to the left.
+
+---
+## editing   
+
+- If you want to produce a regular old Youtube video then just use 19:6 ratio. Usually 1080p is fine. 
+- If you want to produce a YouTube short, then use 9:16 (the opposite ratio)
+- add the `gs.mov` and `screen.mov` to the timeline in Adobe Premiere Pro, then use the Synchronize command to get them synchronized for audio 
+- then MUTE the audio from the screen capture. (Don't delete it!)
+- select the remaining audio track, go to the `Essential Sound` panel in Adobe Premiere Pro and choose  `Dialog` > `Podcast` for the audio track, and then choose `Repair`  >  `Reduce Noise`.
+- `scale to screen` size the green screen track  
+- add `Ultra Key` effect to green screen: set `pedestal` in Adobe Premiere Pro Effects Controls to `30.0`
+- add an Opacity Mask to the green screen track and move the bounding box to the extents of the green screen's shape behind the face in focus 
+- to make things easier on the graphics card, I'd hide the green screen layer, but make it still editable and targetable in the timeline. Then just be sure you're cutting it when you cut everything else, too. When you're done,  you'll come back, and scale this green screen and position it to the side and out of the way 
+- if I recorded on my full sized monitor, then the window dimensions aren't always right. Ill do scale to screens size on the screen recording then in the `Effects Controls` I'll choose `120.0`. Often that gets to where I need to be.
+- I start each video with me on screen talking to the audience, then I do a keyboard demo. when its time for me to drive the keyboard, I should be on the bottom right - `x 1700 y 818 `with scale `50.0 `
+- if you want to put the picture-in-picute, then create a photoshop file (i have one laying arouynd called `mask-pip-circle.psd`) that has a black circle on a transparent background. drag it on to the timeline. add the `track matte key` to the VIDEO (not the black and white mask photoshop file). 
+## Changelog
+- 2023-11-10 0:48:50 - 

@@ -1,0 +1,65 @@
+# 2022-12-22 | figure out how to get a graalvm native image from a Ruby program on the JVM
+
+The goal is to get asciidoctorj to work as a graalvm native image. 
+
+It provides a module, `asciidoctorj-api`, which provides common types that could be used to enable embeds. 
+
+There's a version provided OOTB that supports embedding jruby specifically, but my attempts at making JRuby work have fallen short 
+
+
+So, what about using TruffleRuby, the GraalVM polyglot embedded Ruby installment? Here are some docs explaining how to migrate 
+
+https://docs.oracle.com/en/graalvm/enterprise/21/docs/reference-manual/ruby/JRubyMigration/  
+https://nirvdrum.com/2022/05/09/truffle-language-embedding.html
+https://www.graalvm.org/22.0/reference-manual/embed-languages/
+
+
+## notes 
+
+Needed to add the following maven deps to my `pom.xml` to get it to work
+
+```
+	<dependency>
+			<groupId>org.graalvm.truffle</groupId>
+			<artifactId>truffle-api</artifactId>
+			<version>21.3.4</version>
+		</dependency>
+		<dependency>
+			<groupId>org.graalvm.truffle</groupId>
+			<artifactId>truffle-dsl-processor</artifactId>
+			<version>21.3.4</version>
+			<scope>provided</scope>
+		</dependency>
+
+```
+
+	
+You need to install `ruby` as a polyglot language, too: 
+
+`gu install ruby` 
+
+When I did that, I got the following error :
+
+```
+installing new component: TruffleRuby (org.graalvm.ruby, version 22.3.0)
+IMPORTANT NOTE:
+￼
+The Ruby openssl C extension needs to be recompiled on your system to work with the installed libssl.
+First, make sure TruffleRuby's dependencies are installed, which are described at:
+  https://github.com/oracle/truffleruby/blob/master/README.md#dependencies
+Then run the following command:
+        /Users/jlong/.sdkman/candidates/java/22.3.r17-grl/languages/ruby/lib/truffle/post_install_hook.sh
+
+```
+Sample code:
+```
+try (var polyglot = Context.newBuilder().build()) {
+ polyglot.eval("ruby", "puts 'hello truffle'");
+}
+```
+
+Huh. Oracle has a nifty article on building Spring Boot 3 applications with GraalVM native images: https://docs.oracle.com/en/graalvm/enterprise/22/docs/reference-manual/native-image/guides/build-spring-boot-app-into-native-executable/ 
+
+## Changelog
+- 2022-12-19 0:13:42 - 
+- 2022-12-22 23:27:3 - I can use the `Context` api in truffleruby by itself but there's an issue with spring aot - something about parsing the `DefaultConversionService`. this merits another look but im giving up

@@ -1,0 +1,18 @@
+# 2025-02-20 | Ulrike Droeschel asked me to record a 30 mins demo for barclays    
+
+Here's her message:
+---
+Not sure if someone from the team has already connected with you re: the Spring Day at Barclays in mid March. We still have a session by you on the agenda but as the room where the meeting will be held doesn't have any technical equipment for a remote session, we would love to play a pre-recorded session. Do you have one ready or could record one?
+Here's what we have in the agenda:
+What’s new in Spring 
+- A tour of Spring Boot 3’s most impactful innovations, including enhanced developer experience, runtime efficiency, observability, and AI integration.Discover how these features improve productivity, application performance, and monitoring capabilities.
+
+- Join us to see how Spring Boot 3 makes Java development more intuitive, efficient, and future-ready with a glimpse into what’s coming.
+
+Anything that you can already say about SpringBoot 3.5 would be great. Anything that's widely known yet. Anything that helps developers to achieve their goals.
+
+That's great. Thanks a lot. Basically it's your usual gig. But if you could address the Barclays developer community in a sort of welcome message that would be terrific. AFAIK Barclays is one of the biggest Spring shops globally. The event is happening on March 10th
+
+
+## Changelog
+- 2025-02-20 11:14:10 - she needs this by march 10th 

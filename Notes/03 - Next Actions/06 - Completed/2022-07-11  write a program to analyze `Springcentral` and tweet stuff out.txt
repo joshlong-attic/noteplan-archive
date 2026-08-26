@@ -1,0 +1,183 @@
+# 2022-08-21 | Spring YouTube video promotion
+
+
+Strategy for scheduling promotions: 
+- create `yt_promotion_batches_entries` that have a `scheduled` date and a `batch_id` column 
+	- these entries can be created in any order at any time with any records
+- I'll have an algorithm that creates a new one based on whether there are existing batches with as-yet unprompted entries for the current `batch_id`. If there are, then we will add records. If not, update them. The question then is how do we correctly slot the new record in while keeping the timeframe the same for the dates? Well, the new records should use the same date as the _start_ of the old batch minus one day. So if the old batch started `2022-08-10`, then the algorithm should create the new batch for the same date. If there are new records, then the schedule for things of less priority will get bumped back, which is _fine_. The only trouble is that we don't want to update the dates for things that have been `promoted` already 
+- 
+
+
+
+---
+￼---
+How to deal with nulls in sql : https://www.postgresqltutorial.com/postgresql-tutorial/postgresql-nullif/
+
+ - use the following information to deal with triggers in PostgreSQL https://rrawat.com/blog/postgresql-triggers 
+---
+
+Separate **prioritization of videos** from **promotion batches** 
+
+
+```
+yt_promotion_batches(
+ id serial primary key,
+ created datetime,
+ Start date, 
+ Stop date
+)
+```
+```
+Yt_promotion_batch_entry(
+
+ id serial , 
+ priority_no int,
+ Promotion_batch_id varchar(255) references (yt_promotion_batches)
+)
+```
+
+The idea is that I could create a batch from any give list of videos, give the entries any priority I want, and then the CRON would just find the next entry in the batches that have entries due today. All of the ones due today.
+
+Let’s suppose a new video is added. Then what? Two scenarios: 
+1) there’s a current active batch for the playlist of the new video. 
+2) there’s no active batch 
+
+If `1`, upsert, making sure to mark old entries fresh=false and preserve dates of fulfillment. New records = fresh = true. We can delete the old records that still says fresh = false after the upsert
+If `2`, there’s no active one, just create it 
+
+
+Delete all the entries in whatever batch was concerned w promotion for the playlist of that new video.
+
+
+Prioritization/rating of videos can be for alllll videos not just spring tips, partitioned by playlist or 'default' if no playlist is available 
+ - todo look up how to do coalesce ( value OR null)  
+￼
+
+
+Batches we recreate if there’s not already one w the current date in it. It contains forecasted schedule for whatever set of videos we want (spring tips, k8s, general, etc.)
+￼
+
+I want to build an algorithm or system that forecasts dates on which to tweet out content related to https://spring.io/video videos. 
+
+I've got a system that lets me measure the likes/watch ratio in the `youtube-ingest` system. I can get all the data from `yt_channel_playlist_videos_full`, and particularly from the column `liked_percentage`. 
+
+I think the solution will involve the using the `ntile` function in SQL. And also having some algorithm or query that gives me the newest videos that are _not_ present in some other table of the _recently tweeted_. 
+
+The first cut of the problem won't have any mention of dates. Just find all the videos most recently tweeted. We need a table to manage that book keeping. 
+
+## `yt_promoted_videos` 
+`video_id`, `date` 
+
+``` 
+ create table yt_promoted_videos ( 
+  video_id varchar(255) not null, 
+  date timestamp not null
+) ; 
+```
+---
+I want to use `@SpringCentral` to tweet out all the videos. But, as a start since it's easier to get an access token, I'll need to constrain the algorithm to all videos related to Spring Tips 
+
+Then write a program to analyze that data and tweet stuff out. Trial `@SpringTipsLive` first, before `@SpringCentral` 
+
+
+OK, I need to create PostgreSQL views of the data 
+
+But what?  
+
+- I care about thumbs up and thumbs down. 
+---
+
+### Twitter Client OAuth 2 Dance 
+
+Twitter requires you do the full PKCE OAuth 2 2-legged OAuth login dance to use API endpoints that act on a user's behalf (like tweeting). 
+
+Notes on how to tweet from the Twitter HTTP API: 
+
+[POST /2/tweets | Docs | Twitter Developer Platform ](https://developer.twitter.com/en/docs/twitter-api/tweets/manage-tweets/api-reference/post-tweets)
+
+
+
+I need to do PKCE login from Twitter. I’ve asked about it in the `spring-security` channel on slack https://vmware.slack.com/archives/C06F3S60H/p1659610728581569. I’ve also reached out to Raible (2022-08-04 1:16:46).
+
+I can get to https://developer.twitter.com/en/portal/projects/1555074845976584192/apps/25057525/keys  
+
+This looks like it might [help with twitter](https://www.youtube.com/watch?v=MOCeQYbQPPU)? 
+
+---
+Notes on how to do refresh tokens 
+https://developer.twitter.com/en/docs/authentication/oauth-2-0
+---
+## deployment 
+
+- deploy it as a Kubernetes `CronJob` (this is easy; copy and paste [the work here in the `activity-feed` github project](https://github.com/developer-advocacy/activity-feed))
+- setup a PostgreSQL Database to which it can connect to get its data
+
+---
+## strategies to avoid spam 
+
+I think there should be a key on the twitter service's `scheduled_tweeets` table, so that if I schedule the same tweet content from the same twitter username and same schedule time, it gets ignored rather than added again. 
+
+For this to work tho, we'd need to make sure that the YouTube app chooses a constant time given the same inputs. Maybe truncate the hours and schedule for midnight on a given date? That way multiple runs won't result in multiple tweets for the same day? 
+
+-  I should rewrite this was a simple main method, no Batch, so that I can do everything all at once and more easily keep state between runs 
+
+ 0. reset all the flush states todo (todo)
+ 1. get all the playlists for the main channel
+ 2. for each playlist's videos, write the (video and playlist) into its join table and the (video and channel) into its join table
+ 3. get all the videos for the channel, write them, also noting the channel and video in the correct join table
+4. for each unique playlist_id in `yt_playlist_videos`, get the playlist data from the API and write it to `yt_playlists`  (todo)
+5. for each unique channel in `yt_channel_videos`, get the channel data from the API and write it to `yt_channels`  (todo)
+
+---
+I also should create some views that keep track of which videos are the most popular per playlist, which are the most popular overall, etc.
+
+I really need to think about what _popular_ means in this context, tho. So, I want to know about videos that are highly watched with high upvotes and low downvotes _and_ I want to know about videos that are _not_ highly watched, with high upvotes and low downvotes. I need to create some views to feed me that data so that I can build a bot to periodically tweet this stuff 
+
+Ideally, I'll create a view or a stored_procedure that calculates the schedule for various tweets based on priorities assigned to the videos based on their rankings and the last time we promoted them 
+
+
+
+
+
+
+New API Token for YouTube for josh@joshlong.com : AIzaSyB6mlWsupj8hy_8Pvo12tOZD54WPSAGNg4
+
+
+
+Rebuild the `tanzu-developer-portal-feed-processor` so that everything including the feed ingest URI and author name to filter on can be parameterized in `application.properties` 
+- the production of the blogPosts should live external to the `JoshLongClient` so that its easier to parameterize that generically. Should I publish that client as a jar somewhere and just reuse it? Do I have anything else that uses those APIs? Surely I must!
+
+—
+get a different yt token!! Different gmail user; it’s painful to test ATM. Need a token from josh@joshlong.com and from starbuxman@gmail.com
+—
+simplify: 
+	
+ 	- I should rewrite this was a simple main method, no Batch, so that I can do everything all at once and more easily keep state between runs 
+	- get all videos per channel and then get all videos per playlists; 
+ 	- add a new step that gets the videos for all the ids that are in yt_playlist_videos but NOT in yt_videos
+
+— 
+Run the YouTube ingest and point it to an actual hosted PostgresSQL database. 
+— 
+Get it deployed on Kubernetes and have it run daily
+—
+Then write a program to analyze that data and tweet stuff out. Trial `@SpringTipsLive` first, before `@SpringCentral` 
+
+
+## Changelog
+- 2022-07-11 22:9:50 - getting started 
+- 2022-07-13 18:10:44 - building a program to handle collecting stats from our YouTube channel 
+- 2022-07-28 10:9:21 - the code works 100% now, but I need to deploy it to kubernetes
+- 2022-07-30 19:44:36 - this is now 100% done. but we'll need something to forecast dates for tweeting the videos based on their popularity
+- 2022-08-03 20:23:58 - Ive built the ingest
+- 2022-08-03 20:24:21 - Ive built the scheduler / prioritization
+- 2022-08-03 20:26:22 - I need to build something to tweet the videos, and for tjat ill use the recently accqyired access token for @SpringTipsLive - see LastPass for “spring tips” and it’ll come up. I added it today the 3rd of august 2022
+- 2022-08-03 22:10:36 - this sent me down a rabbit hole. now I'm building a twitter-service that'll handle all the tweeting chores for any service in my ecosystem. See [[2022-08-16 | Tweeting-as-a-Service]] for more. 
+- 2022-08-04 1:16:46 - Ive reached out for help from Raible. We're going to meet tomorrow, the 5th of August, 2022, from 9:30-11am PDT
+- 2022-08-06 22:11:54 - i've got most of the twitter-as-a-service thing working, but not quite there. I need to handle encryption and I need to handle rabbitmq / messaging integration 
+- 2022-08-16 3:46:57 - The app now has a `twitterClient` that can send requests for scheduled tweets over rabbitmq. 
+- 2022-08-16 3:47:43 - All that remains is to rework the reporting to support building reporting for each playlist, not just the spring tips one
+- 2022-08-16 13:4:41 - I need to make sure the service doesn't spam people.  
+- 2022-08-16 19:43:56 - i should seperate the prioritization of videos from the promotion batch for those videos
+- 2022-08-21 18:56:18 - Testing with @bpmpass dor a week
+

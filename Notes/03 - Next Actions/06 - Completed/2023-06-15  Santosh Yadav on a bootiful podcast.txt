@@ -1,0 +1,22 @@
+# 2023-06-15 | Santosh Yadav on a bootiful podcast
+
+
+- da jia hao spring fans!
+- im in tapei 
+- I love the food here and I'm glad I remembered to pack my stretchy pants. This place is amazing! 
+- ive been meeting tons of people and talking to them about how theyre using spring and the results have been incredible. i talked to a few  large ISVs here and theyre even doing spring boot 3.1 with graalvm in prod for some of their users! Talk about a win. 
+- people do amazing things. 
+- between the amazing food and th meetings, ive been working on updating some of my software systems to use new spring authorization server. For those of you who haven't tried it, u absolutely must. Iv waited so long for this thing to come to fruition and now that it's here it's better than I could've expected. Want to have ur own login with Facebook/google/ experience, but for your organization, with your own Idp? Check out the spring authorization server. 
+- ive been working n getting this thing deployed, and I encountered some complexities not related to the auth server so much as the deployment of it in a kubernetes environment. 
+- this sent me down a rabbit hole. I learned even more about the tanzu application platform and it made a lot of the pain and complexity go away, but I still faced some lingering issues related to HTTP SSL termination and load balancers and ingress and what not. I'll be doing content around these nuances soon enough! It's all up and running and im looking forward to spreading the integration of that auth service into my various other projects and workloads. 
+- now, friends, weve got an exciting episode this week so lets dive right Tinto it. Were gonna talk to santosh Yadav who is a fellow google developer expert. I am a gde for kotlin and he for angular.js and javascript stuff. I have coincidentally followed some of his stuff online for years and when I realized he and I would be in the same city - Athens greece, albeit for completely unrelated reasons - I reached out and we scheduled a livestream. It was dope! This guy has forgotten more about building amazing front end apps than I'll ever know, and u can see it reflected in the interview wee had., which I hope u enjoy. 
+
+## title 
+Angular GDE Santosh Yadav on the latest-and-greatest in the JavaScript ecosystem 
+
+## description 
+Hi, Spring fans! In this installment Josh Lojng (@coffeesoftware) talks to fellow Google Developer Expert (but in Angular) Santosh Yadav (@santoshyadavdev)  about the latest and greatest in the JavaScript and Angular ecosystem 
+
+
+## Changelog
+- 2023-06-15 8:13:49 - 

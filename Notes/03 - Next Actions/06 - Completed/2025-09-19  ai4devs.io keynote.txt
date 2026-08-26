@@ -1,0 +1,51 @@
+# 2025-09-19 | ai4devs.io keynote
+
+## script 
+* good morning! 
+* so excited to be here with you today! before we get started..
+* selfie; gonna show this to my daughter, "see: they listen to me..."
+* my kid is SO smart! 
+* "how do you keep an idiot in suspense?" "...how.."
+* anyway i'm josh long, i work on the spring team 
+* Spring's an enterprise java framework 
+* java!? at an AI show? surely u jest! 
+* but java's come a long way! and its going to go a long way! 
+	* project panama 
+	* loom 
+	* vector api 
+* u can already preview some of this potential today! 
+* llama3.java demo (call `run.sh`)
+* heck, im rocking the JUST released Java 25 right now!
+* its AMAZING! the coolest! 
+* one of my favorite features: java ... scripts 
+* the responses are palpable! dont be a fool! java's cool! 
+* the tweet? (khakis to boxers)
+* so java is going to be even more relevant in the data science and infrastructure side. thats a fact.
+* but thats tomorrow. were here right now. and today, 90% of the power of AI comes not from building ur own models but by using existing models. 
+* The enterprise runs on Java, and it's far more cost-effective and useful to extend the existing Java code with these new AI integrations than it would be to build brand new systems and services in Python.
+* so i wanted to build something to demonstrate some of the key concepts 
+* i thought well we could use the olk spring petclinic, but its too much. too many moving parts. dont wanna get bogged down in that. so intseaed, lets build an app in the same spirit. 
+* animals. i love animals. everybody loves animals. 
+* i love all animals. i love my dog. i just dont LIKE him. hes evil dog.
+* we keep him for 3 reasons:
+	* love
+	* ego 
+	* cute
+* prancer
+* chatclient 
+* memory
+* system prompt 
+* RAG
+* tools
+* MCP client
+* MCP server
+* production worthiness
+* observability
+* scalability w/ virtual threads
+* performance
+* 1BRC
+* graalvm
+* there's never been a better time to be a java and spring developer
+
+## Changelog
+- 2025-09-19 8:56:42 - doing a keynote this morning at 10:15 for 45 mins. gotta pack it full of fun 

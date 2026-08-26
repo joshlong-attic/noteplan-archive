@@ -1,0 +1,14 @@
+# 2022-06-15 | offload stuff in the local (synced) Drive folder to the NAS. I can do this from the caveconnect system if I finish the work locally, too
+
+The graphql stuff is eating most of my HD! 
+
+- daddy-daughter-do-europe trip folder  =>  personal folder? Not sure. But not on my Mac, that's for sure!
+- kihei cave purchase folder => personal folder? Not sure. But not on my Mac, that's for sure!
+- spring for graphql series folder => spring tips volume 
+- podcast episodes => bootiful-podcast volume 
+
+This will free up almost 1 TB of space! So then I can start working on the upcoming Spring Tips videos, too 
+
+
+## Changelog
+- 2022-06-15 8:6:48 - I just realized how much I need my space back! 

@@ -1,0 +1,5 @@
+# 2023-04-06 | change AMS hotel for Kotlin Conf to align with days I can crash James Ward's room 
+call hotel in Amsterdam and see if I can swap out a few nights to get a refund, because James ward is going to kindly let me sleep in his room which will be cheaper 
+
+## Changelog
+- 2023-04-06 12:9:36 - he gets in Tuesday afternoon and leave Saturday.

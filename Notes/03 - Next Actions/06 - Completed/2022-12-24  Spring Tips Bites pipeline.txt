@@ -1,0 +1,16 @@
+# 2022-12-28 | Mini Spring Tips  pipeline
+
+Needs a few remaining features: 
+- an ability to monitor a github repository for changes (use web hooks, natch, and then use JGit to clone the repository 
+- integration with the twitter bus service I created. 
+- integration with some sort of static site to be updated whenever a tip is published. Maybe this thing should be deployed as a stateful service on K8s? Eg, we could setup an endpoint to tell the service to refresh itself which only the github web hook could trigger. Each web hook invocation it should 
+	- schedule all the content in the repository out as far ahead into the future as it can, moving each one a week further ahead in time, assuming we find some way to constantly sort the tips. They should sort the exact same way across multiple runs assuming identical inputs. Do the tips have a uuid? Or a sequence number? 
+	- kick off a github action dispatch event on another repository that will update some sort of static site or something containing the tips. For now the dispatch could just contain the URL of the rendered tip.
+
+## details on the static site 
+- imagine a simple javascript page  with data stored in a map of timestamps to rendered tip URI from the service.
+	- this mapping is what the static site github action would update, somehow. 
+- each time the page is loaded it renders Dom nodes (a div containing an image, minimally) pointing to the rendered tip, but only for those Uris mapped to a timestamp _IN THE PAST_. 
+## Changelog
+- 2022-12-24 16:1:48 - I need to get this done
+- 2022-12-28 1:12:49 - this is done and live. add new content to the repository and it'll be scheduled now or two days after the last tip

@@ -1,0 +1,6 @@
+# 2026-02-13 | beans to boot, aspects to AI
+
+## Changelog
+- 2024-12-16 14:44:31 - gotta set this talk with Dave, Juergen, Rodd up. Setup email thread 
+- 2024-12-24 1:56:24 - this is meant to be a talk we do at Spring IO 2025 together. ive sent them all an email.
+- 2026-02-13 16:21:57 - delivered this in bcn with just rod and juergen last year.

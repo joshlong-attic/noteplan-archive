@@ -1,0 +1,206 @@
+# 2022-03-08 | redis days talk with Brian sam bodden
+
+---
+Hi all 
+thanks for joining last Friday. 
+
+To summarize what we discussed regarding your session for Redis Days.  
+
+1. The goal is to have a 20-25m in depth use case Redis Stack session.
+2. Please tape a longer one - 1 hour or so and we can cut it down and may actually post the longer one on YouTube. 
+3. The focus will be on Seach/JSON with another one thrown in to let people know (surprise) them that it can be done. Bloom was discussed. 
+4. External AV people to help with recording and set up  for a quality recording.  Redis will do post production editing. 
+
+Action items: When with AV people contact Josh?  Paula to find out. 
+
+Let me know if I missed anything.  Or if I can do anything to help. Looking forward to seeing what you two come up with. 
+
+Cheers
+Paula
+303.883.2999
+Sr. Product Marketing Manager
+ 
+---
+Welcome to the team for RedisDays 2022! The virtual event will be broadcast live from London on March 15th, San Francisco on March 23rd and New York on March 31st and all content will be pre-recorded in advance and broadcast simulive on our event platform.
+
+As a next step on your speaker journey a member from our speaker management partner Shiloh Events (cc’d here) will reach out to each of you to schedule a video call. They will share specific details and a timeline for your session recording, review your recording environment with you, and schedule your recording, if needed.
+
+Thank you for joining our incredible lineup of speakers for RedisDays and I look forward to working with you RedisDays San Francisco! 
+
+Note: For recording scheduling, they will need to record with Adjective together for their introduction of about 5 minutes.  After that, they each do some cool demos and individually record. 
+
+Bradley Gottesman
+
+---
+## Demo Script 
+
+- Download https://s3.amazonaws.com/redisinsight.test/public/rs-ri-builds/22028/redisstack/RedisInsight-preview-app-darwin.arm64.tar.gz  
+- Run  `docker run -p 6379:6379 -p 8001:8001 redis/redis-stack:edge`
+- Add the following Dependency to your `pom.xml` 
+
+```
+<dependency>
+    <groupId>com.redis.om</groupId>
+    <artifactId>redis-om-spring</artifactId>
+    <version>0.3.0-SNAPSHOT</version>
+ </dependency>
+```
+
+- add the repository to the `pom.xml` 
+```
+<repositories>
+  <repository>
+    <id>snapshots-repo</id>
+    <url>https://s01.oss.sonatype.org/content/repositories/snapshots/</url>
+  </repository>
+</repositories>
+```
+
+
+
+## Changelog
+- 2022-03-04 4:9:33 - Brians coming 
+- 2022-03-08 14:40:35 - got a docker image for the new stuff  : `docker run -p 6379:6379 -p 8001:8001 redis/redis-stack:edge`
+- got a spring tips repository github.com/spring-tips/redis-stack 
+- got a desktop build of redis insight 
+
+
+---
+Here's what their production person says to do: 
+
+
+Attached is the guide we sent for the Keynotes, it should serve as a good basis for this, except for…
+
+- I would shoot the a7s3 on PP10 for this, (aka S-Cinetone)
+- Since it’s a session, we don’t need to frame it so wide. 
+
+XAVCSI 4K the highest 200 megabits per second 
+
+The last two letters are HS 
+H265 
+100 MB per second 
+The frame rate is 30ps 160 shutter speed 
+
+As for compositing, I’ll be doing that on my end. We’re using a standard frame fro all the sessions. However if you want to sync things up, and put together a rough cut of the content in Premiere that would be great! Just make sure to upload all of the capture files, and the Premiere Pro project file here. If you have Dropbox installed on your machine, let me know what email address you use with the service, and I’ll share the folder with you. 
+
+If you’re using QuickTime to grab the desktop, before selecting what window to capture, there’s a small popup on the bottom of the screen that includes ‘options’. From there select ‘Built-In Microphone’ from the popup window. This will make it easier to sync with the a7s capture. 
+
+Re: Lighting. The lights on the background should be bright, but the lights on you should just act to even light your face. Avoid making the lights on you too bright. 
+
+---
+
+
+Redis Stack provides a simple and seamless way to access different data models and functionality such as a document store, graph database, time series, probabilistic data structures and a full-text search engine.
+Redis Stack also supports various client libraries, including Node.js, Java, and Python, so that developers can use their preferred language.  Also, to enable faster application development, Redis Stack includes a GUI that allows data visualization and provides built-in guides to help with using Redis modules.
+Redis OM Spring provides powerful repository and custom object-mapping abstractions built on top of the powerful Spring Data Redis (SDR) framework.
+Redis OM Spring relies on the power of Redis Stack to provide the complete multi-model database experience.
+
+---
+
+## Beats 
+
+### josh
+- start.spring.io new project 
+- add the repository and ` com.redis` : `redis-om-spring`  : `0.3.0-SNAPSHOT`
+- coincides with the brand spanking new Redis Stack 
+### brian
+- get the four preplanned paras out of the way 
+### josh
+- show how to get Redis Stack as a docker image going and show Redis Insight 
+- we wanna reset the DB for all our demos so 
+```            
+  redisModulesOperations.opsForSearch(Person.class.getName() + "Idx");
+  repository.deleteAll();
+```
+
+great lets get started first things firs ti want to persist my data 
+read file contents into memory and do the goofy java mapping thing 
+``` java
+
+var data = Files.readLines(dataFile, StandardCharsets.UTF_8)
+          .stream()
+          .map(l -> l.split(","))
+          .map(ar -> new Person(null, ar[0], ar[1], Integer.parseInt(ar[2]), new Point(Double.parseDouble(ar[3].trim()), Double.parseDouble(ar[4].trim()))))
+                    .toList();
+```
+lets write objects like with any spring data module to the redis DB. well use the following entity: 
+
+```java
+
+
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+@Document
+class Person {
+
+    @Id
+    @Indexed
+    private String id;
+
+    @Searchable
+    private String firstName, lastName;
+
+    @Indexed
+    private Integer age;
+
+
+}
+```
+demonstrated custom auto dynamic finder methods a la Ruby on Rails 
+First two are:
+
+```java
+
+interface PersonRepository extends RedisDocumentRepository<Person, String> {
+
+		Collection<Person> findByFirstName(String name);
+
+    Collection<Person> findByFirstNameAndLastName(String firstName, String lastName);
+
+    Collection<Person> findByAgeBetween(int min, int max);
+
+
+
+    
+
+}
+
+```
+
+Then we add / talk about search 
+
+
+````java
+    Collection<Person> search(String query);
+```
+
+Then we add GIS support and talk about Spring Data Geo 
+
+```java
+    Collection<Person> findByLocationNear(Point location, Distance distance);
+```
+
+```java
+            log(repository.findByLocationNear(new Point(-122.124500, 47.640160), new Distance(1, Metrics.MILES)));
+            log(repository.findByLocationNear(new Point(38.7205373, -9.148091), new Distance(1000, Metrics.MILES)));
+
+
+```
+
+
+Then we talk about entityStreams 
+
+```java
+
+  log(stream.of(Person.class).collect(Collectors.toList()));
+            log(stream.of(Person.class).filter(Person$.LAST_NAME.eq("Long").or(Person$.LAST_NAME.eq("Koon"))).collect(Collectors.toList()));
+            var results = stream
+                    .of(Person.class)
+                    .sorted(Person$.AGE, SortedField.SortOrder.DESC)
+                    .map(Fields.of(Person$.FIRST_NAME, Person$.LAST_NAME, Person$.AGE))
+                    .collect(Collectors.toList());
+            log(results);
+```
+
+

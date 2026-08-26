@@ -1,0 +1,19 @@
+# 2024-02-25 | ST |  how to prepare for aot 
+
+- inspired by the daniel garnier-moiroux thread 
+
+here's my contribution, but the whole thread is interesting and worth addressing 
+
+https://twitter.com/starbuxman/status/1761828990653014238?s=61&t=dZA1ykNjDvC5TaF-EC5Akg
+
+* start upfront and early
+* learn the AOT component model so you can know how to debug (see the transpiled code in the aot sources folder under the build)
+* learn to use Spring’s AOT mode; if it works there THEN worry about GraalVM 
+* things that change the number and nature of beans at runtime - like profiles and @ConditionalOnKubernetes - won’t work (it’s fixed), so drop them 
+* Java agents don’t work so don’t bother if ur observability stack is tied to that. *except* https://github.com/oracle/graal/issues/8177 so maybe there's hope!? 
+* learn to use the GraalVM tracing agent and then reconciling what the Spring AOT engine is dumping out vs what the agent dumped out 
+* be patient! GraalVM compilation takes a long time. Drink water
+* consider using PGO https://www.graalvm.org/22.0/reference-manual/native-image/PGO/
+
+## Changelog
+- 2024-02-25 13:39:19 - 

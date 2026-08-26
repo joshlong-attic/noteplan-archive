@@ -1,0 +1,136 @@
+# 2023-08-30 | CS |  JWT and Integration 
+
+
+In the messaging flow add `spring.security.oauth2.authorizationserver.issuer=https://authorization.joshlong.com`
+
+And in the OAuth Authorization server add 
+```
+spring.security.oauth2.authorizationserver.client.client-2.registration.client-id=${SOCIALHUB_JOSHLONG_CLIENT_KEY:key}
+spring.security.oauth2.authorizationserver.client.client-2.registration.client-secret=${SOCIALHUB_JOSHLONG_CLIENT_KEY_SECRET:secret}
+spring.security.oauth2.authorizationserver.client.client-2.registration.client-authentication-methods=client_secret_basic
+spring.security.oauth2.authorizationserver.client.client-2.registration.authorization-grant-types=client_credentials
+spring.security.oauth2.authorizationserver.client.client-2.registration.scopes=user.read,user.write
+
+```
+
+And in the auth server 
+
+``` public String authenticate(String clientId, String clientSecret) {
+        var headers = new HttpHeaders();
+        headers.setBasicAuth(clientId, clientSecret);
+        headers.setContentType(org.springframework.http.MediaType.APPLICATION_FORM_URLENCODED);
+
+        var body = new LinkedMultiValueMap<String, String>();
+        body.add("grant_type", "client_credentials");
+        body.add("scope", "user.read");
+
+        var entity = new HttpEntity<>(body, headers);
+        var url = "https://authorization.joshlong.com/oauth2/token";
+        var response = this.restTemplate.postForEntity(url, entity, JsonNode.class);
+        Assert.isTrue(response.getStatusCode().is2xxSuccessful(), "the HTTP request must return HTTP status code 200");
+        var jn = response.getBody();
+        return jn.get("access_token").asText();
+    }
+
+    /**
+     * @param token an OAuth access token. See {@link this#authenticate(String, String)} to obtain a valid token.
+     * @param post  the post to submit
+     * @throws Exception it's the internet. Anything could go wrong.
+     */
+    public void post(String token, Post post) throws Exception {
+        // todo some sort of encoding for the token?
+        var json = this.encodePostAsJson(post);
+        var message = MessageBuilder//
+                .withPayload(json)//
+                .copyHeadersIfAbsent(Map.of(HttpHeaders.AUTHORIZATION, token))//
+                .setErrorChannel(this.errors)//
+                .build();
+        this.channel.send(message);
+    }
+
+```
+
+
+
+```
+implementation 'org.springframework.integration:spring-integration-security'
+
+implementation 'org.springframework.boot:spring-boot-starter-integration'
+    
+implementation 'org.springframework.boot:spring-boot-starter-oauth2-resource-server'
+```
+
+```
+    private final String authenticationHeaderName = HttpHeaders.AUTHORIZATION;
+
+
+    @Bean
+    MessageChannelSpec<DirectChannelSpec, DirectChannel> inboundPostRequestsMessageChannel(
+            UsersService usersService, JwtAuthenticationProvider authenticationProvider) {
+        return MessageChannels
+                .direct()
+                .interceptor(
+                        new JwtAuthenticationInterceptor(this.authenticationHeaderName, usersService, authenticationProvider),
+                        new SecurityContextChannelInterceptor(this.authenticationHeaderName),
+                        new AuthorizationChannelInterceptor(AuthenticatedAuthorizationManager.authenticated()));
+    }
+```
+
+
+
+```java
+    @Bean
+    JwtAuthenticationProvider jwtAuthenticationProvider(JwtDecoder decoder) {
+        return new JwtAuthenticationProvider(decoder);
+    }
+
+```
+
+```java
+import com.joshlong.socialhub.UsersService;
+import org.springframework.messaging.Message;
+import org.springframework.messaging.MessageChannel;
+import org.springframework.messaging.support.ChannelInterceptor;
+import org.springframework.messaging.support.MessageBuilder;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.authority.AuthorityUtils;
+import org.springframework.security.oauth2.server.resource.authentication.BearerTokenAuthenticationToken;
+import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationProvider;
+import org.springframework.util.Assert;
+
+/**
+ * @author the entire Spring Security and Spring Integration team
+ * @author Josh Long
+ */
+class JwtAuthenticationInterceptor implements ChannelInterceptor {
+
+    private final UsersService usersService;
+    private final JwtAuthenticationProvider authenticationProvider;
+    private final String headerName;
+
+    JwtAuthenticationInterceptor(String headerName, UsersService usersService, JwtAuthenticationProvider ap) {
+        this.headerName = headerName;
+        this.usersService = usersService;
+        this.authenticationProvider = ap;
+    }
+
+    @Override
+    public Message<?> preSend(Message<?> message, MessageChannel channel) {
+        var token = (String) message.getHeaders().get(headerName);
+        Assert.hasText(token, "the token must be non-empty!");
+        var authentication = this.authenticationProvider.authenticate(new BearerTokenAuthenticationToken(token));
+        if (authentication != null && authentication.isAuthenticated()) {
+            var user = this.usersService.userByName(authentication.getName());
+            var upt = UsernamePasswordAuthenticationToken.authenticated(user, null, AuthorityUtils.NO_AUTHORITIES);
+            return MessageBuilder
+                    .fromMessage(message)
+                    .setHeader(headerName, upt)
+                    .build();
+        }
+        return MessageBuilder.fromMessage(message).setHeader(headerName, null).build();
+    }
+}
+```
+
+## Changelog
+- 2023-08-30 12:31:15 - 

@@ -1,0 +1,7 @@
+# 2024-12-19 | follow up with Moritz on the spring grpc stuff being broken
+
+
+![image](2024-12-19%20%20follow%20up%20with%20Moritz%20on%20the%20spring%20grpc%20stuff%20being%20broken_attachments/follow-up-with-moritz.png)
+
+## Changelog
+- 2024-12-19 18:55:42 - 

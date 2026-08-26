@@ -1,0 +1,61 @@
+# 2022-03-01 | can I write or find a plugin for NotePlan that renames a note to reflect the current Date?
+
+If i start something, id lie to know the date. If I finish it id like to note when it was finished. Could be useful to have it file name. 
+
+Could also be cool to have the notes appended to bottom of file as ## CHANGELOG 
+
+The code to the plugin lives on Github 
+https://github.com/joshlong/noteplan-date-modified-plugin 
+
+Here's information on creating your own plugins 
+https://help.noteplan.co/article/67-create-command-bar-plugins  
+
+The global objects https://help.noteplan.co/article/70-javascript-plugin-api 
+
+The plugins live in `/Users/jlong/Library/Containers/co.noteplan.NotePlan3/Data/Library/Application Support/co.noteplan.NotePlan3/Plugins`
+
+## Plugin Setup 
+- The `plugin.json` file contains the meta-information about the plugin like id, author, name, etc. and it defines which commands will be available in NotePlan's Command Bar. 
+- The `script.js` contains the actual code. NotePlan will call specific functions in this call, depending on which command was executed.
+
+All plugin files have to be inside NotePlan's database folder. Here is an example of the folder structure:
+
+`/root/`
+ - `plugins`
+	 - `$plugin.id` 
+		 - `plugin.json`
+		 - `script.js`
+		 
+
+
+Here's a minimal `plugin.json`. Note that the `plugin.id` is the same as the name of the folder above 
+
+```json
+{
+  "noteplan.minAppVersion": "3.0.21", 
+  "macOS.minVersion": "10.15.7",
+  "iOS.minVersion": "14",
+  "plugin.id": "eduardme.move", 
+  "plugin.name": "Move selected note to another folder", 
+  "plugin.description": "Move a note from the current folder into another.", 
+  "plugin.author": "Eduard Metzger",
+  "plugin.url": "https://&hellip;",
+  "plugin.version": "0.0.2", 
+  "plugin.dependencies": [ ], 
+  "plugin.script": "script.js",
+  "plugin.commands": [ 
+    {
+      "name": "move", 
+      "alias": ["m", "mv"],
+      "description": "Moves note to another folder", 
+      "jsFunction": "moveNote",
+    },
+  ],
+  "plugin.settings": []
+}
+```
+
+**
+
+## Changelog
+- 2022-03-01 23:42:0 - I finished the plugin and blogged about it on https://joshlong.com/jl/blogPost/getthingsdone-and-a-custom-noteplan-plugin.html

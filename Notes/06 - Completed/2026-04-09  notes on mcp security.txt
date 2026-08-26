@@ -1,0 +1,91 @@
+# 2026-04-09 | notes on mcp security 
+
+## server
+
+```
+   
+issuer uri 
+set protocol to streamable 
+```
+
+### client
+
+```
+    @Bean
+    Customizer<HttpSecurity> httpSecurityCustomizer() {
+        return http -> http
+                .with(mcpClientOAuth2 ());
+    }
+```
+
+```
+spring.application.name=client
+server.port=8080
+spring.security.oauth2.client.provider.spring.issuer-uri=http://localhost:9090
+spring.security.oauth2.client.registration.spring.provider=spring
+spring.security.oauth2.client.registration.spring.client-id=spring
+spring.security.oauth2.client.registration.spring.client-secret=spring
+spring.security.oauth2.client.registration.spring.authorization-grant-type=authorization_code
+spring.security.oauth2.client.registration.spring.client-authentication-method=client_secret_basic
+spring.security.oauth2.client.registration.spring.redirect-uri={baseUrl}/login/oauth2/code/{registrationId}
+spring.security.oauth2.client.registration.spring.scope=openid,profile
+
+spring.ai.mcp.client.streamable-http.connections.scheduler.url=http://localhost:8081
+spring.ai.mcp.client.initialized=false
+
+```
+
+### auth
+```
+   @Bean
+    SecurityFilterChain securityFilterChain(HttpSecurity http) {
+        return http
+                .authorizeHttpRequests(auth -> auth.anyRequest().authenticated())
+                .with(mcpAuthorizationServer(), mcp -> mcp.authorizationServer(springAuthServer -> springAuthServer.oidc(Customizer.withDefaults())))
+                .formLogin(Customizer.withDefaults())
+                .build();
+    }
+
+
+
+spring:
+  datasource:
+    password: secret
+    username: myuser
+    url: jdbc:postgresql://localhost/mydatabase
+  security:
+    oauth2:
+      authorizationserver:
+        client:
+          spring:
+            registration:
+              client-id: "spring"
+              client-secret: "{noop}spring"
+              client-authentication-methods:
+                - "client_secret_basic"
+              authorization-grant-types:
+                - "authorization_code"
+                - "client_credentials"
+                - "refresh_token"
+                - "urn:ietf:params:oauth:grant-type:device_code"
+              redirect-uris:
+                - "http://127.0.0.1:8080/login/oauth2/code/spring"
+              scopes:
+                - "openid"
+                - "profile"
+  application:
+    name: auth
+  ai:
+    mcp:
+      authorizationserver:
+        dynamic-client-registration:
+          enabled: false
+server:
+  port: 9090
+logging:
+  level:
+    org.springframework.security: DEBUG
+```
+
+## Changelog
+- 2026-04-09 3:53:27 - 

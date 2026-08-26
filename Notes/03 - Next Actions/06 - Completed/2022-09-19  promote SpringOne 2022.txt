@@ -1,0 +1,101 @@
+# 2022-09-23 | promote SpringOne 2022
+
+Im gonna do some blogs for tanzu blog as well as spring blog 
+
+ping Andrea zorbens for breakout agenda and Aditya for mainstage
+It would be wonderful if you could do a single, round-up blog and submit to Jen Krazit via the usual form for the main Tanzu blog. We'll get more eyeballs on it and will promote via social and the Tanzu newsletter. If you wanted to publish the deep dive blogs first, then we can link to those from the "round up" overview blog 
+ 
+Marching Orders:
+- External blog post(s) covering what you're excited about and include call to action to register
+	- Do a single round-up blog for the Tanzu blog
+	- Deep dive blogs each week for Spring.io 
+- Podcast and/or webinar (with Cote?) - Danielle will coordinate
+- Internal sales calls (FUEL and Tanzu Live) - Danielle will coordinate
+- Tweet stuff
+
+Also, randomly, this guy wants a 60 second video for NOLA region and I said id try to do it coincident with my blogging efforts next week https://vmware.slack.com/team/U01JBJF7VH7 
+
+---
+
+## my more polished draft 
+### incomplete, though I have reduced the errors in Grammarly down to 37 or so errors) 
+
+It has taken me an embarrassingly long time to appreciate and understand that the devil is in the details when it comes to software development. Writing happy-path business logic isn't the hard part! It's the failure cases. The observability. The resilience. The process. It's security and other so-called non-functional requirements. It's architecting for agility. It's maintaining the production environment. Spring is unique because it sits at the crossroads of many exciting application development discussions. 
+
+Spring's community contains multitudes and is one of the key defining features. I love the different strings that one might tug on. But it does mean that any conference that endeavors to cover the full sweep of ideas and discussion has its work cut out.  I don't know of any other show - and I've spoken at _many thousands_ of shows and events in my life! - that really quite wholly covers all of this. I feel like SpringOne is the one that comes closest, anyway. So I want to talk about what I'm looking forward to about this year's SpringOne 2022 event.
+
+I feel it's important to preface with the following list of the things I wanna see at SpringOne as just that: _my_ personal, particular preferences around concepts I'm going to explore this SpringOne, happening in San Francisco 6-8 December 2022. [have you registered??](https://springone.io/)  
+
+
+## Case Studies 
+has it been a while since u read a juicy whitepaper describing some organization's architecture of tomorrow?  Don't fret. We've got you covered with case studies from the world's largest, most significant, and best. 
+
+As I said, our community contains multitudes. Some of the world's biggest, smallest, and most successful organizations use spring boot to build better production-worthy software.  
+
+
+## GraphQL 
+
+A considerable part of the move to microservices, of the teasing out into separate standalone services, is the work required to quickly and usefully pull them back together to provide a consistent view of the state to clients that comprise all of the data. I love spring cloud gateway. I love reactive programming. But somehow, graphql seems like the most natural mechanism I've encountered for tying services together. It is elegant and caters to real-world application-level concerns. And it is supported in spring boot 2.7 and beyond in both reactive and imperative environments. Curious? Me too! Join us, and we'll look at this topic in depth.
+
+
+## Migrating To Spring Boot 3 AOT 
+there are some significant new features in store. Many are under the covers, but some will be front-and-center in the new spring framework 6 and spring boot release. I'm looking for guidance on things I can do to prepare for AOT processing. I want to know what a new java 17 baselines implies for my applications. And I want to know what the new Jakarta EE APIs mean for my application. I want to know about tools to make embracing these new and novel possibilities as easy as possible. I want guidance. I don't doubt the changes will be small, but it might as well be herculean if you don't know what small changes you need to make to get your application working in the next generation of spring boot 3. 
+
+
+## azure spring apps and azure spring apps enterprise 
+years ago, our friends over at Microsoft and we developed a new platform that caters to spring applications and runs on top of Microsoft's Azure cloud platform. We call this azure spring apps, and it's fantastic. It's jointly developed both by Microsoft and the spring team, so it features the things we know our users will care for. The offering gets better all the time, and this year we unveiled an ASA Enterprise tier that comes with even more features designed to make deploying and managing your applications at scale a breeze. 
+
+## Kubernetes 
+look, Kubernetes keeps improving! the work were doing on the tanzu division around TAP is elevating the abstraction level so that k8s can meet developers here they are. well have a ton of talks that look at all the ways your application interacts with Kubernetes. Well look at continuous delivery and deployment, application packaging, and operations, too
+
+## my friends and community 
+and this one I almost feel doesnt need to be said! Sure, its gonna be _weird_! We just got out of a pandemic! But ive craved that human connection. I've missed selfies. (A masked selfie is still a selfie!) Ive missed the _hallway_ track
+ 
+from a purely personal perspective, I am very much looking forward to welcoming my longtime friends on the spring team and in the community to my home town of san Francisco. I love San Francisco, all year round. you'll probably like it, too. dont forget your hoodie tho! It doesn't snow here, but it does get sorta windy and sometimes dips below 60 in the daytime. 
+
+I talked about some of my love of San Francisco in this very short clip I did for springone - take e look! https://www.youtube.com/watch?v=GF5IJGwpY5k&list=RDCMUCzd8R3vkpllD4CJn_5g5sKg&start_radio=1&rv=GF5IJGwpY5k&t=2 
+
+## Conclusion 
+- and u know whats crazy? This list isn't even kind of exhaustive
+- join us 6-8 December 2022 in San Francisco, my favorite west coast city in the USA, and my hometown. 
+- if u register now, there's a $200 discount from the  pass price with this code `S1VM22_Advocate_200 `  
+- its going to be so much fun, my friends. I can't wait to see ya there. 
+
+---
+
+
+## outline of script.  
+
+- I'm a slow learner. It took me a long time to understand that the devil's in the details. Happy path business logic isn't the hard part. It's the failure cases. The observability. The resilience. The process. Its security and other so-called non-functional requirements. The architecting for agility. It's maintaining the production environment. Spring is unique in that it sits at the crossroads of so many intersecting discussions around application development.  
+- spring's community contains multitudes, and I love that about it. I love the different strings that you can tug on. 
+- any conference that endeavors to cover that full sweep of discussion is, and _has_ to be ambitious. 
+- and so, I feel, it's important to preface with the following list of the things I wanna see at springone as just that: _my_ personal, particular preferences around concepts im going to explore this sprngone, happening in San Francisco 6-8 December 2022. [have you registered??](https://springone.io/) 
+- case studies from large customers 
+	- Netflix talking about their real stack 
+- topics im interested in: 
+	- graphql 
+	- spring boot 3 aot 
+	- reactive 
+	- azure spring apps and azure spring apps enterprise 
+		- years ago, our friends over at microsoft and we developed a new platform that caters to spring applications and runs on top of Microsoft's azure cloud platform. We call this azure spring apps, and its fantastic. Its jointly developed both by microsoft and the spring team, so it features the things we know our users will care for. The offering gets better all the time, and this year we unveiled an ASA Enterprise tier that comes with even more features designed to make deploying and managing your applications at scale a breeze. 
+	- kubernetes 
+		- look, kubernetes keeps improving! the work were doing on the tanzu division around TAP is elevating the abstraction level so that k8s can meet developers here they are. 
+		- well have a ton of talks that look at all the ways your application interacts with kubernetes. Well look at continuous delivery and deployment, application packaging, and operations, too
+	- case studies
+		- has it been a while since u read a juice white paper describing some organization's architecture of tomorrow?  Dont fret weve got u covered with case studies from the largest, biggest, and best in the world 
+	- my friends and community 
+		- and this one I almost feel doesnt need to be said! Sure, its gonna be _weird_! We just got out of a pandemic! But ive craved that human connection. ive missed selfies. (A masked selfie is still a selfie!) Ive missed the _hallway_ track
+	- from a purely person perspective, I am very much looking forward to welcoming my longtime friends on the spring team and in the community to my home town of san Francisco. I love San Francisco, all year round. youll probably like it, too. dont forget your hoodie tho! It doesnt snow here, but it does get sorta windy and sometimes dips below 60 in the daytime. 
+		- I talked about some of my love of San Francisco in this very short clip I did for springone - take e look! https://www.youtube.com/watch?v=GF5IJGwpY5k&list=RDCMUCzd8R3vkpllD4CJn_5g5sKg&start_radio=1&rv=GF5IJGwpY5k&t=2 
+- and u know whats crazy? This list isn't even kind of exhaustive
+- join us 6-8 December 2022 in San Francisco, my favorite west coast city in the usa, and my hometown. 
+- if u register now, there's a $200 discount from the  pass price with this code `S1VM22_Advocate_200 `  
+- its going to be so much fun my friends. I cant wait to see ya there. 
+
+ 
+
+## Changelog
+- 2022-09-19 10:22:9 - got a nice conversation with tasha and Danielle burrow 
+- 2022-09-20 1:7:15 - I got a message from Andrea zorbens: here's the information for the 2022 sessions (NOT PUBLIC!) https://docs.google.com/spreadsheets/d/1JireK1foDIBFL7MHR6eM517R_2gN7ljuNJCv1UW5kGI/edit#gid=0
+- 2022-09-22 15:4:6 - my video production is now here https://twitter.com/springone/status/1572679390357753856?s=21&t=szX8KjBDMXCAidZpY-k-OA
+- 2022-09-23 12:12:50 - I published this just now https://spring.io/blog/2022/09/23/my-springone-2022

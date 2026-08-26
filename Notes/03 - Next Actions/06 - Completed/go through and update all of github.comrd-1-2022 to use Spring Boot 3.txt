@@ -1,0 +1,8 @@
+# 2023-01-24 | go through and update all of github.com/rd-1-2022 to use Spring Boot 3
+
+This is the repository fro the Spring CLI https://github.com/rd-1-2022 
+
+This is dr. Pollack's thing 
+
+## Changelog
+- 2023-01-24 17:18:27 - 

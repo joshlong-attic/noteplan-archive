@@ -1,0 +1,118 @@
+# 2022-07-28 | Thomas Vitale wants me to write his foreword for cloud native spring in action book for manning
+
+---
+## Notes 
+- its a big book. 
+- I love that it includes coverage of maven, gradle, traditional app servers, threading models on the server side, concurrency, service modeling, documenting code, etc. all within the first 100 pages
+- it even uses Java 14 `records ` ! This is such a new feature and a wonderful feature and im so pleased to see it being used in this book. It sa huge book 
+- maybe I could talk about how far spring boot has come? It ssynomous with enterprise java but its also a defining figure in the cloud native software landscape. 
+- It blows me away that while the beginning of this book rehashes concepts that wouldd feel in place in a book written ten or more years ago (testing, services, repositories, http controllers, validation, etc.), it quickly drives right into more advanced and distinct topics. Thats the stuff i'm looking for, after all. 
+- they mention `grape, the [vulnerability scanner](github.com/anchore/grype), "a powerful open-source tool increasingly used in the cloud native world. For example, it’s part of the security supply chain solution provided by the VMware." Wow! This is some care for details! 
+- they got a good discussion of github actions! 
+- the poor editors working on this book must _hate_ me! I've been delaying this for ever! And there are two reasons. At first, I struggled because I was annoyed that this was, on reading, looking more and more like the book I would have liked to have written. Then, on further scrutiny, It was looking more and more like a book im not sure I could have written. Which is doubly frustrating. just the first 110 pages and I'm already blown away by the breadth and depth of this book. 
+- I work and demo and talk to folks about the configuration features in spring boot _a lot _. It's an amazing piece of the stack, precisely because it's so well thought out and pervasive. There are levels and layers of support no matter what your use case: feature flags, configuration management, secrets and passwords, etc. the chapter on configuration  gets a gold star. It even looks into the various configuration services across all the various spring cloud implementations, including spring cloud config server, s-c-alibaba nacos, AWS Parameter Store, Azure Key Vault, GCP Secret Manager, etc 
+- theres a whole chapter on working with and using containers with a spring boot application. The chapter shows both raw `Dockerfile`s and buildpacks, which are awesome 
+- this book must've taken an AGE to write. The fact that its so comprehensive and well done is inspiring. The diagrams are amazing. The examples are up to date and modern. Truly, an impressive tome by any measure 
+- the coverage on Kubernetes is great. It goes beyond the basics and looks at how to manage the whole pipeline of the deployment 
+- the book even looks at Tilt, the inner loop development tool for k8s 
+- iy even looks at octant a great way to visualize Kubernetes deployments, from vmware 
+- minikube 
+- `kubeval`, which can be used to validate the deployment manifest to Kubernetes 
+- I liked the book as I was reading, appreciating that it was catering to the minor majority usecase of building with blocking IO, but seeing that not only was reactive programing (which I use almost exclusively) mentioned but it had a fantastic chapter dedicated to it? Yah, big win 
+- what would I do different? Not much! The only thing I would recommend is  dropping the java token `public` from the various code samples. In almost all cases, except perhaps for an interface declaring the api's shape to the larger world, your types (services, controllers, repositories, configuration classes) work fine without the word `public ` preceding the class definition or the method definitions. 
+- the discussion on making code more reliable with timeouts and retries is awesome. The fact that he took the time to explain the distinctions between `retryWhen()` and `timeout()` vs `timeout()` and `retryWhen()`? Amazingly well done (p. 289) 
+-  I loved the discussion of event driven architectures w/ spring cloud stream and spring cloud function. Rabbitmq? Check. `spring.coud.functions.defintion = pack | label ` is a simple, but usable example of functional composition supported by spring cloud function . `@FunctionalSpringBootTest`
+- the chapter on security is amazing. i wish they'd used spring security authorization server, not key cloak, but hey - what can you do? Its a new-ish project and keycloaks' well entrenched. It even demonstrates a real world-ish angular SPA use case with the nitty gritty in things like login and logout (logout both the spring security app and the key cloak app)
+- theres a whole discussion on event logs and logging with slf4j, Fluent Bit, Loki, and Grafana (p. 471): "The components of the Grafana stack we’ll use for managing logs are Loki for log storage/search, Fluent Bit for log collection/aggregation, and Grafana for log data visualization and querying." (Wow) 
+	- we’ll use Fluent Bit, an open-source and CNCF-graduated project that "allows you to collect any data like metrics and logs from different sources, enrich them with filters and send them to multiple destinations" (fluentbit.io). Fluent Bit is a subproject of Fluentd, "an open-source data collector for unified logging layer" (www.fluentd.org).
+	- Fluent Bit will collect logs from all running containers and forward them to Loki, which will store them and make them searchable. Loki (grafana.com/oss/loki) is "a log aggregation system designed to store and query logs from all your applications and infrastructure".
+- there's a whole Docker compose you can use that sets up Loki, FluentBit, and Grafana on p. 473. Fantastic 
+- there's even a discussion of `kustomize` to simplify deployment of K8s objects. Wow. Good stuff. Truly. 
+- theres even a discussion on how to configure how many threads are used by the java build pack! Holy crap this is some detailed, specific stuff! Good stuff, indeed 
+- wow. I _love_ the discussion of _GitOps_, it even includes specification of what GitOps includes, complete with the four principles from the CNCF working group  (p. 575) 
+- the book even includes a discussion of the Spring Native project, for building graalvm-compliant images! Wow wow wow. Remember folks, GraalVM and Spring Native are fairly new technologies. This book has done all of us a huge service by including this stuff 
+- and it includes a deep discussion of KNative, too. Wow. They even show how to do servelrless functions with Sprig Cloud Function and KNative server less. Fricking amazing. 
+
+## v1.0
+
+I've written dozens of forewords or prefaces over the years, but this might be first time I've been annoyed writing it! I _struggled_ writing this introduction! It took me an *era* to get this foreword out the door. À propos: I can't even imagine how frustrated the editors are with me, and for that I profoundly apologize!) I can't excuse the delays, but I _can_ explain it: I'm a sore loser! (Also, dangerously busy _and_ lazy. But, mostly, just a sore loser.) 
+
+I was sore that I didn't write this book. I'm sore that I wonder if I even _could_ write it! 
+
+This book is _fantastic_. Its pages are brimming with useful ideas couched in obvious, deep experience . I have always wanted to see all these concepts put in one place. I was hoping to write such a book myself one day, but now I'm not so sure there's a need (or even a space) for another entry. Certainly, if anybody asks which book they should be reading to build applications for the cloud, where the cloud these days is (more often than not) Kubernetes, I'll be pointing people to this book for the foreseeable future. 
+
+Building applications worthy of production, and building out production itself, is a heavy lift. Just like this book, by the way, which clocks in at more than 600 pages! I've never been so glad for Adobe Acrobat as when I opened this book started trying to appreciate its _heft_. I can't even imagine what the printed edition will weigh. I bet you could standup a Rasperry Pi Kubernetes cluster weighing fewer kilograms than this book will! 
+
+Don't let my prattling on about size dissuade you from buying this book, though. You see, in 2022, Kubernetes _is_ how you get software to production, and this book is your faithful companion on your journey to production. 
+
+It looks at all the usual suspects, all the concerns that confront a Spring Boot developer sat in front of a keyboard with a fresh project from the Spring Initializr. Three are treatments, for example, on how to build services and microservices, how to handle persistence, messaging, instrumenting for observability, configuration, and security. There's a whole chapter, in fact, dedicated to some of these concepts. These chapters are not mere introductions, either. Statistically, you're going to learn _something_ in these chapters. I did. 
+
+In reading (or sometimes skimming) its many pages, jotting notes down as I went, I couldn't help but think how hard this book must've been to put together. It's teeming with interesting information and it's up-to-date. I know all technical books are, when authored with any kind of competence, vessels of information. But this book is different. This book doesn't skirt any of the hard stuff. Your Spring Boot application is the centerpiece of this book's project, a sample storefront ('natch), of course, but it's not the only thing of value. I went into this book hoping to read about Spring, and I did, but I ended up knee-deep in YAML and a production-like Kubernetes cluster and production pipeline. My notes are strewn with constant comments like, "I can't believe they managed to cover <X>!" I suppose I should list some specifics, so you can begin to appreciate just how nuanced this book's coverage is. Before I do though, remember: you _have_ to read this book. There's no way I could summarize it. The following list is by no means exhaustive. Just stuff that I found myself stunned to be reading about in book purportedly about Spring Boot and Spring Cloud. Stuff that should _absolutely_ be in a book about Spring Boot and Spring Cloud, but almost never is. 
+
+- There's an amazing treatment of logging with Loki, FluentBit, and Grafana 
+- The book gets you not just up and running, but proficient in Kubernetes. By the end of the book you'll be wielding Kubernetes `Deployment`s and `Ingress`s. You'll be doing serverless with KNative and Spring Cloud Function. You'll be building production pipelines with tools like Github Actions,  `kustomize` and `kubeval. You'll be developing locally with tools like Tilt and  Docker Compose. 
+- The discussion of security in the context of a single page application (SPA) could be its own, amazing, book. It's competent, iterative, quick, and production-minded. 
+- Everything is done with tests in mind. Every chapter showed how to do a thing then showed how to test that thing, and in so doing introduced some of Spring's amazing and diverse support for testing different vertical slices across the various Spring frameworks. 
+- The book introduces GraalVM's native image compiler and the Spring Native project. Spring Native is a fairly recent addition to the ecosystem! Nobody would blame Thomas for not including it. But he did and he did so elegantly. 
+- The paradigms that motivate so much of why we do the things described in this book, are introduced inline with the new technical concepts, as well. In particular, I really enjoyed the treatment of Agile and GitOps, at various points.
+
+Spring Boot's changed the world. It's redefined what the words _cloud native_ mean. 
+---
+## v2.0
+
+
+### A Map to Production with Spring Boot and Kubernetes 
+
+I've written dozens of forewords or prefaces over the years, but this might be the first time I've been *annoyed* having to write it! I _struggled_ with writing this introduction! It took me an *era* to get this foreword out the door. I can't excuse the delays, but I _can_ explain it: I'm a sore loser! I am sore that I didn't write this book. I'm sore that I wonder if I even _could_ write it! 
+
+This book is _fantastic_. Its pages are brimming with valuable ideas couched in evident, profound experience. I have always wanted to see all these concepts put in one place, and I'll point people to this book for the foreseeable future. 
+
+Building applications worthy of production, where production is more often than Kubernetes these days, *and* building out production itself? That's a hefty lift. Like this book, which clocks in at more than 600 pages and must weigh a ton when printed! Don't let my prattling about size dissuade you from buying this book, though. It's a big book for an even bigger topic.  
+
+The book covers the usual suspects: how to build services and microservices, how to handle persistence, messaging, instrumenting for observability, configuration, and security. In addition, there's a whole chapter dedicated to some of these concepts.  
+
+Your Spring Boot application *is* the crowning jewel of this book's ambitions (a storefront system, 'natch), but it's by no means the only thing on which the book focuses. The book is as deep as it is broad in focus - a stunning achievement. I suppose I should list some specifics, so you can begin to appreciate just how nuanced this book's coverage is. Before I do, remember: you _have_ to read this book. The following list is by no means exhaustive. Just stuff that I found myself stunned to be reading about, and that should be in a book about Spring Boot and Spring Cloud but rarely is. 
+
+- There's a fantastic treatment of logging with Loki, FluentBit, and Grafana 
+- The book takes you well beyond just "up and running" in Kubernetes. By the end of the book, you'll be wielding Kubernetes ` Deployment`s with ease. You'll go serverless with KNative and Spring Cloud Function. Next, you'll build pipelines with tools like Github Actions,  `kustomize`, and `kubeval`. Finally, you'll develop locally with tools like Tilt and  Docker Compose. 
+- The discussion of security in the context of a single-page application (SPA) could be its own excellent book. It's competent, iterative, quick, and production-minded. Do *not* miss this chapter.
+- Everything is done with tests in mind. Spring's got complementary test modules for various projects, which are elegantly on display here.
+- The book introduces GraalVM's `native-image` compiler and the Spring Native project. Spring Native is a relatively recent addition to the ecosystem! So nobody would blame Thomas for not including it. But he did. What a legend.
+- Thomas introduces much of why we do the things described in this book in line with the new technical concepts. In particular, I enjoyed the treatment of Agile and GitOps.
+
+Spring Boot has changed the world, and Thomas's book is the best map for this brave, _bootiful_ new world. Buy it. Please read it. Act on it. Build something amazing. Enjoy your journey to production! 
+
+Josh Long 
+@starbuxman
+Spring Developer Advocate, VMware Tanzu 
+July 2022
+
+
+
+---
+Hi Josh,
+
+it was really great meeting you last week at Devoxx UK. Your presentations, books, podcasts, and other content really made a difference for me over the years. Thanks a lot for all your incredible work in the community! I'm a big fan!
+
+The fact that you proposed to write a foreward to my book really means the world to me, thank you! If you're still available, I got some information by the publisher (Manning) about the foreward.
+
+They asked me to share a document with some guidelines they provide for foreward authors. I attached it to this email. Please, let me know if they make sense to you. They also asked me an email address of yours to grant you access to the book via the Manning website: (https://www.manning.com/books/cloud-native-spring-in-action). I can share this information with them or, if you prefer to have a direct contact, you can reach out to Jennifer Stout (jest@manning.com).
+
+Next week, I'll be in Barcelona and Spring I/O. I hope we'll get a chance to chat there.
+
+Have a great weekend and thanks a lot again!
+
+Cheers,
+
+Thomas Vitale
+Senior Software Engineer
+www.thomasvitale.com
+
+Sent with ProtonMail secure email.
+
+![file](2022-05-20  Thomas Vitale wants me to write his foreword for cloud native spring in action book for manning_attachments/Foreword Authoring Guide.docx)
+![file](2022-05-20  Thomas Vitale wants me to write his foreword for cloud native spring in action book for manning_attachments/Cloud_Native_Spring_in_Action_v11-2 - 03.5640.pdf)
+
+## Changelog
+- 2022-05-20 23:50:17 - we talked last week i gotta help this guy
+- 2022-07-28 11:43:44 - this is finished and he liked it, afaik 

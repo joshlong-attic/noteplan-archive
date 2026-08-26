@@ -1,0 +1,7 @@
+# 2023-06-03 | twitter gateway needs to be migrated
+
+Ive renamed it twitter-hub and the client is now twitter-hub-client. Everything's moved.
+
+## Changelog
+- 2023-06-02 16:41:11 - 
+- 2023-06-03 13:56:59 - done

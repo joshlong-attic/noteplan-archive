@@ -1,0 +1,15 @@
+# 2025-04-08 | how to git clone a repository under broadcom 
+
+Here's how changing the key works:
+
+- change the key on your macOS system as usual: `ssh-keygen -t ed25519 -C "joshua.long@broadcom.com"`
+- cry a little bit because you've just created ten minutes of meaningless pain and work 
+- collect tears in glass. They have electrolytes.
+- update the public key on GitHub [Sign in to GitHub · GitHub](https://github.com/settings/keys) 
+- once the key is added, go through the drop down and explicitly authorize each organization with your key! (See screenshot below)
+
+![image](2025-04-08%20%20how%20to%20git%20clone%20a%20repository%20under%20broadcom_attachments/Screenshot%202025-04-08%20at%2011.00.20.png)
+- make sure you've enabled Bitwarden ssh-agent in the settings
+
+## Changelog
+- 2025-04-08 10:50:43 - I couldn't even clone the goddamn thing! You've got to a) upload a ssh key that's got a password (see bitwarden `broadcom authorized github ssh key` in the Broadcom folder )

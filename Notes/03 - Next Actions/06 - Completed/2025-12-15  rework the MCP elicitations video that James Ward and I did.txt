@@ -1,0 +1,6 @@
+# 2025-12-15 | rework the MCP elicitations video that James Ward and I did 
+
+rework the video i did with james word on elicitations and mcp in linux foundation theres a bit of a demo fail in the middle
+
+## Changelog
+- 2025-12-15 16:26:22 - 

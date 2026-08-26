@@ -1,0 +1,28 @@
+# 2022-04-28 | Simon Ritter
+
+## Simon Ritter, Java Champion and deputy CTO at Azul
+
+Hi, Spring fans! In this installment, [Josh Long (@starbuxman)](https://twitter.com/starbuxman) talks to Azul Deputy CTO and Java's own mad scientist and luminary [Simon Ritter (@speakjava)](https://twitter.com/SpeakJava) 
+
+## Changelog
+- 2022-04-28 0:13:35 - talking to him now 
+- 2022-04-28 15:29:35 - publishing the episode now 
+
+## Introduction 
+
+- hi, Spring fans ! 
+- exciting times ahead 
+	- conferences 
+-  devnexus was amazing 
+- I only wish id had the chance to catch up with folks 
+- I did however get to talk with my old friend Simon Ritter 
+- spring graphql 
+	- batchmapping
+	- rsocket 
+	- security 
+	- the client 
+	- testing support 
+- it was a true pleasure to catch up with him and I desperately wanted more and I was so grateful he agreed to be not he show. Hes a huge name and im a huge fan so imagine my delight when he agreed 
+
+
+

@@ -1,0 +1,15 @@
+# 2024-07-16 | ideas for todays ST
+
+## AWS + lambda + Spring Cloud Function + AOT
+
+## Preparing for AOT
+
+## AOP - aspect oriented programming 
+
+## proxies in spring 
+- CgLib
+- Jdk 
+- AOT 
+
+## Changelog
+- 2024-07-16 3:40:44 - 

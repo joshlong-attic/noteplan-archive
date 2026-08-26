@@ -1,0 +1,11 @@
+# 2022-08-25 | Hashicorp and vault and spring boot with Adam Fitzgerald's developer advocate rosemary wang
+
+Adam Fitzgerald reached out to me and connected me with a developer advocate workin on his advocacy team named rosemary wang. She's [_awesome_](https://www.crunchbase.com/person/rosemary-wang)! 
+
+
+## Changelog
+- 2022-08-23 13:2:24 - lets hack with rosemary wang
+- 2022-08-25 11:20:41 - we met; she had some problems and was trying to use `spring cloud config server` to plugin an external, refreshable file. I suggested that wasn't the best way and we looked at using `spring.config.import` to bring in the external file and then use the Spring Boot `refresh` endpoint to force re-evaluation of the code. we even looked at how to swap out one PostgreSQL `DataSource` for another, _live_, while the application is running so that subsequent queries ran against the _new_ `DataSource`. 
+- 2022-08-25 11:21:41 - here's the code we worked on https://github.com/joshlong/refreshable-vault-config-2022-08-23
+- 2022-08-25 12:0:2 - she sent me a draft to review of her blog post https://docs.google.com/document/d/1m4CwKRaJLBVvO0E7stzKqTf-m9KPP9yM7CvkTFl6jLc/edit
+- 2022-08-25 12:49:30 - I provided a _lot_ of suggestions and I hope she incorporates them

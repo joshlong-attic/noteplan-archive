@@ -1,0 +1,4 @@
+# 2022-12-29 | CS | deploying to maven central
+
+## Changelog
+- 2022-12-29 4:26:46 - how to publish an artifact to Maven central is a hard thing

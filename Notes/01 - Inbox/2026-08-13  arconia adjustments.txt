@@ -1,0 +1,35 @@
+# 2026-08-23 | arconia adjustments
+
+---
+Let's start small. Heres the working code [multitenancy/service/src/main/java/com/example/service at main · secure-all-the-things-book/multitenancy · GitHub](https://github.com/secure-all-the-things-book/multitenancy/tree/main/service/src/main/java/com/example/service)
+
+3 main things to add
+
+## db per tenant
+[multitenancy/service/src/main/java/com/example/service/db/DatabasePerTenantDataSource.java at main · secure-all-the-things-book/multitenancy · GitHub](https://github.com/secure-all-the-things-book/multitenancy/blob/main/service/src/main/java/com/example/service/db/DatabasePerTenantDataSource.java)
+This provides a new DataSource that routes requests to a particular tenant DataSource. User provides supplier that builds up the actual instance of the sub-DataSource. 
+
+## schema per tenant
+[multitenancy/service/src/main/java/com/example/service/schema/DataSourceConfiguration.java at main · secure-all-the-things-book/multitenancy · GitHub](https://github.com/secure-all-the-things-book/multitenancy/blob/main/service/src/main/java/com/example/service/schema/DataSourceConfiguration.java)
+The idea is that u have one DataSource, but it in turn has multiple schema. So u only need to chang the schema on each connection. So u need to _wrap_ the auto configured DataSource, not replace it outright. This code provides a `BeanPostProcessor` that does exactly that
+
+## datasource initializer (and caching)
+Both the schema-per-tenant and db per tenant implementations know about something called a DataSourceInitializer. The DSI interface will be involved right before the reference is handed to the user. This is the ideal time to customize the DataSource by running something like Flyway. But flyway is expensive so users are advised to use a CachingDataSourceInitializer, which to wraps the underlying DataSource
+
+## admin data source
+In both cases, u might want tenants _if_ there's a tenant datasource, and otherwise u might want to resolve to a default DataSource 
+
+
+
+---
+things to add to arconia 
+
+- I want to let the user carve out their multitenancy models for DataSources. 
+in the old days we'd use `@EnableXXX` annotations. what about 
+- `@EnableDatabasePerTenantDataSource`, `@EnableSchemaPerTenantDataSource`, etc
+- all the `DataSource` stuff we enable should be deployed as BeanPostProcessors that - wrap the autoconfigured ones from Boot, don'tcha think? 
+- these things would need to work in tandem with callbacks registered as beans in the context. eg, a ConnectionCustomizer sort of thing for the row level security version of the approach ? 
+
+## Changelog
+- 2026-08-13 2:31:7 - I think there are some good ideas in arconia, and I should make it so that with some starters, users can get powerful multenancy models 
+- 2026-08-23 16:34:14 - I think I should start simple. just send the new classes (one's a beanPostProcessor and the other is a DataSource. and then also provide an AdminDataSource along with a Profile that's _not_ default see this code 

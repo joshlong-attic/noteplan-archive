@@ -1,0 +1,12 @@
+# 2022-12-16 | add publication/notifuication to my podcasting pipeline. 
+
+It would be cool if the pipeline ended by sending twitter + LinkedIn tweets 
+
+It would be cool if it ended by publishing emails to people on a subscription email list of some sort 
+
+It would be cool if the pipeline ended 
+It would be cool to then take the LinkedIn support and use it to upgrade the twitter bus, or to build another thing like it for linknedin 
+
+## Changelog
+- 2022-12-16 0:28:22 - had this idea just today talking to DaShaun. Apparently there are some nifty APIs. I still think it would be better to figure out Hootsuite's API and let them worry about it once and for all. 
+ 

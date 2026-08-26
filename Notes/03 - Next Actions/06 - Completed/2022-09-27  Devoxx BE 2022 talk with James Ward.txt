@@ -1,0 +1,21 @@
+# 2022-09-27 | Devoxx BE 2022 talk with James Ward
+
+## goals 
+- kotlin 
+- coroutines 
+- testcontainers 
+- docker compose 
+- aot / native
+- kotlin.js and multimodule 
+
+
+## jokes 
+- we have 40+ years of combined experience! ..And were still not sure this is gonna work! 
+- 
+
+## abstract
+The combination of Spring and Kotlin is a winning combo for building modern, reactive, and productive servers.  This talk will walk through how Spring & Kotlin fit together with coroutines, R2DBC, Testcontainers, and Kotlin/JS for the web UI.  Come for Kotlin, stay for the ASCII art!
+
+## Changelog
+- 2022-09-27 16:43:32 - the abstract is https://devoxx.be/talk/?id=20447 
+- 2022-09-27 16:43:53 - we've got a joint project here https://github.com/jamesward/nks

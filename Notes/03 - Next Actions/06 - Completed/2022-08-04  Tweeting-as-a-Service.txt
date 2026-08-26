@@ -1,0 +1,64 @@
+# 2022-08-16 | Tweeting-as-a-Service
+
+I think there'll be a lot of use cases for tweeting. I'll need to tweet as either `@starbuxman`,`@SpringTipsLive`, or `@SpringCentral` soon enough. It might be useful to figure out how to authenticate (with OAuth, thanks to Matt, with whom I'll work tomorrow) on Twitter for both accounts. Then I can store those tokens and refresh tokens and use them to tweet new messages that arrive via a queue. Say, RabbitMQ? 
+The messages could specify a few things: 
+	- the body of the tweet (text, media, poll, etc.) 
+	- the account to use (`@Starbuxman`, `@springcentral`, `@SpringTipsLive`, etc.)
+	- the time for the tweet 
+On arrival, the `twitter-service` would write the tweet to a database and then a periodic cron job would query the DB for all things to be tweeted (say, every hour) and then tweet them, marking them as tweeted so they don't get tweeted again accidentally. 
+We'll create an index so that any new messages that are identical don't result in redundant writes to the database.
+
+## Possible Technologies 
+This will use Spring Security 5's OAuth support. There needs to be a web app component that serves only to obtain the access token and refresh tokens, which then get stored, allowing us to then process the backlog of tweets written to the database. If we find a tweet in the database for `@SpringTipsLive` and there's no access token for it, then of course that'll just have to wait until it's obtained. 
+We'll use spring cloud stream because, basically, we're just going to send some headers across RabbitMQ and there's no reason for this to get complicated. 
+
+## Ways to avoid the OAuth dance 
+- There's a note on the `authentication on twitter` link:  Your App's API Keys and Bearer Token, as well as your personal Access Token and Access Token Secret can be obtained from the Twitter developer Apps section found in the developer portal. If you would like to make requests on behalf of another user, you will need to generate a separate set of Access Tokens for that user using the 3-legged OAuth flow, and pass that user's tokens with your OAuth 1.0a User Context or OAuth 2.0 user context requests.
+- maybe it's easier to use [Twitter OAuth 1.0 user context](https://developer.twitter.com/en/docs/authentication/oauth-1-0a)
+
+## Useful Resources  (Maybe)
+- this 2018 blog [from Craig Walls](https://spring.io/blog/2018/03/06/using-spring-security-5-to-integrate-with-oauth-2-secured-services-such-as-facebook-and-github)
+- https://stackoverflow.com/questions/56059284/spring-boot-security-oauth2-0-client-with-custom-provider
+- how to do [authentication on twitter ](https://developer.twitter.com/en/docs/authentication/overview)
+- the [twitter developer portal ](https://developer.twitter.com/en/portal/projects/1555074845976584192/apps/25057525/keys)
+- [the twitter v2 samples](https://github.com/twitterdev/Twitter-API-v2-sample-code/blob/main/Manage-Tweets/create_tweet.py)
+- [the `twitter api java sdk`](https://github.com/twitterdev/twitter-api-java-sdk/tags)
+- [the java sdk](https://developer.twitter.com/en/docs/twitter-api/tools-and-libraries/sdks/overview)
+- [OAuth 1](https://developer.twitter.com/en/docs/authentication/oauth-1-0a/creating-a-signature)
+- [the github repository `spring security samples`](https://github.com/spring-projects/spring-security-samples/tree/5.7.x/servlet/spring-boot/java/oauth2/login)
+- [PKCE on twitter ](https://developer.twitter.com/en/docs/authentication/oauth-2-0/authorization-code)
+- [Spring Security OAuth2 login on Baeldung](https://www.baeldung.com/spring-security-5-oauth2-login)
+- OAuth 2 authentication [with Spring Security and Spring Boot](https://www.youtube.com/watch?v=MOCeQYbQPPU)
+- the portal for the [`bootiful-spring-tips` app for the `@SpringTipsLive` twitter application](https://developer.twitter.com/en/portal/projects/1555074845976584192/apps/25057525/settings)
+- [Spring Security 2 OAuth guides](https://www.baeldung.com/spring-security-oauth)
+- [Spring Security in Depth ](https://www.youtube.com/watch?v=tWcqSIQr6Ks)
+- Notes on how to do refresh tokens https://developer.twitter.com/en/docs/authentication/oauth-2-0
+
+---
+## technology notes 
+How to connect to the SQL Instance
+
+PGPASSWORD=cVrAaDdklOXL79Wrfg02ngqaQbSguiQG  psql -U rnszlrre -h queenie.db.elephantsql.com rnszlrre
+
+You can login to RabbitMQ's admin console by going to api.cloudamqp.com and then logging in. This service uses the `twitter-service-mq`. Here's a valid message you can send on RabbitMQ to trigger a tweet: 
+
+```json
+{
+"clientId":"springtips" ,
+"clientSecret":"C9F5i7WuCg85" ,
+"twitterUsername" : "bpmpass",
+"jsonRequest" : "{ \"text\" : \"another one...\"  }" ,
+"scheduled" : "2022-08-14T19:48:00.840Z" 
+} 
+
+```
+
+Make sure that the `scheduled` attribute uses a time appropriate for GMT. It's 8h ahead of California, for example.
+
+## Changelog
+- 2022-08-04 16:54:56 - I want to build a generic service that'll manage authenticated Twitter sessions, which other services in my `developer-advocacy` infrastructure, like the YouTube promotion engine and the new "Bite-sized Spring Tips" engine could use
+- 2022-08-05 3:3:5 - rob winch put together a sample for me  https://github.com/rwinch/spring-security-sample/tree/twitter-oauth - Make sure to use the `twitter-oauth` branch
+- 2022-08-12 19:26:19 - this thing is now live at twitter.developeradvocacy.services/. you only need to hit the `/register` endpoint in your browser to register a twitter handle! 
+- 2022-08-13 18:59:31 - see the note on deployment [[2022-08-13 | deploy the Twitter-Service]]
+- 2022-08-15 1:1:58 - need to add the smarter scheduling integration I built `bootiful-scheduler`
+- 2022-08-16 3:45:57 - This is now live and works reliably.

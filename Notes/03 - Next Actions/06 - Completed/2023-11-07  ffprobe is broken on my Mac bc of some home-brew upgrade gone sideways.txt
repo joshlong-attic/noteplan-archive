@@ -1,0 +1,6 @@
+# 2023-11-07 | ffprobe is broken on my Mac b/c of some home-brew upgrade gone sideways 
+
+Figure out why ffprobe is broke! It’s breaking my podcast pipeline!! I think it broke when I installed mat2
+
+## Changelog
+- 2023-11-07 1:39:53 - fixed it by shaking homebrew's dependencies and purging crap and uninstalling `mat2`

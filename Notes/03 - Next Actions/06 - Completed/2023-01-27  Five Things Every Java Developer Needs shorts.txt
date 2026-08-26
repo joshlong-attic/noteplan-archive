@@ -1,0 +1,16 @@
+# 2023-01-27 | Five Things Every Java Developer Needs #shorts 
+
+Inspired by
+https://www.youtube.com/shorts/GzvKRGBcun8 
+
+I did https://www.youtube.com/shorts/tNlgzpySc6g
+These are the five essentials for every programmer:
+
+- mechanical keyboard. How will people know youre working hard if they cant hear it from their office. At home. In a different city. 
+- noise cancelling headsets. There's nothing worse than people's clickety clackety keyboards breaking your focus! 
+- Coffee. This is obvious. It's in the name. 'Java.' Also, you're probably going to want to download Java. So maybe this is a six item list? Or does this one count for both items? 
+- a huge monitor. Ideally as close to a square in ratio as possible. Java programs have wide class and variable names and deep stacktraces. 
+- A good abstraction: Java's verbosity begs for abstraction. Move up the abstraction stack with a framework like Spring and get to production faster.
+
+## Changelog
+- 2023-01-27 11:27:27 - 

@@ -1,0 +1,15 @@
+# 2026-06-27 | security book 
+
+The github org is [Secure All the Things! · GitHub](https://github.com/secure-all-the-things-book/)
+
+I own the following domain now
+- secureallthethingsbook.dev
+
+I need to 
+* [x] setup a github pages landing page for this book 
+* [x] get the pipeline working
+* [x] migrate the old standalone content to the pipeline and organization
+* [x] I need to migrate the pipeline batch job to use the new spring batch 6 (which is incompatible)
+
+## Changelog
+- 2026-06-27 1:57:48 - 

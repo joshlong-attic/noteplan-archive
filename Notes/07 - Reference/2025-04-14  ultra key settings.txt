@@ -1,0 +1,21 @@
+# 2025-04-14 | ultra key settings 
+
+## el gato lights config:
+
+3200k / 50% for both top and bottom 
+![image](2025-04-14%20%20ultra%20key%20settings_attachments/IMG_9521.png)
+
+Make sure the lights are pointing up, towards the ceiling, a bit, like in the photo below. Basically if the desk is flush with the wall, then the lights should bend backwards enough to touch the window shade.
+
+![image](2025-04-14%20%20ultra%20key%20settings_attachments/shade.png)
+
+## premiere ultra key config 
+
+### nighttime recording 
+Studio display lights 
+![image](2025-04-14%20%20ultra%20key%20settings_attachments/Screenshot%202025-04-14%20at%2003.12.29.png)
+Sony a7s iii (via capture card, tho not sure it matters):
+![image](2025-04-14%20%20ultra%20key%20settings_attachments/Screenshot%202025-04-14%20at%2003.12.38.png)
+
+## Changelog
+- 2025-04-14 3:6:38 - 

@@ -1,0 +1,45 @@
+# 2023-09-07 | Devoxx Belgium 2023 
+---
+See the ema from Kristien Leyn for the spreadsheet that needs to be filled out to be reimbursed 
+
+---
+My flight to Europe 
+
+singapore airlines flight SIN-AMS sqs 323 on 30 September 2023
+Reference number 5B8Z5T
+
+
+
+
+I’ll arrive in Amsterdam and Allard will meet me and take me to brunch and let me have a shower then drop me off at the station. I need to book this [Link](http://nsinternational.nl)
+
+From Allard: “Quick update: I am able to pick you up from the airport. I know a really nice place (at least, it was nice a year ago :-) ) to get a nice sunday brunch at the beachfront here in the Hague. After some chilling and relaxing, I will drop you off at Rotterdam Central station for your train to Antwerp. My advice would be to book a train (Thalys=30mins or IC Brussels=1hr) from Rotterdam Central Station to Antwerp Central.”
+
+Ok, so im taking the following train to Antwerp from AMS
+
+![image](Devoxx%20Belgium%202023_attachments/Screenshot%202023-09-30%20at%2012.47.52.png)
+
+---
+My hotel  
+Dear guest,
+ 
+Thank you so much for your reservation.
+ 
+I would like to tell you that your reservation is confirmed in the Novotel in Antwerp from 1/10/2023 – 6/10/2023.
+ 
+If you do have any questions, please don’t hesitate to contact me.
+ 
+ 
+Met vriendelijke groeten, Kind regards, Cordialement,
+
+ 
+ 
+
+
+Tineke Broersma
+
+![image](Devoxx%20Belgium%202023_attachments/E86EA301-C989-4A32-A526-482D3C1DD6A6.png)
+
+## Changelog
+- see the 
+- 2023-09-07 20:8:34 - I’ll be doing SpringOne tour Amsterdam and London afterwards so see [[2023-09-07 | travel for springone tour EMEA]]

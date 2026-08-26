@@ -1,0 +1,6 @@
+# 2023-12-21 | Whitney Lee on a Bootiful Podcast
+
+Hi, Spring fans! In this installment, I talk to legendary Cloud Native [Whitney Lee]([Link](https://twitter.com/wiggitywhitney) about cloud infrastructure, that one trick every dev must know, her new operations-centric gameshow, and more. Happy holidays to y'all! [](https://twitter.com/wiggitywhitney)
+
+## Changelog
+- 2023-12-21 17:21:20 - 

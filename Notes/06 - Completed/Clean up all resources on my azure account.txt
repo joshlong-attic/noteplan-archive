@@ -1,0 +1,16 @@
+# 2022-03-01 | Clean up all resources on my azure account 
+Got the following in an email to starbuxman@gmail.com : 
+
+
+You’ve reached the daily cap for your app’s telemetry data
+Data for petclinic-microservices has hit the 100 GB daily cap. The collection of your app's telemetry data will be stopped until February 12, 2022 10:00 UTC.
+Recommended action: Go to the Azure Portal and follow these instructions to increase the cap. Then, you’ll resume data collection and avoid missing valuable application telemetry data in the future.
+
+Resource: petclinic-microservices
+Subscription name: Spring on Azure Lab - TTL=7 Days
+Subscription ID: 34e01e72-41f1-4f1c-a24a-2ab7201c687a
+
+Learn more about Application Insights pricing and how to configure your pricing options in the Azure Portal. You can disable data capping email notifications by following these instructions.
+ 
+## Changelog
+- 2022-03-01 21:42:29 - 

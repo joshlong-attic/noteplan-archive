@@ -1,0 +1,87 @@
+# 2026-03-07 | secure all the things at devnexus with rob winch
+
+
+---
+
+things I'd love to see: 
+- authentication/authorization
+- users/pw
+- password migration
+- password encoders
+- default password encoders 
+- password4j
+- customizers for authorization
+- one time token
+- webauthn 
+- global MFA
+- customizing MFA with custom authorization rules (`AuthorizationManagerFactories`)
+- oauth
+- auth server
+- oauth client talking to a backend resource server with..
+	- `RestClient` and injected `@AuthenticatedPrincipal`
+	- RestClient with interceptor 
+	- declarative interface client `@RegisterdClient`
+	- gateway and token relay 
+- new MCP client talking to an MCP service
+- new gRPC client talking to a gRPC service
+- new graphql client to a graphql service (method security)
+- these are all on the web, but what about offline messaging wth Spring Integration (eg Kafka or RabbitMQ?)
+- CLIs with Oauth device code flow [[2026-02-18 | oauth device flow demo with spring auth server]] and @Joshua Long I updated my samples with a cli that works with authorization server see [https://github.com/asaikali/webauthn-spring/tree/main/oauth/clients/cli](https://github.com/asaikali/webauthn-spring/tree/main/oauth/clients/cli) its a spring shell application that makes it easier to understand what is going on. there are also some .http to do the flow manually in intellij
+   ____ _     ___
+  / ___| |   |_ _|  OAuth CLI
+ | |   | |    | |   Device Flow Client
+ | |___| |___ | |   Commands: login | read | whoami
+  \____|_____|___|
+2026-02-22T23:58:00.673-05:00  INFO 88244 --- [           main] com.example.cli.CliApplication           : Starting CliApplication using Java 25.0.2 with PID 88244 (/Users/adib/dev/asaikali/webauthn-spring/oauth/clients/cli/target/classes started by adib in /Users/adib/dev/asaikali/webauthn-spring)
+2026-02-22T23:58:00.674-05:00  INFO 88244 --- [           main] com.example.cli.CliApplication           : No active profile set, falling back to 1 default profile: "default"
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.jline.nativ.JLineNativeLoader in an unnamed module (file:/Users/adib/.m2/repository/org/jline/jline-native/3.30.4/jline-native-3.30.4.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+2026-02-22T23:58:01.294-05:00  WARN 88244 --- [           main] org.jline                                : Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+2026-02-22T23:58:01.385-05:00  INFO 88244 --- [           main] com.example.cli.CliApplication           : Started CliApplication in 0.864 seconds (process running for 1.102)
+shell:>login
+=== Device Login ===
+Step 1 of 3: Requesting device code...
+2026-02-22T23:58:32.609-05:00 ERROR 88244 --- [           main] i.n.r.d.DnsServerAddressStreamProviders  : Unable to load io.netty.resolver.dns.macos.MacOSDnsServerAddressStreamProvider, fallback to system defaults. This may result in incorrect DNS resolutions on MacOS. Check whether you have a dependency on 'io.netty:netty-resolver-dns-native-macos'. Use DEBUG level to see the full stack: java.lang.UnsatisfiedLinkError: failed to load the required native library
+Device authorization response:
+{
+  "user_code" : "DQWF-GZQT",
+  "device_code" : "b7Rb5QEGvIE1v103q4ATt67eFWOfyUJx82-c6ddxlBT6e7VBsSH5pqOFqkjNZJ9SZ0dtVLQ21uWfk9VQBvAWrBbwMF-EXtUkNMjcVrNQdB3RwyY8qzJmY0xtLYocyyWI",
+  "verification_uri_complete" : "http://localhost:9090/oauth2/device_verification?user_code=DQWF-GZQT",
+  "verification_uri" : "http://localhost:9090/oauth2/device_verification",
+  "expires_in" : 300
+}
+Step 2 of 3: Authorize in browser
+  1. Open: http://localhost:9090/oauth2/device_verification?user_code=DQWF-GZQT
+Step 3 of 3: Waiting for approval
+  Poll interval: 5s
+  Code lifetime: 300s
+  waiting... elapsed 00:05 (poll 1)
+  waiting... elapsed 00:10 (poll 2)
+  waiting... elapsed 00:15 (poll 3)
+  waiting... elapsed 00:20 (poll 4)
+Authorization complete.
+Token endpoint success response:
+{
+  "access_token" : "eyJraWQiOiI2M2RjZjVjYi03MTg3LTRhNTEtYjFlNy02NGUzNjVlOGU0MzMiLCJhbGciOiJSUzI1NiJ9.eyJzdWIiOiJ1c2VyIiwiYXVkIjoiZGV2aWNlLWNsaWVudCIsIm5iZiI6MTc3MTgyMjczMywic2NvcGUiOlsicXVvdGVzLnJlYWQiXSwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo5MDkwIiwiZXhwIjoxNzcxODIzMDMzLCJpYXQiOjE3NzE4MjI3MzMsImp0aSI6ImY5MWM2NmEzLTZkMmEtNDc0MS1hMjVlLTY5YTIyYzFiMGI3ZSJ9.s9m0IXONEuPyvWZscWUKoiZ7zduNpy_HelURlntGQvpQ4SS_6Mo1SPOZnKU6KACt2Em_kAfJEL_UuvfsLTAQrVvpKRpuhST00v-PDucg0uLARW58XhdpCv8OVvPBpjMT5bbjQaupY9Hm3F_00eC4P0uQDl4hf2ph2iSDi6m20v-2VcC1COgbEOXY97KXUTqM8LiSvAUQwhIhHw1ZkRpoezVD1rh3_TKuhbXFt_TE_EfZKyN2K-pG-i2VTbRTow1kNyJS9jSfBbuViBmGktZK4cF9uxz24LuBkzjkvcTNQh4rgj1agX2-lHsvlIZCXNkOKqPazyCoyZhpjnfajn2asQ",
+  "scope" : "quotes.read",
+  "token_type" : "Bearer",
+  "expires_in" : 299
+}
+  Access token received.
+  Scopes: quotes.read
+  Expires in: 299s
+Login complete. Token is available for this shell session.
+Next commands: read, whoami
+
+heres some code from the spring security 7 talk [GitHub - coffee-software-show/2025-12-16-spring-security-7: hi Spring fans! in this installment we look at the amazing Spring Security 7 project!](https://github.com/coffee-software-show/2025-12-16-spring-security-7)
+
+So now im excited to plugin oauth to as many things as I can. Grpc, grapqhl, spring integration (kafka, rabbit, ftp, etc.), MCP, etc.
+
+ive got a code repo here
+[Page not found · GitHub · GitHub](https://github.com/joshlong-attic/2026-02-18-secure-all-the-things)
+
+## Changelog
+- 2026-02-18 14:43:52 - 
+- 2026-03-07 1:22:4 - this is done. https://github.com/joshlong-attic/2026-03-05-devnexus-bootiful-spring-security

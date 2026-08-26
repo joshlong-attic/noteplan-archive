@@ -1,0 +1,37 @@
+# 2025-11-30 | videos 
+
+
+
+* pg_textsearch
+* **[[2025-12-08 | Spring for SaaS or spring for builders]] (show stripe?)**
+* **panama and imagemagick [[2025-12-06 | panama imagemagick + ffmpeg]]**
+* **spring batch** there’s a ton of content fr my discussion w/ Vlad in January ‘26 on resumption, distribution, etc here’s code [GitHub - joshlong-attic/2026-01-12-bootiful-spring-batch: a roving tour of all things Spring Batch and _bootiful_](https://github.com/joshlong-attic/2026-01-12-bootiful-spring-batch)
+* [x] **KTHMX [[2025-12-08 | do a video on KHTMX for Spring]]**
+* [x] Spring Integration 
+* [x] Spring Web Services + security [[2025-11-26 | Spring WS security]]
+* [x] configuration in spring framework [[2025-11-30 | configuration with spring framework]]
+* [x] spring boot 4 all-in-one-go [[2025-12-10 | outline for boot 4 webinar]]
+* [x] spring grpc 1.0 (i got oauth working thanks to dave)
+* [x] spring security 7 (MFA, AuthZ, etc.) (use snapshots since the release wont come ut until thursday). also make sure to show indivual mappings, not just the global authentication stuff.
+* [x] spring modulith 
+* [x] Spring Cloud 
+* new support in [[2025-05-07 | spring ai 1.0 content blitz]] for more reliable structured output mapping
+
+
+---
+## spring ws 
+see [[2025-12-08 | spring ws video]] and [[2025-11-26 | Spring WS security]]
+ 
+---
+## spring batch 
+batch has changed in some big ways. I need to review this now. 
+---
+## spring cloud 
+
+[Spring Cloud 2025.1 Release Notes · spring-cloud/spring-cloud-release Wiki · GitHub](https://github.com/spring-cloud/spring-cloud-release/wiki/Spring-Cloud-2025.1-Release-Notes)
+
+---
+## configuration 
+[[2025-11-30 | configuration with spring framework]] 
+## Changelog
+- 2025-11-30 19:20:11 - 

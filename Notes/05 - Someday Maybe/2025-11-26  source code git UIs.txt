@@ -1,0 +1,14 @@
+# 2025-11-26 | source code git UIs￼
+
+[Link](https://x.com/fidexcode/status/1993615797965705634?s=46)
+
+* Gitkraken
+* jujitsu
+* Git butler 
+* Fork
+* [x] VS code 
+* sublime merge app [https://youtu.be/-ZIArlXRSTE?si=RJvXW0FQKqKA-li5](https://youtu.be/-ZIArlXRSTE?si=RJvXW0FQKqKA-li5)
+
+## Changelog
+- 2025-11-26 12:41:11 - Need to check out some source git UIs:
+- 2025-11-26 12:41:54 - Saw rhis ragebait tweet and wondered 

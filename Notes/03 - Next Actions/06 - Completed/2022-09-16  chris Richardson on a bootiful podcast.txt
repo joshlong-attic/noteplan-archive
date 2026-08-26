@@ -1,0 +1,56 @@
+# 2022-09-16 | chris Richardson on a bootiful podcast
+
+## Changelog
+- 2022-09-16 10:33:16 - joined call
+- Hi there, 
+
+Joshua Long is inviting you to a scheduled Zoom meeting. 
+
+Topic: Joshua Long's Personal Meeting Room
+
+Join Zoom Meeting
+https://VMware.zoom.us/j/5672191613?pwd=bjNBSlJwcUFsMGFXSWxIUmxjeUZzQT09
+Meeting ID: 567 219 1613
+Password: 297359
+
+
+Or iPhone one-tap :
+US: +16699006833,,5672191613#,,#,,,297359#
+ or
++16694449171,,5672191613#,,#,,,297359# 
+
+Or Telephone (for higher quality, dial a number based on your current location)：
+US: +1 669 900 6833  or +1 669 444 9171  or +1 346 248 7799  or +1 719 359 4580  or +1 253 215 8782  or +1 386 347 5053  or +1 564 217 2000  or +1 646 558 8656  or +1 646 931 3860  or +1 301 715 8592  or +1 309 205 3325  or +1 312 626 6799 India: 000 800 050 5050 (Toll Free) or 000 800 001 4002 (Toll Free)United Kingdom: +44 203 901 7895  or +44 208 080 6591  or +44 208 080 6592  or +44 330 088 5830  or +44 131 460 1196  or +44 203 481 5237  or +44 203 481 5240 Ireland: +353 1 536 9320  or +353 1 653 3895  or +353 1 653 3897  or +353 1 653 3898  or +353 6 163 9031  or +353 1 240 8941 
+
+Meeting ID: 567 219 1613
+Password: 297359
+International numbers available:
+https://VMware.zoom.us/u/aenkdYETwJ
+
+Or an H.323/SIP room system:
+
+162.255.37.11 (US West)
+162.255.36.11 (US East)
+221.122.88.195 (China)
+115.114.131.7 (India Mumbai)
+115.114.115.7 (India Hyderabad)
+213.19.144.110 (Amsterdam Netherlands)
+213.244.140.110 (Germany)
+103.122.166.55 (Australia Sydney)
+103.122.167.55 (Australia Melbourne)
+209.9.211.110 (Hong Kong SAR)
+149.137.40.110 (Singapore)
+64.211.144.160 (Brazil)
+149.137.68.253 (Mexico)
+69.174.57.160 (Canada Toronto)
+65.39.152.160 (Canada Vancouver)
+207.226.132.110 (Japan Tokyo)
+149.137.24.110 (Japan Osaka)
+Meeting ID: 567 219 1613
+Password: 297359
+
+SIP: 5672191613@zoomcrc.com
+Password: 297359
+
+Please note that this meeting might be recorded by the Host. When the recording starts a pop-up will appear on your screen and you will be able to consent to the recording or leave the meeting. If you would like to have more information on how VMware handles your personal data, please review our Privacy Policy at https://www.vmware.com/help/privacy.html.
+- 2022-09-16 18:31:20 - this was a good call. we finished the interview (50mins orso) and then i called him back and we chatted for 2h later in the same day

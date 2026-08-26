@@ -1,0 +1,298 @@
+# 2024-06-24 | ST | further, and faster, with Spring Boot 3.3 
+
+
+## baseline 
+.. just show the regular buildpack-built version 
+
+## virtual threads
+`spring.threads.virtual.enabled=true` 
+
+## cds 
+notes from Sebastien Deleuze's 2024 spring IO talk on faster containers inlined here 
+![image](2024-06-23%20%20Further,%20Faster%20Containers%20with%20Spring%20Boot%203.3_attachments/IMG_8173.png)![image](2024-06-23%20%20Further,%20Faster%20Containers%20with%20Spring%20Boot%203.3_attachments/IMG_8172.png)![image](2024-06-23%20%20Further,%20Faster%20Containers%20with%20Spring%20Boot%203.3_attachments/IMG_8171.png)![image](2024-06-23%20%20Further,%20Faster%20Containers%20with%20Spring%20Boot%203.3_attachments/IMG_8170.png)![image](2024-06-23%20%20Further,%20Faster%20Containers%20with%20Spring%20Boot%203.3_attachments/IMG_8169.png)![image](2024-06-23%20%20Further,%20Faster%20Containers%20with%20Spring%20Boot%203.3_attachments/IMG_8168.png)![image](2024-06-23%20%20Further,%20Faster%20Containers%20with%20Spring%20Boot%203.3_attachments/IMG_8167.png)![image](2024-06-23%20%20Further,%20Faster%20Containers%20with%20Spring%20Boot%203.3_attachments/IMG_8166.png)![image](2024-06-23%20%20Further,%20Faster%20Containers%20with%20Spring%20Boot%203.3_attachments/IMG_8165.png)![image](2024-06-23%20%20Further,%20Faster%20Containers%20with%20Spring%20Boot%203.3_attachments/IMG_8164.png)![image](2024-06-23%20%20Further,%20Faster%20Containers%20with%20Spring%20Boot%203.3_attachments/IMG_8163.png)![image](2024-06-23%20%20Further,%20Faster%20Containers%20with%20Spring%20Boot%203.3_attachments/IMG_8162.png)
+
+## crac 
+show the stuff from 3.2 or 3.1 in the spring tips video 
+
+## graalvm 
+this will require that i show the stuff that dashaun and i demo'd to get buildpacks working with graalvm on Apple Silicon 
+
+
+## plot
+
+they just announced the Leyden EA stuff. what is Leyden? it's meant to be a continuum of optimizations. one of them is CDS, which has gotten markedly better over the last few years since its introduction in version 9 (i think)
+
+i was so excited to see this progress I thought we'd take a look at a few ways to - in a cross manner way - optimize a java application's startup. i said cross manner intentionally. this does exclude arguably our best choice: crac. we looked at project crac in our spring tips video. project crac requires linux. its based on CRIU. and spring boot has amaazing support. it also provides by far the fastest startup times. 
+
+in this video https://www.youtube.com/watch?v=dMhpDdR6nHw you can see we restored the app in 57ms. so, go watch the CRAC section of that video if you want to learn more about that. but its not cross platform. 
+
+in this video we're going to compare a couple of options that work across many platforms: CDS and GraalVM and their relative constraints and benefits. 
+
+first, we're going to use java 21, which we've installed via https://sdkman.io 
+
+`sdk install java 21.0.2-graalce && sdk default java 21.0.2-graalce` 
+
+now we're ready to roll! 
+
+spring boot is always getting faster and more optimized. 
+
+write the following java program: 
+
+```
+
+package bootiful.service;
+
+import org.springframework.aot.hint.RuntimeHints;
+import org.springframework.aot.hint.RuntimeHintsRegistrar;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.boot.context.event.ApplicationReadyEvent;
+import org.springframework.context.ApplicationListener;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.ImportRuntimeHints;
+import org.springframework.core.io.ClassPathResource;
+import org.springframework.core.io.Resource;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.repository.ListCrudRepository;
+import org.springframework.stereotype.Component;
+import org.springframework.web.servlet.function.RouterFunction;
+import org.springframework.web.servlet.function.ServerResponse;
+
+import java.time.Duration;
+import java.time.Instant;
+import java.time.LocalDate;
+import java.util.concurrent.atomic.AtomicReference;
+
+import static org.springframework.web.servlet.function.RouterFunctions.route;
+
+
+@SpringBootApplication
+public class ServiceApplication {
+
+    static final AtomicReference<Instant> START_TIME = new AtomicReference<>();
+
+    static final AtomicReference<Instant> STOP_TIME = new AtomicReference<>();
+
+    public static void main(String[] args) {
+        START_TIME.set(Instant.now());
+        SpringApplication.run(ServiceApplication.class, args);
+    }
+
+
+    private static final Resource HELLO = new ClassPathResource("/hello");
+
+    
+
+    @Component
+    static class ReadyListener implements ApplicationListener<ApplicationReadyEvent> {
+
+        @Override
+        public void onApplicationEvent(ApplicationReadyEvent event) {
+            STOP_TIME.set(Instant.now());
+        }
+    }
+
+
+    @Bean
+    RouterFunction<ServerResponse> routerFunction(DogRepository repository) {
+        return route()
+                .GET("/hello", request -> ServerResponse.ok().body(HELLO))
+                .GET("/startup", request -> {
+                    var duration = Duration.between(START_TIME.get(), STOP_TIME.get());
+                    return ServerResponse.ok().body(duration.toString().substring(2));
+                })
+                .GET("/dogs", request -> ServerResponse.ok().body(repository.findAll()))
+                .build();
+    }
+}
+
+interface DogRepository extends ListCrudRepository<Dog, Integer> {
+}
+
+record Dog(@Id Integer id, String name, String description, LocalDate dob) {
+}
+
+```
+
+with the following `application.properties`
+
+```
+spring.application.name=service
+#
+spring.datasource.password=secret
+spring.datasource.username=myuser
+spring.datasource.url=jdbc:postgresql://localhost/mydatabase
+#
+spring.data.jdbc.dialect=postgresql
+#
+spring.sql.init.mode=never
+#
+spring.threads.virtual.enabled=true
+
+
+```
+
+what about that text file, `hello`?  create the file and add `hello, world!' to the contents. 
+
+add the following to the `spring-boot-maven-plugin` in `pom.xml`:
+
+```
+<executions>
+	<execution>
+		<id>process-aot</id>
+		<goals>
+			<goal>process-aot</goal>
+		</goals>
+	</execution>
+</executions>
+```
+
+now we have a baseline for all of our builds. 
+
+build and run the baseline: 
+
+```
+./mvnw -DskipTests clean package 
+java -jar target/*jar
+```
+
+
+note the `/hello`, `/startup`, and `/dogs` endpoint values. 
+
+this works. of course it does. it's what we've done for all time.
+
+we could make it a bit faster by making it take advantage of the AOT generated code:
+
+```
+./mvnw -DskipTests clean package 
+java -Dspring.aot.enabled=true -jar target/*jar
+```
+
+note the `/hello`, `/startup`, and `/dogs` endpoint 
+
+## graalvm
+but it's not particularly fast. we could use our old friend graalvm. but first we'll need to add a `RuntimeHintsRegistrar` for the `hello` text file.
+
+```
+./mvnw -DskipTests -Pnative clean native:compile
+./target/service 
+```
+
+note the `/hello`, `/startup`, and `/dogs` endpoint values. 
+
+also, note the RAM! it's glorious.
+
+```
+ps -o rss ...
+```
+
+nice. 
+
+graalvm support has existed since spring boot 3.0. it's arguably the biggest bang for the buck. our position is that a good many usecases will continue to work with graalvm, but _definitely_ not all. and some might require real effort. like, for our example, the `hello` text file we just showed.
+
+## CDS
+an alternative is CDS, or class data sharing, which is a feature of openjdk itself and that has gotten markedly better in the intervening years. 
+
+spring boot 3.3 has awesome build-in support for it. 
+
+```
+#!/usr/bin/env bash
+
+./mvnw -DskipTests clean package
+ARTIFACT_NAME=service-0.0.1-SNAPSHOT
+rm -rf $ARTIFACT_NAME || echo "couldn't delete the artifact directory"
+java -Djarmode=tools -jar target/${ARTIFACT_NAME}.jar extract
+java -Dspring.aot.enabled=true -Dspring.context.exit=onRefresh -XX:ArchiveClassesAtExit=$ARTIFACT_NAME/application.jsa -jar $ARTIFACT_NAME/$ARTIFACT_NAME.jar
+java -Dspring.aot.enabled=true -XX:SharedArchiveFile=$ARTIFACT_NAME/application.jsa -jar $ARTIFACT_NAME/${ARTIFACT_NAME}.jar &
+
+
+```
+
+note the startup, hello, and dogs endpoints, too. 
+
+## crac
+
+Now, all this is well and good, but can we go _even_ faster? we can, with project crac! crac is based on a linux technology called CRIU. it _only_ works on Linux. so, in this example, the demo will be a bit more involved than normal because i need to use a `Dockerfile` to get a Linux OS on my machine. 
+
+CRaC has a lifecycle. The lifecycle provides a nice way to remove passwords, null out sockets, etc. Spring does most of this for you. But you can participate if you want by creating a bean implementing Spring's `SmartLifecycle`. Here's an example.
+
+first add the right dependency: 
+
+```
+<dependency>
+	<groupId>org.crac</groupId>
+	<artifactId>crac</artifactId>
+</dependency>
+```
+
+then write a bean:
+
+```
+
+@Component
+class StatefulComponent implements SmartLifecycle {
+
+    private final AtomicBoolean running = new AtomicBoolean(false);
+
+    @Override
+    public void stop() {
+        if (this.running.compareAndSet(true, false))
+            System.out.println("CRAC stopping");
+    }
+
+    @Override
+    public void start() {
+        if (this.running.compareAndSet(false, true))
+            System.out.println("CRAC starting");
+    }
+
+    @Override
+    public boolean isRunning() {
+        return this.running.get();
+    }
+}
+
+
+```
+
+
+build the jar the normal way: `./mvnw clean package`
+
+then build the docker image: `docker build . -t crac`
+
+now run the docker image as a privileged container and log into it:
+
+`docker run  --privileged -it  -e SPRING_DATASOURCE_HOSTNAME="host.docker.internal" --rm -p 8080:8080 --name crac crac`
+
+now we're inside the shell for the OS. run `ls`. let's run the jar in such a way that it's ready to receive the signal for a checkpoint. 
+
+`java -XX:CRaCCheckpointTo=/opt/crac-files/ -jar /opt/app/service-0.0.1-SNAPSHOT.jar `
+
+make sure to go back to the first shell and note the PID of the running java process.
+
+itll dump the resulting files for the checkpoint in `/opt/crac-files`
+
+let's force it to commit a checkpoint , on another shell in macos
+
+`docker exec -it -u root crac /bin/bash` 
+
+in the shell, then run `jcmd <PID> JDK.checkpoint`
+
+this will force it to save a checkpoint on the local docker file. 
+
+now go back to the first shell, where the JVM process will have exited. we can restart the application based on that checkpoint:
+
+`java -XX:CRaCRestoreFrom==/opt/crac-files/`
+
+Boom! Up and running! 
+
+
+
+
+
+
+
+
+## Changelog
+- 2024-06-23 20:58:18 - 
+- 2024-06-24 12:56:20 - recorded. need to produce. 

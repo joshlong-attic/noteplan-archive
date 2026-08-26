@@ -1,0 +1,210 @@
+# 2024-03-13 | spring tips spring batch partitioning
+
+nb: you need to use the sprihng-batch-integration module, which in turn relies on you having the spring batch bom on hand 
+
+i also had to add a few native hints and that resulted iin me filing an issuee to get them merged into spring batch so that it just works ootb for the next person to find it.
+
+https://github.com/joshlong-attic/batch-partitioning-example
+
+hers the issue i raiswed thatll get backported https://github.com/spring-projects/spring-batch/issues/4564
+
+
+## script 
+
+
+### leader node
+- start.spring.io: `amqp`, `jdbc`, `postgresql`, `integration`, `docker compose` support 
+- add the batch bom: 
+```
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.springframework.batch</groupId>
+                <artifactId>spring-batch-bom</artifactId>
+                <version>${spring-batch.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+```
+
+- make sure the ports r exposed for rmq and pgsql
+- try moving the docker compose file up one folder to `~/Downloads` so that both `leader` and `worker` will discover it and start it up for us so we dont fight / clobber each other
+- add: `org.springframework.batch`:`spring-batch-integration`
+- configure RabbitMQ to have two queues/exchanges/bindings for `requests`, and `replies`
+- tthen define two `MessageChannels`, one for requests the other for replies: 
+```
+    @Bean
+    DirectChannel replies() {
+        return new DirectChannel();
+    }
+```
+- then add the `IntegrationFlow`s 
+```
+@Bean
+    IntegrationFlow inboundFlow(ConnectionFactory connectionFactory) {
+
+        var simpleMessageConverter = new SimpleMessageConverter();
+        simpleMessageConverter.addAllowedListPatterns("*");
+
+        return IntegrationFlow
+                .from(Amqp.inboundAdapter(connectionFactory, RabbitConfiguration.REPLIES).messageConverter(simpleMessageConverter))
+                .channel(replies())
+                .get();
+    }
+```
+and 
+```
+
+ @Bean
+    IntegrationFlow outboundFlow(AmqpTemplate amqpTemplate) {
+        return IntegrationFlow
+                .from(requests())
+                .handle((payload, headers) -> {
+                    // todo setup a corresponding worker node on k8s
+                    System.out.println("\tabout to send " + payload + " to requests channel");
+                    headers.forEach((key, value) -> System.out.println("\t" + key + '=' + value));
+                    return payload;
+                })
+                .handle(Amqp.outboundAdapter(amqpTemplate).routingKey(RabbitConfiguration.REQUESTS))
+                .get();
+    }
+
+```
+
+now, finally, look at spring batch 
+`LeaderConfiguration`
+```
+
+    constructor (JobRepository repository, BeanFactory beanFactory) {
+
+        this.remotePartitioningManagerStepBuilder = new RemotePartitioningManagerStepBuilder(
+                "remote-partitioning-step", repository)
+                .beanFactory(beanFactory);
+    }
+```
+
+and finally the core `Job` with, in this case, one single step:
+
+```
+    @Bean
+    Step managerStep() {
+        return this.remotePartitioningManagerStepBuilder
+                .partitioner("workerStep", new SimplePartitioner())
+                .gridSize(GRID_SIZE)
+                .outputChannel(requests())
+                .inputChannel(replies())
+                .build();
+    }
+
+    @Bean
+    Job remotePartitioningJob(JobRepository jobRepository) {
+        return new JobBuilder("remotePartitioningJob", jobRepository)//
+                .incrementer(new RunIdIncrementer())//
+                .start(managerStep())//
+                .build();
+    }
+```
+
+
+now add the following AOT hints:
+
+
+```
+            var mcs = MemberCategory.values();
+            hints.reflection().registerType(MessageChannelPartitionHandler.class, mcs);
+            hints.serialization().registerType(StepExecutionRequest.class);
+```
+
+
+### worker node 
+- start.spring.io: `amqp`, `jdbc`, `postgresql`, `integration`, `docker compose` support 
+- add the batch bom: 
+```
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.springframework.batch</groupId>
+                <artifactId>spring-batch-bom</artifactId>
+                <version>${spring-batch.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+```
+
+- make sure the ports r exposed for rmq and pgsql
+- try moving the docker compose file up one folder to `~/Downloads` so that both `leader` and `worker` will discover it and start it up for us so we dont fight / clobber each other
+- add: `org.springframework.batch`:`spring-batch-integration`
+- constructor for config class:
+```
+      this.workerStepBuilderFactory = new RemotePartitioningWorkerStepBuilder("worker-step", repository)
+                .jobExplorer(jobExplorer)
+                .beanFactory(beanFactory);
+```
+- two `DirectChannel`s called `requests` and `replies`.
+- outbound and inboind `IntegrationFlow`
+```
+    @Bean
+    IntegrationFlow outboundFlow(AmqpTemplate amqpTemplate) {
+        return IntegrationFlow
+                .from(replies())
+                .handle(Amqp.outboundAdapter(amqpTemplate).routingKey(RabbitConfiguration.REPLIES))
+                .get();
+    }
+
+```
+and now 
+```
+@Bean
+    IntegrationFlow inboundFlow(ConnectionFactory connectionFactory) {
+
+        var simpleMessageConverter = new SimpleMessageConverter();
+        simpleMessageConverter.addAllowedListPatterns("*");
+
+
+        return IntegrationFlow
+                .from(Amqp
+                        .inboundAdapter(connectionFactory, RabbitConfiguration.REQUESTS)
+                        .messageConverter(simpleMessageConverter))
+                .channel(requests())
+                .get();
+    }
+
+
+```
+
+finally, the batch code: 
+
+```
+    @Bean
+    Step workerStep(PlatformTransactionManager transactionManager, @Qualifier(TASKLET) Tasklet tasklet) {
+
+        return this.workerStepBuilderFactory
+                .inputChannel(requests())
+                .outputChannel(replies())
+                .tasklet(tasklet, transactionManager)
+                .build();
+    }
+
+    @Bean(TASKLET)
+    @StepScope
+    Tasklet tasklet(@Value("#{stepExecutionContext['partition']}") String partition) {
+        return (contribution, chunkContext) -> {
+            System.out.println("processing " + partition);
+            return RepeatStatus.FINISHED;
+        };
+    }
+
+```
+
+## Changelog
+- 2024-03-07 10:36:13 - 
+- 2024-03-13 14:41:48 - done
+- 2024-03-13 21:54:33 - finished.

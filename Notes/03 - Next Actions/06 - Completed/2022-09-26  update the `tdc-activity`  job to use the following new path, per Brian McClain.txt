@@ -1,0 +1,14 @@
+# 2022-09-26 | update the `tdc-activity`  job to use the following new path, per Brian McClain 
+
+This change lives in this github repo https://github.com/developer-advocacy/tdc-activity-feed-cronjob 
+
+
+Here's his message:
+---
+Howdy sir! Wanted to run two things by you when you have a chance
+- I'm working on simplifying some of the tests for content that's automatically imported. One step to do this is to store the content that you're adding automatically to it's own directory under content/blog/josh-long (which can be seen here). Was wondering if you'd be able to update your code to start adding the content in that directory whenever you have time, no rush.
+- I have seen that your code will sometimes open an empty PR (example), just another thing to take a look at whenever you have a chance.
+---
+
+## Changelog
+- 2022-09-26 19:8:51 - I've modified the code. Ive yet to see if it works correctly, however

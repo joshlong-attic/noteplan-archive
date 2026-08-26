@@ -1,0 +1,10 @@
+# 2024-02-29 | spring academy update
+
+bill kable wants us to help revise someting for may timeframe 
+
+https://github.com/orgs/vmware-tanzu-learning/projects/36/views/6
+Content and references are here: https://github.com/vmware-tanzu-learning/path-spring-professional-3
+Lab codebase: https://github.com/vmware-tanzu-learning/spring-pro-code
+
+## Changelog
+- 2024-02-29 13:49:5 - 

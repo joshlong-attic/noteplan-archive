@@ -1,0 +1,17 @@
+# 2023-06-02 | fix joshlong.com and youtube.api.joshlong.com and api.joshlong.com
+
+## joshlong-site 
+This is now live
+
+## joshlong-api
+This is now live 
+
+## joshlong-youtube-api
+This is up and running 
+
+## Changelog
+- 2023-06-01 9:20:56 - 
+- 2023-06-01 9:26:51 - gcp shutdown
+- 2023-06-02 10:31:47 - joshlong-site is up and running. 
+- 2023-06-02 12:49:13 - the api is now live
+- 2023-06-02 12:49:17 - the YouTube api is live

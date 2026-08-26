@@ -1,0 +1,10 @@
+# 2025-06-27 | state of web PACT report
+
+Ive got the code and the outline all setup 
+
+I need to finish this, asap, and then extract the final bits -w hick look at MCP - and then use that to write the article for Rita 
+
+## Changelog
+- 2025-03-27 19:35:2 - 
+- 2025-06-18 13:56:49 - I've done quite a bit on this! It's _yuge_. I may have to write the whole book, then extract just twenty or so pages of snippets. Sigh.
+- 2025-06-27 11:33:6 - I sent the '20' pages - it's the single source file `sotw.adoc` in my gh repo. Aaron hasn't replied in the days since I sent it. It's actually 37 pages.

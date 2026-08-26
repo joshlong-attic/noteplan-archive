@@ -1,0 +1,6 @@
+# 2023-03-07 | CS |  building an annotation processor by working through this guide of Cornell's 
+
+https://speakerdeck.com/corneil/annotation-processing?slide=18
+
+## Changelog
+- 2023-03-07 13:10:29 - got this link today

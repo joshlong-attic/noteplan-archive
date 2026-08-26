@@ -1,0 +1,13 @@
+# 2022-06-15 | Luke Shannon wants to build something that ingest YouTube and webpage data
+
+prototype something that ingests data from a website that Luke Shannon links me to and something from the YouTube API. Ideally, it'd use Spring Integration to perceive the new entry and Spring Batch to run the job to try to read the data 
+
+ - this will require something to monitor new changes to html pages 
+ - this will require something to monitor new YouTube videos 
+ - this will require something to index the data and support generating a word cloud (maybe use Lucene to build the tree or something?) 
+ - this will require something to parse popular html pages / sources (batch + selenium + jsoup?) 
+ - talking to him, he wants to get the enumeration of all the new decks from  https://www.playgwent.com/en/decks
+ - then, we need to be able to get faction and ability of each individual deck https://www.playgwent.com/en/decks/guides/332053 (this works)
+
+## Changelog
+- 2022-06-15 19:35:58 - Luke Shannon's gwent thing

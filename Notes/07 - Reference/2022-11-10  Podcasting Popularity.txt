@@ -1,0 +1,38 @@
+# 2022-11-10 | Podcasting Popularity
+
+Interesting note from Robert Blumen on SE Radio on the celebration of their 500th episode: 
+
+Our next episode which will post this week will be #500.  I read recently that the median number of episodes for a new podcast is either 1 or 2, I forget which.  I have no data on what fraction of podcasts make it to 500 but it can not be a lot. 
+
+ 
+
+The podcast was founded in 2006 by Markus Volter, a software engineer in Germany.  I believe that the name "Radio" was chosen because not so many people at the time knew what a podcast was, so they tied it to something familiar.  Today - I wonder how many millennials or zoomers know what "radio" is.  But the name has stuck and so have we.  
+
+ 
+
+Industry data on podcasting is very difficult to come by and not public.  It is not realistic to compare a show like this to a general interest podcast because there are so few software engineers.  Data for the United States - a country that has a lot of software engineers - puts the total at around 1% of the population.   In comparison to other podcasts - it’s hard to get statistics.  There are some general interest podcasts in the US that get millions - even tens of millions - of downloads per episode.  For a specialty show with a niche audience, we are doing very well.  For most episodes, we are close to 30,000 per episode within 60 days - and our shows continue to get tens of thousands of listens after the first 60 days, which (again without verified data to compare) we believe is unusual.  
+
+ 
+
+I can’t vouch for the accuracy of the following, but the person who stated this is at libsyn, which hosts a lot of podcasts.  
+
+A podcast episode that has been live approximately 30 days averages 141 downloads. If you have over 3400 downloads you are in the top 10%. If you have over 9000 downloads you are in the top 5%. Lastly, if you have over 50,000 downloads per episode (again after having it live for 30 days) you are in the top 1%. 
+
+·         Rob Walch, VP of Podcaster Relations at Libsyn 
+
+
+This would put us above the top 5% but below the top 1% of all podcasts. We have been recognized every year as one of the most respected software podcasts. We now track a page on the web site with recognition from bloggers and the tech media. Out of many accolades, in 2018 we were named the #1 developer podcast on a discussion thread in Hacker news.
+
+ 
+
+I did an export of the downloads per month over time.  I edited the data to remove one month that had 700k downloads because we're not really sure what happened that month or if there was a data error.  With that month removed you can see the trend since 2017 which is as far back as libsyn has data.  They did a cutover in 2017 from their old format to their new format and did not migrate the data. 😢.  There was an industry-wide change around that time in how unique downloads were counted which cut everyone's count by about 30%.  We have been solidly over 200k per month for over a year now and apparently still growing. 
+
+
+## Increasing Listenership
+
+Here are some great tips for increasing the views of the podcast:  https://incomeschool.com/average-podcast-downloads-new-show/
+
+Is there some way to build a part of the publication process to turn the podcast audio into a video and then upload it? 
+
+## Changelog
+- 2022-11-10 1:57:18 - I just learned that, if I want to report podcast download numbers to advertisers, I need to report _90_ days! By that measure, most of my podcasts are above 2000 listeners! 

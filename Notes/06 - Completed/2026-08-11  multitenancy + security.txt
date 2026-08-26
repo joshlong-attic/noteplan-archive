@@ -1,0 +1,59 @@
+# 2026-08-11 | multitenancy + security
+
+We have been using Arconia, for this entire series and it works really well. But can we source the notion of tenancy from a JWT 
+
+## a multi-tenant `AuthenticationManager`
+
+```
+class TenantAuthenticationManagerResolver implements AuthenticationManagerResolver<HttpServletRequest> {
+
+	private final BearerTokenResolver resolver = new DefaultBearerTokenResolver();
+
+	private final Map<String, String> tenants = new ConcurrentHashMap<>();
+
+	private final Map<String, AuthenticationManager> authenticationManagers = new ConcurrentHashMap<>();
+
+	public TenantAuthenticationManagerResolver() {
+		this.tenants.put("one", "http://idp:9999/auth/realms/one");
+		this.tenants.put("two", "http://idp:9999/auth/realms/two");
+	}
+
+	@Override
+	public AuthenticationManager resolve(HttpServletRequest request) {
+		return this.authenticationManagers.computeIfAbsent(toTenant(request), this::fromTenant);
+	}
+
+	private String toTenant(HttpServletRequest request) {
+		try {
+			String token = this.resolver.resolve(request);
+			return (String) JWTParser.parse(token).getJWTClaimsSet().getClaim("tenant_id");
+		} catch (Exception e) {
+			throw new IllegalArgumentException(e);
+		}
+	}
+
+	private AuthenticationManager fromTenant(String tenant) {
+		return Optional.ofNullable(this.tenants.get(tenant))
+				.map(JwtDecoders::fromIssuerLocation)
+				.map(JwtAuthenticationProvider::new)
+				.orElseThrow(() -> new IllegalArgumentException("unknown tenant"))::authenticate;
+	}
+
+	@KafkaListener(topics="tenants")
+	public void action(Map<String, Map<String, Object>> action) {
+		if (action.containsKey("created")) {
+			Map<String, Object> tenant = action.get("created");
+			String alias = (String) tenant.get("alias");
+			String issuerUri = (String) tenant.get("issuerUri");
+			this.tenants.put(alias, issuerUri);
+		}
+	}
+}
+
+```
+
+## using 
+
+
+## Changelog
+- 2026-08-11 2:8:54 - These are all sourced from [Multi-tenancy OAuth with Spring Security 5.2](https://youtu.be/ke13w8nab-k?is=MQqO9VwNgAGCqsY1) , the code for this amazing demo is [GitHub - jzheaux/springone2019: Demo steps for Spring One 2019 · GitHub](https://github.com/jzheaux/springone2019)

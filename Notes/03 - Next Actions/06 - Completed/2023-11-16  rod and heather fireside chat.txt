@@ -1,0 +1,28 @@
+# 2023-11-16 | rod and heather fireside chat
+
+
+Career Journeys and Challenges:
+- "Could you share the most pivotal moments in your career that shaped your journey in the Java ecosystem?"
+- "What were the biggest challenges you faced in the development of Spring and in guiding Java at Oracle, and how did you overcome them?"
+Advice for Aspiring Software Developers:
+"What advice would you give to someone just starting their career in software development today, especially in the Java domain?"
+"How important do you think formal education is in today's software development landscape, and what role do self-taught skills play?"
+Technology and Innovation:
+"In your view, what are the key innovations in the Java ecosystem that have had the most significant impact?"
+"How do you stay updated with the constantly evolving tech landscape, and what resources do you recommend for aspiring Java developers?"
+The Future of Java:
+"Where do you see Java heading in the next decade, especially with the rise of other programming languages?"
+"How can the Java community adapt to and incorporate emerging technologies like AI and cloud computing?"
+Personal Development and Work-Life Balance:
+"How do you balance the demands of being at the forefront of technological development with personal life and hobbies?"
+"Could you share any personal habits or routines that have contributed to your success and well-being?"
+Industry Insights and Predictions:
+"What trends do you predict will dominate the software development world in the coming years?"
+"How can developers and companies best prepare for these future changes?"
+Collaboration and Community:
+"In your experience, how important is collaboration and community involvement in the growth of the Java ecosystem?"
+"What role do you think open-source contributions play in a developer's career?"
+These questions are designed to delve into their experiences, insights, and predictions, offering valuable perspectives for your audience.
+
+## Changelog
+- 2023-11-16 17:3:20 - 

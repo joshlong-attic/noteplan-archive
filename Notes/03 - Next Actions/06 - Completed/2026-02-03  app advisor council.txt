@@ -1,0 +1,10 @@
+# 2026-02-03 | app advisor council 
+
+trend people are watching:
+- java is a _very_ good choice for AI
+- backlash against vibe coding; people get better results hanging code off a solid foundation with good types 
+- very good efficiency story 
+- good security story and production-worthiness 
+
+## Changelog
+- 2026-02-03 17:11:39 - 

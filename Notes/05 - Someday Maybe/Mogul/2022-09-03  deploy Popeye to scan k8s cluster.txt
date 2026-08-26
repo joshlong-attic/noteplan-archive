@@ -1,0 +1,6 @@
+# 2022-09-03 | deploy Popeye to scan k8s cluster 
+
+[GitHub - derailed/popeye: 👀 A Kubernetes cluster resource sanitizer](https://github.com/derailed/popeye)
+
+## Changelog
+- 2022-09-03 21:30:57 - just learned about this 

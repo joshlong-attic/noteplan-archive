@@ -1,0 +1,64 @@
+# 2024-11-20 | workshop for qcon sf 2024
+
+Here's the official listing:  [QCon San Francisco 2024 | Smart, Scalable Systems and Services With Spring Boot](https://qconsf.com/training/nov2024/smart-scalable-systems-and-services-spring-boot)
+
+Here's the workshop git repo [GitHub - joshlong-attic/2024-11-20-qcon-sf-workshop: hi, Spring fans! in this workshop we're going to look at spring. yes, basically all of it.](https://github.com/joshlong-attic/2024-11-20-qcon-sf-workshop)
+
+Here's the code for the workshop I gave at JConf in Texas earlier this year:
+
+	url = git@github.com:joshlong-attic/2024-bootiful-spring-workshop.git
+
+
+Here's the 'updated' abstract. 
+
+The term “microservices” has gained significant traction over the last few years. Describing a specific style of distributed software architecture, microservices are small, independently deployable units that work together to form a complete system. Microservices live on the web, live in the cloud, and work with all manner of data (SQL, NoSQL, In-Memory). They are production-ready services driven by ever-changing demands and scale.
+Java developers looking to adopt microservices need to consider the practical aspects of application development. How can services be developed quickly? How can a broad range of technologies be supported? How can a consistent programming model be kept? For many companies, the answer is Spring Boot and the wider Spring ecosystem.
+In this video training, Josh Long demonstrate how and why Spring and Spring Boot offer the best way to build modern microservice systems. They look at the technologies and use-cases common to cloud-native microservice style applications as part of a larger framework, and then specifically address microservice implementation patterns.
+Outline:
+**start.spring.io**
+- Incepting a new project
+- Git-Clone-Run with Docker Compose
+- Data-Oriented Programming
+- Data
+- HTTP
+**Extending Spring Boot**
+- Auto-configuration
+- building out a starter
+**Modular Monoliths**
+- Simplicity Scales
+- Decoupling with Events
+- External Events
+**Microservices**
+- Messaging
+- Security with the Spring Authorization Server  
+- Spring Cloud Gateway to introduce a UI
+**Production Ready Features**
+- the Spring Boot Actuator
+- Virtual Threads
+- GraalVM
+**AI**
+- spring ai 
+
+
+## security section 
+
+- Make sure to clear out old passkeys in macOS Passwords app 
+- make sure to run the init script in the `misc` folder otherwise there'll not be any users
+- in order too demo spring passkeys WebAuthn4J ill need [Passkeys :: Spring Security](https://docs.spring.io/spring-security/reference/servlet/authentication/passkeys.html#passkeys-configuration) 
+```
+<dependency>
+	<groupId>com.webauthn4j</groupId>
+	<artifactId>webauthn4j-core</artifactId>
+	<version>0.28.2.RELEASE</version>
+</dependency>
+```
+Confirm it's working by visiting [Link](http://127.0.0.1:8080/.well-known/openid-configuration)  to confirm auth sever is up and running. 
+Try one time token and check console. 
+http://localhost:8080/webauthn/register and then once registered remember to /logout 
+This code is up to date  github.com/joshlong-attic/springone-2024-goodbye-passwords 
+
+
+
+
+## Changelog
+- 2024-11-20 10:14:47 - 

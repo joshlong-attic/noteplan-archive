@@ -1,0 +1,32 @@
+# 2023-02-01 | meal plan prepared by chat gpt
+
+Prompt to chat got: I weigh 215 pounds. I want to lose 30 pounds in 2 months. please prepare a meal program, keeping in mind that I am allergic to mushrooms and shellfish, so that I can lose that weight.
+
+
+Response:
+Losing weight involves creating a calorie deficit by reducing calorie intake and increasing physical activity. Here's a sample meal plan that takes into account your weight loss goal and dietary restrictions:
+
+Breakfast:
+
+Oatmeal with berries and almond milk
+Scrambled eggs with vegetables
+Smoothie with spinach, banana, peanut butter, and almond milk
+Lunch:
+
+Grilled chicken breast with mixed greens and balsamic vinaigrette
+Tuna salad with whole grain crackers
+Quinoa and black bean salad with avocado and lime dressing
+Dinner:
+
+Baked salmon with roasted vegetables
+Grilled turkey burger with sweet potato fries
+Vegetable stir-fry with tofu and brown rice
+Snacks:
+
+Apple slices with almond butter
+Greek yogurt with honey and mixed berries
+Carrots and hummus
+It's important to note that this is just a sample meal plan, and it may not be suitable for everyone. Before making any changes to your diet, it's always best to consult with a licensed healthcare professional. Also, don't forget to increase physical activity to help with weight loss.
+
+## Changelog
+- 2023-02-01 22:34:7 - 

@@ -1,0 +1,7 @@
+# 2022-08-08 | deploy `youtube-ingest` to kubernetes
+
+There are two parts to this:
+
+## Changelog
+- 2022-07-30 19:47:37 - I finished writing the code for `youtube-ingest`, just need to deploy it 
+- 2022-08-08 9:29:45 - This requires [[2022-08-05 | Tweeting-as-a-Service]]]]

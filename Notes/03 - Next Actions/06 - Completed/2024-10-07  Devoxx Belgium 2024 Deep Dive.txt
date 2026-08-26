@@ -1,0 +1,19 @@
+# 2024-10-07 | Devoxx Belgium 2024 Deep Dive
+
+* intro to spring 
+* intro to spring boot 
+* data oriented programming
+* modulith 
+* ai 
+* security 
+	* setup the spring auth server as an oauth idp
+	* setup the api as an oauth resource server
+	* setup a gateway as an oauth cllient 
+	* setup an html app as the backend 
+* production
+	* graalvm 
+	* virtual threads
+	* 1brc
+
+## Changelog
+- 2024-10-07 23:34:49 - ive got to prepare for my workshop tomorrow.

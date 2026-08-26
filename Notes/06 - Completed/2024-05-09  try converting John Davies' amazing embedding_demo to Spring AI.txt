@@ -1,0 +1,47 @@
+# 2024-05-09 | try converting John Davies' amazing embedding_demo to Spring AI
+
+```
+import sys
+
+import torch
+from sentence_transformers import util
+from transformers import AutoTokenizer, AutoModel
+
+#model_name = 'sentence-transformers/all-MiniLM-L6-v2'
+model_name = 'sentence-transformers/all-mpnet-base-v2'
+
+tokenizer = AutoTokenizer.from_pretrained(model_name)
+model = AutoModel.from_pretrained(model_name)
+
+# Sample sentences
+sentences = ["The quick brown dog jumps over the lazy fox.", "The quick brown fox jumps over the lazy dog."]
+
+with torch.no_grad():
+    outputs = model(**tokenizer(sentences, padding=True, truncation=True, return_tensors='pt'))
+embeddings = outputs.last_hidden_state[:, 0, :] # Use the [CLS] token embedding
+
+# Tokenize the sentences
+tokenized_sentences = [tokenizer.tokenize(sent) for sent in sentences]
+print("Tokens:")
+for i, tokens in enumerate(tokenized_sentences):
+    print("Sentence:", sentences[i])
+    print("Tokens:", tokens)
+    print("")
+
+# Print the embeddings
+print("Embeddings:")
+for i, embedding in enumerate(embeddings):
+    embedding_list = embedding.tolist()
+    print("Sentence:", sentences[i])
+    print("Embedding (first 4):", embedding_list[:4])  # Slice to get the first two numbers
+    print("")
+
+# Calculate cosine similarity (higher values mean more similar)
+cosine_similarity = util.cos_sim(embeddings[0], embeddings[1])
+print("Cosine similarity:", cosine_similarity)
+
+```
+
+
+## Changelog
+- 2024-05-09 17:33:53 - 

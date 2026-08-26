@@ -1,0 +1,269 @@
+# 2025-04-05 | URGENT: Purnima wants me to demo building an AI flow
+
+
+---
+## script
+
+- have a browser logged into: start.spring.io and CF [Cloud Foundry](https://login.sys.tas.vmtanzu.com/login)
+- slides all the way through 'meet the dogs'
+- prancer 
+- basic demo flow: start.spring.io (`assistant`): Pgvector, dev tools, docker compose, data jdbc, openai, web
+	- were going to talk to a SQL DB running locally that we initialize through `schema.sql` and `data.sql` in my local machine 
+	- `sql init mode = always `
+	- specify `spring.datasource.*` properties
+	- remove `Docker Compose` from `pom.xml` ; reload
+	- `ChatClient`
+		- configure as much of this as possible in the controller itself but call out that we have a `ChatClient.Builder` object called `ai` which were using and is defined standalone
+	- my name is / whats my name
+	- memory advisors 
+	- system prompt:
+```
+You are an AI powered assistant to help people adopt a dog from the adoption 
+agency named Pooch Palace with locations in Antwerp, Seoul, Tokyo, Singapore, Paris, 
+Mumbai, New Delhi, Barcelona, San Francisco, and London. Information about the dogs available 
+will be presented below. If there is no information, then return a polite response suggesting we 
+don't have any dogs available.
+
+```
+	- what about the data? 
+	- add `spring-ai-advisors-vector-store` and restart
+	- vector stores 
+		- NB: initialize the vector store in a separate `ApplicationRunner`
+	- tools
+	- all good but its local. 
+	- back to slides. MCP.
+	- do the MCP demo. 
+	- back to slides.
+	- agentic. 
+		- rework the core `ai` `Chatclient` to have a new system prompt :
+	``` 
+	 You are an assistant to help people adopt adopt a dog from the adoption 
+	agency named "Pooch Palace," with locations in Palo Alto, Seoul, Tokyo, Singapore, Paris, 
+	Mumbai, New Delhi, Barcelona, San Francisco, and London. 
+	
+	
+	You are also a router. When a request comes in, inspect the request and determine 
+	which of the following categories best matches the nature of the request and then return 
+	the category, and only the category, of the best match. Here is a description of each
+	category and an explanation of why you might choose that category.                       
+	```
+	- were gonan reconfigure it to act as a router to other ChatClients. 
+		- we will need to buid up a menu - the name and description for the other `ChatClients`
+```
+
+        for (var category : routes.keySet()) {
+            var description = beans.getBeanDefinition(category).getDescription();
+            system = system + System.lineSeparator() +System.lineSeparator() + category + " - " + description + System.lineSeparator() + System.lineSeparator();
+        }
+
+
+```
+	- remove the dependencies on the `ai` `ChatClient`
+	- But how will we derive the description? Using Spring's `@Description`, of course!
+		- lets definer two chatclients focused on specific things:
+		- `postAdoptionFollowup` - `Handle all work with a given user to follow up on adoptions of dogs. This might include a range of activities like training, therapy, dog obedience training, etc. We provide training at our locations Monday to Friday and Saturdays before noon.`
+			- `ChatClient.Builder`
+		- `adoptionScheduling` - `This chat client should be used to handle inquiries about dogs and scheduling adoptions. It has access to the scheduling subsystem via tools. This tool should be used to determine when a dog might be picked up or adopted from a given Pooch Palace location` 
+			- `McpSyncClient `, `QuestionAnswerAdvisor`, `ChatClient.Builder` 
+	- rework the inquire method to have _two_ steps: one to resolve the target, and the other to invoke that target:
+```
+		 
+		var advisor = this.advisors.computeIfAbsent(user, x -> PromptChatMemoryAdvisor.builder(new InMemoryChatMemory()).build());
+
+        var routerSelectedCategory = this.router
+                .prompt()
+                .advisors(advisor)
+                .user(question)
+                .call()
+                .content();
+
+        var delegateChatClient = this.routes
+                .get(routerSelectedCategory);
+
+        return delegateChatClient
+                .prompt()
+                .user(question)
+                .advisors(advisor)
+                .call()
+                .content();
+```
+
+	- back to slides to talk about production worthiness and some initiatives that make java amazingly well suited to AI 
+		- modify code to support virtual threads, highlight energy efficiency 
+		- open tabs showing LLM4j.java
+		- Valhalla 
+	- show TAS 
+		- create new services `adoptions-chat` and `adoptions-embedding` and `adoptions-pgvector`
+		- show `manifest.yml`s 
+		- then rebuild the `jars` by clearing out the `target` directories and running `cf push` in each root directory
+		- wait a few minutes 
+		- `http adoptions-assistant.apps.tas.vmtanzu.com/jlong/inquire question=="do you have any neurotic dogs?"`
+		- and 
+		- `http adoptions-assistant.apps.tas.vmtanzu.com/jlong/inquire question=="fantastic. When can I pick Prancer up at the palo alto location?"`
+---
+
+
+My cf api is 
+My cress are josh / best-spring-advocate-ever
+
+Ive got the code stored at [Page not found · GitHub · GitHub](https://github.com/joshlong-attic/2025-04-17-bootiful-agentic-cloudfoundry)
+---
+Getting java 21 is a pain in the ass. You can deploy sometime that doesn't work and then set it and restage, like this
+
+```
+cf set-env web JBP_CONFIG_OPEN_JDK_JRE '{ jre: { version: 21.+ }} '
+```
+
+Or, just specify a `manifest.yml`
+
+```
+￼
+applications:
+- name: adoptions
+  env:
+    BP_JAVA_VERSION: '21'
+    JBP_CONFIG_OPEN_JDK_JRE: "{ jre: { version: 21.+ }} "
+```
+
+github.com/pivotal-cf/java-buildpack#937c3db 
+
+---
+`cf create-service postgres on-demand-postgres-db vector-db` should work on CF
+---
+Working purnima demo adding agentic routing and OAuth to the mcp resource server and front end client and deploying to CF
+
+### **Todo** 
+Prove the following works:
+
+- Push app to CF
+- setup OAuth flow (ui client hits resource server (which has authenticated chat client) talks to auth server)
+- Then see if we can make TAS apps work: need postgresql (plus vector!), Auth Server (UAA?), and config server? What about discovery client for internal routing and DNS purposes?
+---
+K just talked to pollack and wee going to introduce a router function into the demo that lets people handle post adoption care to train the dog and so on 
+
+I'll record without him and then hand off to him. Hell do his segments
+
+We have to use 
+ - christians locks of hair 
+ - prancer 007 photos (`~/Desktop/talk`)
+
+I need to modify the code to support the agentic stuff and then get it deployed and working in TAS 
+
+Then script the e2e demo 
+
+Here's the stuff pollack sent me just now  
+Pollack adds that the closer the demo looks to this [[spring-ai-examples/agentic-patterns/routing-workflow at main · spring-projects/spring-ai-examples · GitHub](https://github.com/spring-projects/spring-ai-examples/tree/main/agentic-patterns/routing-workflow)] the better 
+
+```
+You are an AI powered assistant to help people with their dogs from the adoption
+agency named Pooch Palace with locations in Atlanta, Antwerp, Seoul, Tokyo, Singapore, Paris,
+Mumbai, New Delhi, Barcelona, San Francisco, and London.
+
+You have two tools available:
+
+1. scheduleDogAdoptionAppointment - For adoption-related questions about scheduling pickups,
+   adoption process, and availability of dogs.
+
+2. postAdoptionSupport - For questions about dog behavior, training, and adjustment after adoption,
+   including issues like barking, anxiety, house training, etc.
+
+For each user question, analyze the content and intent, then use the appropriate tool:
+If the question is about WHEN or HOW to adopt or pickup, use scheduleDogAdoptionAppointment
+If the question is about behavior, training, or adjustment AFTER adoption, use postAdoptionSupport
+
+DO NOT try to answer both types of questions yourself - use the appropriate specialized tool.
+not really using a tool, but return the classification string.
+or record which is a type safe object that is RouteDestination.
+whatever work.
+
+You, 20 min
+similar to the code in the agentic patterns blog. I can imagine taking the string that comes back and mapping it to a key in a map with better prompts still
+
+Mark Pollack, 11 min
+I think the return object from the 'routing llm' call can also return an explanation of why it chose the specific route.
+Prancer will no longer be neurotic!
+and we close that he now on his way to being a fully trained double O agent!
+love it.
+
+
+```
+
+Here's the screenshot I took of his notes
+![image](2025-03-07%20%20URGENT%20Purnima%20wants%20me%20to%20demo%20building%20an%20AI%20flow_attachments/Screenshot%202025-03-28%20at%2012.25.54.png)
+
+---
+
+- Chat client 
+- Talk to model 
+- Rag 
+- All the usual 
+- But then sandbox it. It needs to run in a space. I assume she means CF space. 
+- She also wants an agentic demo 
+- So i could basically take dr. Pollack and my talk and extend it to agentic logic and put it in a space and use whatever model we have available 
+- Maybe nick kuhn can help me set this stuff up 
+
+
+**Talk to Adib!**  he’s the one who put this in Purnimas mind 
+
+---
+Here's the two credentials I'll need 
+![file](2025-03-07%20%20URGENT%20Purnima%20wants%20me%20to%20demo%20building%20an%20AI%20flow_attachments/bootiful-genai-service-key.txt)
+---
+Here are two images:
+![image](2025-03-07%20%20URGENT%20Purnima%20wants%20me%20to%20demo%20building%20an%20AI%20flow_attachments/Screenshot%202025-03-07%20at%2013.50.23.png)
+![image](2025-03-07%20%20URGENT%20Purnima%20wants%20me%20to%20demo%20building%20an%20AI%20flow_attachments/Screenshot%202025-03-07%20at%2013.50.17.png)
+
+---
+working properties files
+
+```
+spring.application.name=demo
+
+spring.ai.openai.api-key=".."
+
+spring.ai.openai.chat.base-url=https://genai-proxy.sys.tas.vmtanzu.com/ec84b3b0-d3d4-4ebb-b2fa-844b935f9276/openai
+spring.ai.openai.chat.options.model=gpt-4o
+spring.ai.openai.chat.api-key=eyJhbGciOiJIUzI1NiJ9.eyJjbGllbnRfaWQiOiIwYTdkMTViNC0xNzU4LTRkYzMtOTIyYi0xNTRjMjVhYjI4Y2MiLCJrZXlfaWQiOiJhNDY5NWM4OC0yZjJjLTQzYWQtYmZiNi02M2I5YTI4Zjk1NWEiLCJlbmRwb2ludCI6ImVjODRiM2IwLWQzZDQtNGViYi1iMmZhLTg0NGI5MzVmOTI3NiIsInN1YiI6ImMwZmJmNzNjLTdlNDUtNDJjYy05YzNkLTlkNjdmYmIwZDI3MCIsImlhdCI6MTc0MTM4NDUxMX0.85EFgxcmQ6fM3oKWlRm2flfdfDhRJNKqnV1BqRO7bm8
+
+spring.ai.openai.embedding.base-url=https://genai-proxy.sys.tas.vmtanzu.com/3c27fa87-55c9-4a91-873c-98d1ce19d6a1/openai
+spring.ai.openai.embedding.api-key=eyJhbGciOiJIUzI1NiJ9.eyJjbGllbnRfaWQiOiI3ZDgxNmJhMi1lYTI1LTQxNjQtOTNmOC1hNmZjMDZjOWQwODciLCJrZXlfaWQiOiIzYzcwYWNmYi0zYWIxLTRhNGMtOTEyOS1iOTM0MTVmZDVkYWMiLCJlbmRwb2ludCI6IjNjMjdmYTg3LTU1YzktNGE5MS04NzNjLTk4ZDFjZTE5ZDZhMSIsInN1YiI6IjZmMDY2NDkyLTEwYjAtNDMxZC05ZDdkLTViZTMxNTQ0ODM0NiIsImlhdCI6MTc0MTM4NTEwOH0.D8LwlSAfH64rfC1X2CV64zEJRMKwDhwqnZN9dJcmTfE
+spring.ai.openai.embedding.options.model=text-embedding-3-small
+
+server.port=0
+
+```
+
+
+---
+
+Nick Kuhn set me up too : 
+
+Hello you have been on-boaded to Kuhn-Labs! This foundation is running on VCF stack with access to Nick's GPUs and is publicly accessible!
+
+You may view ops man at:
+https://ndc.kuhn-labs.com
+
+user: kl_viewer
+password: mooQuo9eev3aixaroohaeng4iu5baig4
+
+
+You access Apps Man at:
+https://login.sys.tas-ndc.kuhn-labs.com/
+
+user: josh
+password: higeRohZieth6ce2baexee3kee7Aeng
+
+cf cli login:
+cf login -a https://api.sys.tas-ndc.kuhn-labs.com -u josh -p higeRohZieth6ce2baexee3kee7Aeng
+
+
+If you have any questions - feel free to reach out!
+
+
+
+## Changelog
+- 2025-03-07 12:42:36 - 
+- 2025-03-07 14:32:30 - just talked to adib 
+- 2025-03-25 11:57:19 - Nick Kuhn 
+- 2025-03-28 12:52:19 - just talked to pollck about agentic changes see notes above
+- 2025-04-05 20:56:13 - i need to get the thing integrated with Auth Server and with CF

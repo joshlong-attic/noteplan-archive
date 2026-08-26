@@ -1,0 +1,16 @@
+# 2026-05-01 | keynote for kotlin conf 2026
+
+
+Total length: 4 minutes 
+
+I need to take the video I sent them, cut it up into smaller bits.. the demo will be presented as a video I play on stage but I can advance from one segment to another 
+
+Ill narrate on stage, live, from one segment to another 
+
+They are happy with the editorial about the jobs situation, but they want the bits sent them as slides. I should send Sebastien the various content extracts
+
+The folder is [2026-kotlin-conf-keynote – Google Drive](https://drive.google.com/drive/folders/1sRnR5IJp4eBh5rDmzxddhK3hlDyJQu2_?usp=share_link)
+
+
+## Changelog
+- 2026-05-01 13:16:1 - 

@@ -1,0 +1,9 @@
+# 2024-07-14 | figure out SSE disconnects on GKE 
+---
+Add a BackendConfig and specify the annotation in the service 
+[stackoverflow ](https://stackoverflow.com/questions/70982814/gke-socket-io-disconnects-after-30s-timeout)
+[Link](https://stackoverflow.com/questions/44033191/gke-websocket-nodeport-30s-dropped-connections)
+
+
+## Changelog
+- 2024-07-14 16:41:53 - 

@@ -1,0 +1,7 @@
+# 2022-05-26 | podcast distribution
+
+Ive sent forms to submit bootiful podcast to "tunein + Alexa" and "Pandora" via the Podbean Distribution tab in the site. Theyre going to get back to me and I need to make sure to take the Url they (hopefully!) eventually give me and then use that with Podbean. The URLs need to be filled in 
+
+## Changelog
+- 2022-05-20 23:27:51 - I submitted a bunch of them in the last day. I need to make sure the checkboxes are green
+- 2022-05-26 13:35:24 - everythings been added. hurray! 

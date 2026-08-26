@@ -1,0 +1,17 @@
+# 2022-12-24 | CS | github actions 
+
+[Selected Sort Option](https://dev.to/this-is-learning/github-actions-basics-12em)
+The video will introduce: 
+- Setting up a job 
+- Setting up steps 
+- Creating your own custom github action 
+- Input parameters 
+- Dispatch events 
+- Pull requests vs push 
+- CRON jobs 
+- Protecting branches
+- Sharing actions from private repos [GitHub Actions - Sharing actions and reusable workflows from private repositories is now GA | GitHub Changelog](https://github.blog/changelog/2022-12-14-github-actions-sharing-actions-and-reusable-workflows-from-private-repositories-is-now-ga/)
+- 
+
+## Changelog
+- 2022-12-24 21:23:47 - 

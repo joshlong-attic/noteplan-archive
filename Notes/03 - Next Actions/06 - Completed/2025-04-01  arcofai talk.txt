@@ -1,0 +1,14 @@
+# 2025-04-01 | arcofai talk 
+
+Gonna do a talk tomorrow morning at Venkat's Arc of AI show in Austin, TX
+
+[GitHub - joshlong-attic/2025-04-01-arcofai: hi Spring fans! In this installment we look at the amazing Spring AI project and how it makes it easier to connect your applications, systems, and services to the awesome potential of AI](https://github.com/joshlong-attic/2025-04-01-arcofai.git)
+
+Slides [Link](https://docs.google.com/presentation/d/1kwX2yg4IVVHgIaKzB3_oitLjcYFt0R06/edit?usp=sharing&ouid=111435521068279727071&rtpof=true&sd=true)
+
+## script 
+
+
+
+## Changelog
+- 2025-04-01 23:6:5 - 

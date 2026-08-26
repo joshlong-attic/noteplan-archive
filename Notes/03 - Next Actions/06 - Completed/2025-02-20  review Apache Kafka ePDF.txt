@@ -1,0 +1,17 @@
+# 2025-03-11 | review Apache Kafka ePDF
+
+Sent: 
+---
+Apache Kafka is unique in its unbridled success in the ecosystem. It opened up new possibilities for developers and operations alike, and it reinvigorated the discussion around event-driven architecture at a time when people were trying to figure out how to make cloud-native, microservice-centric systems and services work and scale. There’s no doubt that when it first came out, it was the right technology at the right time. But that was well over a decade ago! 
+I use Spring for Apache Kafka, and Spring Cloud Stream Kafka Streams to build darn near anything with Apache Kafka. As a developer over these last many years, I couldn't be happier. So why do I sometimes still feel like the production story is mysterious? 
+This book is the companion I wished I’d had when I first started wielding, using (and yes, sometimes abusing) Apache Kafka. It’s a deft guide—plotting the lay of the land, helping you navigate the craggy canyons below, and enabling you to build, deploy, scale, and operate Kafka-based applications (in all their configurations) with confidence and ease.
+
+
+---
+
+![file](2025-02-20%20%20review%20Apache%20Kafka%20ePDF_attachments/zelenin_AKiA_MEAP_v05.pdf)
+
+
+## Changelog
+- 2025-02-20 12:57:40 - they sent me a .pdf and said this is just the galley
+- 2025-03-11 19:36:24 - I sent text to the exitor albeit 7 days too late 

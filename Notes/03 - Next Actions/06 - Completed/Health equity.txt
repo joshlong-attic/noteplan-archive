@@ -1,0 +1,15 @@
+# 2022-04-23 | Health equity
+
+Dear Joshua B. Long,
+HealthEquity has been notified that a new claim for you or one of your dependents is available, but you have not authorized claims to be shared with your HealthEquity account.
+In order for this claim to be visible on your member portal, follow the steps below:
+	•	Log in to your member portal.
+	•	Select ‘Profile Details’ from the ‘Profile’ section under the ‘My Account’ tab.
+	•	Agree to the ‘Authorization for Use or Disclosure of Protected Health Information’ in the ‘Agreements and Permissions’ section.
+Once you have agreed, select ‘View Claims’ from the ‘Claims & Payments’ tab to view your claim.
+If you have any questions, please contact us at 1-866-296-2857. We are available every hour of every day to assist you.
+Thank you,
+
+## Changelog
+- 2022-04-04 15:40:20 - Got thai email today
+- 2022-04-23 14:10:5 - logged into my.healthequity.com by going to vmware source and search healthequity. From there I was able to pay whatever the unresolved thing was 

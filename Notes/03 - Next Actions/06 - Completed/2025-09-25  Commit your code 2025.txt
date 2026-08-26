@@ -1,0 +1,45 @@
+# 2025-09-25 | Commit your code 2025 
+
+## Todo 
+- I need to setup a github repository and be sure to show that repo on the `slide.md`
+- Get the application.yml && appication.properties for all the apps stashed on the side
+- Setup DB 
+- Setup UI 
+- **Make sure everything works in the IDE - will we run into the compiler issue we saw in the IDE? I updated IntelliJ iDEA ? Or didnt i?**
+
+I’ve only got *25 minutes* so we’re gonna make this short. We dont have enough time to attempt anything ambitious. I will instead merely hope to persuade u that theres no better time to be a java and spring developer and that theres no better way to build [[2025-09-09 | CS | value objects]]systems and services than with Spring. 
+Make sure to have the ui and config that James and I did in javazone handy! 
+
+`adoptions` 
+- peanut and prancer 
+- setup dog db 
+- start.spring.io
+- java 25 scripts && jbang.dev 
+- AI, resource server, web, GraalVM, actuator, devtools, data jdbc, pgvector
+- 3 endpoints: /dogs, /me , /ask (returns `{“reply”:”answer”}`)
+
+`assistant`
+- /ask?question  => { reply : answer }
+
+`auth`
+- in memory users 
+- Passkeys, OTT, login
+
+`gateway`
+- OAuth clients 
+- Gateway
+- Router functions with order + token relay and rewrite pointing to `ui` and `api`
+
+`production`
+Apply the following on the gateway since it’s less complicated and will go quicker 
+- Docker for gateway
+- Virtual threads 
+- GraalVM 
+	- Music
+- 
+
+
+
+
+## Changelog
+- 2025-09-25 1:32:58 - commit your code 2025 

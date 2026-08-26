@@ -1,0 +1,6 @@
+# 2023-06-02 | coffeesoftware show and api need to be migrated 
+
+Its an api but that api is now superseded by the graphql endpoint from api.joshlong.com so Instead of migrating the api ive just refactored the javascript html page (which is hosted on github pages) to talk to that api.joshlong.com. now I can delete and never use the hosted api 
+
+## Changelog
+- 2023-06-02 16:44:4 - 

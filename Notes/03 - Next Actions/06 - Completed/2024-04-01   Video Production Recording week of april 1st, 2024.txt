@@ -1,0 +1,24 @@
+# 2024-04-01 |  recording agenda for the week
+
+I am going to be out of town (google cloud next, devnexus, and then devoxx france, all starting this saturday) for 2 weeks and i'll need something for this week so i need to record **3** different _spring tips_ videos (and not to mention stuff for my personal channel)
+
+## Spring Tips
+~~Java 22: [[2024-04-04 | Java 22 blog and spring tips video]]~~
+~~how to prepare for AOT~~
+- [[2024-02-25 | ST |  how to prepare for aot]]
+- [[2024-02-25 |  ST | requirements for a platform in the coté make-jar-not-war discussion]]
+- spring moduliths
+- [[2023-03-11 | ST | grpc spring native]]
+
+## Coffee + Software
+- Video welcoming **Dashaun** to the fold ! :) 
+
+~~[[2024-04-04 | parsing SpEL expressions to pro-actively register bean definitions for graalvm]]~~
+- [[2024-04-04 | a lay of the land for springdom]]
+- [[2024-03-15 |  ST | No Hit Run]] do a no-hit run of all the content 
+- [[2024-04-01 | alternatives to elephantsql]]
+~~[[2024-04-04 | ST]]~~
+
+
+## Changelog
+- 2024-04-01 15:53:39 - 

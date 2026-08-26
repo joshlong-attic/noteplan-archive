@@ -1,0 +1,9 @@
+# 2025-03-25 | thenewstack article on Spring MCP for Rita, Jennifer Stephens, and Rita Mariachi
+
+See the group chat in Broadcom email. 
+
+They want a quick intro to the power of MCP. I want to write such an intro. It's a win-win.
+
+## Changelog
+- 2025-03-02 14:53:42 - 
+- 2025-03-25 14:55:2 - I told Rita, Ryan that I'm writing the state of the web thing for PACT, would extract out the content for this from that, and also - most importantly - the MCP stuff is in flux right now so any content I wrote today wouldn't wrk tomorrow. best to wait.

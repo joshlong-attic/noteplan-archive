@@ -1,0 +1,30 @@
+# 2024-08-12 | firm up alibaba china dates
+
+i Josh,
+I hope this message finds you well!
+I'm Amber from Alibaba Cloud Open Source Project Office.  I can't believe it's been almost five years since we last met in person because of COVID!
+Our team is gearing up for our annual APSARA Con, and we'd be absolutely thrilled if you could join us as a guest speaker.
+Here's a little sneak peek into what we have planned:
+- **Date**: Sep 19-21
+- **Venue**: Yunqi Town, Hangzhou, China
+- **Theme**: Open Talk Stage
+We believe your insights on Spring AI would be the perfect addition to our event. Not only would our attendees benefit from your expertise, but we're sure it would also be a fantastic opportunity for local JUG networking .
+We're flexible with the format of your talk—be it a formal presentation, an interactive demo, or an informal fireside chat.
+If this piques your interest, please let us know at your earliest convenience. 
+Looking forward to having you here in September.
+Warm regards,
+Amber 
+
+
+蓉(涂南) <tunan.wr@alibaba-inc.com>reply-to:"王蓉(涂南)" <tunan.wr@alibaba-inc.com>
+to:jolong <jolong@vmware.com>,
+jlong <jlong@pivotal.io>,
+JOSH <JOSH@joshlong.com>
+cc:"肖京(亦盏)" <yizhan.xj@alibaba-inc.com>,
+"王晶昱(沈询)" <shenxun@taobao.com>,
+"刘军(陆龟)" <ken.lj@alibaba-inc.com>
+date:Aug 8, 2024, 8:08 PMsubject:APSARA Con Invitation from Alibaba Cloudmailed-by:alibaba-inc.comsigned-by:alibaba-inc.comsecurity:![image](https://mail.google.com/mail/u/0/images/cleardot.gif) Standard encryption (TLS) [Learn more](https://support.google.com/mail?hl=en&p=tls)![image](https://ssl.gstatic.com/ui/v1/icons/mail/images/cleardot.gif):Important according to Google magic. 
+
+
+## Changelog
+- 2024-08-12 17:33:37 - 

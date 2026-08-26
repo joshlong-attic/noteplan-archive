@@ -1,0 +1,6 @@
+# 2022-09-20 | get vmware brand logos 
+
+https://www.vmware.com/brand
+
+## Changelog
+- 2022-09-20 16:22:45 - just realized this resource existed [VMware Brand Central](https://www.vmware.com/brand). I need to complete some training in order to gain access, however! 

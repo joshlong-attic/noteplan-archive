@@ -1,0 +1,9 @@
+# 2024-01-06 | CS | Jilt a replacement for Lombok 
+
+Talk about the backlash against Lombok, show Ron presslers various tirades against it, admit that I’ve used it. 
+
+Then show Java 17 records and 
+[GitHub - skinny85/jilt: Java annotation processor for auto-generating Builder (including Type-Safe Builder) classes](https://github.com/skinny85/jilt)
+
+## Changelog
+- 2024-01-06 5:37:11 - 

@@ -1,0 +1,21 @@
+# 2025-10-27 | bruce eckel on a bootiful podcast 
+
+---
+**concurrency** 
+he was working on a book on concurrency in python recently i think 
+coroutines? virtual threads? structured concurrency ? async/await 
+
+**ai** does he use ai ? 
+
+**uv** ? 
+
+kotlin? 
+
+happy path programing 
+
+scala 
+
+
+
+## Changelog
+- 2025-10-27 16:54:57 - 

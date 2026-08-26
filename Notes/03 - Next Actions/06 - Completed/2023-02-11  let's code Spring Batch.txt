@@ -1,0 +1,12 @@
+# 2023-02-11 | let's code: Spring Batch
+
+I need sample data:
+
+Maybe something to do with coffee? 
+
+Im imagining that I could do something where I break down the data into smaller chunks - an average by month or something - then I could have something where I do remote chunking using Spring Integration to handle the work of sending the data over to another process to be turned into an image / card with a picture showing that month's consumption? Idk. 
+
+I want something that's slow - like generating an image - that'll be a good candidate for remote chunking and partitioning 
+
+## Changelog
+- 2023-02-11 0:33:59 - 

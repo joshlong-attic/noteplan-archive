@@ -1,0 +1,9 @@
+# 2023-01-06 | Kotlin Conf 2023 booking
+
+See [[2023-01-06 | book travel for early 2023]]
+Here's the ticket confirming I registered
+![file](2023-01-06%20%20Kotlin%20Conf%202023%20booking_attachments/KOTLINCONF2023-XDUNN-1-pdf.pdf)
+
+## Changelog
+- 2023-01-06 2:5:58 - 
+- 2023-01-06 2:6:9 - I asked Hadi and he said he'd be ok w/ Kotlin Conf paying for my flight if I booked throught hteir system. I volunteered to give up the hotel since they'd also be paying for my trip to Devoxx FR and Utretcht JUG

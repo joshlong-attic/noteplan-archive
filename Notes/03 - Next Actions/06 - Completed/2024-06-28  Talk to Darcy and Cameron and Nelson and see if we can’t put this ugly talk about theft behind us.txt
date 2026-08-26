@@ -1,0 +1,4 @@
+# 2024-06-28 | Talk to Darcy and Cameron and Nelson and see if we can’t put this ugly talk about theft behind us 
+
+## Changelog
+- 2024-06-28 21:26:48 - darcy cant program so any insight she’s had on code is, by definition, somebody else’s. And we are all students of somebody’s work.  Never forget that. Could Nelson have done better on the yugabyte image? Yah. Will he promise to do better next time? Yah. Let’s get him to agree that and move on.

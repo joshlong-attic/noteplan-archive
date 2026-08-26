@@ -1,0 +1,11 @@
+# 2022-12-05 | kubernetes-client/java and spring boot 3 AOT
+
+This supersedes [[2022-09-30 | work on Kubernetes Java Client module PR for AOT]]
+
+on github and suggest a new AOT module using Boot 3 to make working w/ k8s easier in a GraalVM situation 
+This is the repo https://github.com/kubernetes-client/java 
+
+## Changelog
+- 2022-09-29 0:9:19 - I sent a PR https://github.com/kubernetes-client/java/pull/2402
+- 2022-10-03 16:4:16 - follow up with the Kubernetes java client team to commit the hints for GA Spring Boot 3 https://github.com/kubernetes-client/java/pull/2402#issuecomment-1266144020
+- 2022-12-05 13:45:35 - merged!

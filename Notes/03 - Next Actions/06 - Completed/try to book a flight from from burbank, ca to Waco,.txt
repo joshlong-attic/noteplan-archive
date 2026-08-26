@@ -1,0 +1,12 @@
+# 2022-03-01 | try to book a flight from from burbank, ca to Waco, 
+
+7:45am Burbank-SFO (1h)
+11:20am SFO-Dallas (3h44m) 
+There, they'd need to drive 90m. I can get them a rental 
+Theres business class available BUR-SFO but none for SFO - DAL tomorrow 
+Theres business class available for both legs on thursday 
+---
+87600 + 20 plus points of $11.20 tax 
+
+## Changelog
+- 2022-03-01 21:35:15 - /dlog

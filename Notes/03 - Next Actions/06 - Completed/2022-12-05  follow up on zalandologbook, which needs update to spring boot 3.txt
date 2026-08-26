@@ -1,0 +1,6 @@
+# 2022-12-11 | follow up on zalando/logbook, which needs update to spring boot 3
+
+## Changelog
+- 2022-12-02 20:38:49 - [Support for Spring Boot 3 · Issue #1382 · zalando/logbook · GitHub](https://github.com/zalando/logbook/issues/1382) I sent an issue at a minimum 
+- 2022-12-05 14:9:8 - this is being addressed (poorly) here: https://github.com/zalando/logbook/pull/1375 ; ive added some notes
+- 2022-12-11 0:13:31 - apparently theyre going to fork the project and then baseline on java 17 and so on. 

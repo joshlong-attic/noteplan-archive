@@ -1,0 +1,17 @@
+# 2022-03-06 | figure out how to do Picture in Picture in adobe premiere pro 
+
+- Use the wrench icon to turn on transparency grid 
+- Use the button layout for the workspace to add the button to enable snapping OR use CMD/CTRL when dragging to enforce snapping 
+- theres a whole section in Adobe Premiere Pro when designing motion graphics called Responsive Design and it looks like there’s a way to set the DURATION of the clip to respond to the Responsive Design of the container for the Motion Graphic 
+- The anchor point in AE and PP is fixed. It’s an animatable property. But the point is that it doesnt change even if u scale/rotate things. It’s always in a particular place. With Photoshop the anchor point moves after every transformation. This can be very confusing (yep!) theres an interesting implication here: yo can move the anchor points for multiple grouped objects to be on top of each other and then when u rotate or scale the items, they all scale relative eat the same anchor point, which is probably what you want 
+- If u select a shape near the corner (but not on the corner) itll turn the corner red and u will be able to see where and how it will snap  
+- Never scale objects in a MOGRT using the properties for the MOGRT: use the Essential Graphics scale! The former will render heavily pixelated. It assumes the settings of the sequence in which it lives, where as the shape in the MOGRT is a vector and can be scaled infinitely. 
+- You can use Responsive Design to pin the boundaries of a shape to the dimensions of another layer in a motion graphic: so as u type more text the border behind it grows 
+- Theres a simple Export as Motion Graphics option in one of the menus to the right. I forget which 
+- You can create Master Text Styles which you can use to stylize text. You have to remember to “Push to Master” when u update a style applied to elements already on the canvas 
+- Theres an “effect” called Grid that you can use to create a nice grid that is easy to draw on. Grab your pen tool and then draw a rounded rectangle. Then export that rounded rectangle as a motion graphic so u dont have to do this anymore!
+- Theres a fly out menu for Essential Graphics and you can get “smart quotes,” to make your quotation marks look nice. 
+- 
+
+## Changelog
+- 2022-03-06 21:0:14 - I found a nice video - [Creating your own Motion Graphics Templates in Adobe Premiere Pro CC - DEEP DIVE!](https://youtu.be/d0lKZhcr_mQ) -  that im watching and am going to sue this note to take, well notes 

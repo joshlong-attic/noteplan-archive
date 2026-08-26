@@ -1,0 +1,4 @@
+# 2022-07-30 | Flux](https://fluxcd.io/docs/guides/image-update/)
+
+## Changelog
+- 2022-07-30 19:48:24 - I need to learn about git and flux cd

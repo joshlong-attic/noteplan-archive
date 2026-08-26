@@ -1,0 +1,26 @@
+# 2023-02-03 | This is a title
+
+Hello, **world**. 
+
+I've got a song to _be singing_.
+
+So let's [get happy](https://en.wikipedia.org/wiki/The_Partridge_Family).
+
+* item 1 
+* item 2 
+* item 3 
+
+Hello, _again_ and this **is bold ** 
+
+[[2023-02-02 | publish the state of spring survey results blog on spring.io]]
+
+
+
+```java
+	System.out.println("this is code");
+```
+
+
+## Changelog
+- 2023-02-03 11:3:13 - 
+- 2023-02-03 11:3:22 - talking to Jen about this that and the other thing

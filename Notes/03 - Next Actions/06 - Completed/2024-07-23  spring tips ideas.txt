@@ -1,0 +1,76 @@
+# 2024-07-23 | Java processors 
+
+- hi spring fans
+- were going to talk about an interesting collectino of tools today that might help you during your development: code generators, or annotatino processors, etc.
+- im using the term annotation processors and i want to make clear that at least one of the things well look at today isnt strictly speaking a Java Annotation Processor (APT) (JSR 269), as such, and that's actually kind of a problem 
+- meet the contestants: record builder, lombok, manifold, and mapstruct 
+- ok, the elephant in the room: Lombok. https://x.com/simas_ch/status/1562026704637493248 
+- i used to love it. but apparently iys a bit of a hack 
+
+
+
+
+
+
+
+----
+
+- Spring FunK a logical successor to Spring Fu and they’re doing aot + kotlin bean dsl + GraalVM bean registration 
+- compare and contrast code generation: [GitHub - Randgalt/record-builder: Record builder generator for Java records](https://github.com/Randgalt/record-builder) / Manifold / Lombok / 
+- Aspect Oriented Programming (follow up to proxies)
+- AWS Lambda + GraalVM 
+
+## ChatGPT on code generation 
+
+In Java, several tools and libraries are commonly used for code generation at compile time. These tools enhance productivity by automatically generating boilerplate code, thereby reducing the amount of manual coding required. Here are some of the most common tools:
+
+0. **Record Builder** [this project](https://github.com/Randgalt/record-builder) makes building records easier
+1. **Project Lombok**:
+   - **Description**: Lombok is a popular library that uses annotations to generate boilerplate code such as getters, setters, equals, hashCode, and toString methods.
+   - **Usage**: Annotations like `@Getter`, `@Setter`, `@Data`, `@Builder`, etc.
+   - **Integration**: Easily integrates with popular IDEs and build tools.
+
+2. **Manifold**:
+   - **Description**: Manifold extends Java with powerful features like type-safe reflection, structural typing, and enhanced enums. It also provides compile-time code generation and type-safe template engines.
+   - **Usage**: Annotations  such as `@Extension`, `@, `@Extension`, `@Template`, and others are used for various enhancements and code generation features.
+   - **Integration**: Works with Maven and Gradle, and integrates with major IDEs.
+
+3. **AutoValue**:
+   - **Description**: A Google library that automatically generates immutable value classes. It simplifies the creation of value types by auto-generating methods like `equals`, `hashCode`, and `toString`.
+   - **Usage**: Use the `@AutoValue` annotation on abstract classes.
+   - **Integration**: Works with Maven and Gradle.
+
+4. **Immutables**:
+   - **Description**: This library generates immutable objects and builders. It provides a comprehensive set of features for generating immutable value types.
+   - **Usage**: Use annotations like `@Value.Immutable`, `@Value.Style`, etc.
+   - **Integration**: Integrates with Maven and Gradle.
+
+5. **MapStruct**:
+   - **Description**: A code generator that greatly simplifies the implementation of mappings between Java bean types based on a convention-over-configuration approach.
+   - **Usage**: Annotations like `@Mapper`, `@Mapping`, etc.
+   - **Integration**: Works with Maven and Gradle.
+
+6. **Dagger**:
+   - **Description**: A compile-time dependency injection framework for Java and Android.
+   - **Usage**: Annotations like `@Module`, `@Inject`, `@Component`, etc.
+   - **Integration**: Works with Maven, Gradle, and Android build tools.
+
+7. **Annotation Processors (JSR 269)**:
+   - **Description**: Custom annotation processors can be written using the `javax.annotation.processing` package. This allows developers to create custom compile-time code generation logic.
+   - **Usage**: Implement the `Processor` interface and use the `@SupportedAnnotationTypes` and `@SupportedSourceVersion` annotations.
+   - **Integration**: Can be included as part of a Maven or Gradle project.
+
+8. **QueryDSL**:
+   - **Description**: A framework that generates type-safe queries for JPA, SQL, and other querying languages.
+   - **Usage**: Code generation through annotations and build-time configuration.
+   - **Integration**: Works with Maven and Gradle.
+
+9. **JHipster**:
+   - **Description**: Although primarily a development platform, JHipster includes code generation capabilities for creating Spring Boot and Angular/React applications.
+   - **Usage**: Generates a complete, working application with entities, services, and more.
+   - **Integration**: CLI-based tool that integrates with Maven and Gradle.
+
+These tools are widely used in the Java ecosystem to enhance productivity by automating repetitive coding tasks and ensuring consistency across codebases.
+
+## Changelog
+- 2024-07-23 11:43:51 - 

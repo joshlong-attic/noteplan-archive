@@ -1,0 +1,170 @@
+# 2024-08-10 | OAuth 
+
+[Spring Security 5 - OAuth2 Login | Baeldung](https://www.baeldung.com/spring-security-5-oauth2-login)
+## github 
+i tried github but they don't have a valid well-known configuration endpoint so cant' support odic. only oauth2, which is nice but not enough.
+
+## google
+i got a bit further with a google example. but, still. not great. maybe okta's the way forward. the google stuff gives back an acess token i can't validate in the normmal way. if i try sending onward the id token as suggested in the docs, then that's all well and good but it doesnt get read correctly in the api resource server. so, a dead end.
+
+### gateway - oauth client
+```
+package bootiful.gateway;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.security.oauth2.client.authentication.OAuth2AuthenticationToken;
+import org.springframework.security.oauth2.core.oidc.OidcIdToken;
+import org.springframework.security.oauth2.core.oidc.user.OidcUser;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.reactive.function.client.WebClient;
+import reactor.core.publisher.Mono;
+
+import java.security.Principal;
+
+@SpringBootApplication
+@RestController
+public class GatewayApplication {
+
+ public static void main(String[] args) {
+ SpringApplication.run(GatewayApplication.class, args);
+ }
+
+
+ // https://stackoverflow.com/questions/73417779/spring-resource-server-spring-security-o2auth-google-failed-to-authenticate
+// @Bean
+// RouteLocator gateway(RouteLocatorBuilder rlb, IdTokenRelayFilter tokenRelayFilter,
+// @Value("${mogul.gateway.api:http://localhost:8080/}") String api) {
+// var apiPrefix = "/api/";
+// return rlb//
+// .routes()
+// .route(requestSpec -> requestSpec
+// .path(apiPrefix + "**")
+// .filters(f -> f
+// .filter(tokenRelayFilter)
+// .rewritePath(apiPrefix + "(?<segment>.*)", "/$\\{segment}"))
+// .uri(api)
+// )
+// .build();
+// }
+}
+
+@Controller
+@ResponseBody
+class GreetingsClientController {
+
+ private final WebClient webClient;
+
+ GreetingsClientController(WebClient.Builder restClient) {
+ this.webClient = restClient.build();
+ }
+
+
+
+ @GetMapping("/gw")
+ Mono<String> gw(Principal principal) {
+ var token = tokenFor(principal);
+ return this.webClient
+ .get()
+ .uri("http://127.0.0.1:8080/hello")
+ .headers(h -> h.setBearerAuth(token.getTokenValue()))
+ .retrieve()
+ .bodyToMono(String.class);
+ }
+
+ private static OidcIdToken tokenFor(Principal principal) {
+ if (principal instanceof OAuth2AuthenticationToken oAuth2AuthenticationToken) {
+ var oAuth2User = oAuth2AuthenticationToken.getPrincipal();
+ var defaultOidcUser = (OidcUser) oAuth2User;
+ return defaultOidcUser.getIdToken();
+ }
+ throw new IllegalArgumentException("Unsupported principal type: " + principal.getClass().getName());
+ }
+
+
+}
+```
+
+```
+spring.application.name=gateway
+server.port=1000
+
+spring.security.oauth2.client.registration.google.client-id=ssss
+spring.security.oauth2.client.registration.google.client-secret=xxxxx
+```
+
+### api - oauth resource server  
+add `web` + `oauth resource server`.
+
+```
+package bootiful.api;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.context.annotation.Bean;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.oauth2.jwt.JwtDecoder;
+import org.springframework.security.oauth2.jwt.NimbusJwtDecoder;
+import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.security.Principal;
+import java.util.Map;
+import java.util.Objects;
+
+import static org.springframework.security.config.Customizer.withDefaults;
+
+@SpringBootApplication
+public class ApiApplication {
+
+ @Bean
+ SecurityFilterChain jwtSecurityFilterChain(HttpSecurity http) throws Exception {
+ return http
+ .authorizeHttpRequests((authorize) -> authorize.anyRequest().authenticated())//)
+ .oauth2ResourceServer((resourceServer) -> resourceServer.jwt(withDefaults()))
+ .build();
+ }
+
+
+ public static void main(String[] args) {
+ SpringApplication.run(ApiApplication.class, args);
+ }
+}
+
+
+@RestController
+class GreetingsController {
+
+ @GetMapping("/hello")
+ Map<String, String> hello(Principal principal) {
+ return Map.of("messages", "Hello, " + principal.getName() + "!");
+ }
+
+}
+```
+```
+spring.application.name=api
+spring.security.oauth2.resourceserver.jwt.issuer-uri=https://accounts.google.com
+#spring.security.oauth2.resourceserver.jwt.issuer-uri=https://accounts.google.com/.well-known/openid-configuration
+
+logging.level.root=debug
+```
+
+# okta 
+going to try this now. can be cheap. 7,000 monthly users, free. dope. 
+i created a `mogul-development` application in auth0/okta. let's see...
+baeldung has [a nice blog](https://www.baeldung.com/spring-security-okta) here. not so great tho. got into trouble because theyre showing okta, and im clearly signed up and starting from auth0. let's dive into raible's blog [from april 2024](https://developer.auth0.com/resources/guides/api/spring/basic-authorization). 
+
+found an issue with nt passing any `audience`:  https://community.auth0.com/t/spring-boot-jwe-not-configured/80106/7
+
+not sure how to fix it tho.
+
+what about this https://auth0.com/blog/spring-boot-authorization/
+
+
+## Changelog
+- 2024-08-10 14:25:15 - maybe i can get google to act as an oauth resource server

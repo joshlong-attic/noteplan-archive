@@ -1,0 +1,105 @@
+# 2024-08-21 | spring tips desktop tool check 
+
+put this cool stuff with spring tips foir **direnv**, **sdkman**, gh , etc. (warp as well?)
+
+try **antigen** as a well to externalize all my zsh plugins
+
+
+
+check out the following `gh` interaction.
+
+```
+# todo 
+put this cool stuff with sprng tips foir direnv, sdkman, gh , etc. (warp as well?)
+
+try antigen as a well to externalize all my zsh plugins
+
+➜  spring-security-webauthn git:(sample-app-stuff) ✗ rm ./spring-security-webauthn/src/main/resources/application.yml
+➜  spring-security-webauthn git:(sample-app-stuff) ✗ git commit -am
+➜  spring-security-webauthn git:(sample-app-stuff) ✗ git reset --hard 
+HEAD is now at 62f099a Set<AuthenticatorTransport>
+➜  spring-security-webauthn git:(sample-app-stuff) git 
+➜  spring-security-webauthn git:(sample-app-stuff) git pull 
+remote: Enumerating objects: 3, done.
+remote: Counting objects: 100% (3/3), done.
+remote: Compressing objects: 100% (1/1), done.
+remote: Total 2 (delta 1), reused 2 (delta 1), pack-reused 0 (from 0)
+Unpacking objects: 100% (2/2), 213 bytes | 106.00 KiB/s, done.
+From github.com:joshlong/spring-security-webauthn
+ * [new branch]      main       -> origin/main
+There is no tracking information for the current branch.
+Please specify which branch you want to merge with.
+See git-pull(1) for details.
+
+    git pull <remote> <branch>
+
+If you wish to set tracking information for this branch you can do so with:
+
+    git branch --set-upstream-to=<remote>/<branch> sample-app-stuff
+
+➜  spring-security-webauthn git:(sample-app-stuff) rm ./spring-security-webauthn/src/main/resources/application.yml
+➜  spring-security-webauthn git:(sample-app-stuff) ✗ git commit -am goodbye
+[sample-app-stuff 21a205d] goodbye
+ 1 file changed, 15 deletions(-)
+ delete mode 100644 spring-security-webauthn/src/main/resources/application.yml
+➜  spring-security-webauthn git:(sample-app-stuff) git push origin sample-app-stuff 
+Enumerating objects: 11, done.
+Counting objects: 100% (11/11), done.
+Delta compression using up to 16 threads
+Compressing objects: 100% (6/6), done.
+Writing objects: 100% (6/6), 546 bytes | 546.00 KiB/s, done.
+Total 6 (delta 1), reused 0 (delta 0), pack-reused 0
+remote: Resolving deltas: 100% (1/1), completed with 1 local object.
+remote: 
+remote: Create a pull request for 'sample-app-stuff' on GitHub by visiting:
+remote:      https://github.com/joshlong/spring-security-webauthn/pull/new/sample-app-stuff
+remote: 
+To github.com:joshlong/spring-security-webauthn.git
+ * [new branch]      sample-app-stuff -> sample-app-stuff
+➜  spring-security-webauthn git:(sample-app-stuff) gh pr create 
+X No default remote repository has been set for this directory.
+
+please run `gh repo set-default` to select a default remote repository.
+➜  spring-security-webauthn git:(sample-app-stuff) gh repo set-default rwinch/spring-security-webauthn 
+✓ Set rwinch/spring-security-webauthn as the default repository for the current directory
+➜  spring-security-webauthn git:(sample-app-stuff) gh pr create                                        
+? Where should we push the 'sample-app-stuff' branch? joshlong/spring-security-webauthn
+
+Creating pull request for joshlong:sample-app-stuff into main in rwinch/spring-security-webauthn
+
+? Title goodbye
+? Body <Received>
+? What's next? Submit
+branch 'sample-app-stuff' set up to track 'origin/sample-app-stuff'.
+Everything up-to-date
+https://github.com/rwinch/spring-security-webauthn/pull/52
+➜  spring-security-webauthn git:(sample-app-stuff) 
+
+```
+
+you can do things with `gh` like 
+
+```
+5  convert leigh.png export.jpg 
+ 2078  mv DALL·E\ 2024-02-06\ 18.11.51\ -\ Visualize\ a\ modern,\ sleek\ workspace\ setting\ where\ development\ and\ productivity\ are\ in\ focus.\ The\ scene\ is\ brightly\ lit,\ emphasizing\ a\ sense\ of\ speed\ a.webp thumb.webp
+ 2138  gh pr checkout 323
+ 2139  brew upgrade gh 
+ 2173  gh repo clone markpollack/spring-ai
+ 2689  git commit -am 'python can now generate the complete audio file and upload it to s3 for me, so we need to re-enable the RMQ and Flask loops, and get the client app doing the right thiing here.'
+ 2702  git add studio/misc/assets/up-arrow-highlight.ai studio/misc/assets/up-arrow.ai 
+ 4375  curl https://zenika-website.cdn.prismic.io/zenika-website/4e73b102-9045-4cff-b098-a0625f7d10f8_logo_light.svg logo.svg
+ 4376  curl https://zenika-website.cdn.prismic.io/zenika-website/4e73b102-9045-4cff-b098-a0625f7d10f8_logo_light.svg > logo.svg
+ 5588  mv flight-booking-service-by-christian-tsolov.jpg ~/Desktop/misc
+ 7000  git pusgh 
+ 7629  git pusgh
+10896  gh repo create 
+10907  gh repo create
+11040  git commit -am 'cloud sql auth proxy. right now i just wanna see if the secret makes it all the way through. ' 
+11077  gh repo fork
+11089  gh pr create 
+11090  gh repo set-default rwinch/spring-security-webauthn 
+11091  gh pr create 
+```
+
+## Changelog
+- 2024-08-21 14:52:41 - 

@@ -1,0 +1,7 @@
+# 2022-03-05 | Asir SMS’d me about blog performance
+
+## Changelog
+- 2022-03-04 2:10:4 - got an sms I need to send a reply 
+- 2022-03-04 4:12:11 - I asked aditya to help me with this and he's got to respond to me 
+- 2022-03-05 14:21:46 - he wants this https://spring.io/blog/2022/02/16/azure-spring-cloud-enterprise-is-now-available-in-preview
+- 2022-03-05 14:21:55 - aditya sent me a report I cant figure out. gonna ask minella

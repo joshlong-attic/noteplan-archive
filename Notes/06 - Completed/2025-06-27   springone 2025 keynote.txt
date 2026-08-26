@@ -1,0 +1,23 @@
+# 2025-06-27 | springone 2025 keynote 
+---
+
+follow this note for details on the MCp part we need to find [[look into google workspace mcp server]]
+
+---
+## notes I sent Pollack on 27 June 2025, after attending a SpringOne keynote planning meeting, he couldn't make it
+Im back July 11. I gather ur going on PTO soon too. So let’s huddle you and I as soon as possible after. I got our table read pushed back an extra week so we have breathing room. Nothing worse than returning from pto only to face a grind.
+
+- madhura thinks we should cut the slides and have u and i speak intermittently as we introduce specific beats in the code
+- i said u and I wanted this to be a spring ai demo, but through the lens of MCP. 
+- The key place where I argued it would be good to have a good ol’ professor Pollack soliloquy is, before we get started, having u reflect on the zeitgeist. The story these days isn't AI per se, it's MCP, A2A, and agent interoperation, at scale in production. 
+- I also mentioned the legal case before the courts right now, NYT vs. OpenAI, where the judge ordered OpenAI to preserve all logs (which means they cant delete your data). Which, of course, they can't do without violating the GDPR for folks in Europe. Enterprise customers won't want to be stuck in this legal quagmire. Adib (or we?) could spotlight how powerful Spring AI’s portable service abstractions and the AI server are because they let you switch models midstream. They give you the optionality that makes dealing with this scenario relatively easy.
+- I said that right now we could contemplate one demo, but we were hedging that part of that demo would change if/when we can show Oauth, because that’s a massive part of the story and it moves the discussion of production-worthy AI forward in meaningful ways.
+- Ryan / Spencer will go before us. I will cameo in theirs to oh so briefly re-introduce Prancer, which is time we don't lose in ours.
+- they’ll build interface clients and do a versioned API for the stuff Cora and I built last year
+- In our spring IO demo, we didn't actually write an MCP server (Madhura says, I honestly don't remember); we just pulled them in. She wants us to write one. I do too. I can't believe we didn't write one? hmm. Anyway, we started thinking about how this might be a little different. i like the idea of picking up the story at day 1.5, where we look at the code from last year ('function calling', not 'tool calling' yet) and then speak to the huge release of mcp in november, and show how devastating that extra work was on christian's hairline, and then export the scheduler as an mcp service. (just add methodtoolcallbackprovider in a new boot service).
+- she thinks we should drop the spring clou config server stuff since its not anywhere close to being released. 
+- I said that might actually be good for us because u and I tried to reproduce Claude's one-shot reasoning capabilities, but couldn't quite get there. maybe this time, in whatever we do, if we only give it two tools (githb mcp + our scheduler, or ..whaatever) maybe we could get it to solve the problem in one shot. 
+- i explained to them rod's pitch, which is that its optimistic to say that u can get a good result from AI these days. lets say you get it 9/10 times. but thats just 90%. that's one '9' of availability. no business would build on that lousy SLA. so agentic frameworks like Em-bay-bel (not embahhhbull as i would pronounce it) break complex tasks into verifable steps in a plan abnd then orchestrate them so tha tyou get reliable results 100% of the time. i gave it to them as context; i dont wanna incorporate or mention it per se. just that there's a lot to be said not just incorporating ai, but production-izing it.
+
+## Changelog
+- 2025-06-27 11:28:29 - 

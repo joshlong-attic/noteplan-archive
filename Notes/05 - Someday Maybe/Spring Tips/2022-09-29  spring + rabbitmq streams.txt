@@ -1,0 +1,22 @@
+# 2022-09-29 | spring + rabbitmq streams 
+
+ave you had the change to check out RabbitMQ Streams? This is a new feature we introduced a year ago, in RabbitMQ 3.9: new type of data structure (append-only log, not a queue), with a new protocol designed for throughput, new client libraries, 10-20 times higher throughput than with regular queues, etc. (edited) 
+---
+I asked Gary Russel about the extent to which RMQ Streams are supported in Spring, and he gave me this amazing information. It has been there sine 2.4 but we now have competing consumers with RMQ 3.11. S-A 3.0 and SCSt 4.0 (PR merged yesterday).
+- [Rabbit Binder Scale-out on Super Stream ](https://github.com/spring-cloud/spring-cloud-stream/pull/2515)
+ 
+
+---
+
+I talked to Arnaud Cogoluegnes 
+- maybe we should do a podcast? 
+- I asked Gary Russell how good our support for rabbitmq streams is 
+
+
+11:55
+We added support for partitioning in RabbitMQ 3.11 (released this week). I wrote a series of blog posts on it: https://blog.rabbitmq.com/categories/streams/. 
+
+Heres an interesting post: https://blog.rabbitmq.com/posts/2022/07/rabbitmq-3-11-feature-preview-super-streams/ 
+
+## Changelog
+- 2022-09-29 14:3:2 - I should look into this.

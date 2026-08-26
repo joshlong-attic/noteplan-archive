@@ -1,0 +1,4 @@
+# 2023-05-18 | Spring Authorization Server
+
+## Changelog
+- 2023-05-18 11:1:45 - watching Rob Winch's talk at Spring IO 

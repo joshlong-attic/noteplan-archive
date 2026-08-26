@@ -1,0 +1,10 @@
+# 2022-10-11 | jetbrains' `Exposed` and Spring Boot 3 AOT.
+
+If I look at the original issue (see bullet point below) then I can see that I proposed a Spring Native branch in 2021, and they [only replied](https://github.com/JetBrains/Exposed/issues/1274#issuecomment-1100860875) in April of 2022. And now were we are in October 2022. We might as well talk about Spring Boot 3 AOT, instead 
+
+- here's the original spring native issue from half a year ago [[2024-03-14 | exposed Kotlin spring native issue and spring tips]]
+
+I did send a PR for Spring Native. Shouldn't be too hard to update to Spring Boot 3 AOT
+
+## Changelog
+- 2022-10-11 1:43:47 - 

@@ -1,0 +1,109 @@
+# 2023-03-24 | 5 minute devnexus video
+
+## script 
+
+You know the drill. Start.spring.io , give ur app a groupId and an artifactId. Choose Java 17 or later, since this the new baseline. Add your dependencies. Here were using Spring Data JDBC, PostgreSQL, both the reactive and Servlet-based web stacks, Actuator observability support, Prometheus for metrics aggregation, OpenZipkin for distributed tracing, GraphQL support, and GraalVM native image support.  We're using Gradle and Groovy, but you can use Kotlin or Apache Maven. Im using Java. You can too. Or kotlin or groovy. All good. Download the zip, and open it in your IDE of choice. I'll be using IntelliJ IDEA but you do you. 
+
+Our applications r going to require some infrastructure - PostgreSQL, Zipkin Prometheus - for a start. Prometheus works well with Grafana, too, so this docker compose file spins that up too. 
+
+Let's login to Postgresql and create our `customer` table and then install some records in the database. Weve got 8 AMAZING records, which is STILL less than queen Beyoncé. Sigh. 
+
+Moving on! 
+
+We need to point our application to our sql database, so bring up `application.properties ` and make some changes. Eh, obviously, dont hardcode values in a property file. Spring Boot knows what to do with environment variables or configmaps. So prefer something like that. But this is a demo.
+
+Next up we need to write some code to connect to our PostgreSQL database. Spring Boot has the widest selection of integrations for SQL and NoSQL stores like MongoDB, Couchbase, Neo4j, Redis, etc.  Easy CRUD support and dynamic finder methods in a line or two with Spring Data repositories. And just look at that entity! Records! Isn't that nice? And look ma, no Lombok required!  Another nice feature of Spring Boot 3 is that it requires Java 17! Tho, Java 20 is already GA as of this recording. And that means we're les than 6 months way from the next LTE release Java 21. Get the bits now! 
+
+Im using graalvm and java 17. ::show sdk man install java 17:: 
+
+If you build data access logic in the first but nobody can read from it did you actually build it? It's an old philosophical question and the answer of course is NO. we need to export our service on the network. (What could go wrong? Dont answer that!)  Let's build a controller. Remember, Spring controllers are multi paradigm. It's the same annotation whether youre building MVC forms and html  views, REST-style endpoints, RSocket endpoints, GraphQL services, SOAP endpoints, web sockets, etc. Let's build  REST-style http endpoint. 
+The http endpoint just return all the customers when asked. Noice. 
+
+Next, well build a graphql controller endpoint. to get started well need to define some schema in a file called `src/main/resources/graphql/schema.graphqls` - describing which queries, mutations, and subscriptions our application supports. This app will only have one query, called `customersByName`, and it'll in turn return a collection of a type called `customer`, so we needs rot specify that in the schema, as well. 
+
+Just as before, well describe a controller handler method that delegates to the repository to do most of the heavy lifting here. A controller is just the glue code adapting network requests to your business logic, after all. 
+
+Typically you'd probably put the GRAPHQL and REST controller handler methods in separate controller classes. I wont tell if you wont. We're short on time and space here, people! 
+
+Spring Graphql embeds the handy graphiql client which is great for confirming things work as you expect until you've got actual clients - javascript, android, ios, etc. - talking to your backend service. 
+
+Restart  the app and visit `/graphiql` to exercise the endpoint.  Look at that   autocompletion! Thats the schema we wrote earlier paying dividends that you'd otherwise have to invest in things like swagger to get for http endpoints.  
+
+All this Spering Boot users - who were ironically calling 'customers' in this example - have a lot of free time on their hands. Their codes already in production doing the right thing   because theyre using spring boot 3. Let's give them something to do. Well need to pull in data from a separate http api.. 
+
+Building HTTP API clients is normally no fun, but spring boot 3 features a  mechanism for building declarative clients with just an interface. Theres support for http and rsocket at the momen6t, but we could add others in the future. Building this client becomes a few lines of actual business concerns and then just a bit of configuration to wire up the declarative client itself. 
+Mm! Records.
+Update the graphql schema with a new field - `suggestedActivity`  and a new type `Activity` with two fields `activity` and `participants`
+Restart the app and confirm that the activity is now a seamless part of the object graph returned from the endpoint. Noice. 
+
+In production, nobody can hear your application scream. You need to instrument it. And spring boot's actuator ships out of the box with a number of handy endpoints including a heath endpoint, kubernetes probes, and metrics. The metrics support is provided by the micrometer project which can forward the metrics to the likes of prometheus, a common time series database in the kubernetes space. and, in spring boot 3, the micrometer project also supports distributed tracing, sand a new unified Observation API, so that we can collect trace information and forward it to infrastructure like open zipkin. 
+
+For our demo, well turn on all the actuator endpoints. Ive specified a few properties to enable kubernetes probes, 100% trace sampling, and so much more.  
+Restart the app, and visit the health endpoint. It returns not just interesting json, but the appropriate status codes, too.  
+visit the metrics endpoint. You can see, for example, how many http requests have been made to the service. Visit the endpoints to drive some traffic to the service and then refresh that value and you'll see more requests 
+Visit prometheus, which we still have running in a docker image over on port 9090, and you can query the data being emitted from our spring boot app, too. 
+You can also configure this in tandem with graphana to show interesting   visualizations of the data, ideal for alerting and planning. 
+Visit pipkin over on port 9411 to see distributed trace information related to the application. Each trace shows the step by step journey of the requests going through the system. 
+
+I think were ready to go to production, the final frontier! Let's talk about packaging. you can use the build packs support, long present in spring boot, to build a docker image. You proably already know that, but worth remembering. 
+
+I also want to take advantage of the new GraalVM AOT native image support in Spring boot 3 to build a SUPER optimized native image. This application will start up in 1/10th or so of a second, and run with a little more than 100 megabytes of RAM, a huge win in a serverless or general cloud environment where apps are metered and expensive. 
+Imagine shaving giant chunks of your cloud spend bill without having to abandon languages and lessons learned. the only drawback, of course, is that these compilations can take a good while. In this case my build will take about a minute and a half. i get bored easily. I start to hear elevator music. So much so in fact that I even asked oracle to consider adding elevator music tot the graalvm native image compiler. They responded with this proposed --joshlong mode. Which I would've loved. But, they say, it probably wont fly because of music copyrights. Either way, nice to think about what could've been. Anyway, I fast forward the build a little and the video should be done by now. 
+The builds probably done. 
+You can cd into the build directory and then find the name image and just launch it as you would any other binary, or y9ou can use the handy Gradle task for we lazy lot: `gradlew nativeRun`, which I chose. Of course I did. 
+
+:drum roll:: 
+And with that, our application - which talks to a SQL db, prometheus, zipkin, embeds an instance of apache tomcat, and more - started up in .170 seconds or so. Less than 2/10ths of a second! all while I was recording it, too, causing the cpu to slow even further. sweet nectar ! 
+
+
+
+
+
+## basic outline 
+- intro 
+- start.spring.io (web, Postgres, graphql , web, spring data jdbc, hateoas, actuator, prometheus, zipkin)  https://start.spring.io/#!type=gradle-project&language=java&platformVersion=3.0.4&packaging=jar&jvmVersion=17&groupId=bootiful&artifactId=demo&name=demo&description=Demo%20project%20for%20Spring%20Boot&packageName=bootiful.demo&dependencies=hateoas,graphql,web,native,postgresql,lombok,actuator,zipkin,prometheus,data-jdbc,data-rest
+- docker compose up (show the docker-compose.yml)
+- setup the spring boot data access layer
+```
+spring.datasource.url=jdbc:postgresql://localhost/postgres
+spring.datasource.password=postgres
+spring.datasource.username=postgres
+```
+- show logging into the SQL db and creating the sql schema and inserting 8 names (josh, madhura, yuxin, dr. Syer, Phil, Olga, Violetta, Chloe) ; make sure that the table is named `customer`
+- build an http rest controller 
+- build a graphql controller; add the following to the config: 
+```
+spring.graphql.graphiql.enabled=true
+```
+- build declarative client to talk to a third party HTTP JSON API with some interesting data https://rickandmortyapi.com/api/character or https://api.agify.io/?name=josh or https://www.boredapi.com/api/activity <- the last one is kinda funn7 cuz its stuff I could do after the 5 min video. Maybe I could show a picture of me doing something that the api suggested? Cuz after all, spring boot got me to production quickly so now I have free time to do other more fun stuff. Life! 
+```
+
+//https://www.boredapi.com/api/
+interface BoredClient {
+
+    @GetExchange("/activity")
+    Activity suggestAnActivity();
+}
+
+record Activity(String activity, int participants) {
+}
+```
+
+- introduce instrumentation 
+```
+management.endpoint.health.probes.enabled=true
+management.tracing.sampling.probability=1.0
+management.endpoint.metrics.enabled=true
+management.endpoint.health.show-details=always
+management.endpoints.web.exposure.include=*
+```
+- demo instrumentation
+	- http://localhost:8080/actuator/metrics/http.server.requests
+	- http://localhost:9090/graph?g0.expr=http_server_requests_seconds_max 
+	- http://localhost:9411/zipkin/traces/641b7c79102ead3fecfb6c69ca8519c8
+- graalvm native image 
+- 
+
+## Changelog
+- 2023-03-22 13:35:0 - due by the end of the week
+- 2023-03-24 20:35:31 - finished and uploaded to the directory. i also need to make sure i schedule it and give it a thumbnail for next week

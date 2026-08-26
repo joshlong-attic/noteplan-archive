@@ -1,0 +1,5 @@
+# 2022-10-29 | try the changes sam Brennan made to Spring Framework to see GraphQL working 
+
+
+## Changelog
+- 2022-10-29 11:42:55 - I talked to him all day yesterday and into the evening and it works now 

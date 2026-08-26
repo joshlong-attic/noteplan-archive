@@ -1,0 +1,4 @@
+# 2022-09-22 | figure out if company credit cards working 
+
+## Changelog
+- 2022-09-22 0:7:59 - got a booking.com email saying the card had been declined. I specified my person United visa as a backup 

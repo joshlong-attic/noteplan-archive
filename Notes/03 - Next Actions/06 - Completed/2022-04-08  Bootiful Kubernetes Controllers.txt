@@ -1,0 +1,8 @@
+
+# 2022-04-08 | Bootiful Kubernetes Controllers
+
+
+## Changelog
+- 2022-04-08 17:16:13 - kubernetes supports openapi so its possible to code generate the relevan types, I suppose? But how to do it in terms of the k8s java client? tbd https://kubernetes.io/blog/2016/12/kubernetes-supports-openapi/ 
+- 2022-04-08 17:19:55 - https://github.com/kubernetes-client/java/wiki/5.-Generate-Java-CRD-Model and specifically: https://github.com/kubernetes-client/java/blob/master/docs/generate-model-from-third-party-resources.md 
+- 2022-04-08 17:30:26 - here's how to define a `CustomResourceDefinition` https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/

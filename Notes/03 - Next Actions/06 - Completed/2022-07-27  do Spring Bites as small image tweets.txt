@@ -1,0 +1,53 @@
+# 2022-09-05 | do Spring Bites as small image tweets
+---
+Need to figure out a Java-callable source code colorizer thing 
+---
+Here’s how to do *screenshots* in selenium!! It can specifically select an individual DOM element 
+[How to Take Screenshots in Selenium : Example | BrowserStack](https://www.browserstack.com/guide/take-screenshots-in-selenium)
+---
+Can I use Apache Batik reliably? 
+https://xmlgraphics.apache.org/batik/ 
+---
+
+https://twitter.com/wololock/status/1552220351110725638?s=21&t=gSy2URtek053gOt4pjwBeg 
+
+This is a good example where a complex-ish thing is turned into an image with code and text. Could I write a program to auto generate some code and text against a backdrop, along with a Twitter handle to follow? Along with a tweet and some accompanying text? I’d need three pieces of text: the code (colorized and formatted), the explainer text, and the tweet text 
+
+I wonder if I could use Asciidoctor’s colorizer? 
+
+# A Spring Tips Code Snippet Image
+
+The goal of this project is to automate the generation of images to be included in periodic tweets promoting tips about Spring from the `@SpringTipsLive` (and eventually, from `@SpringCentral`) twitter handles. I'm working on figuring out how to programatically Tweet in another vein, so that's out of scope for this. Once I've figured that out, I'll integrate it with this. The scope of this program is simply to programatically take a database or Git repository of Tweets (images and code in folders, perhaps?) and then slide them into a design that supports templating. Maybe Scalable Vector Graphics (SVG, often encoded as `.svg`) could work?
+
+
+## Requirements
+There are several facets to this program:
+
+* reading and processing the content in a Git repository or a database. I think I like the idea of using a Git repository because I'm already doing some cool things with `api.joshlong.com` and it's worked out well. Also, it's free-form text I can `git clone` and update anytime. Additionally, I can get webhooks if I use Github. 
+* producing a good looking graphic and friendly, 280 char-or-less Tweet
+  * the good looking graphic will need to be rendered. Maybe we could use SVG, then use Selenium to load the SVG up in a browser, then use AWT `Robot` to take a screenshot and use that? (Can Selenium be used to take a screen grab or to render the contents it's displaying?) 
+* tweeting the tweets
+  * this will require us to keep track of what's been tweeted and what not, and to do so on a schedule without overlaps and to avoid inundating the readers. Obviously, the natural thing to do would be to use a Kubernetes `CronJob` to handle running a process to tweet this stuff every day. I'll need some sort of database. I'm already building a scheduler thing to handle scheduling tweets out for the `@SpringTipsLive` YouTube videos. Should this scheduler somehow work with that? Maybe I need to extract out the scheduling and tweeting into two separate services.
+
+## Scheduling 
+
+---
+## First Looks 
+
+![image](2022-07-27%20%20do%20Spring%20Bites%20as%20small%20image%20tweets_attachments/code1%20-%2032.5840.png)
+
+This is the first version, rendered tonight, around 2022-08-23 2:50:35 
+
+## To Do 
+- syntax colorization 
+- scheduling 
+- tweeting 
+
+## Changelog
+- 2022-07-27 14:50:28 - Got a nice DM from Shannon Pamperi today with this  idea 
+- 2022-08-04 16:41:51 - I think I like the idea of using SVG to generate the image
+- 2022-08-04 16:42:20 - ive got a directory with some sample config here: `/Users/jlong/Drive/spring-tips-image-production`
+- 2022-08-04 16:42:51 - I built an Adobe XD mockup and then was able to export it to `.svg` - super convenient! I can take that `.svg` and templatize it, assuming I can figure out how to render the Java code in a way that'd look good inside the text box. 
+- 2022-08-23 2:50:35 - ive come a long way. ive embedded a first look at a spring tip above
+- 2022-08-23 3:4:6 - we still need  to figure out how to render the code with some color. I'll need to do the replacements in terms of the DOM.
+- 2022-09-05 1:27:3 - it works and is reliable 

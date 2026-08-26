@@ -1,0 +1,37 @@
+# 2022-12-27 | CS | coffee software projects page
+
+I should put together a site listing all my OSS projects, establishing standards for their publication, etc
+I've got a lot of OSS stuff that's tied, unnaturally, to my Artifactory instance. It would be easier to just get them to Maven central. The trouble is, I don't have a reliable process in place to do that for anything except one library, [`hints`](https://mvnrepository.com/artifact/com.joshlong/hints).
+
+Maybe I could have a spreadsheet that pointed to git repositories? And there each project contained a `project-descriptor.json` or something that we'd parse and pull in? It could contain things like licensing, most 
+
+## projects
+ - git-spring-boot-starter
+ - template-spring-boot-starter
+ - twitter-gateway
+ - twitter-service
+ - spring-cloud-sloth
+(I'm sure I'm missing countless others, too) 
+
+Imagine if I had a single static site that hosted: 
+
+- javadoc 
+- documentation-artifacts
+- a nice asciidoc project page detailing what it's supposed to do
+- license information 
+- coordinates and related-bot information 
+- the latest deployed version 
+
+Basically, we'd need an API to track all of this and to accept and then host the various artifacts (javadocs, docs, etc.) 
+
+We could incept everything from a spreadsheet or a `.json` configuration file, at first. Then the DB would be used to host ongoing metadata. 
+
+It doesn't need to be more than just a static site. Imagine each time a new version of a project is published, it has a step that's repeated across all projects to kick off a new run of a batch job which pulls the latest information from the API and regenerates the `.json` file and `git commit` the result. The next time the static site loads, it makes a call to that `.json` and renders it accordingly 
+
+Maybe each project could use Antorra for documentation and so on? 
+
+We'd need some sort of build tool and github action to automate as much of this as possible. Imagine a gradle plugin or a maven plugin that packaged the output artifacts (`.jars`, `pom.xml`, the documentation, etc.) into a well-known format in a `.tgz` and then sends that to the pipeline service. It in turn could handle things like uploading to artifactory, publishing the docs, saving things in a DB, kicking off the job to regenerate the static site, etc.
+
+
+## Changelog
+- 2022-12-27 23:40:59 - had this thought today..

@@ -1,0 +1,10 @@
+# 2023-06-13 | integrating OAuth into TWIS
+
+## places you can find HTTPS 
+- change the helm charts for (`services.yaml`)  
+- change the `joshlong-authorization-api` in the environment variables 
+- change `this-week-in-spring/deployment`
+- in the `studio-client/deploy/nginx-buildpack-config/nginx.conf` I have a line that does a redirect to `https` if somebody is accessing the site via `http` 
+
+## Changelog
+- 2023-06-13 13:47:57 - as part of the debug that Steve Riesenberg and I are doing, were going to try to move the whole thing to just `http`. This is just for debugging to see if everything glues together end to end

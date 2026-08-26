@@ -1,0 +1,14 @@
+# 2022-11-15 |  trisha gee on a bootiful podcast
+
+
+We did:
+- catch up 
+- prospect of her joining vmware 
+- then we recorded an episode of the podcast 
+
+During the podcast we talked about her time at lmax disruptor, jet brains, mongoldb, her new books including head first java and more
+
+## Changelog
+- 2022-10-11 1:39:22 - she wants to talk about possibly joining the team
+- 2022-11-15 0:30:34 - starting
+- 2022-11-15 3:56:0 - ive archived the recording

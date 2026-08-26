@@ -1,0 +1,17 @@
+# 2025-06-09 | script for NRI 
+
+
+## agenda 
+
+- basics 
+- config server 
+- modulith 
+- gRPC / graphql / http 
+- production worthiness
+- ai + chat client 
+- ai + mcp 
+- security 
+- gateway 
+- oauth
+## Changelog
+- 2025-06-09 10:7:0 - 

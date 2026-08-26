@@ -1,0 +1,13 @@
+# 2023-08-19 | Spencer Gibb on the new Spring Cloud Gateway for Spring MVC 
+
+Hi, Spring fans! In this installment, my first since I returned from two blistering hot but super fun months in Asia, I talk to Spring Cloud cofounder and lead Spencer Gibb about the new Servlet-friendly Spring Cloud Gateway project. 
+
+## Title 
+Spring Cloud cofounder and lead Spencer Gibb on Spring Cloud Gateway for the Servlet API in the era of Project Loom 
+
+## Description  
+
+Hi, Spring fans! In this installment, my first since I returned from two blistering hot but super fun months in Asia, I talk to Spring Cloud cofounder and lead [Spencer Gibb (@SpencerBGibb)](https://twitter.com/SpencerBGibb) about the new Servlet-friendly Spring Cloud Gateway project. 
+
+## Changelog
+- 2023-08-19 13:23:59 - 

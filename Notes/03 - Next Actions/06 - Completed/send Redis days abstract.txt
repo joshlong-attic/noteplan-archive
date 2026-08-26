@@ -1,0 +1,15 @@
+# 2022-03-01 | send Redis days abstract 
+
+Hi Josh and Brian - can you please send us the session's title and abstract (pretty short = 200 characters) at your earliest convenience? 
+
+many thanks,
+Udi
+
+---
+
+## Bootiful Spring Data Redis 
+
+Getting it right on the first try is difficult! We can take all the synthesize all the information available at the time and try to build the build best schema for our data possible, but it's hard to get it all right upfront. This is why Brian and I are such big fans of the new Redis Stack. It's flexible, in all the senses of the word (except the _Twister_ sense) that matter. Have key-value data? Streams? Full-text search? Graph data?  Bloom filters? Structured JSON, queues, and more? Redis has your back. It's as capable a choice for your data as Spring Boot is for your application. In this talk, join me, Spring Developer Advocate Josh Long (@starbuxman) and Redis and Spring Data legend Brain Sam-Bodden (@bsbodden) and we'll look at _Bootiful Spring Data Redis_. 
+
+## Changelog
+- 2022-03-01 21:39:53 - 

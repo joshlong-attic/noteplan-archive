@@ -1,0 +1,10 @@
+# 2022-08-09 | spring @ 20 years 
+
+Wikipedia lists the first release of spring framework as 1 October 2002 which is more or less rod's first book. 
+
+Let’s celebrate. I reached out to Juergen. Let’s see what he says about doing a blog, a podcast, etc. i could also reach out to Rod, Keith, Colin, etc. maybe get some commentary from folks like arjen, phill Webb, fisher, syer, winch, Pollack, Chris Richardson, Chris beams, etc?  
+
+[Spring Framework - Wikipedia](https://en.m.wikipedia.org/wiki/Spring_Framework)
+
+## Changelog
+- 2022-08-09 20:18:18 - I wanna do something for this. maybe get a bunch of videos together? juergen said it's the 20th anniversay of rod's book, not the framework proper

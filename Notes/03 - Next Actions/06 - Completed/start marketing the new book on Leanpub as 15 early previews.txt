@@ -1,0 +1,10 @@
+# 2022-02-08 | start marketing the new book on Leanpub as 1.5 early previews 
+
+action:  I want t get people buying the new book 
+outcome: go to leanpub.com and upload the new artifacts then start marketing the new edition 
+Should this be a new book? Or updates to the existing one? 
+Ok seems ive been updating the wrong chapters in the wrong git repository
+
+Once im certain everything is merged I need to delete github.com/josholong/reactive-spring-book!!! 
+
+I sent out an email on 22/02/08 announcing version 1.5 of the book

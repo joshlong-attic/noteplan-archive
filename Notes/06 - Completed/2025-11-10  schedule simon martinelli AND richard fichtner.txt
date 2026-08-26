@@ -1,0 +1,26 @@
+# 2025-11-10 | schedule for podcasts
+
+## Next steps
+* Sergi Almar
+* George saab
+* Chris Bono
+* [https://github.com/Puneethkumarck/oncall-support-agent](https://github.com/Puneethkumarck/oncall-support-agent) get this guy on coffeesoftware
+* [x] Jennifer reif @ Neo4j talked to her at JFokus 26 I sent her email   [[2026-02-18 | schedule jenner reif on a bootiful podcast]]
+* Dan North I have his cell phone @ jfokus 
+* Brian Goetz (brian.goetz@oracle.com) talked at JFokus (I need to ping them after June once ive stopped doing graalvm demos)
+* Viktor Klang (same email pattern as brian, JFokus) (I need to ping them after June once ive stopped doing graalvm demos)
+* [x] nate schutta and dan vega (reached out to them)
+* [x] simon martinelli  
+* [x] billy korando
+* [x] richard fichtner 
+* [x] Brian sam bodden  [[2026-02-18 | schedule Brian sam bodden on a bootiful podcast]]
+* [x] quinton wall 
+* Johan Halaby from oredev who does the restassured stuff
+* christian tsolov 
+* [x] Cay horstmann (email; met at JFokus) he says Feb. 25 - 27
+* [x] John Willis 
+* Cora Iberkleid
+
+
+## Changelog
+- 2025-11-10 17:52:4 - simon martinelli on a bootiful podcast

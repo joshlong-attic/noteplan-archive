@@ -1,0 +1,5 @@
+# 2022-03-01 |  watch  Why We Hate Java Serialization And What We're Doing About It by Brian Goetz & Stuart Marks  
+https://youtu.be/dOgfWXw9VrI 
+## Changelog
+- 2022-03-01 21:32:18 - 
+- 2022-03-01 21:34:53 - 

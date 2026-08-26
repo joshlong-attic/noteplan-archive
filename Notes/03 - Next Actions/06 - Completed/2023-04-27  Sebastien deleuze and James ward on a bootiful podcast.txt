@@ -1,0 +1,17 @@
+# 2023-04-27 | Sebastien deleuze and James ward on a bootiful podcast
+
+
+
+## title 
+Sébastien Deleuze and James Ward on Kotlin and beyond
+
+## description 
+Hi, Spring fans! In this installment, recorded live from Kotlin Conf 2023 in Amsterdam, I talk to Kotlin luminaries Sébastien Deleuze and James Ward about Kotlin's future, web assembly, and more
+
+
+## introduction 
+
+Hi, Spring fans! Welcome to another installment of a Bootiful Podcast ! It's been a crazy good year. How are u doin?
+
+## Changelog
+- 2023-04-27 10:42:45 - going to publish this today 

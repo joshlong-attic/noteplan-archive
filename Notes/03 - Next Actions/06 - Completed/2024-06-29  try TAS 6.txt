@@ -1,0 +1,25 @@
+# 2024-06-29 | try TAS 6 
+
+Hi Josh, I’ve been having fun again with cloud foundry - specifically TAS6 because it has a beta cloud native buildpack shim’d in there that does graal native java compiling for you in-platform. You just cf push the right kind of jar…
+
+Cloud Foundry Environment:
+David Stevenson is the guy who can up the default anemic 5GB quota on his ‘dhaka’ cloud foundry foundation (you need to be on the vpn to access) but it’s a loaded TAS6 with a super rich marketplace including a vicuna model hosted genAI service. He’s pretty good and bumping quotas upon request.
+https://apps.sys.dhaka.cf-app.com/
+
+When prompted to log in, use the ’broadcom okta prod” identity provider and your bc creds.
+
+
+I’ve been working on a guide/demos for native java on TAS as it’s amazing how much memory I can save.. So I wrote a script ‘cf-java-optimizer.sh’ that takes a maven packaged jar that’s staged on TAS back out and redeploys it to use the native image compiling buildpack.. (assuming it’s  “-Pnative” packaged)
+
+native image buildpack is beta so there are some caveats I have in the readme of  a repo i put together with a sample boot web app and spring data jpa app, both of which are running as native images in TAS (one on top of postgres)
+
+ https://github.com/tfynes-pivotal/cf-java-tools
+
+Hope this helps, ping me anytime if I can help you further..
+(that ‘deploy-demos.sh’ script has deployed my 2 java apps (one bound to postgres) and then co-deployed optimized versions that use graalvm) - Totally awesome memory savings!
+
+Cheers,
+Mark
+
+## Changelog
+- 2024-06-29 2:18:7 - 

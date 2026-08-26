@@ -1,0 +1,14 @@
+# 2022-08-18 | Look into showing how to use Devcontainers with Spring Boot 
+
+https://docs.github.com/en/codespaces/setting-up-your-project-for-codespaces/introduction-to-dev-containers
+
+The idea is that you have a file called `devcontainers.json` in your repo, and in it point people o your Docker Compose and build info, and then launch the project in Codespaces (VSCode in a browser for your github repo) 
+
+Check out this sample: https://github.com/codespaces-contrib/ballpark-tracker its on Node.js  (could I rewrite it in spring boot?)
+
+Maybe we could get the spring.io/guides to use them? Wha about the code for my various Spring Tips videos? 
+
+The spec lives at containers.dev 
+
+## Changelog
+- 2022-08-18 11:13:53 - just learned about this today

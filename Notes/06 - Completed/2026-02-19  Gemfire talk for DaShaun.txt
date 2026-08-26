@@ -1,0 +1,15 @@
+# 2026-02-19 | Gemfire talk for DaShaun
+
+Tasha asked me to cover DaShaun’s Gemfire talk for March 18. I don’t have any familiarity w this talk. Cora does. Hoping she can cover for me or we could do it together since she did a banger talk 
+---
+
+Hi abstract 
+
+
+
+Beyond Active-Passive: Building Highly Available and Performant Applications with Active-Active Multi-Region Deployments
+In today's digital landscape, resilience and reliability are paramount, as "latency is the new downtime." Many organizations rely on an active-passive disaster recovery strategy, which can be costly and inefficient, with a secondary datacenter standing by unused while still incurring expenses. This presentation challenges that traditional approach by advocating for a more resilient and cost-effective active-active multi-region strategy.  Demonstrated with Spring and Gemfire, this strategy ensures applications are no longer "alone and trembling in a dark, single-region" but are instead highly available and performant, ready to serve a global customer base. The ultimate goal is to move beyond the limitations of active-passive deployments and embrace a more dynamic, resilient, and economically sound approach to building modern applications.
+
+
+## Changelog
+- 2026-02-19 18:31:43 - 

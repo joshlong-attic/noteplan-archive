@@ -1,0 +1,5 @@
+# 2022-02-10  |  Follow up w Scott Soine who’s got ordering for the episodes and thoughts on where to slot in viktor klang 
+
+Here's the proposed ordering: 
+
+ - the banked 2 (Sharat chandler(MS sponsored) and Alex Blewitt(MS sponsored)), then the one w Viktor Klang (but no MS sponsorship), then Mark Heckler (MS sponsored). and then I was going to do Redis (MS sponsored), Elastic (MS sponsored) and Confluent (not MS sponsored). He'll connect me with the guests from Redis, Elastic, and Confluent 

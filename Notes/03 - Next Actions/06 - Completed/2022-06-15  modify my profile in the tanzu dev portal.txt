@@ -1,0 +1,8 @@
+# 2022-06-15 | modify my profile in the Tanzu Dev Portal 
+
+- The profile [itself is in this url](git@github.com:vmware-tanzu/tanzu-dev-portal.git).
+- Here's an example of a [more fully fleshed out profile](https://github.com/vmware-tanzu/tanzu-dev-portal/edit/main/content/team/dan-vega/_index.md).
+- Here's the original Slack [message that prompted me](https://vmware.slack.com/archives/CT3A25MHV/p1655234461417819) from `#advocates_engineering` on the VMWare slack.
+
+## Changelog
+- 2022-06-15 8:0:12 - I just learned that there are some interesting new things we can do 

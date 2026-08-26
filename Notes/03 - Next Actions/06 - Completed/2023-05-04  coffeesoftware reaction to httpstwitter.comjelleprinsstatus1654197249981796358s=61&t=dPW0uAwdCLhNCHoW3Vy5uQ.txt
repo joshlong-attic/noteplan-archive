@@ -1,0 +1,4 @@
+# 2023-05-04 | coffeesoftware reaction to https://twitter.com/jelleprins/status/1654197249981796358?s=61&t=dPW0uAwdCLhNCHoW3Vy5uQ
+
+## Changelog
+- 2023-05-04 20:16:7 - the google doc showing that openai has no moat 

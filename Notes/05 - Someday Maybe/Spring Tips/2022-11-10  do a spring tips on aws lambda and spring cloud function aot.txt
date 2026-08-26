@@ -1,0 +1,7 @@
+# 2022-11-10 | aws lambda and spring cloud function aot
+
+
+Sadly we need to chase micronaut 
+
+## Changelog
+- 2022-11-10 12:47:16 - take inspiration from [Improving Developer Productivity at Disney with Serverless and Open Source | AWS Open Source Blog](https://aws.amazon.com/blogs/opensource/improving-developer-productivity-at-disney-with-serverless-and-open-source/) which uses Micronaut

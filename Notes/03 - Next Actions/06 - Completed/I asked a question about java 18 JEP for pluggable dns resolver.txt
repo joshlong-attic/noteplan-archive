@@ -1,0 +1,11 @@
+# 2022-02-04 | JEP for pluggable dns resolver 
+
+Gmail subject: possible to access the default DNS resolver for JEP 418 pass-thru resolution?  Dated 2/2/2022
+Could this turn into a spring cloud thing where we provide an implementation that supports pluggable discovery client dns resolution?
+net-dev@openjdk.java.net 
+
+I got a response 
+
+Yes, in the "Service-provider interface" section of the JEP it lists the
+new classes, one of which is Configuration that provides a reference to
+the built-in resolver.

@@ -1,0 +1,6 @@
+# 2022-03-05 | produce the hilla.dev spring tips video
+
+
+## Changelog
+- 2022-03-05 16:24:51 - I recorded an episode using the walkthrough getting started guide on the `hilla.dev` website
+- 2022-03-05 16:25:9 - the code lives at github.com/spring-tips/vaadin-hilla

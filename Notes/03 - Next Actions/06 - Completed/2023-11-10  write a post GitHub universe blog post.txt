@@ -1,0 +1,29 @@
+# 2023-11-10 | CS |  Github universe wrap up video !! 
+- Th8s is the tweet that launched a thousand shitposts [github CEO saying they've refunded on AI  ](https://twitter.com/ashtom/status/1722313836798320715) 
+- the key theme was AI ; their CEO set things in motion with the announcement that they're refounding on AI, not Git. [Thomas Dohmke on LinkedIn: Universe 2023: Copilot transforms GitHub into the AI-powered developer… | 23 comments](https://www.linkedin.com/feed/update/urn:li:activity:7128080753816465408/) "Just as GitHub was founded on Git, today we are re-founded on Copilot" he tweeted the same thing 
+	- Github copilot helps people be 50% faster 
+	- There are 1m+ paying customers making it the most successful one yet 
+- Mitchell Hashimoto did not love the news, basically people don't like to think that their social platform of choice is going to change. [Link](https://x.com/mitchellh/status/1722346134130348504?s=20)
+- I get it. I'm always a bit skeptical myself. But somethings different about this. You see, as interesting s AI is, and whatever it succeeds, it's NOT git. So many of Github's best features are already vaguely if at all related to GitHub. 
+- GitHub actions is my personal pernennial favorite 
+- GitHub issues? I won't go back. I love atlasssian but have zero need for JIRA at this point. 
+- GitHub pages
+- and now of course their AI push. Which, btw, they have legitimate claim to have helped usher in. Copiot came out BEFORE chatgpt got people hot-and-bothered! 
+- ad they're part of Microsoft, which has also made COUNTLESS big bets on AI in the last year and some change... 
+	- Office365
+	- Azure OpenAi 
+	- and a bunch of other stuff
+- Copilot Workspace is the most powerful GitHub innovation to date. ;Copilot Enterprise is a conduit to the codebase. ; Copilot integrated into http://GitHub.com infuses the power of AI into the home for the world's developers. ;  
+- I'm keen to see what @githubnext is up to (on twitter)  
+- also did you know they have fonts? **[Monaspace](https://monaspace.githubnext.com)**
+- the competition r happy they're ceding their work in the collaborative social coding graphite - a new developer workflow for git [Graphite - How the fastest developers ship code](https://graphite.dev)
+- what is copilot? [Getting started with GitHub Copilot - GitHub Docs](https://docs.github.com/en/copilot/getting-started-with-github-copilot?tool=jetbrains) here's how to set it up in IntelliJ IDEA where it can do a ton of good for everyone 
+- Show using github copilot with `gh copilot ask` or whatever it was I was using [[2023-1-08 | GitHub universe day 1]] (is this copilot chat?
+- Copilot chat is available on the iOS app too! 
+- Copilot is integrated into the github.com experience too. U can get it to generate commit comments, explain code, and help u get sophisticated analysis of ur CVEs/bugs, etc., extensions of `github-advanced-security` 
+- Theres support for regular expressions ! AI finally to do something humans cant! [GitHub Universe 2023 opening keynote](https://youtu.be/NrQkdDVupQE?si=MyPNrEZ_KTUvgliJ) see minute 23:30 of this video to see the regular expression nonsense 
+- overall I'm really excited to see wha comes next. github is amazing. And honestly I don't understand how they make money. I have talked about this before but I have countless orgs and git repositories many of which have thousands of stars. I have almost 9k followers on GitHub for Pete's sakes! I didn't even know you could have followers on GitHub! All this to say, I live and love life on GitHub. Its amazing. But its value has long since eclipse git. I don't even like git. I still don't even begin to understand It! GitHub is so much more. Hell, when I pay the pittance they ask me to pay every month, in my mind I tell myself that I'm paying for GitHub Actions, which I quite like a lot more than any interaction with git. Git's great, and i can see why it won, but I don't think my day to day interactions are all that much better. 
+- 
+
+## Changelog
+- 2023-11-10 1:11:43 - just detailing some of the cool stuff I learned 

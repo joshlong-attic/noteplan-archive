@@ -1,0 +1,4 @@
+# 2022-08-08 | Try to build autoconfig for the spring authorization server 
+
+## Changelog
+- 2022-08-08 9:27:6 - Let’s gooo 

@@ -1,0 +1,15 @@
+# 2023-11-09 | Azure webinar on 11/15
+
+So here’s my basic thinking 
+
+- josh talks about how its an amazing time to be a java developer 
+- josh shows boot 3.2, testcontainers,  PostgreSQL, dev tools, virtual threads and graalvm, enticing people to want to move to java 21 and boot 3.2 (well leave this app here for a moment but you, Anish, could deploy it later)
+- what if ur not already there and not gong to ge able to get there before the 2.7 EOLD deadline later this month? 
+- Dashaun shows in a separate app quick list of the major hurdles people might face when trying to migrate (Spring Security 6, Java EE => Jakarta EE, a few Spring Cloud modules) and how to get around ‘em. He also shows OpenRewrite 
+- ok, but what I there’s a LOT of work, even if it is trivial? 
+- we can help 
+- Dustin talks about some of the opportunities in working with out consulting / support 
+- that sounds great. But w still need to get this thing to production. Then you take the stage and deploy the code to production. 
+
+## Changelog
+- 2023-11-09 18:59:25 - 

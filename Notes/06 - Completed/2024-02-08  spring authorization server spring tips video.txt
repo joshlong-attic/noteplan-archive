@@ -1,0 +1,6 @@
+# 2024-02-08 | spring authorization server spring tips video 
+
+basically do the same demo script as i did with steve reisenberg 
+
+## Changelog
+- 2024-02-08 12:7:38 - 

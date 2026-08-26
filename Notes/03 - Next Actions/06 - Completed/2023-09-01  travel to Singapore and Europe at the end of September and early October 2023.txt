@@ -1,0 +1,19 @@
+# 2023-09-01 | travel to Singapore and Europe at the end of September and early October 2023
+
+
+I have three main legs 
+
+- SF to SIN (vmware explore && springone) 
+	- vmware should pay for this flight 
+- SIN to Europe for devoxx be, customer visits 
+	- devoxx be should pay for this flight 
+- Europe to SFO 
+	- vmware should pay for this flight 
+
+## Changelog
+- 2023-09-01 0:24:54 - im booking a flight on Singapore airlines from SIN to AMS (I will meet Allard Buize and take the train to Antwerp, hopefully) on 30 September 2023 the book reference is 5B8Z5T  ive attached the ticket below. I need to get devoxx Belgium to reimburse this cost! I think vmware should be able to reimburse the other tickets since those are for EMEA customer visits  (SQ324)
+
+
+
+### singapore airlines flight SIN-AMS on 30 September 2023
+![file](2023-09-01%20%20travel%20to%20Singapore%20and%20Europe%20at%20the%20end%20of%20September%20and%20early%20October%202023_attachments/tickets_receipts%20-%2058.5360.pdf) (SQ324)

@@ -1,0 +1,12 @@
+# 2022-03-01 | contribute in  the hints in my twitterz so fdres eorganizer to the com/joshlong/ hints project 
+
+https://github.com/developer-advocacy/jug-organization/blob/18704bf024db021c8498da3ffd3e4df25960490b/src/main/java/com/example/jugs/JugsApplication.java#L26 
+
+Should be moved to 
+
+https://github.com/bootiful-spring-graalvm/hints 
+
+Also, this should be turned into a spring batch job that writes data to a database of information about each java user group. We could have multiple processes that periodically run and enrich that database. 
+
+## Changelog
+- 2022-03-01 21:40:24 - 

@@ -1,0 +1,31 @@
+# 2025-02-14 | Bootiful MCP Coffee Software 
+
+---
+## possible titles
+- Teaching your AI new tricks with Spring AI and MCP
+
+---
+* Start with a spring ai app with rag and tools configured and running 
+* Make sure to use virtual threads 
+* I want to use those tools but share them across the org, fine, lets make this an HTTP MCP service
+* Now we can point ChatClient to the MCP service and it'll get its functionality from there
+* SOAI (the AI is pronounced "ahhhhh", as in the sound you make when you realize that you're getting 
+* SOA without all the excruciating integration, routing, and composition pains of old school SOA)
+
+---
+## script (no. 1)
+I want to give my AI model access to the data in my filesystem 
+
+I could give it a tool directly 
+
+Add the tool 
+```
+<dependency>
+	<groupId>org.springframework.ai</groupId>
+	<artifactId>spring-ai-mcp-client-spring-boot-starter</artifactId>
+</dependency>
+``` 
+
+
+## Changelog
+- 2025-02-14 12:1:23 - 

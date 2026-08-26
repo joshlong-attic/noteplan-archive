@@ -1,0 +1,36 @@
+# 2026-02-17 | script for AJUG talk on feb 17 2026 talk
+
+## adoptions
+* java script 
+* nullability 
+* adoptions
+* api versioning
+* declarative http clients
+* retryable
+* beanregistrar
+
+## assistant
+* show enterprise java dominance paper 
+* chatclient
+* system prompt
+* rag
+* tool calling
+* mcp
+
+## scheduler 
+* make sure to add graalvm to this 
+
+
+## security 
+* user/pw
+* ott
+* webauthn
+* auth server
+* mcp security
+
+## graalvm 
+* scalability: virtual threads
+* efficiency 
+* speed: show mcp benchmark, show 1brc, then graalvm
+## Changelog
+- 2026-02-17 18:48:12 - 

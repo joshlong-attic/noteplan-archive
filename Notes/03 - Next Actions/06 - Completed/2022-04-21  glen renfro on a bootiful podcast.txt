@@ -1,0 +1,18 @@
+# 2023-01-17 | glen renfro on a bootiful podcast
+## title 
+Spring Cloud legend Glenn Renfro about batch processing, tasks, stream processing, data flow, and t-shirts 
+## Description 
+Hi, Spring fans! Welcome to another installment of _A Bootiful Podcast_! In this installment Josh Long (@starbuxman) talks to Spring Cloud luminary and all around lovable guy Glenn Renfro (@cppwfs) about batch processing, tasks, messaging, integration, data flow, and a million other things. Also: t-shirts! 
+
+## Introduction.  
+
+- hi spring fans 
+- came back from devnexus last week 
+- thought I might have covid. Tests are all negative. 
+- But apparently theres something called ur Eustachian tubes. U ever have ear aches as a kid? I did. They sucked. And they were due, apparently, to congestion accruing in the Eustachian tubes. Those tubes also conduct sound to ur ear drums. If sound doesn't get there in the normal way, apparently, it can impact your ability to hear and it can impact your sense of balance. Well, mine are clogged, apparently. Likely due to two things: a) the cold I had (and CLEARED) before going to devnexus and b) the flights to / from Atlanta with the altitude changes. A few days after returning, I started to feel dizzy and felt lightheaded. I still feel that way, but at least I now know what it is and how to treat it! Apparently there's even an ear popper device gizmo u can buy on amazon. So im doing that. Hopefully this goes away soon. I cant even stare at a monitor for very long without getting nauseous. 
+- im doing another episode of the cloud native crew with teammates Cora and dashaun today. The show is on our tanzu twitch channel twitch.tv/vmwaretanzu. Check it out! 
+- im glad for todays episode tho. I was not feeling so hot when I recored the episode with teammate and Atlanta jug leader and devnexus co-organizer glen Renfro. Glen's one of my favorite people. I adore him. And this was perhaps the most fun I got to have this week. So I enjoyed, for sure, and I hope you do too 
+
+## Changelog
+- 2022-04-21 16:21:31 - he was on last week and I need to air the episode today 
+- 2023-01-17 15:48:24 - talking to glen right now as it happens!

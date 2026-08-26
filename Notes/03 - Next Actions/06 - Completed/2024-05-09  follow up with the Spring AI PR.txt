@@ -1,0 +1,7 @@
+# 2024-05-09 | follow up with the Spring AI PR
+
+there's some feedback i need to follow up on, sigh
+https://github.com/spring-projects/spring-ai/pull/686
+
+## Changelog
+- 2024-05-09 17:32:44 - 

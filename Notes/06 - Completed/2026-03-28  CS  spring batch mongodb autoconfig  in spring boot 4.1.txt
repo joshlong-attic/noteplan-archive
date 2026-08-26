@@ -1,0 +1,10 @@
+# 2026-03-28 | CS | Spring Batch Mongodb AutoConfig in Spring Boot 4.1
+
+It's new and improved! Gotta try it 
+
+[GitHub - coffee-software-show/2026-06-21-boot-41-batch-and-mongodb: Hi Spring fans! In this installment we look at the amazing Spring Batch and its new support for MongoDB-backed repositories in Spring Boot 4.1! · GitHub](https://github.com/coffee-software-show/2026-06-21-boot-41-batch-and-mongodb)
+
+Here's the code working 
+
+## Changelog
+- 2026-03-28 1:55:16 - there's a new spring batch + mongodb autoconfig 

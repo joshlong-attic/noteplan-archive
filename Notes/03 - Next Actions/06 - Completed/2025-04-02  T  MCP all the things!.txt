@@ -1,0 +1,21 @@
+# 2025-04-02 | CS | MCP all the things! 
+
+I want to do a video where I just start mixing and matching MCP services 
+
+Like, imagine how cool it would be to plugin whisper and have it transcribe messages and then send that in as a prompt that we then use an genetic router to route to one of the following MCP services 
+
+- Use blender 
+- Render music 
+- Render a video 
+- Upload to YouTube 
+
+Aggregate all of them: eg, "render a scene with an auditorium of people sitting in rapt attention using blender. Render some rock n roll with the music synthesizer. Create a video there. Use zapier to send the video. "
+
+Imagine using spring integration for this flow
+
+I could use the same content based router I devised for the arc of ai talk wheee I use bean definitions and `@Description`  annotations to provides clues to the router 
+
+Show a possible template for authentication and security ? 
+
+## Changelog
+- 2025-04-02 16:32:14 - 

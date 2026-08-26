@@ -1,0 +1,24 @@
+# 2026-02-11 | little bean coffee preso in ho chi minh city, vietnam
+
+ 
+* data jdbc
+* postgresql jdbc dialect and aot repositories
+* jspecify
+* spring modulith
+* endpoint to adopt a dog 
+* api versioning for dogs 
+* create graphql endpoint to retreive dogs 
+* create spring grpc service to retreive dogs 
+* cant be all about dogs, lets build a [www.catfacts.net/facts](https://www.catfacts.net/api/) client 
+* now we can return it from a controller 
+* what if things go down? we saw that even the most well-run datacenters can sometimes fail. this happened with cloudflare and aws us-east 1 recently. resilience 
+* lets focus on production 
+* security (OTT, Passkeys) + MFA
+* observability
+* efficiency
+* performance 
+* graalvm
+
+## Changelog
+- 2026-01-14 18:53:45 - im in vietnam! so cool. im doing a presentation in 6 mins.
+- 2026-02-11 14:25:28 - this was fun. and done. a month ago, lol./

@@ -1,0 +1,68 @@
+# 2026-03-12 | javaone keynote demo
+
+
+I have a video called v4.mp4 in josh@joshlong.com Google Drive 
+
+Q
+---
+
+Here are talking points to the three slides. Feel free to put in your own words.
+The goal isn't to explain things in detail (given the limited time) but to whet people's appetite so they'll look deeper.
+
+------------------------------------
+As you've seen, Spring AI makes it easy to use Gen AI to create agentic services in Java.
+
+But perhaps you still believe that Python has more to offer for advanced cases?
+
+Not so. There's nothing special about the Python frameworks. LangGraph, Crew AI are both unremarkable implementations of obvious patterns.
+
+Let's look at advanced capabilities in Java with the Embabel framework--which builds on Spring and Spring AI and was created by Rod Johnson, the creator of Spring.
+
+*GOAP slide*: In complex applications, we need to orchestrate multiple LLM calls and mix them with regular code. This is an orchestration problem. An obvious solution to this is a state machine, and this is what LangGraph does. The Embabel framework has an innovative and more sophisticated approach, which uses a non LLM-based AI planning algorithm to plan towards goals, driven by JVM types. It's more type safe and helps to maximize determinism.
+![image](2026-03-12%20%20javaone%20keynote%20demo_attachments/goap.jpg)
+
+
+*Unfolding tools slide*: Embabel also innovates within a single agentic loop. The more tools you provide an LLM, the more context you consume and the more confused it's likely to get. Embabel **unfolding tools** allow you to expose tools that expand when invoked to show their child tools. For example, a single search tool that exposes different search strategies to choose from when invoked. This is a unique capability not offered in any non Java framework, and effectively allows you to use as many tools as you want without paying the context penalty 
+![image](2026-03-12%20%20javaone%20keynote%20demo_attachments/unfolding_tools.jpg)
+*Agentic RAG slide*: Unfolding tools enable a superior approach to RAG. Traditional RAG pipelines are inflexible. They're vulnerable to chunk boundaries, where results are incomplete. A superior approach is **agentic RAG**, where the LLM is given tools to work against the store, enabling it to use the most appropriate search for the query, and expand incomplete chunks. Whereas Python frameworks like LangChain use legacy pipeline RAG due to their history, as a newer framework, Embabel provides sophisticated agentic RAG out of the box, against multiple stores, including pgVector, Neo4j, Lucene and any Spring AI vector store.
+![image](2026-03-12%20%20javaone%20keynote%20demo_attachments/rag_done_right.jpg)
+
+We're not playing catchup on the JVM--we're innovating and demonstrating that we have a big role to play in shaping the future of Gen AI.
+------------------------------------
+
+---
+**try to get this done in 3 mins!** 
+
+Easy. I really want to build something quickly, show AI, and then worry about production and use Leyden.
+Here's my rough outline:
+- start.spring.io (using Java 25 and soon Java 26!)
+- "Java scripts" (people laugh at this shtick)
+- Spring AI quick demo
+- The JVM isn't just as good as the alternatives (like Python) for AI, it's better
+- Of course, Java + Spring support production readiness!
+- metrics! grafana cloud? 
+- Virtual threads for scalability! (spring.threads.virtual.enabled=true)
+- Look how well Java does in the TMD benchmark!
+- Lightning-fast startup with AOT/Leyden
+- Get off stage with time to spare
+Let me try a few practice runs and record myself so I can see if it'll fit :) (It should, though.)
+---
+**aot**
+[AOT Cache :: Spring Boot](https://docs.spring.io/spring-boot/reference/packaging/aot-cache.html#page-title)
+---
+**observability per Jonatan:**
+Fastest right now at 11:30pm:
+1. [start.spring.io](http://start.spring.io/) 🤓
+2. OpenTelemetry starter
+3. Docker support (it will add the grafana otel image)
+4. Abrakadabra! (You need to say it otherwise wont work)
+5. Write a hello controller
+6. Hit the app with traffic (one request is enough)
+7. Localhost:3000, go to drilldown->metrics
+---
+
+
+
+## Changelog
+- 2026-03-12 10:59:4 - 
+- 2026-03-12 22:26:8 - setup a grafana cloud instance at bootiful.grafana.net

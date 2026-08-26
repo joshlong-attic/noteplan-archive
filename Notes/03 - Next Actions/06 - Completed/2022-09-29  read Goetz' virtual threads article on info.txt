@@ -1,0 +1,6 @@
+# 2022-09-29 | read Goetz' virtual threads article on info 
+
+- https://www.infoq.com/articles/java-virtual-threads/ 
+
+## Changelog
+- 2022-09-29 12:40:39 - I think this just came out recently 

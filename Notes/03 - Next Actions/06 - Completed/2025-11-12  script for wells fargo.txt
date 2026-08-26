@@ -1,0 +1,28 @@
+# 2025-11-12 | script for wells fargo 
+
+* prancer
+* start.spring.io
+* java 25
+* adoptions
+* data jdbc 
+* nullability
+* modularized config
+* dogs
+* api versioning
+* modulith
+* cats client https://www.catfacts.net/api
+* beanregistrars
+* assistant
+* ai 
+* chat memory, jdbc, system, user prompt, mcp, ai
+* production worthiness
+* security
+* passkeys
+* ott
+* MFA 
+* energy efficiency
+* 1BRC
+* graalvm
+
+## Changelog
+- 2025-11-12 9:16:25 - 

@@ -1,0 +1,46 @@
+# 2025-04-16 | SSO in tanzu application service 
+
+Remember that the route-config.json defines routes and the assumption is that the gateway will strip prefix = 1 (eg, gateway/foo/bar => bound-service/bar )
+
+
+---
+[https://techdocs.broadcom.com/us/en/vmware-tanzu/spring/spring-cloud-gateway-extensions/1-0-0/scg-extensions/guides-sso.html](https://techdocs.broadcom.com/us/en/vmware-tanzu/spring/spring-cloud-gateway-extensions/1-0-0/scg-extensions/guides-sso.html)
+---
+[GitHub - spring-cloud-services-samples/animal-rescue: A sample application that demonstrates the usage of Spring Cloud Gateway for VMware Tanzu or Spring Cloud Gateway for Kubernetes.](https://github.com/spring-cloud-services-samples/animal-rescue)
+---
+config: 
+
+```
+{
+  "routes": [
+    {
+      "path": "/api/me",
+      "method": "GET",
+      "filters": [ "RateLimit=2,10s" ]
+    }
+    ]
+}
+```
+￼
+`cf bind-service my-app gateway -c ...path to the json file above.`
+￼
+
+```
+￼
+applications:
+- name: animal-rescue-frontend
+  path: ./frontend/build
+  routes:
+    - route: animal-rescue-frontend-cs.apps.internal
+- name: animal-rescue-backend
+  path: ./backend/build/libs/backend-0.0.1-SNAPSHOT.jar
+  memory: 1G
+  routes:
+    - route: animal-rescue-backend-cs.apps.internal
+  env:
+    JBP_CONFIG_OPEN_JDK_JRE: '{ jre: { version: 17.+}}'
+
+```
+
+## Changelog
+- 2025-04-16 13:45:33 - SSO

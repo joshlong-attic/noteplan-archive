@@ -1,0 +1,5 @@
+# 2022-12-05 | respond to gh issue from Brendan burns talking about the java 17 baseline revision question and the spring boot starter
+
+## Changelog
+- 2022-11-17 15:10:16 - I got a notification from GH a few hours ago and I need to respond https://github.com/kubernetes-client/java/issues/2452
+- 2022-12-05 14:29:44 - this has been merged

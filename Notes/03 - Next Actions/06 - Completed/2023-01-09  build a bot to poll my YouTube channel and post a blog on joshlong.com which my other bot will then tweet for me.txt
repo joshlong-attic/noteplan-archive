@@ -1,0 +1,13 @@
+# 2023-02-13 | coffee software YT channel promotion
+
+A spring batch job that pulls in the data from the YT channel and 
+
+- auto creates a blog on coffeesoftware.com 
+- auto tweet on twitter.com with the video embedded in the tweet 
+
+## Changelog
+- 2023-01-09 20:6:27 - could this be an awesome example of something I could do with Spring Integration
+- 2023-01-10 13:32:33 - This could use the YT analytics thing I built as a basis. Make sure to upgrade to boot 3.0. Turn it into a native app.
+- 2023-01-28 17:6:14 - maybe whatever I build could look at all the last week's worth of videos and promote them spaced out a day from each other, so that u get one tweet for one blog, and another for another blog the next day
+- 2023-01-28 17:6:47 - also it would be dope if the app auto created blog posts for joshlong.com _AND_ had a flag in the manifest for the post that disabled it from being tweeted out in the auto tweeting blog thingy
+- 2023-02-13 2:47:53 - this is done hurray

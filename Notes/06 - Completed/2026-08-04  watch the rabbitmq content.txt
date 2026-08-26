@@ -1,0 +1,8 @@
+# 2026-08-04 | watch the rabbitmq content 
+
+[Spring for Rabbit Super Stream and SQL filters by Gregory Green @ Spring I/O 2026](https://www.youtube.com/watch?v=lbhGFw1GKQ0) <- this ones newer I think 
+
+[https://www.youtube.com/watch?v=lbhGFw1GKQ0](https://www.youtube.com/watch?v=lbhGFw1GKQ0)
+[Link](https://chat.google.com/room/AAAADzXEOR8/lBzhBgt_6T8/BZcoL4dodCU?cls=10)
+## Changelog
+- 2026-08-04 11:54:9 - 

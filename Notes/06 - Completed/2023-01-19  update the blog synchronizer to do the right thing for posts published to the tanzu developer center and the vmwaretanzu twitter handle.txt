@@ -1,0 +1,5 @@
+# 2023-01-22 | update the blog synchronizer to do the right thing for posts published to the tanzu developer center and the @vmwaretanzu twitter handle
+
+## Changelog
+- 2023-01-19 17:50:6 - had this idea while talking to Tiffany 
+- 2023-01-22 18:29:50 - the vmwaretanzu team doesnt want us auto posting stuff to that twitter handle; instead, theyd like a form filled out. so see [[2023-01-20 | create a bot to submit tdc posts to Marissa walkers team]]

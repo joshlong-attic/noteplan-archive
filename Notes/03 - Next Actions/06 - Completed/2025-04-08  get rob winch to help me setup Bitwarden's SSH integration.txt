@@ -1,0 +1,8 @@
+# 2025-04-08 | get rob winch to help me setup Bitwarden's SSH integration
+
+Apparently I can have it manage the keys on my local machine and then I can sync that with the ones on githuyb and then i wont have to enter a password each time I do git commit && git push? 
+
+[Bitwarden SSH Agent | Bitwarden](https://bitwarden.com/help/ssh-agent/#ssh-agent-forwarding)
+
+## Changelog
+- 2025-04-08 21:39:35 - 

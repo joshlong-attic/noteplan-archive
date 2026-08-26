@@ -1,0 +1,5 @@
+# 2022-10-18 | figure out why studio.twis.online was missing a ton of the new entries on the blog
+
+## Changelog
+- 2022-10-18 12:20:28 - I'm not sure what happened but I had to manually input the entries for this week's news roundup 
+- 2022-10-18 17:5:38 - a cronjhob was running and bogarting the connection pool. I killed it and then it unclogged the connection pool and a cronjob instance ran almost immediately after. Instantly fixed it

@@ -1,0 +1,6 @@
+# 2026-02-18 | configure null away / JSpecify for maven 
+
+[GitHub - making/nullability-maven-plugin: A Maven plugin that configures ErrorProne and NullAway for nullability checking](https://github.com/making/nullability-maven-plugin)
+
+## Changelog
+- 2026-02-18 0:31:43 - 

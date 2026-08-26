@@ -1,0 +1,88 @@
+# 2022-04-03 | Spring Tip text tweets for LinkedIn / Twitter to be shared in batches using Hootsuite 
+
+## Possible categories 
+- spring integration 
+- spring batch 
+- hypermedia  
+- webmvc / webflux 
+- spring data 
+- spring security 
+- rsocket 
+- cloud
+	- Alibaba 
+	- azure 
+	- AWS 
+	- gcp
+	- kubernetes 
+	- azure spring cloud 
+- graphql 
+- spring native 
+- devops (spring boot admin, continuous delivery, etc)
+- observability 
+- meta (spring.io/*, our YouTube, twitter, etc.) 
+
+### Meta 
+---
+You can learn more about Spring by following @SpringCentral, our official twitter handle. The various projects almost always have Twitter handles, too: @SpringBoot, @SpringFramework, @SpringData, @SpringSecurity, etc. 
+---
+We have a very vibrant YouTube channel (spring.io/video) that features new weekly content and to which we upload _all_ the talks from each year's SpringOne! There are literally thousands of hours of good content there! 
+---
+Want quick, step-by-step guides introducing various aspects of the Spring ecosystem? Check out the Spring.io/guides! Each guide is maybe ten to twenty minutes long and includes every nauseating detail - from the directory structure to the contents of your build files, and more. They take nothing for granted and make a great way to get started! 
+---
+Want to get started with Spring? Go to the Spring Initializer - start.spring.io - and spec out your next application today. Want to learn what the various modules do? Check out the spring.io/guides! 
+
+### Observability 
+---
+The Spring Boot Actuator module is your one-stop shop for observability. One module in particular, accessible from `/actuator/metrics`, is powered by @Micrometer, which is a library for capturing metrics with numerous backends supporting the likes of DataDog, Netflix's Atlas, Vmware's Wavefront, Prometheus, and numerous others.
+---
+The Spring Boot Actuator module is your one-stop shop for observability. One module in particular, `/actuator/info`, displays arbitrary information that you can use to identify the service. Add the `git-commit-id` Maven plugin to your build and it'll show information about the Git branch, revision, etc., of the currently running code. Enable it and you can add anything else you want as a property. `info.message = Hello, Spring Tips`, and you'll get an attribute in the resulting JSON called `message` with a value `Hello, Spring Tips`.
+---
+Spring Boot emits Spring `ApplicationContext` events for all sorts of interesting lifecycle changes, like:  `ApplicationReadyEvent`, `WebServerInitializedEvent`  , and `ServletRequestHandledEvent`, `ExitCodeEvent`,  and `AuditApplicationEvent` . 
+---
+`ApplicationContext` events are a powerful way for components to communicate with each other in your Spring application.  Your beans may implement `EventListener<T>` or use the `@EventListener(FooEvent.class)` annotation to listen to these events. You may inject a reference to an `ApplicationEventPublisher` to fire these events to other components in the application context. 
+
+### Spring Data
+---
+Want to work with some of the most scalable databases on the planet hosted in world class datacenter with the familiar idioms of any Spring Data project? You're in luck! Check out Spring Data SpannerDB, Spring Data CosmosDB, and of course hosted YugabyteDB with its full PostgreSQL client compatibility.
+-----
+ 
+---
+Spring Data Redis provides support for some of Redis' core features, but Redis is growing all the time. Did you know that Redis has developed a whole abstraction - Redis Spring OM -  that goes beyond Spring Data Redis, supporting Redis' many other features including graph queries, stream processing, full-text search, and more? 
+---
+Spring Data MongoDB makes it easy to use MongoDB's many features, including its support for geospatial queries, GridFS, document queries, and more. It even supports transactions! Spring Data offers a module support reactive and another supporting imperative IO. 
+---
+There's a whole new crop of so-called NewSQL databases, that bring native SQL query and processing capabilities to Cassandra-like scale. One such example is YugabyteDB, which you can use with a stock-standard PostgreSQL DB driver. And Spring Data R2DBC, Spring Data JPA, or Spring Data JDBC 
+---
+Neo4j is a graph database. Graph databases elevate the relationships between entities, not just the entities themselves, and make it very easy to query for related information like, "Show me all the products that people who bought $product also bought." Spring Data Neo4j offers both a reactive and non-reactive integration.
+---
+
+### Spring Cloud 
+---
+Spring Cloud provides abstractions that are commonly needed when building out highly scalable microservices like configuration management, client-side load balancing and discovery, eventing, federated security, and more. Spring Cloud also refers to an umbrella project that includes Spring Cloud AWS, Spring Cloud GCP, Spring Cloud Alibaba, and Spring Cloud Azure.
+---
+Want a turnkey platform-as-a-service offering that features infrastructure designed to work well when building Spring Boot and Spring Cloud microservices? Check out Azure Spring Cloud, which is a joint platform hosted on Microsoft Azure and co-developed by both Microsoft and the Spring team at Tanzu, a division of VMware 
+---
+Spring Cloud Kubernetes provides implementations of core Spring  abstractions (like using Kubernetes for service discovery) while going a step further and supporting things like refreshable configuration sourced from ConfigMaps 
+---
+Spring Cloud Azure provides implementations of core Spring abstractions tailored for the Microsoft Azure platform, including:
+- Azure Service Bus with Spring Cloud Stream 
+- Spring Security and Active Directory 
+- Spring Data CosmosDB 
+- etc 
+---
+Spring Cloud AWS provides implementations of core Spring Cloud abstractions tailored for the Amazon Web Services platform, including: 
+ - SQS support for Spring Cloud Stream 
+ - Spring Data DynamoDB 
+---
+Spring Cloud GCP (for Google Cloud) provides implementations of core Spring abstractions tailored for the Google Cloud platform, including: 
+ - Spring Data Spanner 
+ - Spring Cloud Stream support for Google Cloud Pub/Sub  
+---
+Don't know what service registry to use? Go to the Spring Initializr and choose Eureka Server. You can configure a port (try `8761`) and it'll be ready to go for local development. 
+--- 
+Want version controlled, centralized, auditable, and secure configuration? Go to the Spring Initializer and choose the Spring Cloud Config Server. Specify a port (try `8888`) and specify the Git repository to use to store your configuration and it'll be ready to go for local development. 
+---
+
+
+## Changelog
+- 2022-04-03 18:35:51 - I just want to revive this idea 

@@ -1,0 +1,7 @@
+# 2023-03-24 | write a RabbitMQ article for Rita and Jen Krazit
+
+Similar to the one I did for postgresql 
+
+## Changelog
+- 2023-03-07 12:50:33 - they just proposed the idea for me 
+- 2023-03-24 20:36:10 - I sent a first draft and am calling it done for now 

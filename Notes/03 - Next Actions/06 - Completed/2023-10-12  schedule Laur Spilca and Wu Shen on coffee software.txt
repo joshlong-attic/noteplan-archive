@@ -1,0 +1,18 @@
+# 2023-11-06 | CS | Laur Spilca on the show
+
+* [x] ![📅](2023-10-30 05:30:::F267D3CE-6B64-48B9-9AA0-B17703623B1D:::NA:::reach out to Laur Spilca and Wu Shen:::#9FE1E7) @done(2023-11-06 12:18)
+Hell be on the show on Sunday the 12th at noon California time 
+
+---
+Interview prompt:
+
+- about you? Where r u from, how'd you get into java, etc.
+- spring security review from devoxx be 
+- hibernate yes or never 
+- oauth2 
+- 
+
+## Changelog
+- 2023-10-12 4:40:45 - 
+- 2023-10-30 11:10:44 - he was nice enough tor each out to me this morning but i brushed him off for later this week; i'm exhausted
+- 2023-11-06 11:51:9 - i asked him again on twitter if he's free this week

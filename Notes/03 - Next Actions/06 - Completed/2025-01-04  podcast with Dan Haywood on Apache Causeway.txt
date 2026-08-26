@@ -1,0 +1,10 @@
+# 2025-01-09 | podcast with Dan Haywood on Apache Causeway
+
+[DDD without the Dogma! Presented  by Dublin Java User Group's JAVA HEROES Dan Haywood](https://www.youtube.com/watch?v=wLEtrpfpAmA&t=27s)
+
+He sent an email from dan@haywood-associates.co.uk asking about doing a podcast and as It turns out I need a podcast guest! 
+
+
+## Changelog
+- 2025-01-04 12:59:41 - 
+- 2025-01-09 1:38:45 - done

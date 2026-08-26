@@ -1,0 +1,12 @@
+# 2023-05-25 | billy Korando on a bootiful podcast
+
+
+
+## descriptIon
+Hi, Spring fans! In this installment, Josh Long (@starbuxman) talks to Java Developer Advocate Billy Korando, recorded live from the amazing Spring I/O show in Barcelona, Spain! 
+
+## Title 
+Java Developer Advocate Billy Korando on the latest and greatest in Java
+
+## Changelog
+- 2023-05-25 9:53:45 - 

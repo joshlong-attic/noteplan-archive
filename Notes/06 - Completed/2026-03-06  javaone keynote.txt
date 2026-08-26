@@ -1,0 +1,14 @@
+# 2026-03-07 | javaone keynote
+
+- James Ward might be involved. could show bedrock. hes gonna be in the _community_ keynote. 
+
+- Rod's involved. could hand off the demo to him
+- Nvidia's Ikroop Dhillon idhillon@nvidia.com is involved. We can use NVIDIA's models from AWS Bedrock 
+- build a simple MCP service, hand off to Embabel 
+```
+spring.ai.bedrock.converse.chat.options.model=nvidia.nemotron-nano-3-30b
+```
+
+## Changelog
+- 2026-03-06 14:37:38 - 
+- 2026-03-07 1:28:8 - james _won't_ be in the same keynote as i will! 

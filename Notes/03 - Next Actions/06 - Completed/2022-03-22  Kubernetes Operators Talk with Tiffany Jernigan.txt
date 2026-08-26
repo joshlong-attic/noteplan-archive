@@ -1,0 +1,26 @@
+# 2022-03-22 | Kubernetes Operators Talk with Tiffany Jernigan 
+
+I put the new code we'll use as the baseline here:  https://github.com/kubernetes-native-java/controllers-101 
+
+## Instructions on Use
+
+Make sure youre in the `default` namespace of a Kubernetes cluster. Not sure fi this matters but I am, so it might help.
+
+Then, apply the config in the `k8s` directory:
+
+```shell 
+kubectl apply -f k8s/crd.yaml
+``` 
+
+then start the application:  
+
+```shell
+mvn clean spring-boot:run
+``` 
+Then deploy an isntance of the new CRD: 
+
+```shell 
+Kubect apply -f k8s/
+
+## Changelog
+- 2022-03-22 23:19:6 - I added Tiffany as a contributor

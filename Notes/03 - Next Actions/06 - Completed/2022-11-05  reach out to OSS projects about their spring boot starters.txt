@@ -1,0 +1,20 @@
+# 2022-11-05 | reach out to OSS projects about their spring boot starters
+
+
+- Axon - I reached out to Allard Buijze; theyre looking at it as of 2022/11/05 
+- MyBatis (already done) https://github.com/mybatis/spring-boot-starter/blob/master/mybatis-spring-boot-autoconfigure/src/main/resources/META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports 
+- JobRunr - reached out to Ronald Dehuysser and its already done https://github.com/jobrunr/jobrunr/blob/master/framework-support/jobrunr-spring-boot-starter/src/main/resources/META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports
+- Apache Camel -reached out to Claus Ibsen on twitter 
+- JHipster - reached out to Matt Raible on twitter (he said it works on Boot 3)
+- Picoli (done)
+- Spring Boot Admin (done)
+- Okta - reached out to Matt Raible on twitter  (he said it works on Boot 3)
+- Auth0 - reached out to Matt Raible on twitter  (he said it works on Boot 3)
+- Vaadin / Hilla framework - I reached out to HillaFramework on Twitter 
+- InfoBip Spring Data QueryDSL - https://github.com/infobip/infobip-spring-data-querydsl is done 
+
+
+
+## Changelog
+- 2022-11-05 18:17:19 - I talked to Brian Clozel and apparently nobody's done shit to make sure this stuff works 
+- 2022-11-05 18:52:52 - I reached out to everyone in this list today

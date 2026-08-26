@@ -1,0 +1,6 @@
+# 2022-10-18 | podcast w Alina Yurenko (graalvm/oracle)
+
+She's doing talks on petclinic and jhipster with graalvm - we should work together
+
+## Changelog
+- 2022-10-18 12:17:17 - 

@@ -1,0 +1,11 @@
+# 2025-04-09 | give Geico updated odometer readings
+
+Geico sent an email asking what the updated mileage was. 
+
+I put it in and got some good news! A $1k reduction for every six months! $2k reduction per year! Huzzah! 
+
+![image](2025-04-09%20%20give%20Geico%20updated%20odometer%20readings_attachments/Screenshot%202025-04-09%20at%2018.19.22.png)
+![image](2025-04-09%20%20give%20Geico%20updated%20odometer%20readings_attachments/Screenshot%202025-04-09%20at%2018.19.56.png)
+
+## Changelog
+- 2025-04-09 18:20:17 - Tesla: 23260 Corolla: 18800

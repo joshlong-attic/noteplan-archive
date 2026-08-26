@@ -1,0 +1,60 @@
+# 2025-05-22 | Notes for Spring I/O 2025 Keynote 
+
+
+
+http   :8080/dogops question=="give me the value for all the metrics with the word 'bark' "
+
+
+http   :8080/dogops question=="what are the environment values for the main label for the bark-detector application? "
+
+
+
+http   :8080/dogops question=="set the value of barks.alert-threshold to 0.1 in bark-detector.properties in the github repository called joshlong-attic/2025-05-17-spring-io-ai-keynote-config"
+
+
+
+# sheet of cheat
+
+pre-conditions: 
+- the threshold on github should be high! (0.9)
+- setup the PSQL DB to show the reviewed code 
+- plugin to ethernet cable 
+- "is there a doctor in the house?"
+- christian before-and-after
+- open mcp.json in sublime before taking the stage 
+
+https://github.com/joshlong-attic/2025-05-17-spring-io-ai-keynote-config.git
+
+
+## tools 
+`returns all the metric names for the bark-detector application`
+
+And 
+
+`returns the value of a metric for the bark-detector application`
+
+
+       <dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-config-server-mcp</artifactId>
+            <version>4.3.0-SNAPSHOT</version>
+        </dependency>
+
+**make sure that the tools are registered in this order!!**
+
+.defaultToolCallbacks(new SyncMcpToolCallbackProvider(configServerMcpClient))
+.defaultToolCallbacks(githubMcpProvider.getToolCallbacks())
+.defaultTools(this)
+
+
+## code notes
+
+### config 
+* make sure to add `@EnableCOnfigServer`
+
+
+### dogops
+* add actuator, mcp client, web, openai, graalvm 
+
+## Changelog
+- 2025-05-22 7:32:8 - 

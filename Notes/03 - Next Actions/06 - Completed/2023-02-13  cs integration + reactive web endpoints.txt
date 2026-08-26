@@ -1,0 +1,6 @@
+# 2023-02-13 | cs integration + reactive web endpoints
+
+a video looking at how to use spring integration to feed data to an ongoing endpoint, like an rsocket stream, graphql subscription, or web socket endpoint 
+
+## Changelog
+- 2023-02-13 2:43:49 - im working on the code for this at https://github.com/coffee-software-show/graphql-subscriptions-and-integration

@@ -1,0 +1,7 @@
+# 2025-09-09 | CS | value objects 
+
+
+[JEP 401: Value Classes and Objects (Preview)](https://openjdk.org/jeps/401)
+
+## Changelog
+- 2025-09-09 9:12:57 - 

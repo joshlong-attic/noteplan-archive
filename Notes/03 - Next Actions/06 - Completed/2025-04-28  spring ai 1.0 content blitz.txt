@@ -1,0 +1,26 @@
+# 2025-05-07 | spring ai 1.0 content blitz
+
+* InfoQ with Michael Redlich 
+* PACT report 
+* The new stack article 
+* [x] AWS article w/ James Ward 
+* mongodb w Tim Kelly 
+* [x] Purnima video 
+* [x] Andres Aalmiray from Oracle. 
+* [x] Phillip Krenn from elastic 
+* Redis with brian Sam Bodden 
+* Austin Freels of Weaviate 
+
+---
+## infoq with Michael Redlich 
+![file](2025-04-28%20%20spring%20ai%201.0%20content%20blitz_attachments/%F0%9F%9A%80%20Write%20for%20InfoQ.%20Join%20a%20community%20of%20experts.%20Grow%20your%20career..webloc)
+
+
+--- 
+## article with 
+ 
+
+## Changelog
+- 2025-04-28 11:53:30 - 
+- 2025-04-29 12:22:35 - just spent two hours with James Ward
+- 2025-05-07 11:1:13 - working with kelly today on the mongdob stuff

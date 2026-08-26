@@ -1,0 +1,109 @@
+# 2022-02-10  | follow up on the Javaland speakers feature questionnaire lisa.damerow@doag.org
+
+
+
+Hi is it too late to do this? I see ive missed the original email 
+
+If so, here are the answers:
+
+
+Here are your questions:
+
+- Please tell us a little bit about your presentation. What can participants look forward to?
+Hi, my name is Josh Long. I'm a Spring Developer Advocate on the Spring team. I joined the Spring team in 2010. I think people will find the event a lot of fun as it'll provide a look at the techniques required to build services that serve various kinds of clients. 
+
+- What are you most looking forward to at the upcoming JavaLand? What have you missed the most in the past two years where everything has taken place online? 
+I have not missed flights, but I have missed being reunited with friends from all over the world.
+
+- Where do you live and how long do you have to travel to get to JavaLand?
+I live in San Francisco, California, in the USA, and honestly the journey to Javaland will be my second trip since February of 2020. I am nervous, but hopeful, that the trip will go safely and quickly, even though I know it's going to be around 12h of journey with a mask on fearful of every nearby cough. 
+
+- What is your favorite meal or snack at JavaLand?
+It's been so long. I can't wait to try out everything! I've missed Germany and JavaLand in particular!
+ 
+- Where will you mainly be found at JavaLand 2022? What is part of your schedule? 
+Well, I'll be looking to reunite with old friends, surely, and I'll be looking to soak up the latest-and-greatest in the ecosystem. 
+
+- How often have you visited JavaLand before? Do you have a JavaLand anecdote or favorite moment from previous years?
+I think I've sadly only spoken at JavaLand like two times before. I'm not really sure. But I've always enjoyed it. I hope to finally get to explore. Most of the time, when I used to visit a city (before the virus), I'd parachute in, do a talk, and then move on the next city or country. This time I hope to explore the place a bit more! If I'm going to make such a journey, I really want to take advantage of my circumstances and make new friends and memories. 
+
+
+
+
+Thanks,
+Josh Long
+@starbuxman 
+Spring Developer Advocate, Tanzu
+VMware
+http://BootifulPodcast.fm
+http://ReactiveSpring.io
+http://CloudNativeJava.io
+
+
+On Wed, Jan 19, 2022 at 8:50 AM Lisa Damerow <lisa.damerow@doag.org> wrote:
+Hello Josh
+
+ 
+
+I hope you are well!
+
+ 
+
+For marketing purposes, we would like to do a few light and fun interviews with our top speakers of JavaLand 2022. We will publish each interview with the answers of about 3-4 speakers per online news article. Would you be interested to participate?
+
+ 
+
+The interview will be entirely via text, so it will suffice if you send me your answers via e-mail by next Wednesday, January 26. Thank you in advance!
+
+ 
+
+Here are your questions:
+
+ 
+
+•                  Please tell us a little bit about your presentation. What can participants look forward to?
+
+ 
+
+•                  What are you most looking forward to at the upcoming JavaLand? What have you missed the most in the past two years where everything has taken place online?
+
+ 
+
+•                  Where do you live and how long do you have to travel to get to JavaLand?
+
+ 
+
+•                  What is your favorite meal or snack at JavaLand?
+
+ 
+
+•                  Where will you mainly be found at JavaLand 2022? What is part of your schedule?
+
+ 
+
+•                  How often have you visited JavaLand before? Do you have a JavaLand anecdote or favorite moment from previous years?
+
+ 
+
+Best regards,
+
+ 
+
+i. A.
+
+Lisa Damerow
+
+DOAG Dienstleistungen GmbH | Tempelhofer Weg 64 | 12347 Berlin
+
+Tel: +49 30 400 599-912 | Fax: +49 30 400 599-990
+
+E-Mail: lisa.damerow@doag.org
+
+ 
+
+Geschäftsführer: Fried Saacke | Handelsregisternummer: HRB 95694 B,
+Amtsgericht Berlin Charlottenburg | USt-ID: DE 240 700 058
+
+Bitte beachten Sie unsere Datenschutzerklärung: https://www.doag.org/de/datenschutz/
+
+ 

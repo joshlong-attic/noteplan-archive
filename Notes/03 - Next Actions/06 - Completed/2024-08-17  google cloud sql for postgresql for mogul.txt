@@ -1,0 +1,117 @@
+# 2024-08-21 | google cloud sql for postgresql for mogul
+
+## new strat:
+use this  https://cloud.google.com/sql/docs/postgres/connect-kubernetes-engine#private-ip
+
+i changed the DB_HOST to point to the cloud sql private IP that you can get in google cloud sql console 
+
+turns out that's all i needed to do. no need for service accounts. no need for auth proxy. just make sure im using vpc networks, which i am by default if im using gke autopilot. UGH.
+ ** i fixed it. i need to clean up the github actions env variables, k8s deployments,  etc.**
+
+## how to connect from gke, per google cloud 
+
+https://cloud.google.com/sql/docs/postgres/connect-kubernetes-engine
+- you need the cloud sql auth proxy. 
+- youlll need a connection name to make this work. 
+- here's what i ran on the command line to get YAML which in turn has `connectionName`: `gcloud sql instances describe mogul-production | grep connectionName`. in my case the connection name is `joshlong:us-east4:mogul-production`.
+- i had to create a service account. ive done that and attached the resulting JSON key to the bitwarden item `mogul-gke-postgresql-db--production` as `.json` file attachment.
+- you need to download the cloud proxy binary from https://cloud.google.com/sql/docs/postgres/connect-instance-auth-proxy#macos-64-bit for macos. 
+
+## old
+
+im considering moving off crunchydata to use google cloud's postgresql. the price at the lowest tier isnt so bad. and it looks like it might be faster/more secure/easier to provision.
+
+# how to connect to google cloud using PSQL 
+
+https://cloud.google.com/sql/docs/postgres/connect-admin-ip
+
+# How to do it, per ChatGPT
+To create and use the cheapest Google Cloud 'Cloud SQL for PostgreSQL' instance from your Google Kubernetes Engine (GKE) cluster while ensuring that the communication remains within Google Cloud, follow these steps:
+
+### 1. **Create a Cloud SQL for PostgreSQL Instance**
+
+1. **Go to the Cloud SQL page** in the Google Cloud Console.
+2. **Click on "Create Instance".**
+3. Choose **PostgreSQL** as the database engine.
+4. Select the **cheapest machine type** (e.g., `db-f1-micro`) under the instance settings.
+5. Configure the instance with the minimal required storage and other settings.
+6. **Create the instance** and wait for it to be provisioned.
+
+### 2. **Configure the Cloud SQL Instance**
+
+1. **Enable the Cloud SQL Admin API** in your Google Cloud project if it isn't already enabled.
+2. **Create a database** and user in your PostgreSQL instance for your application.
+3. **Note the connection details** (Instance connection name, database name, username, and password).
+
+### 3. **Configure GKE to Access Cloud SQL**
+
+1. **Enable the GKE Cluster to Connect to Cloud SQL:**
+   - Ensure that the GKE cluster and Cloud SQL instance are in the same Google Cloud project and region to avoid egress traffic costs.
+   - **Enable Private IP access** on your Cloud SQL instance for secure communication within Google Cloud. This keeps the traffic within the Google network.
+   - In your Cloud SQL instance settings, enable **Private IP** and configure your **VPC Network**.
+
+2. **Create a Kubernetes Secret:**
+   - Store your Cloud SQL database credentials (username and password) as Kubernetes secrets:
+     ```bash
+     kubectl create secret generic cloudsql-db-credentials \
+         --from-literal=username=your-db-username \
+         --from-literal=password=your-db-password
+     ```
+
+3. **Deploy a Cloud SQL Proxy in GKE:**
+   - The Cloud SQL Proxy can be used to securely connect your GKE applications to Cloud SQL.
+   - **Create a Kubernetes deployment** for the Cloud SQL Proxy:
+     ```yaml
+     apiVersion: apps/v1
+     kind: Deployment
+     metadata:
+       name: cloud-sql-proxy
+     spec:
+       replicas: 1
+       template:
+         metadata:
+           labels:
+             app: cloud-sql-proxy
+         spec:
+           containers:
+           - name: cloud-sql-proxy
+             image: gcr.io/cloudsql-docker/gce-proxy:1.28.0
+             command:
+               - "/cloud_sql_proxy"
+               - "-instances=<INSTANCE_CONNECTION_NAME>=tcp:5432"
+             env:
+               - name: GOOGLE_APPLICATION_CREDENTIALS
+                 value: "/secrets/cloudsql/credentials.json"
+             volumeMounts:
+               - name: cloudsql-instance-credentials
+                 mountPath: "/secrets/cloudsql"
+                 readOnly: true
+           volumes:
+             - name: cloudsql-instance-credentials
+               secret:
+                 secretName: cloudsql-instance-credentials
+     ```
+   - Replace `<INSTANCE_CONNECTION_NAME>` with your Cloud SQL instance's connection name.
+
+4. **Update Your Application Deployment:**
+   - Modify your application deployment to connect to the Cloud SQL Proxy:
+     ```yaml
+     env:
+       - name: DB_HOST
+         value: "127.0.0.1"
+       - name: DB_PORT
+         value: "5432"
+     ```
+   - Ensure that your application connects to the PostgreSQL database using the `DB_HOST` and `DB_PORT` environment variables pointing to the local Cloud SQL Proxy.
+
+### 4. **Deploy and Test**
+
+1. **Deploy your application** and the Cloud SQL Proxy on your GKE cluster.
+2. **Verify connectivity** by checking the logs and ensuring your application can connect to the Cloud SQL database.
+3. **Monitor** the performance and cost to ensure it meets your requirements.
+
+This setup ensures that all communication between your GKE applications and the Cloud SQL instance remains within the Google Cloud infrastructure, avoiding unnecessary egress charges and improving security.
+
+## Changelog
+- 2024-08-17 17:17:26 - 
+- 2024-08-21 14:14:25 - i fixed it. i need to clean up the github actions env variables, k8s deployments,  etc.

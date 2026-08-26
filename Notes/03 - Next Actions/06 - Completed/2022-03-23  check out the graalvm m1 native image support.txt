@@ -1,0 +1,8 @@
+# 2022-03-23 | check out the graalvm m1 native image support
+
+https://github.com/graalvm/graalvm-ce-dev-builds/releases/tag/22.2.0-dev-20220323_0052
+
+## Changelog
+- 2022-03-23 15:30:7 - it was released yesterday
+- 2022-03-23 15:34:0 - raible documented how he got it installed here https://github.com/spring-projects-experimental/spring-native/issues/1538#issue-1177367637 
+- 2022-03-23 17:3:40 - I published blogs on joshlong.com and spring.io/blog https://spring.io/blog/2022/03/23/building-native-images-with-graalvm-and-spring-native-on-apple-s-m1-architecture 

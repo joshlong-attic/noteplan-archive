@@ -1,0 +1,18 @@
+# 2022-11-17 | try this as a fix for Netty oddness on macOs
+
+Here’s the MacOS Native resolver 
+```<dependency>
+                <groupId>io.netty</groupId>
+                <artifactId>netty-resolver-dns-native-macos</artifactId>
+                <version>4.1.72.Final</version>
+                <classifier>osx-aarch_64</classifier>
+</dependency>
+```
+
+See this post https://stackoverflow.com/questions/65954571/spring-boot-2-4-2-dns-resolution-problem-at-start-on-apple-m1
+
+Per a conversation with Chris Bono 
+
+## Changelog
+- 2022-10-16 2:58:16 - 
+- 2022-11-17 14:17:43 - I worked with violetta who managed to reduce the horrible exception splat to a meager ERROR in the logs. the apps look much more sensible now.

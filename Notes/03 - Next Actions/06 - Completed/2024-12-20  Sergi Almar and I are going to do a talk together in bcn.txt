@@ -1,0 +1,20 @@
+# 2024-12-20 | Sergi Almar and I are going to do a talk together in bcn 
+
+
+Add the following mobile world capital Barcelona talk to the spreadsheet 
+
+Hope you are well.
+
+As we previously discussed, Spring I/O has been invited to have representation at Talent Arena (3-5 March) in Barcelona, an event colocated with MWC BCN. I couldn’t think of a better person to represent the Spring community than you.
+
+You'll have 2 speaking opportunities on Tuesday, 4th March:
+- A talk in the main auditorium, potentially on Spring AI
+- A workshop (which we could do together).
+
+I've cc'ed Silvia Valvárcel who will assist with your travel arrangements and any other logistical details.
+
+Cheers,
+Sergi Almar
+
+## Changelog
+- 2024-12-20 1:19:43 - 

@@ -1,0 +1,15 @@
+# 2025-03-28 | graalvm + WebAssembly
+
+Graalvm + WebAssembly @ wasm.io 
+[The Future of Write Once, Run Anywhere: From Java to WebAssembly | Wasm I/O 2025 - Where WebAssembly Gets Real](https://2025.wasm.io/sessions/the-future-of-write-once-run-anywhere-from-java-to-webassembly/)
+
+No threading/networking support
+filesystem works
+
+https://github.com/graalvm/oracle-graalvm-ea-builds/releases/download/jdk-25.0.0-ea.15/graalvm-jdk-25.0.0-ea.15_macos-aarch64_bin.tar.gz
+
+
+
+## Changelog
+- 2025-03-28 0:21:41 - 
+- 2025-03-28 1:55:19 - published https://joshlong.com/jl/blogPost/my-first-java-script-script-with-graalvm-and-webassembly.html

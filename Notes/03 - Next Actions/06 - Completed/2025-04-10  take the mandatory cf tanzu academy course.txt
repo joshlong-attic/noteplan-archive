@@ -1,0 +1,17 @@
+# 2025-04-12 | take the mandatory cf tanzu academy course
+
+The link I got in the email is [Link](https://tanzu.academy/courses/cf-for-developers)
+
+The training is [Link](https://tanzu.academy/courses/cf-for-developers/lessons/introduction-lab/lab)
+
+The `CF_API_URL`, `CF_USERNAME`, and `CF_PASSWORD` environment variables contain the valid connectivity details 
+
+* API Endpoint: https://api.sys.rush-3896775.cf-app.com
+* Username: `student-2sb8dj`
+* Password: `8J9WQsjdR9`
+
+
+
+## Changelog
+- 2025-04-10 9:32:42 - challenge accepted!
+- 2025-04-12 1:27:8 - I did it and it was good. fun, even.

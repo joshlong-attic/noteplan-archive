@@ -1,0 +1,4 @@
+# 2023-12-05 | submit to Microsoft's new show called jdconf 
+[Microsoft JDConf is back in 2024! - Microsoft for Java Developers](https://devblogs.microsoft.com/java/microsoft-jdconf-is-back-in-2024/)
+## Changelog
+- 2023-12-05 15:18:15 - 

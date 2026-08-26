@@ -1,0 +1,5 @@
+# 2022-04-19 | Buildpacks on M1 with DaShaun's builder 
+ 
+
+## Changelog
+- 2022-04-19 11:34:23 - he sent me the following incantation. replace it in the Maven build and enjoy ` <builder>dashaun/java-native-builder-arm64:7.19.0</builder>` 

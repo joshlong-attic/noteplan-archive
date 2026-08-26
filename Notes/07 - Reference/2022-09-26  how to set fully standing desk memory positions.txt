@@ -1,0 +1,37 @@
+# 2022-09-26 | how to set fully standing desk memory positions 
+
+Fully
+
+avatar
+Jessica Ortiz
+Customer Support
+how do I save a memory preset for my desk? 
+Chat started
+Jessica Ortiz joined the chat
+Fully Customer Service
+Thanks for chatting with us! A team member will be with you shortly! For the best chat experience, please pop out this chat using the arrow in the top right corner of the widget. Please note that navigating to checkout will end this chat.
+Jessica Ortiz
+Hello Josh, do you have the touch screen handset or the handset with the Up/down arrows, 1-4 and letter M number pads?
+avatar
+handsewt with up/down and 4 numbers and the letter M 
+Jessica Ortiz
+Thank you , one moment please
+To program your memory presets, raise or lower your Jarvis to your preferred height. Then, press the M icon followed by one of the four numbers you want to preset. This number will return Jarvis to your preferred height from now on.
+avatar
+hmm 
+I was worried youd say that 
+do I long press the m? 
+if I do what u just said, nothing happens when I press 4 
+Jessica Ortiz
+hmm okay one oment-
+*moment
+If your handset won’t display the height readout consistently, won’t store your height settings, or when the display doesn’t change even when the desk is responsive, try these troubleshooting steps: 
+
+1. Unplug your desk from power.
+2. Disconnect your handset from the control box (the black plastic box).
+3. Reconnect them both in reverse order.
+4. Run your desk through the RESET process by holding the DOWN arrow until your desk reaches the bottom height. Press and hold it again until your desk dips down and pops back up. 
+5. If you see the height on your screen again you should be good to go!
+ 
+## Changelog
+- 2022-09-26 12:2:3 - had a conversation with Jessica Ortiz today

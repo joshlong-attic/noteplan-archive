@@ -1,0 +1,81 @@
+# 2023-03-15 | Let’s code: Kotlin day 4
+
+For the coffee software channel 
+# operator overloads and destructuring 
+
+
+
+fun main(){
+    data class Person (val name:String,  val age:Int)
+    val person = Person("Bob", 40)
+    val (name, age) = person 
+    println ("name=$name age=$age")
+
+    class Customer {
+      operator fun component1() = "a name"
+      operator fun component2 ()  = 42
+    }
+
+    val customer = Customer()
+    val (cName, cAge) = customer 
+    println ("name=$cName cAge=$cAge")
+
+    val (_, cAge2) = customer 
+    println ( "the new age is $cAge2")
+}
+
+https://kotlinlang.org/docs/operator-overloading.html#increments-and-decrements
+data class Point(val x: Int, val y: Int)
+
+operator fun Point.unaryMinus() = Point(-x, -y)
+
+val point = Point(10, 20)
+
+fun main() {
+   println(-point)  // prints "Point(x=-10, y=-20)"
+}
+
+# properties
+val myProperty :String 
+  get ()  :String {  println("reading something") ; "a value" }
+  set(s:String) = println("updating something")
+
+# delegates
+class Delegate {
+    operator fun getValue(thisRef: Any?, property: KProperty<*>): String {
+        return "$thisRef, thank you for delegating '${property.name}' to me!"
+    }
+
+    operator fun setValue(thisRef: Any?, property: KProperty<*>, value: String) {
+        println("$value has been assigned to '${property.name}' in $thisRef.")
+    }
+}
+
+var myValue  : String by Delegate () 
+myValue = "hello"
+
+class Foo (val map:Map<String, Any?>){
+    val id : Int by map 
+    val name :String by map 
+}
+
+val computedValue  :String by lazy { 
+   println("this took some time to compute")
+   "the final computed result"
+ }
+
+println( computedValue)
+println( computedValue)
+
+var name  :String by Delegates.observable ("default value") {
+    prop, old, new -> 
+     println( "$old => $new ")
+}
+
+you can chain delegation, eg 
+
+val myProperty : Int by ::anotherDelegatedProperty 
+
+
+## Changelog
+- 2023-03-15 8:32:8 - 

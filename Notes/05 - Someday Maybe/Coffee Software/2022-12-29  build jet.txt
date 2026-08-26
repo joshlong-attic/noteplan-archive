@@ -1,0 +1,11 @@
+# 2022-12-29 | CS | build jet
+
+I could do a video on their performance runners for github actions (instead of specifying `ubuntu-latest`, you specify one of their runners.) 
+
+Maybe it could be useful when trying to teach people how to use graalvm and cross compilation and so on. It'd be good to have ways to improve their github actions-fu.
+
+Could this be part of [[2022-12-30 | CS | github actions]]
+
+ 
+## Changelog
+- 2022-12-29 23:57:4 - buildjet looks to be a github actions runner that gives you better performance/memory

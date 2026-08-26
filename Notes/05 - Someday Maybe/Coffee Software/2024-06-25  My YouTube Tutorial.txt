@@ -1,0 +1,106 @@
+# 2024-12-10 | My spring YouTube Tutorial
+
+
+## Todo
+
+* Build out the application including the static html page front end at least once
+* Practice an end-to-end no-hit run 
+
+## Outline
+
+A "dogumentary"
+
+the core concept: a Spring Pet Adoption Agency 
+
+A way to find and adopt a new dog 
+
+The domain is simple: 
+
+no, dogs have an owner name. the name can come from spring security later. fo rnow itll just be what we inject.
+
+### Incepting a Project 
+- Start.spring.io 
+- Curl 
+- IntellIJ IDEA 
+- Visual Studio Code 
+- Spring CLI 
+
+### Basic IoC / DI 
+- Beans, beans, the magical fruit  
+
+### Data Access with Spring Data
+- Docker Compose 
+- Use JPA / Spring Data JDBC / MyBatis 
+- We’ll have a model of `owners` => `dog` , and a collection of `dog`. So is the idea that I’d put a dog as a pet of an owner? Are these different bounded contexts? 
+- Maybe check out Maciej’ DDD talk from Spring IO ? Seems good and maybe it’d help me resolve these questions of design. 
+- Basically, youd design the dog with an integer dogId, and set it manually.On the Owner side you would have a collection of Dog objects. So you could have that across modules, too, i guess. 
+
+### Web
+- HTTP REST (  `/dogs/{dogId}`,  `/{owners/{ownerId}/dogs/{dogId}`: GET the dog or a particular dog ), `/{owners}/{ownerId}/adoptions`  POST information to send info about a dog to adopt from the DOGs endpoint (`45`))
+- GraphQL 
+
+### clients (a sub section of Web, or?)
+- HTMX (returning fragments with thymeleaf and `List<ModelAndView>`)
+- PicoCLI 
+- Spring Shell
+
+### Structuring the Program to Support Modularity 
+- Spring Modulith 
+- Add a new kennel service 
+- Verify the structure of the system with a test 
+
+### Decomposition with Events 
+- Martin Fowler’s "what do you mean by event driven?"
+- We published a `DogAdoptionEvent` event but who’s listening to it? Right now we’re in the same module. But what if we want to integrate another system or service? It’s very common to have microservices. 
+- Thankfully, by designing our architecture as a Modulith, it’s easy to decompose into microservices  
+- `@KafkaListener`
+- Spring Integration 
+- Spring Cloud Stream 
+
+### Batch Job
+- to load new Dogs in Batch 
+- Spring Cloud Task
+- Oh and btw you can also use Spring Integration with Spring Batch (remote chunking and job launching message handler )
+
+### Microservices 
+- Spring Cloud Config Server to centralize configuration for our three services 
+- Make the API available in Eureka for client side load balancing 
+- Spring Cloud Gateway to proxy our HTTP API and our new HTML JS application from the same place 
+
+### AI 
+- Building an assistant with a conversation and RAG to help people find Prancer the dog 
+- `VectorStore` 
+- Demonstrate the whole thing working with a new HTML UI that has a chat box for the Assistant 
+
+### Observability 
+- Zipkin for distributed tracing
+- OpenTelemetry (this really all that important?)
+- Metrics 
+- Messaging, gateway, authentication, web 
+- Software Bill of Materials (SBOM) in 3.3
+- Git info plugin 
+
+### Security 
+- I want to secure each microservice. 
+	- Show Security and HTTP Basic for each one. Not going to scale.
+- Spring Auth Server 
+- Make the Gateway an OAuth client 
+- Secure messaging too
+
+### Optimizing Performance and Scalability  
+- Virtual Threads
+	- Show Cora’s HTTPBin.org demo 
+- AOT + JRE
+- AppCDS
+- CRaC
+- GraalVM
+
+### Production 
+- TAS 
+- K8s?    
+
+
+
+## Changelog
+- 2024-06-25 18:58:42 - i want to build a giant 4h tutorial 
+- 2024-12-10 10:18:39 - ive since put together a sprawling workshop full of working code. worst case I could just record that live. Here's the code [GitHub - joshlong-attic/2024-12-3-perth-workshop: a workshop for some nice folks in Perth, Australia](https://github.com/joshlong-attic/2024-12-3-perth-workshop)

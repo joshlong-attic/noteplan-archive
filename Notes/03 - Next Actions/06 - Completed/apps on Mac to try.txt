@@ -1,0 +1,31 @@
+# 2022-09-04 | free apps and utilities on Mac to try
+
+I was watching [this YouTube video ]( https://youtu.be/FxUk8gxzHI8 )
+
+
+
+- Orion - most secure (safari clone) out there
+	- I tried it but it didn't have google chrome-like profiles so I uninstalled it
+- veilja - ultimate link handler 
+	- I'm not sure I understand that one so I'll return to it later 
+- Later - save / restore window sessions  
+	- looks super interesting; it's open-source-ish (https://github.com/alyssaxuu/later#source-code) but a) it's not apache 2 licensed and b) it's not available in Homebrew as of 2022-09-04
+- Dropover - a temp buffer to accumulate stuff / wrangle stuff 
+	- I don't need this yet 
+- Raycast - like Alfred or spotlight 
+	- I tried it. It's fine. But it's kinda creepy knowing there's something watching my every copy & paste; my every window movement, etc. 
+- Notion 
+	- everyone seems to use this; I need to try it (installed it)
+- Things
+	- this is like a really smart to do list 
+- Shottr - great screenshots 
+	- replaces the built in macOS one but I don't need it 
+- ImageOptim - removes metadata from images and compresses them. You can do lossy or just metadata based compression 
+- Got things in your MacOS bar that you just don't want to see again? Use Hiddenbar: you can specify which things are always visible; which things are visible only if you click a chevron (triggering a sort of fly-out functionality; which things are never visible (like, I would _love_ to hide Adobe creative cloud's little bug of an app) 
+- Onyx - does _real_ filesystem and macOS sterilization: rebuild spotlight indexes; do checksum verification; delete little shit left in the OS from apps like `.plist` files, etc.; permanent deletion (so that it can't ever be recovered) ; customize stuff in macOS that you can normally toggle from the command line ;
+	- tried it; not enough gain to justify keeping around; too high a risk I'll break something 
+- One Thing: lets you put a message pin the top of the macOS bar so that, for example, if you're recording a demo video, you can leave a message ('like this video!') 
+
+## Changelog
+- 2022-09-03 21:32:12 - saw this [Amazing FREE Mac Apps You Aren’t Using!](https://youtu.be/FxUk8gxzHI8)
+- 2022-09-04 23:50:49 - Ive tried all of these 

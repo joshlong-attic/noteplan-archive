@@ -1,0 +1,62 @@
+# 2022-08-22 | vs code + spring meetup in Redmond/Seattle august 17
+---
+## misc.
+- Asir says I should try out Tartine bakery in SF
+
+---
+
+## the players 
+- Andy Clement 
+- Martin Lippert
+- Oleksander Boyko 
+- Kris De Volder
+- Asir Selvasingh 
+- Rome Li 
+- Paul Warren (San Francisco)
+- Nieraj Singh 
+- Udayani V
+- Karthik Sankaranarayanan 
+- Fabian Krueger
+- Harald Kirschner  (Mountain View)
+- Chuck Lantz
+- Brigit Murtaugh 
+- Nick Zhu (sick) 
+---
+## agenda
+- meet and great
+- dev experience coding 
+- dev experience testing and dashbvoarding
+- dev environment (codes pacs, copilot, dev containers, gitpod, vscode.dev) 
+- lunch
+- cloud native app deve
+- getting spring developers started
+- summarize, collaborate, process, next steps
+- migration rapid app modernization (servlet, java ee, Cobol to spring boot) 
+---
+
+## logistics 
+I'm lodging with microsoft's Asir Selvasingh (how nice of him!)He lives at: 
+4544 205th Pl NE 
+Sammamish WA 98074 
+
+I need the following information to login: 
+![image](2022-08-16%20%20visual%20studio%20code%20+%20spring%20meetup%20in%20Redmond_attachments/B038A9D4-EE94-41E9-9333-0BABA2B1AD35.png)
+
+## wrinkles 
+- I'm recording a podcast with Barlow shortly after arriving and need to find a quiet place to record 
+- Im doing a Korean spring user group at 2am on the 19th 
+
+## Issues I found with vscode 
+When you [load Extension Pack for Java](https://marketplace.visualstudio.com/items?itemName=vscjava.vscode-java-pack), it mentions "Spring Tool Suite for VSCode" (why not "Spring Tools"?) and shows a link for **Pivotal**  (which no longer exists)
+
+- Devcontainers are awesome! `containers.dev`  
+
+
+
+
+
+
+## Changelog
+- 2022-08-16 13:4:20 - starts tomorrow (flight got upgraded hurray) 
+- 2022-08-22 0:6:22 - i want to follow up on devcontainers and codespacers
+- 2022-08-22 0:6:38 - we finished this meeting and it was awesome

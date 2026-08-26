@@ -1,0 +1,14 @@
+# 2023-01-20 | create a bot to submit tdc posts to Marissa walkers team
+
+ll I think this is a very important issue that I honestly didnt know the developer center was facing
+2:08
+my suggestion would be to instead automate the submission of each blog to the social media post request form
+2:08
+its a google form
+2:09
+https://docs.google.com/forms/d/e/1FAIpQLSfyWYEL6XvDRfMRW1GBfYKV4Aq3Li2EzBz0HY8fE37Y2tSoRw/viewform
+2:09
+that way theres a human in between the automated submission process and the publication process so we can ensure we space out the requests as needed on the Tanzu channel
+
+## Changelog
+- 2023-01-20 14:27:30 - per pollack, this report https://datastudio.google.com/u/0/reporting/9129fce6-5191-4605-807c-b5271352f2ca/page/p_dqiu99k2rc?s=hQrzy2U0AkU has my blogs. The number says 291,755 views on my blogs 

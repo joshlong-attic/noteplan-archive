@@ -1,0 +1,31 @@
+# 2023-07-11 | spring boot 3.1 full tutorial for YouTube channel 
+
+
+- Setting up your environment 
+	- Just setup java! Use SDK man. And youll need DOcker Desktop. That’s IT. Just watch as we setup the rest with Spring
+- Don’t do this! (look at life without spring boot) 
+	- Then look at basic dependency injection 
+	- Look at unit testing 
+	- Look at cross cutting concerns like security and AOP
+	- Look a infrastructure like standing up embedded tomcat 
+	- Yuck! 
+	- How to externalize properties 
+- getting started with the spring Initializr 
+	- Understanding starters 
+	- Looking at the Initializr api 
+- That git clone and run life 
+	- Testcontainers and Docker Compose 
+	- Devtools Life reload 
+	- `@RestartScope`
+- Data Access 
+	- JDBC
+	- MongoDB 
+- Building network services 
+	- HTTP + MVC
+- Observability with Actuator
+	- Basically the Jonatan Ivanov video where we instrument ALL the things and spin up Prometheus and OpenZipkin and the like 
+	- The new `Observation` API or `@Timed`
+	- Probes 
+- 
+## Changelog
+- 2023-07-11 18:10:22 - 

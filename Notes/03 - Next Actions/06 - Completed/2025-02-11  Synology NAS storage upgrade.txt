@@ -1,0 +1,76 @@
+# 2025-02-22 | Synology NAS storage upgrade
+
+
+---
+
+Just purchased 4 **Synology HAT5310-18T** disks for $650 each 
+They're warrantied at 500,000 hours of stress testing 
+
+They have 18TB on _each_ disk! So 4 *18 = 72, and figure I'd get half of that in a fully RAID'd setup, so 36 TB. A _massive_ upgrade that should keep me plugging along for many years to come..
+
+---
+![image](2025-02-11%20%20Synology%20NAS%20storage%20upgrade_attachments/Screenshot%202025-02-19%20at%2016.00.57.png)
+![image](2025-02-11%20%20Synology%20NAS%20storage%20upgrade_attachments/Screenshot%202025-02-19%20at%2016.00.49.png)
+![image](2025-02-11%20%20Synology%20NAS%20storage%20upgrade_attachments/Screenshot%202025-02-19%20at%2015.58.51.png)
+
+Here's the state of things after the first disk's been installed and the RAID array has healed. Time to insert the second one. 
+
+![image](2025-02-11%20%20Synology%20NAS%20storage%20upgrade_attachments/Screenshot%202025-02-20%20at%2010.55.53.png)
+
+Just initiated repair for disk 2 
+![image](2025-02-11%20%20Synology%20NAS%20storage%20upgrade_attachments/Screenshot%202025-02-20%20at%2011.00.26.png)
+
+---
+Heres the screenshot of it repairing the pool: 
+
+Says it'll take 9 hours
+
+![image](2025-02-11%20%20Synology%20NAS%20storage%20upgrade_attachments/Screenshot%202025-02-20%20at%2011.01.16.png)
+---
+Just initialized the third disk's installation. About 8h30m to go.---
+
+---
+Important to note that I went disks one to four.
+
+1 minutes. but sometimes that number jumps to 7 hours lol. I think it coincides with me writing things to the NAS!
+---
+
+Apparently I can improve the SSD cache. 
+
+![image](2025-02-11%20%20Synology%20NAS%20storage%20upgrade_attachments/Screenshot%202025-02-21%20at%2014.12.37.png)
+
+Im going to wait until it's finished then recreate or update or whatever the SSD cache from the storage manager. Not exactly sure how to do this, tho. 
+![image](2025-02-11%20%20Synology%20NAS%20storage%20upgrade_attachments/Screenshot%202025-02-21%20at%2014.15.27.png)
+
+---
+
+It's finished. Now it's expanding. 
+
+![image](2025-02-11%20%20Synology%20NAS%20storage%20upgrade_attachments/Screenshot%202025-02-22%20at%2000.41.28.png)
+
+---
+![image](2025-02-11%20%20Synology%20NAS%20storage%20upgrade_attachments/Screenshot%202025-02-22%20at%2019.39.32.png)
+
+Went from 10tb to 36tb lfg
+
+---
+## Changelog
+- 2025-02-11 12:27:18 - just bought $2600 of disks, arriving tomorrow.
+- 2025-02-11 12:45:57 - here's the disk I just bought https://www.amazon.com/dp/B0B92GTRVY?ref=ppx_yo2ov_dt_b_fed_asin_title&th=1
+- 2025-02-14 3:45:16 - ordered disks and they should arrive 19 February
+- 2025-02-19 16:1:53 - the disks arrived yesterday; need to upgrade them now. I have a DS1621xs model.
+- 2025-02-19 16:2:10 - ive attached some photos of the before state of the disks. 
+- 2025-02-19 16:4:37 - gonna follow these steps https://kb.synology.com/tr-tr/DSM/help/DSM/StorageManager/storage_pool_expand_replace_disk?version=6
+- 2025-02-19 16:28:26 - in the `Storage Manager` module, it says it'll take 9 hours and 18 minutes to finish 'repairing' the storage pool. I won't replace any of the others until this operation finishes. 
+- 2025-02-19 16:28:59 - very worryingly, it won't let me 'close' the handle clamp for the disk. so its jutting out. not so elegant. maybe I can buy more? not a huge issue.
+- 2025-02-19 16:30:14 - if this is a 10 hours per disk sort of thing then this could well be a multi day upgrade. apparently if I'd done this before the 80% disk usage threshold, it could've done a 'fast' repair. Oh, well... 
+- 2025-02-20 2:38:43 - its 2:38 am and the first disk is 95.61% finished, with an estimated time left of 4- 2025-02-20 10:55:40 - first one is finished. time for the second of 3
+- 2025-02-20 20:1:16 - just started the third disk's 'repair'.
+- 2025-02-21 12:11:1 - just started the 4th disk; it says it should be done in 7 hours. _phew_ I'll be glad when this nightmare process is over. And I can throw away the boxes behind me. 
+- 2025-02-19 16:27:28 - I just did the left most drive in the machine https://kb.synology.com/en-us/DSM/he/DSM/StorageManager/storage_pool_repair?version=7 
+- 2025-02-21 17:31:46 - at least one hour and 22 minutes left.
+- 2025-02-22 0:40:36 - ive updated all 4 disks. they've all finished repairing. now it's automatically started the 'expanding...' phaselp
+- 2025-02-22 19:51:35 - finished! See picture above.
+- 2025-02-22 19:51:23 - I also went in and recreated the SSD cache, so now everything is up-to-date and awesome. I just need to figure out how to format the old disks and then sell them. Huzzah. 
+
+

@@ -1,0 +1,5 @@
+# 2023-06-03 | appearances-promoter needs to be migrated
+
+## Changelog
+- 2023-06-02 16:41:28 - 
+- 2023-06-03 1:39:47 - its fixed. it required me to move the google cloud credential for accessing docs, sheets, etc., in google. that was painful to figure out again. I documented it better and updated the lastpass entry under the developer-advocacy page, too 

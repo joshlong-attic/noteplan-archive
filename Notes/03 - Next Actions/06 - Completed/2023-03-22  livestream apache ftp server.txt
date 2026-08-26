@@ -1,0 +1,10 @@
+# 2023-03-22 | livestream apache ftp server
+**Make todays live stream all about using apache mina for-server (see what it would involve to turn it into a native image, too) 
+
+https://joshlong.com/jl/blogPost/embedding_the_apache_mina_ftp_server.html 
+
+https://github.com/spring-tips/ftp-integration <- this has apache mina ftp server example updated for 2020**
+
+## Changelog
+- 2023-03-22 0:17:14 - 
+- 2023-03-22 12:33:54 - the code is on github.com/coffees-software-show

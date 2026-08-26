@@ -1,0 +1,24 @@
+# 2025-10-22 | do the training for ai tanzu lab required by burt toma
+
+---
+AI is a big part of Tanzu's product strategy.  As such, it's important that we all have a solid understanding of the basics, and how we currently handle
+   AI in Tanzu Platform today.  The good news is that our team has created an excellent hands-on
+   training.
+
+I'd like everyone to take this
+   training.  This lab starts with the GenAI tile and plans and focuses on the developer experience of deploying a chat app, then slowly building the functionality.  It shows you how easy it is to add models to an application.  Moreover, the app in the lab is the main application that our team is using to demo, so it is a good one for everyone to understand.  Given it is really just the developer experience, it is a pretty short intro.  (I'm pretty slow, I wanted to absorb everything, and it still only took me a little over an hour.)
+
+I realize that we have a lot going on, so I'm setting the deadline at the end of the year.
+- the course to take: [Hands-on demo of Tanzu Platform AI capabilities](https://tanzu.academy/guides/tp-ai-demo)
+- deadline: **Dec 31, 2025** (pls don't wait till the last moment)
+- if you're already an expert in this, and don't need the class, then have your manager vouch for that and send me a note
+- send your completed training screenshot to your manager
+
+Let me know if you have any questions.
+
+Thanks,
+Burt
+---
+## Changelog
+- 2025-10-22 18:48:14 - i am doing this in google chrome _just in case_.
+- 2025-10-22 18:48:35 - **important** - i have to send Tasha or somebody the screenshot of the final certification at the end of the training

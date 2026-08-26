@@ -1,0 +1,11 @@
+# 2026-02-13 | fix joshlong.com
+
+figure put what the hell is wrong with `joshlong-api` !!
+
+- blogs arent's showing up
+- hasn't shown up-to-date youtube videos in months 
+
+## Changelog
+- 2024-10-22 16:18:7 - not sure what all is going on but it's irritating at this point. 
+- 2024-10-30 12:40:46 - fixed the blogs and stuff. now working on the feeds by integrating the feature into Mogul
+- 2026-02-13 16:22:15 - fixed.

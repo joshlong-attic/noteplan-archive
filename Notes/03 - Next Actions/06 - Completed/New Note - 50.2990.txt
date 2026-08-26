@@ -1,0 +1,42 @@
+# 2022-03-04 | prepare for podcast with Craig mcluckie at 2pm today
+
+- get his background 
+- figure out his role in k8s 
+- heptio
+- what hes doing at vmware 
+
+## Changelog
+- 2022-03-04 2:10:51 - He acceptsd the invute rhanks to grant shipley
+
+## Research 
+
+Craig McLuckie
+VP R&D VMware
+Redmond, Washington, United States500+ connections
+
+Says he went to the university of Cape Town (South Africa). Is he from South Africa? 
+
+He was a cofounder [of Heptio](https://www.crunchbase.com/organization/heptio) which had 33.5 m in funding. It had 101-250 people. Got a series B. Existed between 11/2016 and 12/2018 then VMWare bought it 
+
+"Heptio is a company by founders of the Kubernetes® project, built to support and advance the open Kubernetes ecosystem.
+
+Heptio bridges the gap between enterprise IT, and the emerging world of cloud-native computing. Use tools, technology, and operations models pioneered by the internet giants, but built from the ground up for the modern... " 
+
+VP R&D at VMware. Ex-CEO and Founder of Heptio. Co-founder of the Kubernetes project. Original product lead for Google Compute Engine. Conceived, bootstrapped and chaired the Cloud Native Computing Foundation.
+
+- He was the original project lead for Google Compute Engine 
+- he conceived, bootstrapped, and chaired the Cloud Native Computing Foundation 
+He was in a nice interview a month ago: "Dont' be afraid Cloud Foundry is not going away" 
+
+https://www.tfir.io/dont-be-afraid-cloud-foundry-is-not-going-away-craig-mcluckie/ 
+
+“If you are not a Kubernetes user and you’re not interested in Kubernetes, and it works well for you, you don’t have to be afraid. We will continue as a community to ensure that that experience continues, that you have a great opportunity to use the technology to solve those problems in the way that you’ve been solving them historically.”
+
+“I think what you’ll see is many of these opinionated, vertically integrated platforms that are tailor made for the Kubernetes substrate will emerge, of which Cloud Foundry is just a great example. And I’m certainly committed to making sure that, as organizations are making those decisions around what that abstraction is on top of Kubernetes, we have some really great options available to them.
+
+He was recently named chair of the **Cloud Foundry Foundation** 
+
+
+---
+Start 14:05 
+

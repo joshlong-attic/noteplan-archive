@@ -1,0 +1,5 @@
+# 2022-10-16 | get jonatan ivanov’s example working (and in AOT)
+
+
+## Changelog
+- 2022-10-16 3:0:38 - i talked to him two days ago…

@@ -1,0 +1,14 @@
+# 2024-04-25 | Spring AI for my channel 
+
+its gotten bigger and better and i want to own the new release video opportunity window: 
+
+- `EmbeddingClient`s 
+- `ChatClient`  (not `AiClient`)
+- `ImageClient`
+- portable function calling 
+- `VectorStore`
+- `Prompt`
+
+
+## Changelog
+- 2024-04-25 21:53:39 - 

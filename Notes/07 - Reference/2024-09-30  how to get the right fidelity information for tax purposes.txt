@@ -1,0 +1,6 @@
+# 2024-09-30 | how to get the right fidelity information for tax purposes
+
+fidelity.com -> accounts and trade -> tax forms -> view your YTD tax activity 
+
+## Changelog
+- 2024-09-30 6:44:51 - 

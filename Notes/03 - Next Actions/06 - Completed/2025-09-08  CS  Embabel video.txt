@@ -1,0 +1,9 @@
+# 2025-09-08 | CS | Embabel video 
+
+- Basic theory 
+- How to code a simple example 
+- How to integrate tools which in turn can call out to spring ai or other things 
+- how to do observability 
+
+## Changelog
+- 2025-09-08 22:14:19 - doing this James Ward on Wednesday morning 

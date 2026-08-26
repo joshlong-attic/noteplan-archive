@@ -1,0 +1,23 @@
+# 2022-09-01 | kris de volder on a bootiful podcast
+
+
+## title 
+Dr. Kris De Volder on Spring Tools, VS Code, and so much more
+
+
+## introduction 
+Hi, spring fans! 
+- its VMware Explore 
+- lots of friends in town 
+- I love this show 
+- its been hectic catching up with everyone. I love it. 
+- its hard to overstate on how lucky I feel to be a part of this team, at this critical juncture in industry. 
+- Spring manages to redefine itself, without forsaking legacy investments into the technology and the ecosystem, while keeping true to the needs of tomorrow 
+- I love Spring and I love how powerful 
+
+## description 
+Hi, Spring fans! In this episode Josh Long talks to Dr. Kris De Volder, a longtime member of the Spring Tools team, about all the cool stuff he's worked on and is going to work on. And then we get knee deep into a discussion around building IDE integrations.
+
+## Changelog
+- 2022-09-01 10:18:42 - I gotta publish this episode today 
+- 2022-09-01 13:40:53 - published

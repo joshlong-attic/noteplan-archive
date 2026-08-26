@@ -1,0 +1,22 @@
+# 2022-07-07 | 2022-07-07 Leigh Capili on a Bootiful Podcast
+
+we talked about Gitops, Kubernetes, Puppet/Chef, continuous delivery, how zoom scales if you deploy on-prem, being a developer advocate, Flux, and more 
+
+## Introduction 
+
+- Hi, spring fans!
+- I just got back from nyc last thursday then I took the girls on a road trip to Northern California and Southern Oregon. 
+- the NYC trip was a ton of fun! We were there for the springone tour nyc event. i love nyc and that was my first time in nyc since the pandemic. I cant wait to return ! 
+- next week, the team and I will be in seattle! I love seattle. It's one of the original cloud native cities, and home to both Microsoft azure and amazon web services. As u can imagine, its going to be quite a show! and, just as with nyc, im bringing some of my family. Its summer break and I dont want my kid just sitting at home doom scrolling through social media! That's MY job! So, anyway, If u have some suggestions on local, good food, id love to hear from you: send me a DM on twitter!
+- one of the amazing people who will be there is my colleague Leigh Capilli, who is a contributor to Kubernetes and an enthusiastic developer advocate for all things infrastructure. Hes helped me out countless times before and I love working with him. I was so excited when he finally agreed to do the show. and, I hope u enjoy the discussion as much as I have! 
+
+## Title 
+Kubernetes contributor and fellow Tanzu Developer Advocate Leigh Capili
+## Description 
+Hi, Spring fans! In this installment [Josh Long (@starbuxman)]( https://twitter.com/starbuxman) talks to fellow teammate and Kubernetes ecosystem legend [Leigh Capili (@capileigh)](https://twitter.com/capileigh) about Gitops, Kubernetes, Puppet/Chef, continuous delivery, how zoom scales if you deploy on-prem, being a developer advocate, Flux, and so much more.
+
+
+ 
+## Changelog
+- 2022-07-07 15:17:25 - we recorded from 13:30 until 14:45
+- 2022-07-07 18:8:19 - the episode went out today

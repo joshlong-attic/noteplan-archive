@@ -1,0 +1,28 @@
+# 2023-09-01 | bootiful podcast pipeline upgrades
+
+### Spring Authorization Server
+It would be great if the pipeline used the Spring Authorization Server and had a JWT context associated with it. The JWT token could flow from the frontend into the backend python code and each service along the way could validate the token and attach identity to the work being done. 
+
+### twitter
+It would be great if there was a way to publish a tweet at the end of the pipeline (this could use the social-hub api, and of course the token could be passed straight on thru) 
+
+### blog
+It would be great if there was a way to publish a few blogs at the end of the pipeline (this could use a new blog-hub service ive yet to finish writing, but it in turn would use the spring auth server, so the jwt token obtained by the user logging into the system could be passed straight on through directly to this service with no issues and the identity is the same) 
+
+Wed use the oEmbed Podbean API endpoint https://developers.podbean.com/podbean-api-docs/#api-_
+
+### integrate BPM 
+I want to use Flowable to guide the process along, and part of the reason is because I want a convenient way to wait-state and quality control the podcast before actually publishing it. Is there a web hook for pod bean? Imagine the process could be like this 
+
+
+- I need a way to normalize audio and video assets 
+- upload artifacts 
+- hit the processing step and use the Flowable outbound adapter to send an MQ message to mix them with python and then expect a reply message to wake the process up 
+- publish them as draft to Podbean 
+- have some sort of quality check gate that then requires the user to revisit the console and push 'ship it' which then wakes up the process
+- get the oEmbed  embed code 
+- publish a blog with blog-hub
+- publish a tweet with social-hub 
+
+## Changelog
+- 2023-09-01 0:38:49 - 

@@ -1,0 +1,72 @@
+# 2024-06-16 | ST | Spring Modulith 
+
+- start.spring.io: java 21, actuator, modulith, rabbitmq, data jdbc, docker compose (but then disable it) ; postgresql, web
+- manually add: `spring-modulith-moments`, `spring-modulith-amqp`
+- show the wrong thing: everything is public, in packages called controllers, services, etc.
+- domain is : customers, (orders → *lineitems), products
+- refactor so that everything is now available as features by package
+- `ApplicationModules.from(Class)`
+- Show testing
+	- `modules.verify()`
+	- documentation:
+```
+  private final ApplicationModules modules = ApplicationModules.of(Application.class);
+
+  @Test
+  void writeDocumentationSnippets() {
+    
+    modules.verify() ; 
+
+    new Documenter(modules)
+      .writeModulesAsPlantUml()
+      .writeIndividualModulesAsPlantUml();
+  }
+
+```
+	- integration testing:
+		- Scenario.pu
+- Events 
+	- what do we mean by 'event driven' 
+	- moments API 
+	- Recoverable events (eg republish on restart); make sure to initialize schema, too.
+- Externalized events 
+	- AMQP 
+
+```
+
+ private static final String ORDERS_DESTINATION = "orders";
+
+    @Bean
+    Binding binding(Queue queue, Exchange exchange) {
+        return BindingBuilder.bind(queue).to(exchange).with(ORDERS_DESTINATION).noargs();
+    }
+
+    @Bean
+    Queue queue() {
+        return QueueBuilder.durable().build();
+    }
+
+    @Bean
+    Exchange exchange() {
+        return ExchangeBuilder.directExchange(ORDERS_DESTINATION).durable(true).build();
+    }
+
+```
+
+then decorate the event 
+
+```
+
+@Externalized (target = "orders")
+public record OrderPlacedEvent( int order, int quantity , int product) {}
+```
+
+
+
+- Show observability
+	- Actuator
+
+
+## Changelog
+- 2024-01-19 17:19:15 - 
+- 2024-06-16 20:27:31 - i think this is the episode I should be putting out this week. 

@@ -1,0 +1,93 @@
+# 2024-06-10 | Software Bill of Materials  
+
+* what is a software bill of materials? 
+
+
+## SBOMs in law
+implement regulations that require the use of Software Bills of Materials (SBOMs) to enhance software supply chain transparency and security.
+
+United States: The U.S. has been a significant proponent of SBOMs, especially following the 2021 Executive Order on Improving the Nation's Cybersecurity. This order mandates the use of SBOMs for federal government software purchases to ensure transparency and mitigate cyber risks. The National Security Agency (NSA) has also issued guidance to help organizations incorporate SBOMs into their cybersecurity practices​ (Forrester)​​ (SecurityWeek)​.
+
+European Union: The EU is moving towards comprehensive SBOM requirements through its proposed Cyber Resilience Act. This act will require manufacturers to include SBOMs for all products with digital components to enhance transparency and security throughout the software lifecycle​ (Cybeats)​.
+
+United Kingdom: The UK is exploring ways to enhance its cybersecurity regulations and may include SBOM requirements as part of its efforts to improve supply chain security. While explicit SBOM mandates are not yet in place, the direction of regulatory changes suggests that SBOMs could become a critical component​ (Forrester)​.
+
+Japan: Japan is currently conducting a proof-of-concept study in cooperation with private industry to evaluate the costs and benefits of implementing SBOMs. Although there are no formal regulations yet, the ongoing studies indicate a move towards potential future SBOM requirements​ (Forrester)​.
+
+These regulatory efforts reflect a growing recognition of the importance of SBOMs in maintaining software security and managing supply chain risks globally.
+
+
+
+
+
+## implementing them in Spring Boot  
+
+
+* https://spring.io/blog/2024/05/24/sbom-support-in-spring-boot-3-3
+* Spring Boot SBOM support is based on https://cyclonedx.org ; there are others including SPDX, and Syft 
+* there are three pillars to the support: 
+- configuration of the build plugin 
+- the packaging of the SBOM in an uber jar 
+- an Actuator endpoint 
+* go to start.spring.io and add `Web`, and `Actuator`
+* if ur using gradle: 
+```
+plugins {
+  id 'org.cyclonedx.bom' version '1.8.2'
+}
+
+```
+if ur using maven : 
+```
+<plugins>
+  <plugin>
+    <groupId>org.cyclonedx</groupId>
+    <artifactId>cyclonedx-maven-plugin</artifactId>
+  </plugin>
+</plugins>
+```
+
+build it: `./gradlew build` or `./mvnw package`
+
+it adds the SBOM to `META-INF/sbom/application.cdx.json`
+
+expose the actuator endpoints: 
+```
+spring.application.name=sbom
+management.endpoints.web.exposure.include=health,sbom
+management.endpoint.health.show-details=always
+```
+
+curl http://localhost:8080/actuator/sbom/application 
+
+it adds `META-INF/sbom/application.cdx.json`
+
+by default Spring Boot doesbn't export this resource in a native image so make sure to do so: 
+
+```
+package com.example.sbom;
+
+import org.springframework.aot.hint.RuntimeHints;
+import org.springframework.aot.hint.RuntimeHintsRegistrar;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.context.annotation.Import;
+import org.springframework.context.annotation.ImportRuntimeHints;
+import org.springframework.core.io.ClassPathResource;
+
+
+@ImportRuntimeHints(SbomApplication.Hints.class)
+ 
+	static class Hints implements RuntimeHintsRegistrar  {
+
+		@Override
+		public void registerHints(RuntimeHints hints, ClassLoader classLoader) {
+			hints.resources()
+					.registerResource(new ClassPathResource("/META-INF/sbom/application.cdx.json"));
+		}
+	}
+ 
+```
+
+## Changelog
+- 2024-06-10 20:15:45 - SBOM Spring Tips 

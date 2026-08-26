@@ -1,0 +1,19 @@
+# 2022-06-01 | Bootiful Podcast with Sergi almar
+
+
+## Introduction 
+Hi, spring fans! Welcome to another installment of a bootiful podcast! 
+- its the middle of the afternoon on thursday the 2nd of June as I record this. Im back in sunny San Francisco. Well, its sunny, but not nearly so sunny as it was in beautiful Barcelona, last week, where I was for the Spring IO show. I love Barcelona. I love Spring IO. It is an excellent example of what's possible when the community cares. Im already eager to return to Spain, next month, for the JBCN show, where I hope to see y'all. 
+- the show was amazing and my time there was amazing. But I did take home a nasty number of a souvenir: a cold! You can prolly hear it in my voice. Meh. i know its not covid because I took more than half a dozen covid tests in the last three weeks in europe. i took a couple of them just in the last few days of my time in Spain, one of which was just to re-enter the uSA! So, at least that' something. 
+- not that I have time to recover from a cold and jet lag. No no. no rest for the wicked, as they say. Ive been busy working on new Spring Tips videos, the first two episodes of which just went out today! Check it out on spring.io/video or bit.ly/spring-tips-playlist  this is part of an ongoing series, ive already recorded 8 of them - of nine episodes (I think). Most save for the very last are recorded and even 99% post-produced, so ill be releasing these at a pretty fast clip over the next week or two to catch up for the month and a half of lost episodes. Get 'em while theyre hot! 
+- this was the first tie since the pandemic where I filmed the on-screen video for the episodes while in another country, spain. I was, as u know, in spain for the epic Spring IO show. And it was dope. I love spring io b/c it represents a the purest expression of community, and its in Barcelona, which is also a doubly nice place to be, too. Barcelona's a lovely place with lovely people and that brings us to todays' guest, Sergi Almar, who ive known - through his work as a spring trainer, open source engineer, and leader of the spring io show in Barcelona, for more than a decade. I adore the guy. The last time we talked on this show was right before spring io 20220 was to take place. Alas, that never happened, and so im so glad to finally say weve been there, the show happened, and it was amazing.  
+## Title 
+Spring I/O founder, Spring trainer and community legend Sergi Almar 
+
+## Description 
+Hi, Spring fans! At long last, against all odds, Josh Long (@starbuxman) finally gets to talk to Spring I/O founder and more-than-a-decade-long friend Sergi Almar (@sergialmar) about an edition of Spring I/O after 2019! 
+
+## Changelog
+- 2022-05-30 21:2:0 - I have no episodes for this week so make sure we get his time
+- 2022-06-01 0:6:42 - starting the conversation now 
+- 2022-06-01 9:47:54 - we recorded and I need to move assets to folder

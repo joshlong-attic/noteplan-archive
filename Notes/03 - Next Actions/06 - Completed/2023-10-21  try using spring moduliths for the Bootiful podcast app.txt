@@ -1,0 +1,5 @@
+# 2023-10-21 | try using spring moduliths for the Bootiful podcast app
+
+
+## Changelog
+- 2023-10-21 13:28:59 - it’s got a transactional event bus. It sounds like it could work for me 

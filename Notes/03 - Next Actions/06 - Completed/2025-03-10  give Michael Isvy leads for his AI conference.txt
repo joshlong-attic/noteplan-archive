@@ -1,0 +1,12 @@
+# 2025-03-10 | give Michael Isvy leads for his AI conference 
+
+I started conversations with:
+- [x] Richard seroter (google)
+- [x] asir (microsoft) (says to ping jay lee)
+- [x] marit (jetbrains)
+- christian (to get to claude) (ive joined the anthropic mcp slack and asked David Sorria Para if he'd be interested in joining ill follow up)
+
+The show is (tentatively) in October and its called AI4Devz 
+
+## Changelog
+- 2025-03-10 18:4:33 - 

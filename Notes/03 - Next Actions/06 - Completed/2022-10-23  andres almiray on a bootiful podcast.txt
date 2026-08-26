@@ -1,0 +1,15 @@
+# 2022-10-23 | andres almiray on a bootiful podcast
+
+- canoo 
+- pom checker - verifies contents of your pom files before publishing to mvncentral 
+- jreleaser (don't mention oracle!) 
+- LARRY a tool from him and Gunnar morling
+
+### dad jokes 
+- i'm as fresh as a lettuce 
+- i'm fresher than the British PM! 
+
+## Changelog
+- 2022-10-23 0:4:27 - started call at 04:45
+- 2022-10-23 0:18:43 - started recording 
+- 2022-10-23 14:37:17 - finished recording and it was awesome

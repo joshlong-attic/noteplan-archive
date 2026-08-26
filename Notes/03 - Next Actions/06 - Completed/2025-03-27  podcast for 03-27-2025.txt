@@ -1,0 +1,16 @@
+# 2025-03-27 | podcast for 03-27-2025
+
+Anthony Dahanne 
+
+- hi Spring fans! 
+- I did a 2h deep dive video on Spring a couple of weeks ago that's gained in popularity 
+- I did an MCP deep dive 
+- MCP is really gaining in popularity 
+- its everywhere
+- Microsoft just announced its in vs code 
+- OpenAI just announced support for it in ChatGPT
+- I noticed that chatgpt sprouted 'work with' capabilities wherein it can drive local applications. The feature is amazing. i dont know if that also 
+
+## Changelog
+- 2025-03-27 10:45:37 - 
+- 2025-03-27 11:40:8 - hit submit 

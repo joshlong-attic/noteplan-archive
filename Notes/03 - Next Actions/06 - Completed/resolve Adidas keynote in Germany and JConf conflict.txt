@@ -1,0 +1,14 @@
+# 2022-08-09 | resolve Adidas keynote in Germany and JConf conflict
+
+Talk to Pratik and Vincent for JConf (26 September)
+
+Talk to the following for the Adidas thing (27 or 28 September )
+
+Frederik Bijlsma
+Senior Director, VMware Tanzu CEMEA fbijlsma@vmware.com VMware Switzerland GmbH, Hardturmstrasse 161, 8005 Zürich +41 (0)79 529 30 44 Mobile
+ 
+Executive Assistant: Jayne Tomlinson: tomlinsonj@vmware.com
+
+## Changelog
+- 2022-07-25 12:27:6 - Gotta figure rhis out before September 
+- 2022-08-09 20:17:56 - tasha's going to get someone else to cover for me hurray

@@ -1,0 +1,4 @@
+# 2022-03-25 | tweet that java 18 is now available on the spring initializr 
+
+## Changelog
+- 2022-03-25 14:21:37 - I just noticed this this morning. Is this a new thing? 

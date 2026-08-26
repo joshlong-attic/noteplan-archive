@@ -1,0 +1,5 @@
+# 2023-12-21 | figure out the AOT hints for the vertex ai client in spring ai
+
+## Changelog
+- 2023-12-17 15:47:51 - it's google gemini's engine 
+- 2023-12-21 16:20:48 - christian tsolov beat me to it. this is done.

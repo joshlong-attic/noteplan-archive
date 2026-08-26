@@ -1,0 +1,6 @@
+# 2026-06-18 | CS | secure all the things video
+
+Rob and i did a talk at devnexus 2026. I need to do a video that shows all of it live including Kafka. 
+
+## Changelog
+- 2026-06-18 0:44:16 - 

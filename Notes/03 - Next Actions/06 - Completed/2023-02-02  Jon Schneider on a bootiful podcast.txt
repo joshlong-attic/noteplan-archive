@@ -1,0 +1,17 @@
+# 2023-02-02 | Jon Schneider on a bootiful podcast
+## title 
+Moderne founder Jon Schneider on OpenRewrite, modernizing code bases _en masse_, freedom and responsibility, and more
+
+## Description
+
+Hi, Spring fans! In this installment, Josh Long (@starbuxman) talks Moderne (@moderneinc) founder Jon Schneider  (@jon_k_schneider)  on OpenRewrite, modernizing code bases _en masse_, freedom and responsibility, and more 
+
+## intro 
+
+
+Jon Schneider 
+H Spring fans! how're u doing? im doing alright all, relatively . but I got got! I have covid! stupid virus is stupid, news at 11. what a nightmare this week has been. my birthday was on the 31st of January. it was also the birthday of my late father who passed in 2019 at the tender age of 81. we shared the same birthday. rest in peace dad. we miss you. a positvie covid test result is a pretty horrible birthday gift. bleargh. went out and got paxlovid. not even 24 hours after I felt markedly improved. what a thing! pfizer must be printing money at this point. amazing. I know however that theres a distinct possibility that, after completing the course, the covid infection could return (albeit in a much more muted form), ever so briefly. so, out of an abundance of caution, ive withdrawn from JFokus next week. I was so looking forward to going! im so sorry to all the folks who were hoping to see me. fingers crossed, I'll get there next time. im as disappointed as anyone. jfokus is an amazing show run by mattias karlson. the show is amazing. its in an amazing city, but its held in the dead of winter in scandanavia where the days are very short and the temperatures below zero. and, also, there are a TON of other good shows in scandanvia / the nordics, like goto, javazone, and many others, too. so its not like people in the region are starved for choice. and despite tha, jfokus is STILL well attended and loved. 
+
+## Changelog
+- 2023-02-02 13:11:53 - 
+- 2023-02-02 13:47:46 - published

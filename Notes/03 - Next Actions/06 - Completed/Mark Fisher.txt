@@ -1,0 +1,36 @@
+# 2024-05-09 | Mark Fisher left the Spring team today  
+
+
+He just sent this to `#spring` on slack :-( 
+
+---
+
+As you have probably heard, today is my last day at VMware/Broadcom, and I’d like to send a note of gratitude to the amazing team here. Though it’s been years since I was an active contributor to any Spring project, that experience instilled in me many of the principles that continue to drive me… not just the “software principles” but even more importantly principles about effective respectful teamwork, an unwavering focus on quality, and improving the lives of developers.
+
+Just a few key highlights include:
+- working with @jhoeller on the core framework (nothing will ever compare to that!)
+- starting spring-integration (and I could never thank Gary, @Oleg, and @abilan enough for taking the project well into its teenage years)
+- philosophizing with @poutsmaa (not a week goes by where I don’t reflect on the Poutsma Principles!)
+- contributing to various spring-cloud projects alongside many of you (I started to list names, but it would have ended up being half of the channel 🙂 … also I’m not ashamed to admit my eyes blurred with tears 😢. I do need to mention @dsyer and @markpollack since they put up with me while getting a couple projects off the ground… and ok, yeah, I put up with them too)
+- and it has been said that my single biggest contribution to the Spring community was playing a role in brining @jlong on board
+
+I reallly could, quite easily, mention 100 or more people here from the overwhelmingly positive collaborations over the years. I appreciate you all so much and thank you from the bottom of my ❤️! Please keep in touch. I am notoriously anti-social, but you can find me on https://www.linkedin.com/in/markrfisher/.
+
+---
+
+and here's his parting email  : 
+---
+I’ve truly enjoyed being on this adventure with all of you - and many others along the way - from Interface21/SpringSource to VMware (round-1) to Pivotal to VMware (round-2) to Broadcom. I am sincerely grateful for the experiences we've shared. Thank you!
+
+As I reflect on the Tanzu journey over the past few years, I appreciate just how much effort so many dedicated people have put into the “better together” story we can tell today.
+
+Even though today is my last day, I will always be proud of the Spring and Tanzu teams and will keep cheering for your success as you continue to deliver on the vision!
+
+I look forward to crossing paths in the future, so please don’t hesitate to reach out anytime.
+
+All the best,
+Mark
+----
+
+## Changelog
+- 2024-05-09 19:6:11 - he just sent this on slack [Sign in to VMware | Slack](https://vmware.enterprise.slack.com/archives/C055WVBRV/p1715276440075179)

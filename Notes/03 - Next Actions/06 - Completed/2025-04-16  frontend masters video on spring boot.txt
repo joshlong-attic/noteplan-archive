@@ -1,0 +1,111 @@
+# 2025-04-16 | frontend masters video on spring boot
+
+[Enterprise Java: Spring Boot Fundamentals Online Workshop](https://frontendmasters.com/workshops/spring-boot/) 
+---
+
+Yep, definitely understand that breaking for exercises reduces what you can cover and breaks the flow (especially if you don't have exercises planned by default. The Teach > break > Teach > break plan should work. 
+
+Students do need examples that they can run/edit/play around with. If they can't get anything running, their energy and engagement will drop off pretty fast. I was [looking back at the repo](https://github.com/joshlong-attic/2024-12-11-sydney-workshop) you originally sent. I'm assuming the workshop will use something similar. It's nice there are distinct directories for each example -- that will make it easy for everyone to follow. With this setup, here's what's worked well in other workshops:
+
+
+"Quick wins" at the start: The first project (which I assume would be the "basics" or something like that) should go at a pace everyone can keep up. This way everyone gets the project working an can follow along with these fundamentals. This really comes through in the final course too -- if the first lessons go too fast, we see a big drop off in the course's performance. So quick wins FTW!
+
+
+From there, you can settle into your flow. Maybe the first couple of times you switch to a new project, you make sure everyone understands the process. I'm not a Java dev, so this is outside my area of expertise. The target audience is those with a Java background, so I assume they would not have a problem with any of this—but I'm just mentioning it in case there are Spring-specifics to each project that need to be installed/set up as they open new examples. 
+
+
+Lastly, having a "completed" version of each project is a very helpful resource (you might already have this). Students can refer to the solution if they are stuck. A common way to do this is using a "solution" branch in the repo. Check out a solution branch right away. Each time you finish a lesson, push the code to that branch. Attendees can reference that branch throughout the workshop and we'll add links to that branch in the final course for viewers to reference.
+
+
+Regarding the tech check -- no problem. I'll back it up an hour. You can Uber right to our office and I can drop you at the hotel after the tech check if that works.
+
+
+Dustin
+
+---
+Got this amazing email from dustin@mjg.in 
+- 2025-04-16 11:46:17 - got an email from dustin@mjg.in
+Hey Josh!
+We're looking forward to the workshop next week. Below are a couple of reminders. I've also attached a QR Code that will allow you to get through the security turnstiles in our building. After you are through the turnstiles, take the elevators up to **floor 36**.
+
+
+60 South Sixth Street
+Suite 3625, 
+Minneapolis, MN 55402
+
+
+**🎥 Tech Check** is scheduled for **Monday, April 21st at 3:00 pm** at the studio: 
+
+
+**💻 Slides:** If you are planning to use slides, make sure they are **16:10** (2880x1800 or 1440x900). You'll need to install [SwitchResX](https://www.madrau.com/srx_download/download.html) so we can capture the correct resolution. We'll walk through that configuration at the tech check.
+
+
+🏠 **Hotel**: You should have a confirmation email from the [Hewing Hotel](https://hewinghotel.com/). 
+
+
+
+Don't hesitate to reach out if you have any questions!
+
+
+Dustin
+651-335-4709
+
+
+-- 
+Dustin Tauer
+VP of Learning
+---
+
+Sent him this 
+Hi
+
+
+Yay! im more excited than even you! 
+
+Bob Dylan! Prince’s Paisley Park! Amazing developers! What’s not to love. 
+
+
+So can we review what the sort of flow of a typical workshop looks like? 
+
+
+I dont have a ton of slides, but thanks for that. If I create any, I’ll be sure to size accordingly. 
+
+
+How much content are we creating? Should I look for nice spots in the demo flow to break for chapter breaks? 
+
+
+There will be people there, right? Are they audience, or will they be following along? I dont usually hold people’s hands as they work through code examples. Will there be live and recorded Q&A? 
+
+
+Got time actually for me to ask any final questions? 
+
+
+Are we going to be in studio multiple days?
+
+---
+Got this 
+
+Ha! Glad to hear it! Here's a summary of what to expect. Let me know if you have any other questions!
+
+The workshop is two days (22nd and 23rd). The rough schedule you sent is [on the workshops page](https://frontendmasters.com/workshops/spring-boot/). We'll start recording at 9:40 am and typically try to wrap up by 4:30 pm. The ending time each day is up to you, though. If you hit a good stopping point and are ahead of schedule the first day and want to wrap up at 3:30, that's cool. Or if you need to go until 5:00, that's fine too. We may lose a couple of attendees, but the end goal is to create the best course possible and not necessarily cut something because it's 4:30.
+
+
+During the workshop, we need to take a tech break every hour (just to save/back-up our current progress in the recording). These tech breaks can be as short as 1 minute, but they are typically about 10 minutes so attendees can use the bathroom and have a little break. Again, not set in stone, though. If you hit an exercise or chapter break at the 45-minute mark, we do our tech breaks whenever. Our lunch break is typically 45 minutes, but we can shorten that too, depending on how you are doing on content. So accounting for breaks/lunch, each day is roughly 4.5-5 hours of content. 
+
+
+Expect 6-8 attendees to be in the room following along. We'll also have ~100 or so watching the livestream. This helps the course have more of a classroom feel and also adds value to the final product since attendees typically ask the type of questions those watching the course will have. You don't want to go so fast that they can't keep up -- but the focus is on that final product, and anyone watching the course obviously has the ability to pause the video and copy down the code. So just find a rhythm that works for the workshop. If anyone is behind or needs time to troubleshoot a problem, they can always do that on a break or just reference the code solution if you have one. Also, if you have exercises, you don't need to give them the full time to do it. For example, if an exercise might take someone 30 minutes to do, we can stop and give people 5-10 minutes to start it, and then come back with you coding the solution. Because, again, the focus is on that final product and people watching the course will pause the video and take as much time as they need.
+
+
+Q&A happens live throughout the workshop. We encourage attendees to ask questions (and they all have microphones). The online viewers can ask questions too -- Marc and I moderate those and read them when relevant -- so you don't have to worry about watching for those.
+
+
+There's tons more information here if you want more detail: [https://frontendmasters.com/teachers/prep/](https://frontendmasters.com/teachers/prep/)
+
+
+Let me know if you have any other questions!
+
+
+Dustin
+
+## Changelog
+- 2025-04-16 11:45:56 - 

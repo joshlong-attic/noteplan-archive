@@ -1,0 +1,37 @@
+# 2022-11-17 | spring integration and spring boot 3 aot
+
+which things already work according to the smoke tests?
+
+- jdbc 
+- redis 
+- http 
+- webflux 
+
+What modules do I think need some work? 
+- `mqtt` - this works with some hints. I've filed an issue to see if I can get the requisite hints added there.  [Support GraalVM native images · Issue #963 · eclipse/paho.mqtt.java · GitHub](https://github.com/eclipse/paho.mqtt.java/issues/963) 
+- `ftp` - this one works with a few hints. I even got the Apache Mina FTP server to work on native with Spring Boot 3, too. I filed [an issue with the suggested fix here](https://issues.apache.org/jira/browse/FTPSERVER-514)
+- `smb` - I found this https://hub.docker.com/r/dperson/samba ; it looks like the Spring Integration SMB adapters use that via TestContainers to test the SMB stuff. Im going to see if I can make that work locally. 
+- sftp
+- stomp
+- syslog
+- mail
+- feed
+- jms 
+- hazelcast 
+- ip 
+- jmx 
+- jpa 
+- scripting 
+- web socket
+
+## FTP 
+I used the Apache Mina FTP Server to test the FTP support 
+
+## SMB 
+Spring Integration uses Testcontainers and this image to work  https://hub.docker.com/r/elswork/samba. See `SmbTestSupport.java` 
+
+
+
+## Changelog
+- 2022-10-11 1:47:51 - 
+- 2022-11-17 14:17:4 - I tried a bunch of these. no time for now to continue. im putting this on the backburner.

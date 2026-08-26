@@ -1,0 +1,4 @@
+# 2023-06-01 | move this-week-in, developer-advocacy, bootiful-podcast, etc., and find which dependencies can be published to maven central 
+
+## Changelog
+- 2023-06-01 9:22:13 - and replace them with those versions, upgrading things as you go 

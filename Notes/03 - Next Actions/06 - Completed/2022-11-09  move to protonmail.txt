@@ -1,0 +1,21 @@
+# 2022-12-01 | move to proton mail
+
+- setup a new proton mail account
+	- I did: it's theSpringDragon@proton.me, and I plan to move coffee software to that domain 
+- upgrade to Proton Plus (a paid account) so I can use a custom domain with it 
+- go through last pass and move all important accounts over to the new email or throw them away (just search starbuxman@gmail.com) 
+- use google takeout to download everything 
+- use a program (or something?) to delete everything in my gmail account 
+- once ive moved every account to the new email and im confident ive got all the important emails and gmail data in google takeout, delete my starbuxman@gmail.com account 
+
+![image](2022-11-09%20%20move%20to%20protonmail_attachments/Screenshot%202022-11-10%20at%2001.30.57.png)
+
+
+## Changelog
+- 2022-11-09 17:15:54 - I am tired of all the spam! Time to get real and clean up my internet footprint
+- 2022-11-10 1:58:10 - ive setup starbuxman@coffeesoftware.com and i setup a forward from gmail for that. 
+- 2022-11-10 1:58:37 - I just started a migration using one of Proton's tools. see the image above; it could take several days for everything to migrate over
+- 2022-11-10 1:59:33 - the calendar and contacts are already migrated
+- 2022-11-17 11:10:36 - the easy import keeps failing. I sent an email to support and they told me to wait 24h and then reconnect. I noticed that vmware was flagging the connection, too. I confirmed I wanted it and so myabe it'll work this time. im going to reinitialize the easy import tonight at 8pm just to be sure.
+- 2022-11-29 14:41:57 - they don't have a calendar app for iOS! and there's no caldav support! WTF! 
+- 2022-12-01 11:21:29 - this finished a week ago. 

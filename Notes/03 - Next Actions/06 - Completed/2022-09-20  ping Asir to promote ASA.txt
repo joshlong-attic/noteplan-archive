@@ -1,0 +1,7 @@
+# 2022-09-22 | ping Asir to promote ASA
+
+Hi Josh - just heard back from core SE (who helps cover Microsoft) --He's been attempting to engage with Asir to see if he may have some availability (this week or next) for an initial discussion with you around how Asir might go about creating/launching an internal Spring Cloud-Focused campaign, across Microsoft...  thinking that with some initial brainstorming, near term (then you and Asir could possibly deep dive a bit more on this over lunch or dinner during your visit to Seattle/SeaJUG in Nov)?   As the core SE has not had much luck engaging with Asir, don't suppose you might be willing/able to reach out Asir about a near term call (with you) around this?   Thanks, Sir.
+
+## Changelog
+- 2022-09-20 15:16:17 - got a nice DM from Brent Shepard [Sign in to VMware | Slack](https://vmware.slack.com/archives/D016BCWPF34/p1663707616804129)
+- 2022-09-22 22:55:57 - Weve got a meeting for next week

@@ -1,0 +1,15 @@
+# 2025-05-27 | this week in spring - may 27th, 2925 
+
+
+—-
+If it's not too late, could you mention Spring Debugger in your blogpost please? 
+ 
+The announcement text probably be like this:
+ 
+[JetBrains](
+ [https://www.jetbrains.com/](https://www.jetbrains.com/)) has released a new feature - Spring Debugger which provides better visibility to Spring Boot application internals and extends the debugging session with Spring-specific information. This includes automatic database connection detection, transaction state display, properties evaluation, application context beans display [and more](
+ [https://www.jetbrains.com/help/idea/spring-debugger.html](https://www.jetbrains.com/help/idea/spring-debugger.html)). You can enable these features by installing the plugin from [the marketplace](
+ [https://plugins.jetbrains.com/plugin/25302-spring-debugger](https://plugins.jetbrains.com/plugin/25302-spring-debugger)).
+
+## Changelog
+- 2025-05-27 10:13:39 - 

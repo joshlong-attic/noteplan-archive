@@ -1,0 +1,24 @@
+# 2026-03-09 | figure out travel
+
+**send al this to Kevin!**
+
+I need to fly to Canada immediately after Devoxx UK, so that won’t work.
+
+I'll be in Germany right before Devoxx UK for JAX conf, on Tuesday. So I suppose I'd fly to the UK then. I could swing by Dublin on Monday 
+
+dublin (monday) -> mainz (tuesday) -> london (wednesday) -> toronto (thursday) 
+
+proposed flights (for my own reference lol): 
+I'll be in France the week before, so getting to Dublin is chill. 
+- dub -> fra (aer lingus @ 7:00 - 10:15 on tuesday may 5 [1]
+- fra -> lhr (lufthansa @ 21:30 - 22:10 on tuesday may 5 [2]
+i need to get to toronto for work immediately after the first day of devoxx uk
+
+1. [https://www.google.com/travel/flights/booking?tfs=CBwQAhpJEgoyMDI2LTA1LTA1Ih8KA0RVQhIKMjAyNi0wNS0wNRoDRlJBKgJFSTIDNjUwagwIAxIIL20vMDJjZnRyDAgDEggvbS8wNTR5OEABSAFwAYIBCwj___________8BmAEC&tfu=CmhDalJJVVZsTlNIQm1lbXB5T1RCQlMwcDNWWGRDUnkwdExTMHRMUzB0Y0dwaVkzRXhPVUZCUVVGQlIyMTFiWFZqVEhSclF6aEJFZ1ZGU1RZMU1Cb0tDSkF2RUFJYUExVlRSRGdjY0pBdhICCAAiAxIBMA](https://www.google.com/travel/flights/booking?tfs=CBwQAhpJEgoyMDI2LTA1LTA1Ih8KA0RVQhIKMjAyNi0wNS0wNRoDRlJBKgJFSTIDNjUwagwIAxIIL20vMDJjZnRyDAgDEggvbS8wNTR5OEABSAFwAYIBCwj___________8BmAEC&tfu=CmhDalJJVVZsTlNIQm1lbXB5T1RCQlMwcDNWWGRDUnkwdExTMHRMUzB0Y0dwaVkzRXhPVUZCUVVGQlIyMTFiWFZqVEhSclF6aEJFZ1ZGU1RZMU1Cb0tDSkF2RUFJYUExVlRSRGdjY0pBdhICCAAiAxIBMA)
+2. [https://www.google.com/travel/flights/booking?tfs=CBwQAhpYEgoyMDI2LTA1LTA1Ih8KA0ZSQRIKMjAyNi0wNS0wNRoDTEhSKgJMSDIDOTIyMg1TVEFSX0FMTElBTkNFagwIAxIIL20vMDJ6MGpyDAgDEggvbS8wNGpwbEABSAFwAYIBCwj___________8BmAEC&tfu=CmhDalJJTm5SM0xYRjFjVk0xVDFWQlRFWXlibEZDUnkwdExTMHRMUzB0TFhCbVpHb3lORUZCUVVGQlIyMTFia1JWUjFKRVJHRkJFZ1ZNU0RreU1ob0tDSTlPRUFJYUExVlRSRGdjY0k5TxICCAAiAwoBMA](https://www.google.com/travel/flights/booking?tfs=CBwQAhpYEgoyMDI2LTA1LTA1Ih8KA0ZSQRIKMjAyNi0wNS0wNRoDTEhSKgJMSDIDOTIyMg1TVEFSX0FMTElBTkNFagwIAxIIL20vMDJ6MGpyDAgDEggvbS8wNGpwbEABSAFwAYIBCwj___________8BmAEC&tfu=CmhDalJJTm5SM0xYRjFjVk0xVDFWQlRFWXlibEZDUnkwdExTMHRMUzB0TFhCbVpHb3lORUZCUVVGQlIyMTFia1JWUjFKRVJHRkJFZ1ZNU0RreU1ob0tDSTlPRUFJYUExVlRSRGdjY0k5TxICCAAiAwoBMA)
+3.
+
+## Changelog
+- 2026-03-09 3:10:48 - i need to get this on the kevin travel request. 
+- 2026-03-09 3:12:4 - i alos need to sync up with JAX and ask to be scheduled as early as possible os i can make devoxx uk. 
+- 2026-03-09 3:12:38 - do i need to get a new UK visa? i was just there.. 

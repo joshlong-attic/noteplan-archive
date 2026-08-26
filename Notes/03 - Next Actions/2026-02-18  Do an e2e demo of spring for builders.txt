@@ -1,0 +1,7 @@
+# 2026-02-18 | Do an e2e demo of spring for builders 
+
+I gotta see if I can make it all work e2e in the code 
+see [[2026-06-18 | CS | Spring for builders video]]
+
+## Changelog
+- 2026-02-18 0:40:52 - 

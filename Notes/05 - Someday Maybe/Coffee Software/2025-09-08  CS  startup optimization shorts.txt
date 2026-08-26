@@ -1,0 +1,14 @@
+# 2025-09-08 | CS | startup optimization shorts
+
+Show these flags 
+
+Read “I Doubled My Spring Boot App’s Speed With Just 5 JVM Flags“ by Concurrent Mind on Medium: https://medium.com/@kp9810113/i-doubled-my-spring-boot-apps-speed-with-just-5-jvm-flags-d02f077ff1a6 ￼
+
+Show GraalVM 
+
+Show appcds 
+
+
+
+## Changelog
+- 2025-09-08 22:13:24 - 

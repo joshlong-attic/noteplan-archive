@@ -1,0 +1,88 @@
+# 2022-02-11  | Kirsten silz on InfoQ spring native article 
+
+
+## 2022-02-10 
+
+>2022-03-15
+
+**Next Steps**
+**Please have a draft of your article ready by mid-March.**
+
+Native Java's Market Position Today
+At InfoQ, we follow the "Crossing the chasm" mental model pioneered by Geoffrey Moore in his book of the same name. Where does native Java stand in that model today?
+
+The "Java InfoQ Trends Report—December 2021" puts most native Java into the "Innovators" and "Early Adopters" lane. The exception is Quarkus which we put into "Early Majority”.
+
+Another data point is the number of job ads worldwide that mention a particular technology. It’s an imperfect proxy for technology demand in the job market. I collect these numbers for my personal newsletter. They suggest that native Java hasn't reached the early majority yet. Compared with Jakarta EE, Micronaut mentions decreased from 4.7% at the end of November to 4.5% at the end of January, Quarkus from 7.9% to 7.6%. Compared against Spring Boot, mentions of Micronaut increased from 0.9% in November to 1.0% in January, Quarkus from 1.6% to 1.7%.
+
+So our goal is to convince the early majority of the benefits of native Java. They ask: "Why should I use native Java?" We answer this with a business case (lower cost or higher productivity, for example). That's what your article should focus on.
+
+## Article Order
+We currently plan to publish six articles. Their order minimizes the amount of explaining you have to do in your article.
+The first article explains how GraalVM tamed dynamic Java for native execution.
+The next article details how Project Leyden plans to standardize native Java.
+Your Spring Boot article is one of three that describe native Java with Micronaut, Quarkus & Spring Boot. We don't know their particular order yet. So I can’t tell you when your article will be published.
+The last article reports lessons learned from using native Java in the real world.
+
+## Native or Static Java?
+We use the term "Native Java" instead of "Static Java" in this series. Why? GraalVM uses "Native Image", as do most frameworks. And "static" has a more negative association than "native".
+
+## resources 
+- [Information for "Native Java with Spring Boot" InfoQ Article.](https://docs.google.com/document/d/1K4QCA4SarPMN93zo8bOsSX4bSg_sq2A5bbPiUDpD6Eo/edit)
+- [template for the infoq article](https://docs.google.com/document/d/1WihomQiCGUHiOy_zPaN8pdiWB-sqSjYx5ErMZOj4m1s/edit#) 
+
+
+
+Next Steps
+Your article information Google Doc
+Mid-March: Your article draft is due
+End of April/early May: Your article is published
+
+Title
+Please change: (Native Java with Spring Boot) 
+
+Article
+
+
+
+---
+
+Hello Josh,
+
+Thank you again for taking the time to meet! Here’s a summary of what we discussed.
+
+
+**Goal & Context**
+We’re looking for a feature-length InfoQ article about "Native Java with Spring Boot” (you pick the title).
+This article is part of a “Native Java” series. The other four articles are about GraalVM, Project Leyden, Quarkus, and either “Lessons learned from using native Java” or Micronaut.
+These five articles will be published on InfoQ over five weeks in April/May and later packaged up as a PDF emag.
+
+**Exclusive vs. Non-Exclusive**
+InfoQ does not republish content that has been already posted elsewhere online for free public access, so the content would have to be new and original as per our guidelines. Naturally, you retain the copyright for the content.
+If the article gets approved for publishing we would be able to offer $400 for an exclusive piece - meaning to write the article exclusively for InfoQ, and not publish it on other websites/platforms.
+If you prefer to not write the article exclusively for us, this is also possible in the following way: We require a four-week window, beginning from the initial date of publication when we have exclusive rights to run that content. We ask this to ensure that the material gets the highest visibility with our readers and with the search engines. After this period, contributors are free to run the material elsewhere, such as on their own sites, etc., provided that they include a link back to InfoQ that states "this article was originally published on InfoQ at this date". However, in this case, we would not be offering the sum mentioned above.
+
+**Words & Timeline**
+The word count for your article should be between 1,500 words and 4,000 words. The average is between 2,000 and 3,000 words.
+We’d like to have a draft article in February to have March for review & changes.
+You have some commitments coming up, so you won’t start working on this until around mid-February.
+
+
+**Content**
+As you suggested, the article will focus on running native Java with Spring Boot today. That means Spring Boot 2.6 and the external Spring Native project.
+The article should briefly touch on native Java with Spring Boot 3 (expected for November this year). There may be a separate InfoQ article on native Java with Spring Boot 3 later this year.
+The article should briefly touch on practical issues, such as testing and using arbitrary libraries from Maven with native Java. 
+You will coordinate with Sébastien Deleuze and his team on your end as you see fit.
+
+
+Next Steps
+Please let me know if I captured our conversation correctly.
+If we go ahead with this project, I suggest Google Docs for working on the article. If you agree, please let me know which email addresses I should use. If you don’t want to use Google Docs, please suggest an alternative.
+
+
+We are looking forward to working with you on this article!
+
+Regards,
+Karsten Silz
+
+

@@ -1,0 +1,14 @@
+# 2026-05-05 | Bootiful spring boot 
+
+- Start spring io (open telemetry, virtual threads, java 25, )
+- Prancer 
+- Data jdbc
+- Aot 
+- Web
+- API versioning
+- Declarative clients
+- Retry 
+- O see ability 
+
+## Changelog
+- 2026-05-05 15:14:3 - 

@@ -1,0 +1,58 @@
+# 2024-11-20 | spring boot 3.4 content rush
+
+I think I want to do 20 different little videos on boot 3.4-isms and release them accordingly 
+
+Then string them together in a blog with a bunch of linked YouTube videos let's go c'mon o'yah 
+
+[Spring Boot 3.4 Release Notes · spring-projects/spring-boot Wiki · GitHub](https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.4-Release-Notes)
+
+
+## spring boot 3.4
+
+### RestClient and RestTemplate
+[Link](https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.4.0-RC1-Release-Notes#restclient-and-resttemplate)
+Support for auto-configuring RestClient and RestTemplate to use Reactor Netty’s HttpClient or the JDK’s HttpClient has been added. In order of precedence, the supported clients are now:
+
+Apache HTTP Components (HttpComponentsClientHttpRequestFactory)
+Jetty Client (JettyClientHttpRequestFactory)
+Reactor Netty HttpClient (ReactorClientHttpRequestFactory) 
+JDK HttpClient (JdkClientHttpRequestFactory)
+Simple JDK HttpURLConnection (SimpleClientHttpRequestFactory)
+Notably, if you don’t have an HTTP client library on the classpath, this will likely result in the use of JdkClientHttpRequestFactory where SimpleClientHttpRequestFactory would have been used previously. A particular client can be selected by setting spring.http.client.factory. Supported values are http-components, jetty, reactor, jdk, and simple. All five clients will follow redirects by default. To disable this behavior, set spring.http.client.redirects to dont-follow.
+
+### dynamic properties
+Support for defining dynamic properties by injecting a DynamicPropertyRegistry has been deprecated and attempting to do so will now fail by default. Instead of injecting DynamicPropertyRegistry, implement a separate @Bean method that returns a DynamicPropertyRegistrar.
+
+### actuator control 
+Support for enabling and disabling endpoints has been reworked, replacing the on/off support that it provided with a finer-grained access model that supports only allowing read-only access to endpoint operations in addition to disabling an endpoint (access of none) and fully enabling it (access of unrestricted).
+
+### build packs
+It works on ARM! The default Cloud Native Buildpacks builder used when building OCI images for JVM applications using the Maven spring-boot:build-image goal or Gradle bootBuildImage task has changed from paketobuildpacks/builder-jammy-base to paketobuildpacks/builder-jammy-tiny. This should result in smaller images. The tiny builder does not include a shell, so it might not work for applications that require a start script to run the application. See the [Maven](https://docs.spring.io/spring-boot/3.4-SNAPSHOT/maven-plugin/build-image.html#build-image.examples.builder-configuration) or [Gradle](https://docs.spring.io/spring-boot/3.4-SNAPSHOT/gradle-plugin/packaging-oci-image.html#build-image.examples.builder-configuration) documentation for information on customizing the builder.
+
+### speaking of docker
+`spring.docker.compose.start.arguments` can be used to pass command line arguments to docker images
+
+### audit on logout
+An audit event is now published if a Spring Security logout happens.
+
+#### @Fallback Beans
+@ConditionalOnSingleCandidate now supports @Fallback beans. The condition will match if there’s a single primary bean or, if there are no primary beans, if there’s a single non-fallback bean.
+
+### a mechanism for deprecating auto configuration 
+[Creating Your Own Auto-configuration :: Spring Boot](https://docs.spring.io/spring-boot/3.4-SNAPSHOT/reference/features/developing-auto-configuration.html#features.developing-auto-configuration.locating-auto-configuration-candidates.deprecating)
+
+## some dependencies
+- spring framework [Spring Framework 6.2 Release Notes · spring-projects/spring-framework Wiki · GitHub](https://github.com/spring-projects/spring-framework/wiki/Spring-Framework-6.2-Release-Notes) show @Fallback and [Ahead of Time Optimizations :: Spring Framework](https://docs.spring.io/spring-framework/reference/core/aot.html#aot.hints.reflective)
+- Spring auth server is even simpler to xconfigure [Link](https://spring.io/blog/2024/11/19/spring-authorization-server-1-4-goes-ga)
+- spring integration 6.4 has a ton of new features. [What’s New? :: Spring Integration](https://docs.spring.io/spring-integration/reference/whats-new.html)
+- The Java DSL SourcePollingChannelAdapterSpec can now be configured with a custom TaskScheduler
+- spring security 6.4.0 one time token and passkeys support [what's new section](https://docs.spring.io/spring-security/reference/6.4-SNAPSHOT/whats-new.html)
+- spring batch mongodb job repository [What’s new in Spring Batch 5.2 :: Spring Batch](https://docs.spring.io/spring-batch/reference/5.2/whatsnew.html#mongodb-job-repository-support)
+
+
+### [Link](https://docs.spring.io/spring-integration/reference/whats-new.html#x6.4-remote-files-changes)
+
+### 
+
+## Changelog
+- 2024-11-20 10:13:57 - 

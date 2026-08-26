@@ -1,0 +1,7 @@
+# 2022-09-16 | schedule hack time with Soby Chacko to look at Apache Pulsar integration
+
+## Changelog
+- 2022-09-14 14:30:50 - I just talked with Tim spann (see [[2022-09-15 | Tim Spann on a Bootiful Podcast]]) and there's a lot of good notes on code I can examine for a demo. Theyre going to do an M1 release next week and it would be good to get a spring tips video out shortly thereafter 
+- 2022-09-15 2:0:8 - weve got a meeting today at 10am 
+- 2022-09-15 15:25:25 - we met and it was awesome. See [[2022-08-22 |  Apache Pulsar spring tips video with soby chacko]] and [[2022-09-15 | Apache Pulsar Spring Tips]]
+- 2022-09-16 10:10:51 - we all met yesterday

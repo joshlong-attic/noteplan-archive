@@ -1,0 +1,115 @@
+# 2022-09-02 | get elevated twitter access
+
+---
+Got this amazing response from Andy Piper 
+
+So this is how it "should" work:
+
+Create one developer account. Request elevated access (you have this for @springtipslive). Create an app. Give that app OAuth 1.0 Read/Write permissions (only available if you have elevated / legacy API access).
+
+Authentication for accounts is a separate step.
+
+Take your app consumer key and token and pass them to wither the oob cli app or to twurl --authorize. Authenticate each of your user accounts in turn and save the consumer keys and tokens.
+
+You now have 5 sets of access tokens and secrets and a single consumer key and secret (for the original app).
+
+You can now upload media and post Tweets for each of those accounts via the one consumer key and secret.
+
+Future state: same, without the need for elevation. You'll drive the authentication via OAuth 2.0 PKCE and short-lived tokens with refresh in your app, and use some-future-media API with a fully v2 end-to-end flow.
+
+This got badly broken about 10 days ago when someone (!) made a choice to remove OAuth 1.0A as an option for Essential access (we'd kept /1.1/media path available on Essential without needing Elevated access). I'm trying to get this reviewed/rolled back, but the push was to grow the use of v2. Unfortunately the media upload for v2 is not likely to be available in 2022.
+
+By applying for multiple dev accounts you'll actually make yourself seem more suspect, because that's what the bad folks who want to build bad bots do, and our tooling will highlight that your accounts are related via various signals, so they will get more attention/review. For genuine devs we encourage a single dev account rather than multiple.
+---
+I want to use oauth 1.0a endpoints with oauth 2.0 access tokens, so ill need _elevated access_
+---
+
+Twitter accounts needing elevated privileges 
+
+- @starbuxman (applied) 
+- @bpmpass (applied)
+- @bootifulpodcast (applied)
+- @springcentral
+
+
+Twitter accounts not needing elevated privileges 
+
+- @springtipslive
+
+
+
+---
+
+
+ 
+
+
+---
+Access token: 877056302949711872-1CyRnhwh5HatpyWtaL70yltYkGNZH3j
+
+Access Token Secret:
+CpMRNEEWQ2IJxfwc8fwupHUtchZmnAsqTO0Ghq9rKnymC
+
+---
+
+Here's an example: 
+
+``` 
+twurl -X POST -H upload.twitter.com "/1.1/media/upload.json?media_category=TWEET_IMAGE&additional_owners=3805104374" -f adsapi-heirarchy.png -F media
+
+```
+---
+https://twittercommunity.com/t/simple-image-upload-using-media-upload/162529
+---
+- https://developer.twitter.com/en/docs/tutorials/uploading-media
+- https://developer.twitter.com/en/docs/authentication/oauth-2-0/authorization-code
+- https://developer.twitter.com/en/docs/twitter-api/v1/media/upload-media/api-reference/post-media-upload
+ 
+Here's a forum you can ask questions: 
+https://twittercommunity.com/c/twitter-api/64
+
+---
+
+
+AT=NUdWSVptc0VjdzBKZld5cUIwRmFRaTlkTUYyWEpXS3RRVmozU3I3WXFNbndSOjE2NjE4MTk3OTY0MTY6MTowOmF0OjE
+
+
+curl "https://api.twitter.com/2/tweets?ids=1261326399320715264,1278347468690915330" -H "Authorization: Bearer $AT"
+
+-- this doesn't 
+curl -H"Authorization: bearer $AT" https://api.twitter.com/1.1/statuses/user_timeline.json?screen_name=starbuxman
+
+
+
+I signed up for it for the `@springtipslive` twitter app I've registered and I sent Andy piper messages pleading for help 
+
+https://developer.twitter.com/en/portal/products/elevated
+
+https://developer.twitter.com/en/docs/twitter-api/getting-started/about-twitter-api#v2-access-leve
+
+---
+
+Got to follow up with latest email with title 
+Twitter developer account application [ ref:_00DA0K0A8._5004w2URHRw:ref ]
+
+"Ref:_00DA0k0A8._5004  ..."
+---
+## elevation 
+Hello,
+
+We’re happy to let you know that your request for Elevated access has been approved. Your existing Project, if you have one, has been upgraded; if you don’t have one already, you can create one in your dashboard. Your current access to the Twitter API will not be affected by this decision.
+
+Please complete the setup of your developer profile to get started!
+
+Thanks,
+
+The Twitter Developer team
+
+
+## Changelog
+- 2022-08-29 11:4:19 - 
+- 2022-08-29 17:37:10 - I just got a reply indicated ive been 'elevated'! 
+- 2022-08-29 18:37:4 - I've posted this request https://twittercommunity.com/t/how-to-use-oauth-2-0-pkce-access-tokens-to-make-requests-to-1-1-apis-like-media-uploads-for-which-there-is-not-yet-a-2-0-equivalent/176199
+- 2022-08-30 15:10:31 - i just applied for elevated access for starbuxman, bpmpass, and bootifulpodcast. gonna meet with grant momentarily to get elevated access for @springcentral
+- 2022-09-02 21:43:18 - no need
+

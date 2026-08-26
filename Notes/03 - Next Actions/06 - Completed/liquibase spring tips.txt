@@ -1,0 +1,32 @@
+# 2022-03-01 | liquibase spring tips 
+
+- show how to use liquibase to migrate schema 
+- show the spring native hints  that Raible and I ended up [putting together ](https://github.com/bootiful-spring-graalvm/hints/blob/main/src/main/java/io/cloudnativejava/liquibase/LiquibaseNativeConfiguration.java)
+- here's the liquibase section in the spring boot docs https://github.com/spring-projects/spring-boot/blob/main/spring-boot-project/spring-boot-actuator-autoconfigure/src/docs/asciidoc/endpoints/liquibase.adoc 
+- here's the liquibase smoke-test in the spring boot project: https://github.com/spring-projects/spring-boot/blob/main/spring-boot-tests/spring-boot-smoke-tests/spring-boot-smoke-test-data-r2dbc-liquibase/build.gradle  
+- baeldung article pt. 1 https://www.baeldung.com/liquibase-refactor-schema-of-java-app 
+- baeldung article pt.2 https://www.baeldung.com/liquibase-rollback
+- https://docs.liquibase.com/concepts/changelogs/sql-format.html formatted SQL changelogs 
+
+## put this in db/changelog/changelog.sql 
+--liquibase formatted sql
+				
+--changeset nvoxland:1
+create table test1 (  
+    id int primary key,
+    name varchar(255)  
+);  
+--rollback drop table test1; 
+
+--changeset nvoxland:2 
+insert into test1 (id, name) values (1, ‘name 1′);
+insert into test1 (id,  name) values (2, ‘name 2′);  
+
+--changeset nvoxland:3 dbms:oracle
+create sequence seq_test;
+
+---
+Starting export at 20:53, eta is 49m, so 21:42
+
+## Changelog
+- 2022-03-01 21:41:34 - 

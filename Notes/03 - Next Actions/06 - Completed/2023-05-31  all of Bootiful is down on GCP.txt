@@ -1,0 +1,47 @@
+# 2023-06-01 | GKE IS DOWN!!
+
+
+Long story short google (ray Tsang and James ward were hosting my GKE cluster but now theyre not and I need to move things somewhere else) 
+Fix it! Here are the old workloads on bootiuful under James Wards' name. 
+![image](2023-05-31%20%20all%20of%20Bootiful%20is%20down%20on%20GCP_attachments/Screenshot%202023-06-01%20at%2021.31.24.png)
+
+Sub items to look at and fix
+* [x] [[2023-06-02 | fix bootifulpodcast.fm]] 
+* [x] [[2023-06-02 | fix joshlong.com and youtube.api.joshlong.com and api.joshlong.com]]  @done(2023-06-02 16:41)
+* [x] [[2023-06-03 | appearances-promoter needs to be migrated]] @done(2023-06-03 01:44)
+* [x] [[2023-06-02 | coffeesoftware show and api need to be migrated]] @done(2023-06-02 17:33)
+* [x] [[2023-06-03 | twitter gateway needs to be migrated]] @done(2023-06-03 13:56)
+* [x] [[2023-06-03 | spring bites needs to be migrated]] @done(2023-06-03 15:09)
+* [x] [[2023-06-03 | blog promoter needs to be migrated]] @done(2023-06-03 16:03)
+* [x] [[2023-06-02 | tanzu dev center activity feed cronjob needs to be migrated]] @done(2023-06-03 18:13)
+* [x] [[2023-06-02 | this week in spring needs to be migrated]] @done(2023-06-08 00:28)
+This took FOREVER, but everything important is migrated. I have to move TTD, of course, but maybe it's ok to decommission that? It's a static site. It'l endure. It just won't grow. But maybe it _should_ grow? Who knows.. 
+
+The new cluster lives at: 
+
+- zone `us-east1`
+- name `joshlong`
+
+![file](2023-05-31%20%20all%20of%20Bootiful%20is%20down%20on%20GCP_attachments/pgtm-jlong-d46af846f5ca.json)
+
+## Possible next steps after all this is done?
+
+I need to look at ways to consolidate my github actions logic and my CRD for deploying a web app. 
+
+Every app has the same damn four YAML files and the config is endless. I need to find a way to create my own composite CRD that lets me compose the other CRDs. Build my own controller with Spring Boot + GraalVM? Why not? That would condense everything into a very small CRD that could have some attributes for the following declarations: has-actuator, resources requests/limits, container name, crd name. Maybe theres a boolean to describe whether we even need to setup an http endpoint/static IP/etc? Some jobs could just be background processes, after all.
+
+I need to look into a way to streamline my `deploy.sh`. A centralized script with a version that I could `cur`l and use to provide the name of a secrets resource and image name and then just run? 
+
+I need to look into a way to streamline the dependency management across my organization. Maybe it's time to put everything in a new maven central namespace and  create a BOM that I can share across projects? 
+
+I need to look into a way to make as much of these workloads graalvm native images as possible with boot 3.1
+
+I need to look into a way to clean up the github actions code. So much of it is just boilerplate to connect to gke. Could I not put all of that in a single github action that does the right thing given a service account? 
+
+
+## Changelog
+- 2023-05-31 21:3:19 - 
+- 2023-06-01 20:44:11 - he got them to preserve the infrastructure for a bit so I can migrate things over but I do NOT have a lot of time
+- 2023-06-01 20:44:41 - so far ive successfully moved everything under bootiful-podcast to a new namespace in a new cluster
+- 2023-06-01 20:45:0 - I'd like to take this time to figure out some convenitons across the apps. maybe consolidate some things in single codebases.
+- 2023-06-01 21:31:33 - I finally got bootiful-podcast up and running in a new cluster with a new namespace. HOLY BANANNAS!

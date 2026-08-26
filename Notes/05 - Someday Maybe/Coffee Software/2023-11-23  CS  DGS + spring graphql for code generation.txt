@@ -1,0 +1,4 @@
+# 2023-11-23 | CS | DGS + spring graphql for code generation 
+
+## Changelog
+- 2023-11-23 0:24:13 - this is cool - there's even support on the Spring Initializr! 

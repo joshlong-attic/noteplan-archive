@@ -1,0 +1,11 @@
+# 2024-01-15 | datasource spring tips videos 
+
+
+## todo 
+
+- around 30m i start talking about some of the possibilitgies implied by the `AbstractRoutingDataSource`. it would be cool if i had some sort of animation showing a composite logical `DataSource` with nested `DataSource`s within it. As people from EMEA make a request, in red, the red nested DB lights up. As people from APAC make a request, the blue nested DB lights up. Also, do a similar animation for the idea of a read/write nested DB thing. 
+- around 36:20 i mention spring security's `SecurityContextHolder` - i should show the javadocs or something 
+- around minute 37 i talk about juergen a lot, maybe i could show a photo fo him and me or something so people know who he is? and also i should show his title and give him like 'mr spring' or something? 
+
+## Changelog
+- 2024-01-15 15:6:55 - im editing it now

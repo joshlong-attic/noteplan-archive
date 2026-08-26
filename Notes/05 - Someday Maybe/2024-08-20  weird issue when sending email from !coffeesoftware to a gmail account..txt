@@ -1,0 +1,19 @@
+# 2026-02-19 | weird issue when sending email from !@coffeesoftware to a gmail account.
+
+ it requires some sort of records. 
+i get the following error
+
+```
+This is the mail system at Proton Mail. Your email could not be delivered to one or more recipients. See below for the delivery error and email. The most common reasons for undelivered email are wrong recipient address or wrong configuration on the recipient mail server. Learn more about delivery errors in our knowledge base: [https://proton.me/support/smtp-errors](https://proton.me/support/smtp-errors) <[tammie.koon@gmail.com](mailto:tammie.koon@gmail.com)>: host [gmail-smtp-in.l.google.com](http://gmail-smtp-in.l.google.com/)[74.125.71.26] said: 550-5.7.26 This mail has been blocked because the sender is unauthenticated. 550-5.7.26 Gmail requires all senders to authenticate with either SPF or DKIM. 550-5.7.26 550-5.7.26 Authentication results: 550-5.7.26 DKIM = did not pass 550-5.7.26 SPF [[coffeesoftware.com](http://coffeesoftware.com/)] with ip: [185.70.43.17] = did not pass 550-5.7.26 550-5.7.26 For instructions on setting up authentication, go to 550 5.7.26 [https://support.google.com/mail/answer/81126#authentication](https://support.google.com/mail/answer/81126#authentication) b14-20020adff24e000000b0033674b31acdsi203056wrp.876 - gsmtp (in reply to end of DATA command) ---------------------------------------------- message/delivery-status ---------------------------------------------- Reporting-MTA: dns; [mail-4317.proton.ch](http://mail-4317.proton.ch/) X-Postfix-Queue-ID: 4T5mn71R0wz4wwck X-Postfix-Sender: rfc822; [starbuxman@coffeesoftware.com](mailto:starbuxman@coffeesoftware.com) Arrival-Date: Fri, 5 Jan 2024 01:57:47 +0000 (UTC) Final-Recipient: rfc822; [tammie.koon@gmail.com](mailto:tammie.koon@gmail.com) Original-Recipient: [rfc822;tammie.koon@gmail.com](mailto:rfc822;tammie.koon@gmail.com) Action: failed
+```
+
+chatgpt says i needed to add a TXT SFP (not a SPF directly) and then add some CNAMES pointing to the domain key 
+
+Here's the final, hopefully working updated DNS 
+![image](2024-08-20%20%20weird%20issue%20when%20sending%20email%20from%20!coffeesoftware%20to%20a%20gmail%20account._attachments/Screenshot%202026-02-19%20at%2023.36.08.jpg)
+
+Go to Proton Mail → Settings → Domain Names then click `Refresh Status`
+
+## Changelog
+- 2024-08-20 11:22:44 - 
+- 2026-02-19 23:44:5 - i set this up like 2 mins ago. need to wait at least 10-20 mins. fingers crossed. so 23:55 or later. 

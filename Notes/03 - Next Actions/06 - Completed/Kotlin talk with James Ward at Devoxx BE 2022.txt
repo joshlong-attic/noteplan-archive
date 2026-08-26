@@ -1,0 +1,70 @@
+# 2022-10-14 | Kotlin talk with James Ward at Devoxx BE 2022
+
+![image](Kotlin%20talk%20with%20James%20Ward%20at%20Devoxx%20BE%202022_attachments/5F0E69D1-427E-43B4-B92D-B4426A1914A8.png)
+
+0. Use the Spring Initializr and add `R2DBC`, `PostgreSQL`, `TestContainers`, and `Reactive Web` 
+1. You'll need to create a data class 
+`data class Customer(@Id val id: Int? = null, val name: String? = null)`
+
+2. You'll need to create a `CoroutineCrudRepository` 
+`interface CustomerRepository : CoroutineCrudRepository<Customer, Int>`
+
+3. create a `schema.sql` (make sure to add `if not exists`)
+```
+create table if not exists customer
+(
+    id   serial primary key,
+    name varchar(255) not null
+) ;
+```
+
+4. add a listener 
+```
+    @Bean
+    fun runner(cr: CustomerRepository) = ApplicationRunner {
+        runBlocking {
+            val customers: Flow<Customer> = flowOf("James", "Josh").map { Customer(null, it) }
+            cr.saveAll(customers).collect { println(it) }//look ma, no Flow!
+        }
+    }
+
+```
+
+5. Create a coroutine HTTP endpoint 
+```   @Bean
+    fun http(cr: CustomerRepository) = coRouter {
+        GET("/customers") {
+            ServerResponse.ok().bodyAndAwait(cr.findAll())
+        }
+    }
+```
+
+6. specify connection info and make sure to initialize the schema in `application.properties` 
+```spring.sql.init.mode=always
+spring.r2dbc.url=r2dbc:postgresql://localhost/postgres
+spring.r2dbc.username=postgres
+spring.r2dbc.password=postgres
+```
+
+7. go native! Except you'll need to furnish some configuration. One for our type. That's a bug and the Spring team will fix that for us. 
+
+9. But also for the reactive PostgreSQL driver. This information should live with the reactive PostgreSQL driver, but it's not there yet. 
+10. So the spring team along with the engineers in other projects using Graalvm have established a centralized repository for configuration metadata. Obviously, this is a bandaid. The real solution is to land these config files in the libraries proper. https://github.com/oracle/graalvm-reachability-metadata/ 
+11. Register the hints for the app to make it all work and introduce the Spring AOT component model 
+```class MyHints : RuntimeHintsRegistrar {
+
+    override fun registerHints(hints: RuntimeHints, classLoader: ClassLoader?) {
+        listOf(Customer::class.java, Array<Instant>::class.java, Array<ZonedDateTime>::class.java).forEach {
+            hints.reflection().registerType(it, *MemberCategory.values())
+        }
+    }
+}
+```
+
+Don't forget to add `@ImportRuntimeHints(MyHints::class)`!
+
+_Now_ you can compile it into native using the usual approach  
+
+## Changelog
+- 2022-10-13 12:35:58 - we're doing this presentation at 13:50 today! hurrayyyy 
+- 2022-10-14 11:7:3 - We did the talk and leople loved it

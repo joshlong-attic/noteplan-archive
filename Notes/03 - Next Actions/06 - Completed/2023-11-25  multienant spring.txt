@@ -1,0 +1,8 @@
+# 2023-11-25 | CS | multitenant spring 
+
+- AbstractRoutingDataSource 
+- Spring security as the tenant holder see this great talk from Josh Cummings about multi tenant OAuth 
+	- SpeL for security checks [Multi-tenancy OAuth with Spring Security 5.2](https://youtu.be/ke13w8nab-k?si=iqangwKZUODMqcRX)
+
+## Changelog
+- 2023-11-25 12:13:9 - 

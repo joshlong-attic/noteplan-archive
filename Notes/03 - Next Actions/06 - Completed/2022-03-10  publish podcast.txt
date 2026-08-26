@@ -1,0 +1,19 @@
+# 2022-03-10 | publish podcast with mark heckler 
+
+## Changelog
+- 2022-03-10 12:22:19 - this is going to be one of the sponsored episodes 
+
+## Introduction Notes
+
+- Hi, spring fans! Welcome to another installment of _A Bootiful Podcast!
+- Got to hang out with my friend Brian sam bodden ,who is a longtime member of NFJS
+- mark works at Microsoft. I love microsoft. Theyre sponsoring the hosting of the show.
+- he also used to work with me (the poor bastard!) 
+- hes awesome.
+
+---
+
+## Microsoft Azure Developer Advocate Mark Heckler 
+
+Hi, Spring fans! In this installment, Josh Long (@starbuxman) talks to former fellow Spring Developer Advocate at Tanzu, and current Java Developer Advocate at Microsoft, friend, ally, and altogether amazing human being, Mark Heckler (@mkheck). Thanks, Microsoft Azure for sponsoring [the hosting costs for the show ](https://aka.ms/ads/JoshLong).
+

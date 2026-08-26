@@ -1,0 +1,10 @@
+# 2023-03-09 | Google Cloud Java Advocate Aaron wanjala on a bootiful podcast
+
+
+## intro 
+- busy week on coffesoftware 
+- unusually cold weather 
+- I did an article recently for The New Stack on postgresql , along with some amazing editorial contributions from team tanzu's own Rita mariachi 
+
+## Changelog
+- 2023-03-09 11:14:43 - gonna publish this one today; did some edits in audition to drop the music 

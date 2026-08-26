@@ -1,0 +1,4 @@
+# 2022-11-17 | CS | using IntelliJ idea + github codespaces + jetbrains gateway 
+
+## Changelog
+- 2022-11-17 17:34:37 - it'd be cool to develop a remote coding demo https://www.jetbrains.com/remote-development/gateway/

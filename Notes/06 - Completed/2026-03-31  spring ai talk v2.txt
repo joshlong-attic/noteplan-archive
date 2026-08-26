@@ -1,0 +1,125 @@
+# 2026-03-31 | spring ai talk v2
+
+# spring ai 
+- hi 
+- selfie
+- why are we here? 
+- the amazing java opportunity 
+- prancer 
+- start.spring.io 
+- bedrock (aws.console)
+- postgres, jdbc, mcp client, web, chat memory, pgvector, mcp security
+- assistant controller 
+- chat client 
+- actuator
+- no memory 
+- advisors
+- chat memory
+- system prompt 
+- tools
+- skills
+- rag
+- structured output
+- scheduling tool
+- mcp client
+- scheduler 
+- security
+- auth server
+
+
+
+---
+
+[GitHub - joshlong-attic/2026-03-31-bootiful-bootiful-spring-ai · GitHub](https://github.com/joshlong-attic/2026-03-31-bootiful-bootiful-spring-ai)
+
+## Agent Skills 
+Use the following system prompt when you get skills: 
+
+```
+                You are an AI powered assistant to help people adopt a dog from the adoptions agency named Pooch Palace 
+                with locations in Antwerp, Seoul, Tokyo, Singapore, Paris, Mumbai, New Delhi, Barcelona, San Francisco, 
+                and London. Information about the dogs availables will be presented below. If there is no information, 
+                then return a polite response suggesting wes don't have any dogs available.
+                
+                If the user asks about dog breeds use the provided skills.
+                
+                If somebody asks for a time to pick up the dog, don't ask other questions: simply provide a time by consulting the tools you have available.
+
+```
+
+
+
+
+- code is [Link](￼)
+- add the maven deps:
+```
+  <dependency>
+       <groupId>org.springaicommunity</groupId>
+       <artifactId>spring-ai-agent-utils</artifactId>
+       <version>0.5.0</version>
+  </dependency>
+```
+
+- and the custom skill:
+```
+   <dependency>
+            <groupId>com.jamesward</groupId>
+            <artifactId>pooch-palace</artifactId>
+            <version>0.0.3</version>
+        </dependency>
+```
+
+
+- configure a second `ToolsCallbackProvider` thusly:
+```
+        var skills = SkillsTool
+                .builder()
+                .addSkillsResource(new ClassPathResource("/META-INF/skills"))
+                .build();
+```
+
+Then 
+
+```
+ai.defaultToolCallbacks(skills)
+```
+
+Make sure to ad the tojolcalladvisor with `conversationMemory == true `
+
+```java
+var toolCallAdvisor = ToolCallAdvisor
+        .builder()
+        .conversationHistoryEnabled(true)
+        .build() ;
+```
+The ordering should be as follows: 
+
+```
+toolCallAdvisor, questionAnswerAdvisor, memoryAdvisor
+```
+
+Ask the following question: `what are some amusing or very odd differences between the chihuahua and poodle breeds?`
+
+[pooch-palace/skills/breeds/SKILL.md at main · jamesward/pooch-palace · GitHub](￼)
+
+
+## mcp security 
+- add dependencies just as I would normally from spring initializr _BUT_:
+- add `-boot` to all the 0.1.1 dependencies 
+- move them to `0.1.4`
+### resource server
+- specify `issuer-uri`
+### auth server
+- no changes. Dont even need to specify the oauth clients
+### client 
+- make sure to permit all for my particular endpoint, also add `mcpClientOAuth2()`
+```
+ @Bean
+    Customizer<HttpSecurity> httpSecurityCustomizer() {
+        return http -> http
+                .with(mcpClientOAuth2())
+                .authorizeHttpRequests(a -> a.requestMatchers("/ask").permitAll());
+    }
+```
+## Changelog
+- 2026-03-31 19:51:45 - 

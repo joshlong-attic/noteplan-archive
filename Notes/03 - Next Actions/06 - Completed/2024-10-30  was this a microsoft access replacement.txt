@@ -1,0 +1,6 @@
+# 2024-10-30 | was this a microsoft access replacement?
+
+https://xdev.software/en/products/swing-builder
+
+## Changelog
+- 2024-10-30 12:41:29 - does it include the mythical and mighty query builder?

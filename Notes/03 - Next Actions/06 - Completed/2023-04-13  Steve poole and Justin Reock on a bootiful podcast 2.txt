@@ -1,0 +1,24 @@
+# 2023-04-13 | Steve poole and Justin Reock on a bootiful podcast 
+
+## intro 
+- im in amsterdam, for kotlin conf. later today I baord a train destined for devoxx france! 
+- Steve poole and Justin reock 
+- this is a first time for Steve poole 
+- hey as usual you can watch these episodes live on my YouTube channel or listen to them here
+- I did an interview yesterday on the show with James ward and spring teammate sebastien deleuze that u might enjoy watching 
+- I did a presentation for the utrecth jug a few days ago; it was  double header with java champin and legend trisha gee. thanks a ton to the utrecht jug leaders who made our journye pleasant and quick. trisha spoke about developer productivity engineering, which youve heard Justin reock talk about on this very show. its a fascinating topic and one that I think people would do well to invest in. the question is very simple: is the time lost due to inefficient, development-time, processes expensive? if so, how do you recoup it? and its not particularly sensational. it makes a lot of sense. got a build that takes 30 mins? are there ways to turn it in a 5 minute build? would that improve speed and ease of iteration? of course! and imagine if you multiply that 25 miniutes across everybody on the team. now were starting to talk real value and expense. 
+- it was a great talk; if you get a chance to see it live, I whole heartedly recommend it. 
+- speaking of Justin reock, hes back, in todays episode, joined by newcomer to the show Steve poole. Steve works at sonatype, who contribute to apache maven, and of course Justin reock works at gradle, which contribute to gradle. 
+
+## title 
+Sonatype's Steve Poole and Gradle's Justin Reock on improving developer productivity without comprising things like security 
+
+## description 
+Hi, Spring fans! Welcome to another installment of a Bootiful Podcast! In this installment, recorded at Devnexus in Atlanta, GA, I talk to newcomer to the show Steve Poole, from Sonatype, and Justin Reock, from Gradle, about improving developer productivity without comprising on things like security. 
+- I wrote an e-book on AOT and GraalVM support in Spring Boot 3 https://bit.ly/springboot3-graalvm-ebook
+- Check out this roving 1 hour tour of Spring Boot 3 over on the Jetbrains channel https://www.youtube.com/watch?v=Y2gZz8-yK7Y
+- I did a 6m video looking at Spring Boot 3 for the impatient on my channel https://www.youtube.com/watch?v=WJutdzX9hl0
+
+
+## Changelog
+- 2023-04-13 8:54:36 - this is going out today 

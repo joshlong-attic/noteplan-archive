@@ -1,0 +1,6 @@
+# 2023-01-24 | CS |  Spring cloud function with aot and graalvm and aws 
+
+https://github.com/danvega/hello-graalvm
+
+## Changelog
+- 2023-01-24 19:16:53 - dan got kinda far but didnt quite figure out how to run a CI build or something? 

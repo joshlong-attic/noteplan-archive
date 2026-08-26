@@ -1,0 +1,433 @@
+# 2022-02-10  | Spring Tips: IO, IO, It's Off to Work we go
+
+## Exports 
+
+### Attempt  1 
+Export started at 18:47. It's a 47m long video.  ETA as pf 18:53 is 02:21:26, but it' going UP still 
+Eta 1h38 still to go as of 19:50, an hour and some change later 
+Eta 1h38 still to go as of 20:29  
+
+### Attempts  2 
+I restarted, this time targeting YouTube 1080p, at 20:45. Eta 00:55 (lol sure) 
+Eta 6h15m as of 20:59
+Eta 2h15 at 21:59 
+
+### Attempts  3 
+Im exporting from Adobe Premiere directly this time. 
+Hopefully it fares better than going through Media Encoder. 
+1:04am eta 2h22m 
+1:07am eta 3h24m 
+1:11am eta 4h44m 
+1:26am eta 8h37
+9:13am eta 2h37m 
+9:55 eta 2h38m (36%) 
+
+### Attempt 4
+- this time I hid all the footage of me on top of the screen. this export does NOT work for release on YouTube but might prove where the trouble is  
+9:59am eta 1h1m 
+10:49am eta 1h42m 
+11:00 eta 1h59m (34%)
+
+This one worked! It finished! Huzzah! I was even able to keep the green screen videos doing the intros. Just the in-front-of-the-screen stuff that was hard to render. I dont know why. This file is called attempt-4-no-josh-on-code.mp4 and it is only 900mb 
+
+### Attempt  5
+This time im just exporting pt-2-nio in its full/complete glory with nothing disabled. This is only 19m of the movie. 
+
+12:08 eta 49m7s @ 5% 
+12:11 eta 1h31m44s @ 6% 
+12:16 eta 2h22m @ 7% 
+12:25 eta 3h27m @ 8% 
+
+### Attempt 6
+Im trying to export just the 2-at-desk-video.mp4 using adobe media encoder to see if I cant reduce its file size and maybe make the export work a bit better. I started at 12:23 and its like 15% done already. Which makes me think the file isn't that huge in the first place? 
+
+Next action: produce the video based on recorded footage 
+Action: record and produce 
+Outcome: video on YouTube 
+
+### attempt 7 
+
+This time, I encoded the 33gb green screen video and its now 5gb. Ive replaced the links for that video in After Effects, which are in turn linked into Adobe Premiere 
+
+13:10 eta 1h31m
+
+### Attempt 8 
+
+the last two attempts failed b/c the OS ran out of memory. I rebooted but then had to go to the dentist. So im retrying now, some 2h later. kicking off a new run 
+
+15:47 eta 1h20m  
+Started this run and im already a few minutes into it: there are two aerendercore processes and one adobe media encoder and one adobe premiere pro instance 
+
+aerendercore: 16gb 
+aerendercore: 13gb 
+Adobe media Encoder: 15gb 
+Adobe Premiere Pro 2022: 3gb
+
+![image](spring tip look at blocking and non-blocking_attachments/Screen Shot 2022-02-09 at 16.00.22.png)
+
+Like 10 minutes later 
+
+![image](spring tip look at blocking and non-blocking_attachments/Screen Shot 2022-02-09 at 16.05.14.png)
+
+And just like that a few minutes later it simmered down to a respectable 23gb aerendercore/16gb AME. Seems to fluctuate wildly. Right now however the export is proceeding swimmingly and has another hour until it finishes. it's been going for 21m and is apparently around 15 or 20% finished. 
+
+Started a new attempt, this time I made sure to shutdown Docker, and all the other memory hogging applications (except perhaps Spotify) 
+
+2022-02-09:16:41 The new attempt has been going on for 52m and seems about 1/3rd finished. The time remaining is growing, but slowly, at this one particular segment 
+
+2022-02-09 16:53  Exporting again, now it says eta is 1h57m. I'd say were like 1/3rd done
+![image](spring tip look at blocking and non-blocking_attachments/Screen Shot 2022-02-09 at 16.52.38.png)
+Let's compare notes: 
+
+![image](spring tip look at blocking and non-blocking_attachments/Screen Shot 2022-02-09 at 17.00.06.png)
+
+2022-02-09 17:06 elapsed: 01:08:05 eta 2:00:43
+
+- I published the one that exported quickly without my face in the video. Sigh. 
+
+18:03 1:08 elapsed and 2:00:43 remaining. Its stuck and it has been for an hour at least. Ive already published something so it's out the door. Now im just trying to see what would be required to republish it? 
+
+
+### attempt  9 
+Im exporting to DNxHR HQ right now. I should then be able to turn that into an Mp4 for YouTube. Right now its exported like 5%, 2m32s have been taken; there's 2h to go. Starting around 
+
+- starting 2022-02-10 @ 0:50 
+- 00:55 eta 3h18h
+
+1: Dont export h.264 from Ae or from an AE
+project. You will have a bad time. So export
+to DNxHR HQ if you are on CC 2017 and then
+encode that in ME to h.264. You will have a
+smoother time all around and it won't take
+much longer.
+2: What is going on in that part of the
+timeline? Does it RAM play fine in AE? If so,
+step 1 should fix that easy.
++ 28
+FauxlsHere OP • 4V
+Ok great, I'Il try it out. As long as it's
+optimized for YouTube I couldn't care less
+what the codec is lol
+and yes in preview it plays just fine. The
+only thing that it freezes is on, is just a
+gopro shot of me, with a color correction
+LUT on top of it. Nothing crazy at all
+VincibleAndy • 4y
+Something about it, it doesnt like so this
+should solve it. As for YouTube,
+recommend exporting your h.264
+encode at 4k even if you shot lower. It
+will look better on YouTube as they will
+allot you a much higher bitrate.
+
+![image](spring tip look at blocking and non-blocking_attachments/interesting reddt thread with notes on export optimizations.png)
+
+
+So far the aerendercore and AME are at 17gb 
+
+![image](spring tip look at blocking and non-blocking_attachments/Screen Shot 2022-02-10 at 10.31.54.png)
+It's frozen at the above station 
+
+
+
+### Script 
+Hi, Spring fans! In this episode Id like to try to connect the wide and wonderful world of network to reactive programming and to blocking or non-blocking IO, in particular. 
+
+Remember the goals when writing reactive code: scalability, ease of composition, and robustness. Reactive programming supports the first goal - scalability - because it makes writing code that handles a larger of requests easy. 
+
+Let's look at a pathological example first. Suppose you run a restaurant and have a few open tables. Let's also suppose for reasons entirely unrelated to the example that the restaurant is called  "`FoodFactoryBean` Café" and is on Spring Street, in Springfield, USA. 
+
+You're the only waiter on staff at the moment. A party comes in, and you, the waiter, sit down with them and wait for the entire duration of their time in the restaurant, promptly handling any requests but ignoring any other parties that come into the restaurant. In this scenario, the party you served is happy. Very happy. They got your full attention and prompt replies. 
+
+The service (for them) was quick, but for everybody else, it was unavailable. People aren't happy. This approach doesn't scale. The restaurant would need to hire new staff every time they added a table! 
+
+It isn't impossible to make that arrangement work, but it's _expensive_. The arrangement works best when you have infrequent requests or very short-lived requests from start to finish. It limits a given service's availability to the number of free threads available or the number of available servers. Horizontally adding services when you should be adding threads is an expensive solution, but it is, technically, a _solution_. This approach is more or less akin to blocking IO with something like the Java IO API. 
+
+Let's look at that. 
+
+We'll start with a baseline example, looking at traditional synchronous blocking IO. Here, were going to use type in the `java.io` package. these types are both blocking and synchronous. What I mean by blocking is that the client of the APIs must wait for the reads and writes to finish which means that the thread on which the client executes isnt available to anything else in the system. Boo.
+
+ But, let's not forget a big positive of this approach: this example is simple to write and understand! And, one day, in the future, Project Loom promises to also make this pretty scalable, to the point where you may not need NIO.  
+
+This synchronous and blocking IO example couldn't be more accessible, and I almost hesitate to show it because it's so simple. It almost feels like it's cheating! But, I figured it was so svelte and approachable that it would act almost as pseudocode would in this situation.
+
+It introduces the fundamental concepts: a `ServerSocket`-y thing accepts incoming `Socket`-y things and then does IO with the socket. _Capisci_? Good. 
+
+Let's try again. So, a party comes in, and you seat them and take their order. Five minutes later, another party arrives. You seat them and take their order. There's no contention here because you handle their requests *after* you've finished handling the first party's request. 
+
+But what if two parties come in at the same time? Having two parties simultaneously, too, is probably not a real problem. Even though is only one of you and two parties in the restaurant simultaneously, neither party needs your full attention all the time. You can seat the first party, give them menus, then disappear while deciding on their selections.
+
+Meanwhile, you seat the second party and give them their menus. As the first party makes their selection, you return to them to record their order and convey it to the kitchen. Then you return to the second party and do the same thing. And on and on, all night long, until both parties leave. 
+
+You're one waiter, but you're able to ping-pong between the two parties handling their requests as your attention is needed. In this analogy, you're a single thread (the waiter), and the restaurant is the server in which you're executing. You spend time actively handling requests when the server spends on the CPU. 
+
+The time you spend waiting for requests to come in is analogous to input and output (IO) time. This pattern is the event-loop pattern. You have one thread that handles multiple incoming requests by jumping from one request to another to run work on the CPU, while waiting for IO to happen. 
+
+There's a reason why a waiter can handle anywhere from one to ten tables and still deliver good (and prompt) service. We could say that the server has good "availability." The implied benefits of this approach are true for network services as well. Indeed, the event-loop paradigm is one workable solution to the the C10K problem.  
+
+Wikipedia sums up the C10k problem nicely. It says: The C10k problem is the problem of optimizing network sockets to handle a large number of clients simultaneously. The name C10k is a numeronym for concurrently handling ten thousand connections. 
+
+It further cautions that that concurrent connections are not the same as requests per second, but they are similar. handling many requests per second requires high throughput (processing them quickly), while an increased number of concurrent connections requires efficient scheduling of connections. In other words, handling many requests per second is concerned with the speed of handling requests, whereas a system capable of handling a high number of concurrent connections does not necessarily have to be a fast system, only one where each request will deterministically return a response within a (not necessarily fixed) finite amount of time.
+
+You could have many threads, each of which would operate as an event loop. Ideally, the thread would be busy 100% of the time, not waiting. Remember, threads are an illusion. They make it seem like you have some logic that runs 100% of the time concurrent with other work. But it's an illusion; if you try to launch more work than you have discrete CPUs, then the operating system scheduler will make _something_, somewhere, wait. Everybody gets a turn on the CPU! The only way to get true concurrency is to keep a single thread on a single CPU and never exceed the number of CPUs 
+
+The event-loop pattern implements the Reactor pattern, the pattern from which he Reactor project - which we'll use a _lot_ in this book - draws its name.
+
+The benefit of this approach is that you can handle many more requests, _not_ that any particular one request is particularly fast. So you shouldn't expect latency to go up dramatically, but it will not go down relative to the synchronous approach. if our hypothetical waiter were sat at the same table listening attentively for his next instructions, there'd be no delay at all. As soon as somebody wished something, the waiter would be working to satisfy that wish.  
+
+This non-blocking approach to IO is particularly valuable when working on network services. After all, we hope to have a lot of traffic, and it'd be nice if that traffic didn't exceed our infrastructure's ability to handle it.  
+
+Lets look at using Java NIO (in a non-blocking fashion) to meet the demand:
+
+ It wasn't that bad, was it? It made sense to me, anyway. I think the whole thing is relatively approachable when you write the skeleton code and imagine the three major parts: the outer `while`-loop; the three possible branches of execution for accepting, reading, and writing; and the ultimate consumer notification. 
+
+That said, the nuance around handling bytes, the question of what to do for each event, the fact that you need to remember to configure non-blocking code, etc., all of it implied. So, to be honest, even though my code works 100% of the times I've tried, I still don't trust it. I've just not spent enough time in the bowls of NIO to know for sure that this will always work. 
+
+This stuff is hard in the simple case, and it's mind-bending in the corner cases. If Java were a city, NIO would be the neighborhood in which I'd never dare to stray after sunset. 
+
+Netty is your ticket out of that neighborhood. https://github.com/[Trustin Lee] created Netty in 2001 as a way to build network clients and services. The project eventually embraced NIO and NIO2, and the rest is history. I had a really good talk with trusting in my podcast last year in which he shined some details on Betty's origins and implementation details. Hes a legend in the non blocking io community, having worked in netty and apache mina and now Armeria, [Armeria: The Only Thrift, gRPC, REST Microservice Framework You&#39;ll Need - Speaker Deck](https://speakerdeck.com/trustin/armeria-the-only-thrift-grpc-rest-microservice-framework-youll-need)
+It is _the_ defacto standard for building network clients and services in the java community. It's fast, robust, and approachable. Importantly, it makes writing correct code more consistent. Don't you believe me? You don't have to. Everyone else uses it, too. [Believe everyone else](https://netty.io/wiki/adopters.html). The list of adopters is long and not even close to exhaustive. It includes Apple, Alibaba, Apache Spark, Basho, Couchbase, eBay, Fitbit, Firebase, F5, ElasticSearch, Hazelcast, Twitter, IBM, Instana, LinkedIn, Lightbend, Neo4j, Netflix, Red Hat, Sina Weibo, Splunk, Sprint, Uber, Square, Squarespace, Spotify, Yahoo!, Zynga, VMWare, and many, many more besides. Oh, and lest I forget, Spring uses Netty for its reactive support. 
+
+Let's look at how Netty simplifies the example considerably.  
+I love Netty. Netty is a sophisticated piece of technology, and it lets us write network clients and services with ease. More code is involved in the Netty example than in the NIO example, but it's easier to understand what was happening conceptually and know where to slot your code. I love it when a plan - or in this case, abstraction - comes together! 
+
+When you use reactive programing, youre writing code in such a way as to make full use of non-blocking IO. It has many other benefits, but its hard to ignore this one. in the future, one hopes, Project Loom will also help with this benefit, as well. I hope you appreciated this little introduction to all network io and blocking or non blocking. and as always, thanks for watching and well see ya next time 
+
+
+import java.util.function.Consumer;
+
+interface NetworkFileSync {
+
+	// <1>
+	void start(int port, Consumer<byte []> bytesHandler);
+}
+
+
+
+class IoNetworkFileSync implements NetworkFileSync {
+
+	@Override
+	@SneakyThrows
+	public void start(int port, Consumer<NetworkFileSyncBytes> consumer) {
+		try (var ss = new ServerSocket(port)) { // <1>
+			while (true) {
+				try (var socket = ss.accept(); // <2>
+						var in = socket.getInputStream(); // <3>
+						var out = new ByteArrayOutputStream()) { // <4>
+					var bytes = new byte[1024];
+					var read = -1;
+					while ((read = in.read(bytes)) != -1)
+						out.write(bytes, 0, read);
+
+					// <5>
+					consumer.accept(new NetworkFileSyncBytes(getClass().getSimpleName(), out.toByteArray()));
+				}
+
+			}
+		}
+	}
+
+}
+
+
+
+
+
+@Slf4j
+class NioNetworkFileSync implements NetworkFileSync {
+
+	@Override
+	@SneakyThrows
+	public void start(int port, Consumer<NetworkFileSyncBytes> bytesHandler) {
+
+		var serverSocketChannel = ServerSocketChannel.open();
+		serverSocketChannel.configureBlocking(false);
+		serverSocketChannel.bind(new InetSocketAddress(port));
+
+		var selector = Selector.open();// <1>
+		serverSocketChannel.register(selector, SelectionKey.OP_ACCEPT);// <2>
+
+		while (!Thread.currentThread().isInterrupted()) { // <3>
+			selector.select();// <4>
+			var selectionKeys = selector.selectedKeys();// <5>
+			for (var it = selectionKeys.iterator(); it.hasNext();) {
+				var key = it.next();
+				it.remove();
+				if (key.isAcceptable()) { // <6>
+					var socket = serverSocketChannel.accept();
+					var readAttachment = new ReadAttachment(new CopyOnWriteArrayList<>());// <8>
+					socket.configureBlocking(false);// <7>
+					socket.register(selector, SelectionKey.OP_READ, readAttachment);
+				} //
+				else if (key.isReadable()) {// <7>
+					var ra = (ReadAttachment) key.attachment();// <8>
+					var len = 1000;
+					var bb = ByteBuffer.allocate(len);
+					var channel = (SocketChannel) key.channel();
+					var read = -1;
+
+					if ((read = channel.read(bb)) >= 0) {
+						ra.buffers().add(bb);
+						channel.register(selector, SelectionKey.OP_READ, ra);
+					}
+
+					// <9>
+					if (read == -1) {
+						notifyConsumer(ra.buffers(), bytesHandler);
+						channel.close();
+					}
+				}
+			}
+		}
+
+	}
+
+	// <10>
+	record ReadAttachment(List<ByteBuffer> buffers) {
+	}
+
+	// <11>
+	@SneakyThrows
+	private static void notifyConsumer(List<ByteBuffer> buffers, Consumer<NetworkFileSyncBytes> handler) {
+
+		try (var baos = new ByteArrayOutputStream()) {
+			for (var bb : buffers) {
+				bb.flip();
+				var bytes = new byte[bb.limit()];
+				bb.get(bytes);
+				baos.write(bytes, 0, bb.position());
+			}
+			var bytes = baos.toByteArray();
+			handler.accept(new NetworkFileSyncBytes(NioNetworkFileSync.class.getSimpleName(), bytes));
+
+		}
+	}
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+import io.netty.bootstrap.ServerBootstrap;
+import io.netty.channel.ChannelInitializer;
+import io.netty.channel.ChannelOption;
+import io.netty.channel.nio.NioEventLoopGroup;
+import io.netty.channel.socket.SocketChannel;
+import io.netty.channel.socket.nio.NioServerSocketChannel;
+import io.netty.handler.logging.LogLevel;
+import io.netty.handler.logging.LoggingHandler;
+import lombok.SneakyThrows;
+import lombok.extern.slf4j.Slf4j;
+
+import java.util.function.Consumer;
+
+@Slf4j
+class NettyNetworkFileSync implements NetworkFileSync {
+
+	@Override
+	@SneakyThrows
+	public void start(int port, Consumer<NetworkFileSyncBytes> bytesHandler) {
+
+		var nioEventLoopGroup = new NioEventLoopGroup();// <2>
+		var serverHandler = new NettyNetworkFileSyncServerHandler(bytesHandler);
+		try {
+			// <3>
+			var serverBootstrap = new ServerBootstrap().group(nioEventLoopGroup)//
+					.channel(NioServerSocketChannel.class)//
+					.option(ChannelOption.SO_BACKLOG, 100)//
+					.handler(new LoggingHandler(LogLevel.INFO))//
+					.childHandler(new ChannelInitializer<SocketChannel>() {
+
+						@Override
+						public void initChannel(SocketChannel ch) {
+							var channelPipeline = ch.pipeline();
+							channelPipeline.addLast(serverHandler);
+						}
+					});
+			// <4>
+			var channelFuture = serverBootstrap.bind(port).sync();
+			channelFuture.channel().closeFuture().sync();
+		} //
+		finally {
+			nioEventLoopGroup.shutdownGracefully();
+		}
+	}
+
+}
+
+package rsb.io.net;
+
+import io.netty.buffer.AbstractReferenceCountedByteBuf;
+import io.netty.channel.ChannelHandler;
+import io.netty.channel.ChannelHandlerContext;
+import io.netty.channel.ChannelInboundHandlerAdapter;
+import lombok.RequiredArgsConstructor;
+import lombok.SneakyThrows;
+import lombok.extern.slf4j.Slf4j;
+
+import java.io.ByteArrayOutputStream;
+import java.util.concurrent.atomic.AtomicReference;
+import java.util.function.Consumer;
+
+@Slf4j
+@RequiredArgsConstructor
+@ChannelHandler.Sharable
+class NettyNetworkFileSyncServerHandler extends ChannelInboundHandlerAdapter {
+
+	// <1>
+	private final Consumer<NetworkFileSyncBytes> consumer;
+
+	// <2>
+	private final AtomicReference<ByteArrayOutputStream> byteArrayOutputStream = new AtomicReference<>(
+			new ByteArrayOutputStream());
+
+	// <3>
+	@Override
+	@SneakyThrows
+	public void channelRead(ChannelHandlerContext ctx, Object msg) {
+		if (msg instanceof AbstractReferenceCountedByteBuf buf) {
+			var bytes = new byte[buf.readableBytes()];
+			buf.readBytes(bytes);
+			this.byteArrayOutputStream.get().write(bytes);
+		}
+	}
+
+	// <4>
+	@SneakyThrows
+	@Override
+	public void channelReadComplete(ChannelHandlerContext ctx) {
+		var baos = this.byteArrayOutputStream.get();
+		if (null != baos) {
+			try {
+				var bytes = baos.toByteArray();
+				if (bytes.length != 0) {
+					var syncBytes = new NetworkFileSyncBytes(NettyNetworkFileSync.class.getSimpleName(), bytes);
+					this.consumer.accept(syncBytes);
+				}
+				this.byteArrayOutputStream.set(new ByteArrayOutputStream());
+			} //
+			finally {
+				ctx.flush();
+				baos.close();
+			}
+		}
+	}
+
+	// <5>
+	@Override
+	public void exceptionCaught(ChannelHandlerContext ctx, Throwable cause) {
+		log.error("oh no!", cause);
+		ctx.close();
+	}
+
+}
+
+## Notes:

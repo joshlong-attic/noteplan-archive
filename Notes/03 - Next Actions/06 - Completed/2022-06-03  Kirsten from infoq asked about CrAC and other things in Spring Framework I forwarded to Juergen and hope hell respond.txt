@@ -1,0 +1,5 @@
+# 2022-06-21 | Kirsten from infoq asked about CrAC and other things in Spring Framework. I forwarded to Juergen and hope hell respond
+
+## Changelog
+- 2022-06-03 8:45:50 - I got an email from Kirsten a couple of days ago 
+- 2022-06-21 21:50:19 - I got him a quote from juergen yesterday

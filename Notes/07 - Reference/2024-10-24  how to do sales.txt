@@ -1,0 +1,35 @@
+# 2024-10-24 | how to do sales
+
+Absolutely fascinating insight from Swiss Account Executive Dennis wilsmann while riding from Heidelberg to Nuremberg, in Germany 
+
+## MEDDICCPS
+
+The key idea behind software sales is. From 20 years ago in BMC
+
+These contribute to achieving controlling a deal, rather than letting a deal control you. 
+
+- Metrics - quantify how bad their situation is and use that as a baseline to show growth 
+- Economic buyer - identify the person who can sign the check
+- Decision maker - who can say we should undertake this journey. The person who says, "we need this!" Can be our champion. 
+- Decision process - this is people. Who needs to be convinced. Spoken to. Worked. What happens in the company to achieve in the deal.
+- Implicate pain (find something that’s a pain they want to have fixed); when you establish pain, there are qualitative questions that need to be asked. Why/when/where/how. If ur knee deep in water, u need a plumber NOW. Any plumber will do. You have to identity pain and make sure there’s no other solution besides ours. **Why does the customer have to do something**? (Knee deep in shit!); **why you**? (You’re next door, and cheap); **why NOW**? Plenty of people suffer annoyances for long stretches. Why fix it now? EG: IBM mainframes are there forever. Why rock the boat now? 
+- C - find / build an internal champion 
+- C - competition; there’s always competition. Identify what that is. A lot of competition is either apathy (eg, they simply don’t solve the problem ) or DIY 
+- P - paper process; helps understand time. EG: purchasing has to sign, then they have to sign, so it won’t happen till december. Not today.
+
+---
+## value pyramid
+The biggest issue with selling tech is that it’s complicated. Translate value across multiple levels of an organization and their corporate strategy. 
+
+- Vision 
+- Strategy 
+- Execution 
+
+Helps connect the pains they have to their business outcome 
+
+![file](2024-10-24%20%20how%20to%20do%20sales_attachments/MEDDIC%20-%20Training.pdf)
+
+## Changelog
+- 2024-10-24 12:36:57 - 
+- 2024-10-24 12:48:8 - ask Dennis Wilsmann to send presentation from his previous company on this process 
+- 2024-10-24 18:28:23 - He sent me a presentation 

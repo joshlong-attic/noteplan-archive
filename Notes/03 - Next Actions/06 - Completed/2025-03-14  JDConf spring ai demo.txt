@@ -1,0 +1,18 @@
+# 2025-03-14 | JDConf spring ai demo
+
+thanks amanda 
+
+{demo}
+
+- so we have a working spring ai app 
+spring ai is your toolkit to build agentic, mcp-protocol services with ease
+
+- and we hope people will try it out at start.spring.io as we lead up to sprin ai 1.0 in a few months, followed by  spring framework  7 and spring boot 4 later this year
+
+- the sprnig team has worked hadn in hand with mcirosoft to make azure the natural destination for your spring apps
+
+Thanks for having me 
+
+## Changelog
+- 2025-03-14 15:2:22 - 
+- 2025-03-14 15:26:34 - finished all 3 mins of the demo

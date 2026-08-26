@@ -1,0 +1,4 @@
+# 2022-10-11 | MyBatis and Spring Boot 3 AOT
+
+## Changelog
+- 2022-10-11 1:47:18 - this one should be a bit simpler since Stephan and I already did so much of the work before. 

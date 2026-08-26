@@ -1,0 +1,8 @@
+# 2023-12-01 | submit to Devoxx FR, JCon, spring IO, etc
+
+## Changelog
+- 2023-11-30 16:53:21 - 
+- 2023-12-01 23:5:23 - jsut submitted to devoxx fr
+- 2023-12-01 23:8:9 - submitted to spring io 
+- 2023-12-01 23:8:15 - submitted to jconf
+- 2023-12-01 23:8:20 - submitted to jcon

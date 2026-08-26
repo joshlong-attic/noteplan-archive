@@ -1,0 +1,18 @@
+# 2023-02-09 | Abel Salgado on a bootiful podcast
+
+## introduction 
+- new YouTube channel 
+- turkey 
+
+## description 
+Hi, Spring fans! In this installment Josh Long (https://twitter.com/starbuxman) talks to Abel Salgado Romero (https://twitter.com/abelsromero) about open source, Kubernetes, and building Kubernetes controllers with Spring Boot and GraalVM native images 
+
+Check out my new Youtube channel! https://youtube.com/@coffeesoftware
+
+## title 
+Spring Cloud and Kubernetes maestro Abel Salgado on open source, Kubernetes, and building controllers with Spring Boot and GraalVM 
+
+## Changelog
+- 2023-02-09 13:38:30 - hi spring fans
+- 2023-02-09 14:23:3 - published
+- 2023-02-09 14:27:31 - published

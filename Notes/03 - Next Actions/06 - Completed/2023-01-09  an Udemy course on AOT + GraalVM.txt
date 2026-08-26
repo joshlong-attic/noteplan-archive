@@ -1,0 +1,8 @@
+# 2023-01-09 | an Udemy course on AOT + GraalVM 
+
+## Exploring the graalvm project 
+## Introducing the native image compiler 
+
+
+## Changelog
+- 2023-01-09 19:8:24 - can I knock out 5 hours? Sure. 

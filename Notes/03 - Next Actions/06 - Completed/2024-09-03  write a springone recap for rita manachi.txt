@@ -1,0 +1,19 @@
+# 2024-09-03 | write a springone recap for rita manachi 
+
+## things i'd like to touch on 
+- spring ai (rod came back!)
+- spring modulith 
+- a focus as always on runtime efficiency and performance 
+- las vegas
+- booth duty was surprisingly good fun with lots of good questions 
+
+## some of my favorite moments
+- gave a talk with two doctors and a dolt 
+- i did my usual spring. boot talk 
+- rob winch and i speedrun like all things authentication, avoiding passwords
+- 
+
+
+
+## Changelog
+- 2024-09-03 13:8:2 - 

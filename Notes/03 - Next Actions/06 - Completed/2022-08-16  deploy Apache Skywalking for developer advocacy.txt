@@ -1,0 +1,27 @@
+# 2022-08-17 | Apache Skywalking for observability developer advocacy
+
+
+
+[Legacy Setup | Apache SkyWalking](https://skywalking.apache.org/docs/skywalking-python/latest/en/setup/intrusive/) - heres an example on how to use it with Python
+
+Theres similar support for other things. It looks like it’s easy enough to get deployed, too. Supports tracing and metrics. It’s a recommendation from Brian Dussault - looks amazing! 
+
+Ive got a bunch of services/cronjobs supporting developer advocacy that could be instrumented with this. Not to mention the various web apps.
+---
+For python :
+```python
+from skywalking import agent, config
+
+config.init(collector_address='127.0.0.1:11800', service_name='your awesome service')
+
+agent.start()
+```
+
+Check out the easy to use support for kubernetes [Apache SkyWalking Agent Containerized Scenarios | Apache SkyWalking](https://skywalking.apache.org/docs/skywalking-java/latest/en/setup/service-agent/java-agent/containerization/%23kubernetes)
+ 
+There’s a Helm v3 chart and a detailed guide on kubernetes at a lower level 
+ - the Skywalking Kubernetes operator [skywalking-swck/README.md at ed08076b74334e7d18383c3e32fe617ffc7b8015 · apache/skywalking-swck · GitHub](https://github.com/apache/skywalking-swck/blob/ed08076b74334e7d18383c3e32fe617ffc7b8015/README.md%23operator)
+ - Helm chart [GitHub - apache/skywalking-kubernetes at v4.2.0](https://github.com/apache/skywalking-kubernetes/tree/v4.2.0)
+## Changelog
+- 2022-08-16 3:38:48 - Dussault recommended this to me 
+- 2022-08-17 19:50:3 - How does it compare to https://grafana.com/grafana/dashboards/4701-jvm-micrometer/

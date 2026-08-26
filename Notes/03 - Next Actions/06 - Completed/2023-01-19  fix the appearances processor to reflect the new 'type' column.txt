@@ -1,0 +1,5 @@
+# 2023-01-19 | fix the appearances processor to reflect the new 'type' column
+
+## Changelog
+- 2023-01-19 14:16:57 - I think tasha added a column to the sheets
+- 2023-01-19 18:51:2 - I fixed it. hurray. I had to upgrade the token anyway so it was a good thing. I really need to build a system to notify me when somethings wrong so that I get an alert or a pager when this script fails 

@@ -1,0 +1,84 @@
+# 2024-02-13 | TAP demo script 
+
+# notes on running tap 
+
+* start.spring.io 
+* choose web, actuator 
+* create rest endpoint
+* stash it in a public github repo
+* define workload.yml 
+
+```yaml
+
+apiVersion: carto.run/v1alpha1
+kind: Workload
+metadata:
+  name: target-project
+  labels:
+    apps.tanzu.vmware.com/workload-type: web
+    app.kubernetes.io/part-of: target-project
+    apps.tanzu.vmware.com/has-tests: "true"
+    apps.tanzu.vmware.com/auto-configure-actuators: "true"
+spec:
+  build:
+    env:
+      - name: BP_JVM_VERSION
+        value: "21"
+  params:
+  - name: annotations
+    value:
+      autoscaling.knative.dev/minScale: "1"
+
+  source:
+    git:
+      url: https://git.example.com/my-repo
+      ref:
+        branch: main
+
+```
+
+* add `workload.yaml` to https://github.com/tfynes-pivotal/tap18rc7/tree/main/clusters/taplab/cluster-config/app-resources OR  `kubectl apply`
+
+* create a component for backstage and git add  it to _my_ repository, not the workloads yaml
+
+
+```yaml
+
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: target-project
+  description: Tanzu Java Web App
+  tags:
+    - java
+    - spring
+    - web
+    - tanzu
+  annotations:
+    'backstage.io/kubernetes-label-selector': 'app.kubernetes.io/part-of=target-project'
+spec:
+  type: service
+  lifecycle: experimental
+  owner: default-team
+```
+
+* go back to app and add a simple postgres jdbc example \
+* bind it using the postgres stuff.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+## Changelog
+- 2024-02-13 13:34:42 - 

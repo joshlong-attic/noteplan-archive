@@ -1,0 +1,56 @@
+# 2022-08-04 | get vmware CTO Kit Colbert to do an episode of the podcast
+
+He said I should fill out that form below 
+- Need me for a customer, partner, or event?  Submit a request at via.vmw.com/octo-engagement-request.
+
+---
+ 	
+Thank you for submitting your entry. A copy is included below for your records. A member of the CTO Communications team will be in touch within 5 days.
+
+
+Office of the CTO Request Form
+
+Request Type (Select One)	Event Speaking Engagement
+Name of Request Submitter	Josh Long
+Email of Request Submitter	jolong@vmware.com
+Are you submitting this request on someone's behalf?	No
+Event Title	A Bootiful Podcast
+Event Type	VMware External Event (i.e. VMworld, CTAB)
+Event Description	this is a podcast - bootifulpodcast.fm. there's no physical location, and it can happen whenever you like. I've chosen an absolutely arbitrary time just to make the form submit. please ignore.
+Requested OCTO Leader	Kit Colbert
+Reason for CTO Participation	Mr. Colbert's the CTO, ideally suited to speak to Spring's place in a VMware world.
+Have you already received VP approval for CTO participation?	No
+*Note* Requests without prior approval are subject to a delay in response.	
+Has a VMware executive previously participated in this event?	Yes
+When?	I've had Alexis richardson, Joe beda, Craig mcluckie, sanjay poonen, etc., on the show
+Alternate OCTO Leader	Any OCTO leader is great!
+Event Date	08/31/2022
+Event Time	10:00
+Is the event virtual or in-person?	Virtual
+Pre-recorded or Live	Pre-Recorded
+Recording Deadline	09/30/2022
+Recording Location	Home Office
+Please specify activity type.	Other
+Participation Duration	<60 minutes
+Will there be a moderator or other speakers as part of the conversation?*	No
+Region	California
+How many are expected to attend?	> 2000
+What are the audience demographics?	it's for the enterprise Java market to whom Spring caters. I'm arguably the most famous person in the Java community.
+What are the key messages/talking points to convey?	I have no particular agenda, but it would be nice to hear how the CTO thinks about Java and Spring
+Will there be time allotted for Q&A?*	Yes
+What are the proposed/expected questions?	the whole session is just me having a conversation with the CTO. there's no fixed agenda. I work for VMware and would like to give the Java world our CTO's perspective.
+
+thanks for your consideration!
+Full Event Agenda	there's no agenda, per se. I'm imagining it'd go something like this:
+
+- Mr. Colbert signs onto a Zoom.
+- I ask him about his personal journey in tech (so the audience feels like they know him a bit better) and eventually his journey to CTO
+- we talk about VMware
+- we talk about how VMware and Spring serve each other
+Do you have supplemental file or documents to share with this request?	No
+
+---
+
+## Changelog
+- 2022-08-01 20:48:43 - I talked to mr. colbert via email today
+- 2022-08-04 17:35:29 - got an email today saying he won't be available for the next six weeks. I asked for some time in October.

@@ -1,0 +1,9 @@
+# 2023-09-14 | java 21 video
+
+* https://openjdk.org/jeps/441 pattern matching in java 21
+* project Loom 
+* preview feature Project Panama
+* 
+
+## Changelog
+- 2023-09-14 10:32:32 - 

@@ -1,0 +1,12 @@
+# 2022-03-01 | Dapr.io Spring Boot SDK
+
+Maybe I could contribute Spring Native hints for it so that it works well in a Spring Native context? 
+
+[An Intro to Dapr with Spring Cloud Gateway | Baeldung](https://www.baeldung.com/dapr-spring-cloud-gateway) 
+[Event-Driven Programming with Dapr | by Wenqi Glantz | CodeX | Medium](https://medium.com/codex/event-driven-programming-with-dapr-db96ac855a2d)
+[Dapr Java SDK | Dapr Docs](https://docs.dapr.io/developing-applications/sdks/java/)
+
+Maybe this could also be a #springtips episode? 
+
+## Changelog
+- 2022-03-01 21:36:32 - 

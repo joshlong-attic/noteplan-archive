@@ -1,0 +1,217 @@
+# 2022-03-24 | finish drafting out the graphql video series. Ive already sent part 1. Need to flesh out the others and then follow up with some video recording times along w proposed dialog / scripts
+
+# 2022-03-03 | Spring GraphQL introduction series  
+
+---
+
+Note from Andreas on 2022-03-24:
+
+some feedback about the first script: I like the structure overall. Thanks a lot for writing it @jlong. We should think a bit about which angle we want to take for motivating GraphQL.
+Some more detailed background: historically for FB for the IOS Client the main motivations where:
+faster and more natural model of client server exchange: compared to REST you can do just one request describing a “graph” of things in your request vs multiple REST resource oriented things which need to be coordinated
+build in static typing for making client development easier: GraphQL gives you robust types describing your API and the client can be statically checked at build time if the request is actually valid
+client empowerment: the clients choose exactly what they need by describing each field in the query and so the clients can evolve independently of the server (in boundaries of course)
+The angle about serving different kind of clients with one API or presenting one API for a microservice architecture are not wrong, but these are not the historical reasons for GraphQL.
+We can still choose to go with these, but be aware: presenting multiple clients with the same GraphQL API is tricky topic. True to some extend, but GraphQL doesn’t automatically solve the problem of client specific needs. So you can easily serve multiple different clients with one API, but once the client needs to diverge more and more you will end up with multiple different fields and types for different clients in the same API (basically having multiple BFFS in one API mixed together).
+The microservice architecture angle is quite interesting: a lot of companies have the challenge of presenting one GraphQL API over a bunch of microservices, but actually FB don’t: they have a large monolith with one codebase. If you go down this route you probably need to speak about Federation from Apollo which is a generic solution https://www.apollographql.com/docs/federation/ for a  GraphQL gateway . We in Atlassian have build https://github.com/atlassian-labs/nadel for the same purpose. I am not sure this is a good direction to take for an introduction video tbh.
+atlassian-labs/nadel
+A GraphQL DSL and execution engine for distributed schemas
+Stars
+119
+Language
+Kotlin
+Added by a bot
+
+Andreas Marek  9:47 AM
+suggestion: how about we keep it simple and look at orders and customers from a single spring boot service hooked up a to DB.
+Then we can introduce a GraphQL as a more natural way to query the order details with the customers needed.
+9:48
+maybe by looking at two different views: one overview page where you see only the order dates and one detail view or something along those lines
+9:49
+Or by introducing a different client (web vs mobile) as you did @jlong
+9:51
+and from there on and I would segue into other benefits of GraphQL like the static typing etc. without falling into the trap of comparing it with REST to much.
+
+Joshua Long  3:12 PM
+That's even better:-)
+3:12
+Can we introduce the possibility of separating the collection into a separate service at the last moment tho?
+3:12
+That way people can seee it doesn't have to be a orchestration / federation discussion, but it can be if u want it to
+3:13
+Also, congrats on the RSocket goodness!
+
+Andreas Marek  3:42 PM
+yes … so one very nice way to spin it could be: reading from the DB (maybe with spring data support?) and then lets say we want to refactor it into another service and read the customers via HTTP REST call
+3:43
+this way we would emphasize the flexibility of GraphQL and that it is all about data loading on the API level and that it is not a persistence layer technology
+
+---
+sync call with andi and rossen 
+
+The players 
+Andi ,Rossen , Josh 
+
+
+Resources 
+https://docs.spring.io/spring-graphql/docs/1.0.0-SNAPSHOT/reference/html/ 
+Sample APIs
+https://docs.github.com/en/graphql/overview/explorer (I think we agree the github one is easiest/most relatable to start using out of the gate)
+https://api.spacex.land 
+https://api.atlassian.com/graphql 
+The different target audiences 
+Focus on the backend, don't indulge too much in the details for the clients since theyre different worlds. 
+
+
+Concepts 
+
+Architecture and data modeling 
+Schema design
+Code first vs schema first 
+Types 
+Fields 
+Queries
+arguments  
+Mutations 
+No post/options/put! It's so easy 
+Schema design best practices for mutations
+Queries are everywhere; but what about mutations? Are there real-world challenges in implementing mutations? 
+Nested mutations? 
+save vs update
+Mutations are executed serially (* in theory); what does the guarantee of serialization mean in the world of eventual consistency 
+The future: defer and stream (maybe hint at it)
+Response extensions? Arbitrary tags in a response
+Error handling
+Union types : Either <Result | Error>
+Validation error is an expected error and it should be in the schema 
+GraphqlErrorBuilder 
+Subscriptions 
+Websocket endpoint 
+Show javascript client and async/await? 
+Batching 
+Custom types? Encoding? 
+webflux vs webmvc interception 
+http vs websocket 
+context propagation 
+security 
+Query DSL and Spring Data
+Kotlin coroutines? 
+Native? 
+Client perspective 
+testing 
+Pagination 
+Thinking in graphs 
+
+
+Beats 
+
+A brief history of the motivations behind it at Facebook (create the api the client wants) 
+Play around with it using something like graphiql (https://api.spacex.land ?)
+
+
+
+
+##  Desired Action: 
+- an outline of the 
+
+ - [we put together a vision document with ideas around concepts we want to cover](https://docs.google.com/document/d/1UDteyzPcL5RxQjw4dOdJcai08N2kYVnNeLwgcUxkYBU/edit#)
+ - 
+
+
+ - the original goal was to write a book but foregoing that, what kinda video could we do?
+
+Maybe we could do it in terms of modeling, and learn about the technology along the way 
+ - like graphql.org/learn -  [Introduction to GraphQL ](https://graphql.org/learn/) 
+
+## conversation around what's important in graphql 
+- clients 
+	- a lot of context aorund clients in the browsers, iOS, etc 
+- certain use cases 
+- modeling 
+
+## Action for me: 
+- come up with an outline of a story for our videos 
+- see graphql.org/learn for a skeleton 
+- id love to interweave these two folks for interviews 
+
+---
+# Spring GraphQL series 
+With Rossen Stoyanchev and Andi Marek
+---
+
+## treatment 
+
+### notes:
+- data from the customer service will be in red
+- data from the order service will be in green 
+
+### beats
+// visual: josh on screen 
+hi spring fans!
+Today, were going to listen to a tale of two services.
+// josh voiceover, not on screen anymore. 
+This is the customer service. It serves its data over http. It uses JSON. Its not-reactive., but its fast. Its your goto spot for all things related to customer data in your system. You can read from it and write to it. 
+ne with orders. The customers service provides all information about customers and the orders services provides all the information about orders. 
+// visual : maybe factories with customer records streaming out of the conveyor belt (red)
+// visual: the JSON structure of a customers service payload (red) and the JSON structure of a orders service payload (green)
+One is written in HTTP and the other is written in RSocket. everythings great. Everything great, that is, until a client comes along and wants to work with the data. 
+// visual:  an android logo and an iOS logo knocking on the door 
+These clients are going to want their data in a format that they can use. the apple watch client wants the just the customer name, count of the orders and the total spent. 
+// visual: show the Apple Watch mockup screen (show the screen with some red data on the screen and some green data)
+The HTML web browser-based experience and the Android and iPhone clients want their data to be a bit more enriched. They have enough real-estate to visualize all the details for the orders.
+// visual: show the larger screen real estate UIs with more data (showing which is red and green) 
+Great. The data's out there and it wants to be free. Our clients need to talk to these services - one in rocket and the other in http. This is going to cause some problems. 
+// visual show some of the various rsocket and HTTP clients
+Does every client need to speak both rocket and http? Are there even integrations for all these clients? Well, yes. But that only gets us so far 
+// visual: visualize some how that the phone Is tired / starved of resources 
+What happens when the client needs to get all the data from both services? There are two different socket connections that nee to be maintained. This is battery inefficient. Its also slower. theres no guarantee that you're going to have two separate threads. Browsers limit the number of concurrent open http connections per browser, for example. There's no guarantee u will be able to do concurrent calls on iOS or android, or other. So you might end up making one call and then another in a serialized fashion.
+// visual some person in a car on their phone and then a long shot of a car going through a tunnel 
+and, of course this doesn't even begin to address the problem of latency inherent in each of these unique clients. who's to say ur client is going to work in 3g or 5g on a given day? 
+// visual show the different UX (watch and desktop screen)
+But, let's suppose we have fast 5g, and we have bindings for every client platform and runtime, and let's suppose we have figured out security for both services and can handle that from the client. We've got another problem: one screen needs more data tho the other. Maybe not a tremendous amount more, in this particular case, but its the principal of the thing! We don't want to conduct more data across the wire than we need. 
+// visual a montage of spring tips videos on spring cloud gateway and netflix Zuul gateway and other api gateway things like APIgee 
+A lot of the problems might be solved by centralizing certain concerns, like security, and exposing a single facade and protocol tot he clients. Maybe the clients dont need to speak rsocket after all. Everybody might be happier if they spoke http. Its the most ubiquitous protocol on the planet, after all 
+// visual a person slamming their head on the table or typing furiously on the keyboard 
+The only problem with this approach is that we have to create new views for each client screen or view that we decide to support. New views of the data that the client needs. This will get old and frustrating fast. This also means the clients developers are stuck waiting for us to build out the views o the data on the server side. This won't scale. Theres got to be a better way.
+// Andreas on screen sort of telling about what motivated Facebook to create grapqhl in 2012. Maybe we could overlay photos of the various announcements and all that 
+// im not sure what Andreas will say but im hoping hell sort of take the story to the point where we've got graphql and people are digging it. Then theres a need to support graphql in java and then kick off the story of how graphql java was created
+// josh on screen introducing the segue to a screen full of code. 
+Weve already established the domain, so lets setup schema for those types (`graphql/schema.graphqls`) 
+// here Andreas and I could have a discussion picture-in-picture about modeling the schema and contract-first or code-first design and so on 
+// josh uses graphql-java to build an endpoint to make all the customer data and order data available b calling the two pre-built backend services using the reactive apis 
+Our example is fast and efficient and this very engine is already powering twitter! U couldn't ask for a better reference! 
+// question: how do we then make the case that theres something lacking? Something lacking for Spring developers, at least, and something more is needed 
+// rossen on screen talking about how the graphql-java team and spring team got together and how we've collaborated. Rossen introducing some missed opportunities in the low-level graphql java code (like for example I would have to handle security myself or I would have to provide encoders or I would have to handle threading / context propagation myself and the example would be awkward when using reactive apis. 
+// josh on screen the equivalent code in spring graphql in spring boot 3.x 
+
+
+
+
+
+
+---
+
+- Series of videos on Spring GraphQL 
+- Andi Marek  
+- Last call for Summit 2022 proposals! ⏰
+- Graphdoc? As a way to generate documentation for graphql endpoints 
+
+
+## Spring GraphQL meeting 2022/02/09
+Rossen Stoyanchev 
+Andreas Marek 
+
+
+---
+Hiya, Josh and I chatted this morning about a video series around the release of Spring GraphQL and are very happy to collaborate on that!
+We can find the exact format, for example possibly, you Andy as the face for GraphQL and GraphQL Java , and you Josh as the face for all things Spring and Spring GraphQL. For my side, I'm happy with a more background role, helping with all the planning and sample creation, in part for selfish reasons as we plan to overhaul the "official" samples, and I think this process would provide plenty of ground for inspiration.
+This morning we touched on some high level ideas like starting from scratch, maybe lots of small self-contained samples rather than a bigger, more in-depth sample. Some intro (obviously) showcasing GraphQL itself and what it can do and what GraphQL Java does. Maybe a section in the end with tips on useful tools from the ecosystem.
+For Spring GraphQL, we have multiple programming models. The least involvement like Querydsl and Query by Example repositories with query auto-registration. The manual registration of such repositories. To using annotated controllers to drive them or have any other persistence, remote calls, etc. The series could follow a path based on the programming models, or we could focus more from GraphQL perspective, like graphql.org/learn style, and just using Spring GraphQL to do it.
+All of this is up for discussion, and we'll also need an actual domain model, perhaps a GraphQL schema that is not a one-for-one with the underlying Java domain model.
+How about an initial call to narrow down the ideas and set some initial tasks/goals? Josh is good with an 8am time slot (UK time) which I think is 7pm for you Andy. From my side, this can be any  day of the week except Thursdays when we have the weekly Spring GraphQL team call. (edited) 
+
+
+
+## Changelog
+- 2022-03-24 15:59:1 - I got feedback. Need to start formulating an actual demo with conversations from them mid April 2022
+

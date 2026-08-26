@@ -1,0 +1,99 @@
+# 2022-11-03 | podcast with Arnaud Cogoluegnes
+
+His email is aCogoluegnes@vmware.com
+
+Unread mentions
+Arnaud Cogoluegnes
+
+
+
+Arnaud Cogoluegnes
+:house_with_garden:
+
+
+
+Arnaud Cogoluegnes
+acogoluegnes
+Staff Engineer 2
+This conversation is just between the two of you. Here you can send messages and share files with 
+@acogoluegnes
+. Only the two of you are in this conversation, and no one else can join it. Learn more
+
+
+Arnaud Cogoluegnes
+:house_with_garden:  7:30 AM
+Hi, Josh. This is Arnaud, from the RabbitMQ team.
+I listened to your podcast with Dan Carwin (he’s my manager), good stuff, it’s nice to hear about RabbitMQ. (And congrats on the promotion BTW ;-)  )
+I wanted to talk to you about SpringOne 2022. I missed the call for papers big time, but I was wondering if it was still possible to squeeze in a RabbitMQ talk. I was reluctant to submit something because my proposals have been declined several times and I had the impression RabbitMQ is not a topic of interest at SpringOne, but Dan convinced me to try again (late, I know). We added awesome features over the last year and Gary started to integrate them into the Spring stack.
+Let me know what you think, you may get me in contact with someone from the organization if you feel it’s more appropriate. Thanks!
+
+
+Josh Long
+  11:06 AM
+hello Arnaud! (ou bien dois-je dire ‘salut’?)  you can reach out to Andrea Zobens and Jason Konicki and theyll add the talk to the queue
+
+
+Arnaud Cogoluegnes
+:house_with_garden:  11:52 AM
+Merci Josh. Will do :slightly_smiling_face:
+11:54
+Have you had the change to check out RabbitMQ Streams? This is a new feature we introduced a year ago, in RabbitMQ 3.9: new type of data structure (append-only log, not a queue), with a new protocol designed for throughput, new client libraries, 10-20 times higher throughput than with regular queues, etc. (edited) 
+11:55
+We added support for partitioning in RabbitMQ 3.11 (released this week). I wrote a series of blog posts on it: https://blog.rabbitmq.com/categories/streams/.
+
+
+Josh Long
+  1:56 PM
+wow! that’s awesome looking. would you be interested in doing an episode of my podcast, a bootiful podcast, to talk about some of these features?
+
+
+Arnaud Cogoluegnes
+:house_with_garden:  12:04 AM
+Sure, let's do that :slightly_smiling_face:  Thanks for the invitation.
+12:05
+Anything we need to prepare? A list of topics?
+
+
+Josh Long
+  10:30 AM
+No - I just wanna talk about latest and lovely in rabbitmq and learn the details on streams and so on 8
+10:31
+We have support in spring amqp itself, apparently, tho I confess I haven't tried it yet
+10:31
+What time zone r u?
+10:31
+I can meet late - midnight my time - to meet people in their morning in Europe
+
+
+Arnaud Cogoluegnes
+:house_with_garden:  10:48 AM
+I'm in France, so 9 hours later than you.
+
+
+Josh Long
+  10:48 AM
+Exactly my suspicion
+10:48
+So 9am = midnight
+10:48
+Perfect
+10:48
+R you free next week? (edited) 
+New
+
+
+Arnaud Cogoluegnes
+:house_with_garden:  10:49 AM
+
+---
+Some links: 
+Hey, Josh. Thanks again for your time last night. Here are the links we talked about at the end of the podcast yesterday, maybe you'd like to add them in the announcement post:
+The RabbitMQ blog: https://blog.rabbitmq.com/
+Streams blog post series: https://blog.rabbitmq.com/categories/streams/
+My blog posts: https://blog.rabbitmq.com/authors/acogoluegnes/
+My GH profile: https://github.com/acogoluegnes
+
+## Changelog
+- 2022-09-30 11:50:52 - 
+- 2022-09-30 17:27:14 - i sent him an invite for the 5th of october, 2022
+- 2022-11-03 17:20:3 - we met last night finally 

@@ -1,0 +1,20 @@
+# 2026-02-11 | work on ai book 
+
+
+The domain model for book could be the v2 demo 
+
+
+Cuz I can see use cases for 
+- spring ai + chat client 
+- multimedia multi model models 
+- RAG (wherein we could talk about embedding models)
+- tools
+- mcp
+- mcp security 
+- agent orchestration patterns
+- skills 
+- embabel 
+
+All of em would orbit around the same gimmick, AI enabling an expense reporting system, but look at different angles 
+## Changelog
+- 2026-02-11 13:5:50 - 

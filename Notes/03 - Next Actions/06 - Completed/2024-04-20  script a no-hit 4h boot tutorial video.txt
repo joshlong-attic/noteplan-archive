@@ -1,0 +1,477 @@
+# 2024-05-10 | script a no-hit 4h boot tutorial video
+
+
+## Demo 
+Grazie per avermi accolto, tutti. è un piacere essere qui!
+
+### service 
+- there's never been a better time to be a java and spring developer! see http://springone.io/history-of-spring 
+- https://start.spring.io : `java 21`, `web`, `modulith`, `postgresql`, `da`ta jdbc`,  `open ai` , `docker compose`, `graalvm`, `devtools`
+	- java 21 is *morally* superior! 
+- new project: docker compose is awesome, but i just needed it for the `compose.yml` file
+	- disable it and specify the connection credentials manually
+- we will build a simple data driven CRM application with two entities: `order`, and `lineItem`.
+- introduce data oriented programming: 
+	- i love lombok!  `// guarda mamma! non c'e Lombok!`
+	- data oriented programming
+	- sample domain: `Loan` (show sealed types, records, pattern matching, smart switch expressions)
+- we'll need some SQL schema 
+```
+create table if not exists orders
+(
+    -- customer text not null,
+    id       serial primary key
+);
+
+create table if not exists orders_line_items
+(
+
+    id       serial primary key,
+    orders   bigint references orders (id) not null,
+    product  bigint                        not null,
+    quantity int                           not null default 0
+);
+
+```
+
+- don't forget to tell spring boot to initialize the sql schema! 
+- now build the code:
+```
+
+@Transactional
+@RestController
+@RequestMapping("/orders")
+class OrdersController {
+
+    private final OrderRepository orders;
+
+    private final ApplicationEventPublisher publisher;
+
+    OrdersController(OrderRepository orders, ApplicationEventPublisher publisher) {
+        this.orders = orders;
+        this.publisher = publisher;
+    }
+
+    @GetMapping
+    Collection<Order> readOrders() {
+        return this.orders.findAll();
+    }
+
+    @PostMapping
+    void placeOrder(@RequestBody Order order) {
+        var saved = this.orders.save(order);
+    }
+}
+
+interface OrderRepository extends ListCrudRepository<Order, Integer> {
+}
+
+@Table("orders_line_items")
+record LineItem(@Id Integer id, int product, int quantity) {
+}
+
+@Table("orders")
+record Order(@Id Integer id, Set<LineItem> lineItems) {
+
+    void addLineItem(LineItem lineItem) {
+        this.lineItems().add(lineItem);
+    }
+}
+
+```
+
+- test: `curl -H"content-type:application/json" -d '{"lineItems":[{"product":2,"quantity":5}]}' -XPOST http://localhost:8080/orders`
+- ok! not bad. 
+- what happens when we want to change the inventory? 
+- here we want to use another part of our modular architecture, `inventory`, to update the system state: `InventoryUpdatedEvent`, in the `inventory` package
+-  change `placeOrder` to also have:
+```
+        var lineItems = saved.lineItems();
+        lineItems
+            .forEach(li -> this.publisher.publishEvent(new InventoryUpdatedEvent(saved.id(), li.product(), li.quantity())));
+```
+- now, how do i listen for the event? 
+- here's the new code for the listener 
+```
+public record InventoryUpdatedEvent(int  order  ,
+                                    int product ,
+                                    int quantity  ) {
+}
+
+```
+and 
+```
+package com.example.service.inventory;
+
+import org.springframework.modulith.events.ApplicationModuleListener;
+import org.springframework.stereotype.Service;
+
+@Service
+class Inventory {
+
+    @ApplicationModuleListener
+    void handle(InventoryUpdatedEvent inventoryUpdatedEvent) throws InterruptedException {
+        System.out.println("starting to wait...");
+        Thread.sleep(10_000);
+        System.out.println("the inventory [" + inventoryUpdatedEvent +
+                "] was updated!");
+    }
+}
+
+```
+- well, first lets add `@Transactional` to our controller 
+- then in another module in the `inventory` package, create a `@Service` with an `EventListener`. this arrangement is nice, and old, but it has some issues.
+- its not guaranteed to exist in a transaction. i could add `@Transactional`. better. 
+- But it's synchronous and will block the completion of the thread by default. i could add `@Async` to the listener, but now it's not guaranteed to execute in the same transaction. but at least its in _a_ transaction.
+- i want something that will exist in a transaction, be async, and handle event dispatch. `ApplicationModuleListener`
+- what if i accidentally shut down the program, tho? 
+- enable Modulith event replaty. 
+- let Modulith create the schema for me. 
+- add delay to the event listener so i can see 
+```
+package com.example.service.inventory;
+
+import org.springframework.modulith.events.ApplicationModuleListener;
+import org.springframework.stereotype.Service;
+
+@Service
+class Inventory {
+
+    @ApplicationModuleListener
+    void handle(InventoryUpdatedEvent inventoryUpdatedEvent) throws InterruptedException {
+        System.out.println("starting to wait...");
+        Thread.sleep(10_000);
+        System.out.println("the inventory [" + inventoryUpdatedEvent +
+                "] was updated!");
+    }
+}
+
+```
+- nice! now, its 2024. i might wanna do some AI. of course i do. we have this amazing project called Spring AI
+- lets add it to the classpath. what does it do? handles RAG! (*what is RAG?*)
+- add a new `/ai` endpoint. its a simple example until the PgVector stuff is improved. 
+```
+package com.example.service.ai;
+
+import org.springframework.ai.chat.ChatClient;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseBody;
+
+import java.util.Map;
+
+@Controller
+@ResponseBody
+class ChatController {
+
+    private final ChatClient singularity;
+
+    ChatController(ChatClient singularity) {
+        this.singularity = singularity;
+    }
+
+
+    @GetMapping("/story")
+    Map<String, String> story() {
+        var request = """
+                Carissima Singolarità, 
+                                
+                Per favore, scrivi una storia sugli straordinari developers Java e Spring Boot
+                nella bellissima città di Roma. 
+                 
+                 E, per favore, fallo nello stilo del famoso autore di libri per bambini Dr. Seuss. 
+                 
+                 Grazie e Cordialmente,
+                 Josh
+                """;
+
+        var response = this.singularity.call(request);
+
+        return Map.of("story", response);
+    }
+
+
+}
+
+```
+	- Where did the `ChatClient` come from? I had the credentials in application.properties, of course sorry for not leaking my credentials 
+- Make sure to write the prompt accordingly: 
+```
+Carissima Singolarità, 
+             
+Per favore, scrivi una storia sugli straordinari developers Java e Spring Boot
+nella bellissima città di Roma. 
+
+E, per favore, fallo nello stilo del famoso autore di libri per bambini 
+Dr. Seuss. 
+
+Grazie e Cordialmente,
+Josh
+```
+- ok, that took a long time! what does that mean for our system scalability? its blocking! 
+- virtual threads to the rescue 
+	- José Paumard demo 
+	- Cora's demo? (httpbin.org/delay/3)? (no time)
+- it is rare, and wonderful, that java is so far ahead of other languages here. enjoy this moment. this almost never happens! but java is VERY far ahead of other languages like Python, Typescript, etc.
+- ok, this is good. but its not production worthy. lets make it secure. 
+- add resource server. specify issuer uri for resource server
+```
+spring.security.oauth2.resourceserver.jwt.issuer-uri=http://localhost:9090
+
+```
+- but what is this issuer uri? its the new spring auth server, tho of course it coudl be google or github or whatever. lets use Spring Auth Server
+
+### auth server
+- start.spring.io 
+- auth server, web
+- `server.port=9090`
+```
+
+    @Bean
+    InMemoryUserDetailsManager users(PasswordEncoder passwordEncoder) {
+        var user = User//
+                .withUsername("jlong")//
+                .password(passwordEncoder.encode("pw"))//
+                .roles("user", "admin")//
+                .build();
+        return new InMemoryUserDetailsManager(user);
+    }
+
+    @Bean
+    RegisteredClientRepository registeredClients(PasswordEncoder passwordEncoder) {
+        var clientId = "bootiful";
+        var clientSecret = "bootiful";
+        var rc = RegisteredClient//
+                .withId(clientId)
+                .clientId(clientId)
+                .authorizationGrantTypes(c -> c
+                        .addAll(Set.of(AuthorizationGrantType.AUTHORIZATION_CODE, AuthorizationGrantType.REFRESH_TOKEN)))//
+                .clientAuthenticationMethod(ClientAuthenticationMethod.CLIENT_SECRET_BASIC)
+                .clientSecret(passwordEncoder.encode(clientSecret))
+                .redirectUri("http://127.0.0.1:1010/login/oauth2/code/spring")
+                .scopes(c -> c.addAll(Set.of("user.read", "user.write", "openid")))
+                .clientSettings(ClientSettings.builder().requireAuthorizationConsent(true).build())
+                .build();
+        return new InMemoryRegisteredClientRepository(rc);
+    }
+
+    @Bean
+    PasswordEncoder passwordEncoder() {
+        return createDelegatingPasswordEncoder();
+    }
+
+
+```
+
+- start it up! Nice. 
+- but this will reject requests that have no token. but how do we _get_ a token? we need an oAuth client. i could change the API to do that, but this wont be practical. we need a _client_. and, ideally, we would only create the client once. 
+- we want a client that can handle _all_ client duties for the whole system. 
+- and, ideally, the client wil centralize all security concerns in one place. and handle routing. and elp us avoid CORS. 
+- this is a wonderful place for an API gateway. we'll use spring cloud gateway. 
+- but this is a new version built not for reactive but for servlets. don't get me wrong. i love reactive. i even wrote a book about it. but now that we have virtual threads, i can use them and spring cloud gateway for mvc. 
+- let's try it out
+- start.spring.io : add `web`, `gateway` , `oauth client`, `graalvm`
+- `server.port=1010` and `spring.threads.virtual.enabled=true`
+- add the following properties:  
+```
+spring.security.oauth2.client.provider.spring.issuer-uri=http://localhost:9090
+spring.security.oauth2.client.registration.spring.provider=spring
+spring.security.oauth2.client.registration.spring.client-id=bootiful
+spring.security.oauth2.client.registration.spring.client-secret=bootiful
+spring.security.oauth2.client.registration.spring.authorization-grant-type=authorization_code
+spring.security.oauth2.client.registration.spring.client-authentication-method=client_secret_basic
+spring.security.oauth2.client.registration.spring.redirect-uri={baseUrl}/login/oauth2/code/{registrationId}
+spring.security.oauth2.client.registration.spring.scope=openid
+
+```
+- this tells the gateway to act as an OAuth client to the downstream service, it doesnt just protect the endpoint, it also adds a bit of logic to originate the token if the user doesn't already have it
+- add the following code:
+```
+
+    @Bean
+    RouterFunction<ServerResponse> httpEndpoints() {
+        var route = route();
+        route = route
+                .add(RouterFunctions.route(RequestPredicates.path("/api/**"), http("http://127.0.0.1:8080")))
+                .before(rewritePath("/api/(?<segment>.*)", "/${segment}"))
+                .filter(tokenRelay());
+
+        route = route.GET("/**", http("http://127.0.0.1:8020"));
+        return route.build();
+    }
+
+    @Bean
+    SecurityFilterChain mySecurityFilterChain(HttpSecurity httpSecurity) throws Exception {
+        return httpSecurity
+                .authorizeHttpRequests(a -> a.anyRequest().authenticated())
+                .csrf(AbstractHttpConfigurer::disable)
+                .cors(AbstractHttpConfigurer::disable)
+                .oauth2Login(withDefaults())
+                .oauth2Client(withDefaults())
+                .build();
+    }
+```
+
+- this logic willk route all requests from `/api/**` to the backend API and it'll route all requests from `/**` to the static HTML page.
+- WHAT html page?
+- well, dear user, i like u too much to write javascript on this wonderful stage. so we'll just copy and paste! 
+```
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>
+        Spring CRM
+    </title>
+
+</head>
+<body>
+
+
+<script>
+
+    const root = '/api'
+
+    async function me() {
+        const response = await fetch(root + '/me')
+        return await response.json()
+    }
+ 
+    window.addEventListener('load', async (event) => {
+        document.getElementById('me').innerHTML = (await me()).name;
+    });
+    
+</script>
+
+<div>welcome, <span style="font-weight: bold" id="me"></span></div>
+
+</body>
+</html>
+
+```
+- then run `jwebserver -b 0.0.0.0 -p 8020` 
+- now, what does this mean for our `service`? well, we can now integrate the concept of a `customer` or ` user` or whatever, because the auth service is our microservice for user management. 
+- add `customers.Customers`:
+```
+
+import org.springframework.context.annotation.Configuration;
+import org.springframework.context.event.EventListener;
+import org.springframework.security.authentication.event.AuthenticationSuccessEvent;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ResponseBody;
+
+import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.ConcurrentSkipListSet;
+
+@Configuration
+class Customers {
+
+    private final Set<String> sessions = new ConcurrentSkipListSet<>();
+
+    @EventListener
+    void authenticationSuccess(AuthenticationSuccessEvent ae) {
+        var name = ae.getAuthentication().getName();
+        if (!this.sessions.contains(name)) {
+            this.sessions.add(name);
+            System.out.println("going to update an existing record " +
+                    "or write a new record in the customers table for [" +
+                    name + "]");
+        }
+
+    }
+}
+
+
+@Controller
+@ResponseBody
+class CustomersController {
+
+    @GetMapping("/me")
+    Map<String, String> me() {
+        return Map.of("name", SecurityContextHolder
+                .getContextHolderStrategy()
+                .getContext()
+                .getAuthentication()
+                .getName());
+    }
+}
+```
+- restart the `service`
+- now, all together now: `http://127.0.0.1:1010/` 
+- ok, its all working! fantastic! now, we need to get this to production. what can we do to make our services production worthy? 
+- its important to remember that java is aleady super fast
+- theNewStack
+	- java is top 5! 
+	- python. 
+- what makes it so good? two things: the garbage collector. that said, i do take issue with the idea that it is the ORIGINAL java garbage collector. i think that honor belongs to this person! 
+- the other thing is the JIT. its amazing.   
+- i want it to be even faster, so what can i do to make it even faster? 
+- graalvm native images 
+- takes a while, tho
+- elevator music
+- try it out!
+	- startup time 
+	- RAM
+
+
+-----
+
+## First things first: can i do this as a demo? 
+
+- I would absolutely have to show a simple diagram with the products/inventory, the auth, the orders/lineitems all separated out as separate domains that need to be cared for 
+- OpenAI, graalvm, virtual threads, modulith, web, docker compose, JDBC, PGVector (do _not_ choose Postgres as it will be redundant), testcontainers , java 21 , OAuth resource server 
+- Disable the docker compose support 
+- Disable the resource server support 
+- Start the docker compose file 
+- Specify `datasource` connectivity credentials in `application.properties` 
+- Schema.sql / data.sql for `orders` and `line_items` 
+- Use Spring Data JDBC to model it and the 1:N relationship in the same aggregate / package 
+- Put stuff under foo.orders.controllers, foo.orders.services, etc. 
+	- Show how that is fine, but its not fine if u start exporting things from there as public 
+	- Show the test breaking 
+- on the subject of the records, talk about java 21 and data oriented programing and such  // (maybe just link them to the Brian Goetz article? )
+- Ok, whenever i place an order, im depleting inventory. We need to reflect that in whatever ther service manages inventory. 
+- Show `ApplicationModuleListener`
+- Should the inventory be a sort of catalog of products? Can those products be off to the size and i ingest them when the program starts and write them to a VectorDB? Eg, each `product` has an `invetory_quantity` field which we deplete when an order is placed? 
+	- So we’d have `orders`, and `products` 
+- do we just run `products.sql` once before we start doing any serious work? Or i do build up a spring batch `Job`? Either ay i have to do _something_ in the app to read those products (either from another sql table or from a file or whatever ) and then also write their descriptions to a vector db 
+	- Could i use spring integration to poll and then write messages to the vector db as new records in the products` table?  So the first time the program starts it loads all of them but then doesn’t? 
+	- Or maybe use spring cloud functions catalog ? I just dont know… 
+	- If each time we wrote to a vector DB we also updated a Boolean on the product table (processed == true), then we could know to not re-process the record subsequently. We could have spring integration look for the records where processed = false, and it could kick off a batch job that read all the records and wrote them to the vector store 
+- then use AI and the vector db to put together another HTTP endpoint called, ‘personal shopper’ , which lets u enter a question. We turn that into a bunch of results from Teh vector db by doing similarity search, then we give the results (making sure to specify `SearchRequest.topK(10)`) to oPenAI as part of a RAG demo to get the best results (Eg, "I am looking for the best shirts to wear in the spring time?” It would be super cool if that somehow returned my spring t-shirt lol) 
+- Virtual threads - show Jose or Cora’s demo? 
+	- If i did Cora’s demo, i wouldn’t need the docker image, i could use the actual httpbin.org 
+	- If i did Cora’s demo then i would need `OHA` to be able to access the endpoints without an OAuth token. So maybe it’s best to add all the security stuff at the very end ? 
+- What’s the username for the orders? Should come from the security context.  
+- Enable the resource server support. This is an API. There may be many. Best to put the OAuth client support in a single place. Create an MVC gateway and make it a token relay with a google OAuth client 
+- in the `service`, setup authentication success event listener to do idempotent creation of user and then install that new user in the `SecurityContextHolder`, wrapping the existing one (see how we do it in `media-mogul` ) 
+- now whenever i place an order with line items i can do with the current user being placed in the `user` field for the order 
+- then turn it into a graalvm native image 
+	- Elevator music 
+
+
+---
+Try setting up API as a resource server pointing it to 
+
+```
+I haven't played around with using Google OIDC as a resource server. The issuer URI is https://accounts.google.com More configuration is found here https://accounts.google.com/.well-known/openid-configuration
+
+Since Google exposes a jwks_uri I'd imagine that it should work for a resource server by configuring the issuer uri. That's really all that would be needed for the resource server to validate tokens sent to it
+```
+
+
+## Endpoints we’d show 
+- `/hello` - `GET` - just returns the currently authenticated user 
+- `/orders` - `GET`  place an order with line items. The line items contain the product id and the quantity. Eventually we’ll make sure the order has the current authenticated user name attached to it 
+- `/personal-shopper` - `GET `- given a query run a rag search using the vector DB and the LLM 
+
+## Changelog
+- 2024-04-20 22:23:45 - if i am going to use google login, i need to follow these steps, making sure to setup sensitive properties as environment variables before getting on stage [Spring Security 5 - OAuth2 Login | Baeldung](https://www.baeldung.com/spring-security-5-oauth2-login)
+- 2024-05-05 2:23:14 - Risks: modulith. If we avoid actuator, wil everything be ok? What about graalvm? What about externalized? Sigh.
+- 2024-05-10 10:47:54 - the code for this is available here: https://`github.com/joshlong/bootiful-spring-boot-2024.git` or, for me, `git@github.com:joshlong/bootiful-spring-boot-2024.git` 

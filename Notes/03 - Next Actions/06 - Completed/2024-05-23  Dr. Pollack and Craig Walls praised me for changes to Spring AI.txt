@@ -1,0 +1,9 @@
+# 2024-05-23 | Dr. Pollack and Craig Walls praised me for changes to Spring AI  
+
+Dr. Mark Pollack, Christian Tsolov, and I met in Amsterdam last week and made major improvements to the Spring Ai DSL and he just merged those changes and gave me public credit. I'm so honored! 
+
+https://vmware.slack.com/archives/C058EAJEBU1/p1716414749512279 
+![image](2024-05-23%20%20Dr.%20Pollack%20and%20Craig%20Walls%20praised%20me%20for%20changes%20to%20Spring%20AI_attachments/pollack-praised-me.png)
+
+## Changelog
+- 2024-05-23 11:47:21 - 

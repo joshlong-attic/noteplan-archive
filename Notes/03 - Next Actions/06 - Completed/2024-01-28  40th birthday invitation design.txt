@@ -1,0 +1,15 @@
+# 2024-01-28 | 40th birthday invitation design
+
+## fonts to use
+**Bifur:** Known for its geometric structure and sharp angles, Bifur captures the essence of Art Deco's modernistic approach.
+**Broadway:** A very popular Art Deco font, Broadway is characterized by its heavy, stylized letterforms and is often associated with the glamour of the 1920s and 1930s.
+**Peignot:** Unique for its mixture of uppercase and lowercase forms, Peignot embodies the spirit of Art Deco with its elegant and stylish design.
+**Metro:** A geometric sans-serif typeface, Metro reflects the modernist style of the Art Deco era with its clean lines and functional form.
+**Futura:** Although not developed specifically for Art Deco, Futura's geometric shapes and clean lines often make it a suitable choice for designs inspired by this style.
+**Avenir:** Inspired by Futura, Avenir offers a more modern take on the geometric forms and is sometimes used in contemporary Art Deco-inspired designs.
+**Gatsby:** As the name suggests, this font is often associated with the luxury and opulence of the Roaring Twenties, a period closely linked to the Art Deco movement.
+**Carnivalee Freakshow:** This font captures the bold and extravagant spirit of Art Deco, often used in posters and designs that require a dramatic flair.
+These fonts are not only representative of the Art Deco era but also continue to influence modern design with their timeless appeal. Each of these fonts brings a distinct flavor of the Art Deco style, from the bold and lavish to the sleek and modernistic.
+
+## Changelog
+- 2024-01-28 9:34:27 - 

@@ -1,0 +1,8 @@
+# 2025-12-08 | presentation for apple 
+
+* use spring batch to load data into DB (using special Batch JDBC)
+* initializing a modulith app with web
+* 
+
+## Changelog
+- 2025-12-08 9:50:11 - 

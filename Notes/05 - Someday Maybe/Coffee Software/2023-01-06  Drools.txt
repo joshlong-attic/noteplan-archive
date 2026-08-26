@@ -1,0 +1,7 @@
+# 2023-01-06 | Drools
+
+
+## Changelog
+- 2023-01-06 1:23:19 - had this idea while talking to Mario Fusco. Apparently Drools apps can be turned into graalvm native images. 
+- 2023-01-06 1:23:46 - https://medium.com/codex/spring-boot-with-drools-engine-7119774c559f
+- 2023-01-06 1:26:59 - https://www.baeldung.com/drools-spring-integration

@@ -1,0 +1,15 @@
+# 2025-08-11 | edward jones meeting demo flow
+
+gotta do boot 4
+
+so, 
+- quick discussion of boot 4 
+- modulith 
+- ai 
+- mcp
+- auth 
+	- authorization server IS compatible with boot 4; i need to try the end to end, but this wold give me a chance to look at it in the auth module 
+- performance
+
+## Changelog
+- 2025-08-11 14:37:37 - 

@@ -1,0 +1,41 @@
+# 2022-09-23 | Microsoft Java for China 
+
+## Chinese Greetings
+da jia hao! (Big family hello)  
+---
+hao jiu bu jian! (long time since weve seen each other!) 
+---
+Zuijin ("zuyjeen", recently), wo shì (trying) zhe xué le yi dian (diar?) zhoongwen 
+Zuijin wo shi zhe xue le yi dian zhoongwen 
+---
+I wish I could be there with you, but unfortunately its not possible. 
+Wo zhen xi wang neng qu zhongguo he nimen zai yi qi , danshi xianzai bu keuyi. 
+---
+I have prepared a short simple presentation about Spring boot an dSpring cloud in Kubernetes 
+Wo wei nimen zhunbei le yi ge guanyu Spring Boot he Spring Cloud zai Kubernetes de jianduan jieshao 
+---
+Wo jew de wo de yingwen bi wo de zhongwen hao, sui yui....
+---
+Are you ready? 
+Nimen zhunbei hao le ma? 
+![image](2022-09-23%20%20Microsoft%20Java%20for%20China_attachments/Screen%20Shot%202022-07-16%20at%2011.40.16.png)
+
+ 
+---
+# da jia hao!
+# hao jiu bu jian! 
+# Wo zhen xi wang neng qu zhongguo he nimen zai yi qi , danshi xianzai bu keuyi. 
+# Wo jew de wo de yingwen bi wo de zhongwen hao, sui yui....
+# Nimen zhunbei hao le ma? 
+
+---
+
+- New frontiers for production 
+- k8s is production 
+- New baseline 
+	- Java 17 + Jakarta EE 10
+	- Were using graalvm  
+- there are a lot of concerns 
+
+## Changelog
+- 2022-09-23 17:40:51 - I am speaking there today

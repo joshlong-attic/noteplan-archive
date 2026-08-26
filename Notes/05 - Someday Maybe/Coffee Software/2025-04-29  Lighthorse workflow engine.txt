@@ -1,0 +1,6 @@
+# 2025-04-29 | CS | littlehorse workflow engine 
+
+[Concepts | LittleHorse: Durable Workflow](https://littlehorse.io/docs/server/concepts)
+
+## Changelog
+- 2025-04-29 2:57:2 - I think its worth taking a look at using LightHorse.io vs using Flowable vs Easy Flows 

@@ -1,0 +1,53 @@
+# 2025-01-30 | Spring AI MCP app for Dr. Pollack
+
+
+
+Possible titles for blog/video content I should do: 
+
+"SOA - service oriented AI"
+
+Or 
+
+"MCP, it's easy as ABC"
+
+---
+
+- There's one that lets you control your cloud foundry cluster 
+- there's the Martin Lippert one 
+
+
+- [Introduction - Model Context Protocol](https://modelcontextprotocol.io/introduction)
+- [Model Context Protocol (MCP) - Anthropic](https://docs.anthropic.com/en/docs/build-with-claude/mcp)
+- [For Claude Desktop Users - Model Context Protocol](https://modelcontextprotocol.io/quickstart/user)
+
+He wants me to take an example and add some cool stuff demonstrating how Spring wins. 
+
+Here's the repo he forwarded me [spring-ai-examples/model-context-protocol/mcp-webmvc-server at main · spring-projects/spring-ai-examples · GitHub](https://github.com/spring-projects/spring-ai-examples/tree/main/model-context-protocol/mcp-webmvc-server)
+
+We should try to demo:
+- username/pw security (easy)
+- GraalVM (easy)
+- observability (medium)
+- (maybe more difficult) OAuth security
+- virtual threads (easy)
+- rate limiting (perhaps with Spring Cloud Gateway sitting in front of the server)
+
+He wants to demo the HTTP implementation of the protocol 
+
+Make changes to `subl ~/Library/Application\ Support/Claude/claude_desktop_config.json`
+
+---
+## debugging MCP in Claude Desktop and the Inspector
+Doc sent me this today 
+
+[GitHub - modelcontextprotocol/inspector: Visual testing tool for MCP servers](https://github.com/modelcontextprotocol/inspector)
+
+I can use it to inspect an MCP service
+[Debugging - Model Context Protocol](https://modelcontextprotocol.io/docs/tools/debugging)
+
+---
+Here's the code im working on [GitHub - coffee-software-show/bootiful-mcp: in this example we explore the wide and wonderful world of Spring AI's MCP support](https://github.com/coffee-software-show/bootiful-mcp) 
+
+## Changelog
+- 2025-01-28 15:8:14 - Were donating the Spring AI MCP client to the MCP spec this week
+- 2025-01-30 0:56:44 - added a git repo containing the example code on which im working

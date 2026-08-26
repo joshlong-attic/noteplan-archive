@@ -1,0 +1,9 @@
+# 2024-12-27 | weird ass error in Java 20-24 on M4 max
+
+SVE Java stack trace error 
+
+
+
+## Changelog
+- 2024-12-25 0:2:32 - 
+- 2024-12-27 14:22:6 - debugged this with anthony dahanne and dashaun; this will get fixed by java 24.

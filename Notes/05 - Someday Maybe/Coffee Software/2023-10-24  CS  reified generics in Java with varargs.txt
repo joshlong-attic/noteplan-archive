@@ -1,0 +1,8 @@
+# 2023-10-24 | CS | reified generics in Java with varargs
+
+
+[Link](https://x.com/tagir_valeev/status/1262763570904719361?s=46&t=n-UflcIbnx1lage-TBk0Cg)
+
+
+## Changelog
+- 2023-10-24 23:20:43 - 

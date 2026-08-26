@@ -1,0 +1,11 @@
+# 2022-09-30 | work on Kubernetes Java Client module PR for AOT
+
+I got encouraged by no [less than Brendan burns himself! ](https://github.com/kubernetes-client/java/issues/2398#issuecomment-1262859996 )
+
+My proposal is to upgrade the starter to use spring boot 3, but keep the right files in place so I could use it in a spring boot 2.x module, as well 
+
+Ill need to figure out a way to have reflections as a graalvm compile-time only dependency? 
+
+## Changelog
+- 2022-09-30 17:14:7 - let's do this
+- 2022-09-30 19:15:56 - I sent a PR https://github.com/kubernetes-client/java/pull/2402

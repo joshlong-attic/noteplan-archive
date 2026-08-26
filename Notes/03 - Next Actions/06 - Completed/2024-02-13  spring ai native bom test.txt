@@ -1,0 +1,13 @@
+# 2024-02-25 | spring ai native bom test
+
+Hi.  Can you take this PR for a spin (today?) and see if you are successful with your native app?
+
+
+
+
+
+
+
+## Changelog
+- 2024-02-13 11:44:37 - 
+- 2024-02-25 16:37:18 - got a meeting with cristian monday morning to confirm and understand all of this

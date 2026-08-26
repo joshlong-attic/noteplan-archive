@@ -1,0 +1,20 @@
+# 2022-10-27 | publish Andy Clement on a Bootiful Podcast
+
+This references [[2022-09-23 | Andy Clement on a Bootiful Podcast]]
+
+## introduction 
+- the new spring boot 3 video 
+- singapore 
+- malaysia 
+- thailand 
+- spring framework rc2 and spring boot 3 rc1
+
+## description 
+Hi, Spring fans! In this installment, I talk to Spring mad scientist Andy Clement about the new native support in Spring Boot 3, SpringOne 2022, and Azure Spring Apps, among other things
+
+
+## title 
+Spring mad scientist Andy Clement on a Bootiful Podcast
+
+## Changelog
+- 2022-10-27 11:25:11 - going to publish this today

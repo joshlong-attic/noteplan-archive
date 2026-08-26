@@ -1,0 +1,10 @@
+# 2025-12-08 | spring ws video
+
+[GitHub - coffee-software-show/2025-11-22-bootiful-spring-ws: hi Spring fans! In this installment, I creater a monster! a SOAP service with Spring WS and GraalVM!](https://github.com/coffee-software-show/2025-11-22-bootiful-spring-ws)
+
+- Add security 
+- Add virtual threads 
+- Add JMS
+## Changelog
+- 2025-11-22 18:21:34 - write and record a videwo on Spring WS sample in coffee-software github
+- 2025-12-08 11:40:42 - recorded

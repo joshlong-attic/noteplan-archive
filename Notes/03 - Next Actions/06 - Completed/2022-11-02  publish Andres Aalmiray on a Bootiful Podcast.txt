@@ -1,0 +1,25 @@
+# 2022-11-03 | publish Andres Aalmiray on a Bootiful Podcast
+
+
+## introduction 
+
+- hi spring fans 
+- what a week 
+- ive been in SE Asia since 25 October. We started our journey in Singapore 
+- were now in Malaysia. First we were in KL. Now im in Penang, enjoying the beautiful culture. Then im off to Thailand on 6 November. I'll be back to KL for a developer event on 11 November in Kuala Lumpur. 
+	- I forget how wet and warm it can get here in SE Asia!
+	- this is my first time back since the pandemic, but I used to swing by this way three or four times a year. So its awesome to be back 
+- mastodon join me  @starbuxman@mastodon.online 
+
+
+## description 
+
+Hi, Spring fans! In this installment Josh Long (@starbuxman) talks to Java Champion, legend, and prolific open source contributor Andres Aalmiray (@aalmiray) 
+
+## title 
+Java Champion, legend, and prolific open source contributor Andres Aalmiray 
+
+## Changelog
+- 2022-11-02 23:49:8 - it's time to publish the episode.
+- 2022-11-02 23:49:18 - we spoke recently [[2022-10-23 | andres almiray on a bootiful podcast]]
+- 2022-11-03 3:27:30 - published

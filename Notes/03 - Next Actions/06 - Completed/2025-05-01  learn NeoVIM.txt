@@ -1,0 +1,19 @@
+# 2025-05-01 | learn NeoVIM
+
+Did a livestream with Melkey [Melkey helps me, an unwashed, grok Neovim](https://www.youtube.com/watch?v=bVKA4Im2yTc&t=1496s) 
+
+There are four distributions:
+
+NVChad 
+Astrovim  
+LazyVIM 
+LunarVIM
+
+There's even a good thread here 
+
+[Reddit - The heart of the internet](https://www.reddit.com/r/neovim/comments/13s7pvr/which_distro_do_you_prefer/?rdt=62457)
+
+Per that thread there are some recommendations for lunar vim 
+
+## Changelog
+- 2025-05-01 2:35:5 - 

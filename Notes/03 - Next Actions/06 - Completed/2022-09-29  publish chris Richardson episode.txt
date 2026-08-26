@@ -1,0 +1,49 @@
+# 2022-09-29 | publish chris Richardson episode
+
+
+## introduction 
+
+- Hi spring fans
+- busy week spoke to groups every night f the week at midnight or later 
+- did a few shows like this morning's IntelliJ idea conference early in the morning 
+- this October is also gonna be busy: 
+	- javaone 
+	- confluent current 
+	- devoxx BE
+	- etc
+- I love apache Kafka 
+	- the talk im looking at 
+		- spring for Kafka 
+		- spring integration Kafka 
+		- spring cloud stream 
+		- spring cloud stream Kafka streams 
+	- and it all just worked in aot. Except the kaka streams. But spring boot 3 isn't even ga yet. We'll get there 
+	- the spring support is deep
+		- kafkaListener 
+			- lots of control over concurrency 
+			- predicates
+		- transactions 
+		- integration 
+		- s-c-stream 
+		- s-c-stream Kafka streams 
+- I also love apache pulsar and our project spring for apache pulsar. 
+	- different consumption modalities
+	- multi model (Kafka, amqp,MQTT, etc.) 
+	- robust security 
+	- dynamic routing 
+- I was speaking to two different large organizations in Germany this week. I spoke with one that said the majority of their code is java, and the majority of that is spring boot , and the majority of that is messaging, which they see as key to their ability to grow. Clearly, cheap efficient messaging backbones enable some amazing new possibilities. 
+- I think there's something to be said about how what was old is new again. Messaging and integration are back! Im a member of the nascent #NoESB movement. 
+
+## description 
+
+Hi, Spring fans! In this installment, Josh Long (@starbuxman) talks to his friend Chris Richardson (@crichardson), who helped articulate and advance cloud computing, reactive programming,  microservices, domain-driven design, event sourcing, and so much more years before the zeitgeist. Also, we used to work together! 
+
+## title 
+Cloud thought leader Chris Richardson (and no, I'm not using that title ironically!) 
+
+
+
+
+## Changelog
+- 2022-09-29 12:29:14 - I recorded this episode with him almost two weeks ago [[2022-09-16 | chris Richardson on a bootiful podcast]]
+- 2022-09-29 13:28:3 - it's live

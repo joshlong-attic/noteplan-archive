@@ -1,0 +1,16 @@
+# 2023-01-21 | cs short year of rabbitmq
+
+
+## script 
+
+Xin nian kuai le! Jinnian shi tu nian. Bu zhi dao shenme isse, danshe, kenang women yao yong rabbitmq. Shi fei chang hao de Xiāoxī duìliè. 
+
+
+Happy new year! Tomorrow the year of the rabbit starts. I dont know what that means. Maybe it means we should be using rabbitmq? its easy to connect systems. 
+::start dot spring dot io for two spring + rabbitmq modules - `producer` and `consumer`; define properties in application.properties; show docker compose file ; define a thing that listens for messages and another that sends messages ::
+
+Then finish the short with a quick splash of text: happy new year! 
+
+## Changelog
+- 2023-01-21 10:3:21 - a quick YouTube short celebrating lunary new year (year of the rabbit) with rabbitmq 
+- 2023-01-21 17:43:4 - done 

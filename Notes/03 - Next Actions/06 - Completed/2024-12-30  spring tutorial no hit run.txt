@@ -1,0 +1,190 @@
+# 2025-02-17 | spring tutorial no hit run
+
+
+Here's the updated code as I work towards the new setup [Page not found · GitHub · GitHub](https://github.com/joshlong-attic/2025-workshop-derust/tree/redux)
+---
+
+Do my workshop content as I have, except be sure to introduce spring cloud config server with some pre written config BEFORE security so that when I get there I don't need to type up all the spring auth server and auth stuff by hand. It'll just be conveniently laying in a git repository I can then walk people through. 
+
+Then when u do security u dont need to type it all out. Just add starters to modules. 
+
+Here's the latest version of the workshop [GitHub - joshlong-attic/2024-12-11-sydney-workshop: Hi, Spring fans!](https://github.com/joshlong-attic/2024-12-11-sydney-workshop)
+
+Refactor accordingly. I know there's a nested way to configure the spring cloud config server to have it get config from an existing repo (like the one above) in a nested folder. So I could have a folder called config and then configure the config server to read from the same git-repo/config.
+
+Here are some things i want to add: 
+
+- Spring gRPC 
+- Spring AI MCP (client and servers)
+
+## Spring gRPC 
+I think this technology is super useful. I want to build an application that demonstrates some of the amazing gRPC integrations across the Spring portfolio including in Gateway and the new experimental Spring gRPC project and in Spring Cloud Contract 
+
+Should I show RSocket, still? Imagine a discussion of how to build services and showing:
+
+- gRPC 
+- RSocket
+- GraphQL 
+- JSON+HTTP
+- REST
+- RSocket?
+
+## Spring AI MCP 
+Claude Desktop lets me connect MCP servers by editing the .json file. There are a ton of great MCP servers out there. I can then ask Claude Desktop things like "search Spring projects for a spring project that supports AI and then write it out to the file called foo.md". See [[2024-12-22 | ST | MCP and spring ai]] note. 
+
+Here are some servers [PulseMCP | Keep up-to-date with MCP ](https://www.pulsemcp.com/) ￼
+
+See [[2025-01-21 | Spring AI.next video content]]
+
+Worked on this [GitHub - coffee-software-show/bootiful-mcp: in this example we explore the wide and wonderful world of Spring AI's MCP support](https://github.com/coffee-software-show/bootiful-mcp)
+
+---
+## Outline 
+
+I think the idea is that in each lesson I have a separate isolated repository in which to write code and demonstrate concepts, and then pull those concepts back into a single evolving example that gets better and better. 
+
+Or, maybe we just take the separate repo and erase what we've typed then retype something worthy of contribution. I want to build up a system of services. 
+
+I like the dog adoption service idea. Its fun an funny. 
+
+After we've introduce the basics of beans, wed start diving into implementation of our service. 
+Imagine we build a service which supports common functions. well need to implement a doma
+
+Here's the outline. 
+
+### Basics
+* which IDE? IntelliJ, VSCode, and Eclipse
+* your choice of Java: GraalVM
+* start.spring.io, an API, website, and an IDE wizard 
+* Devtools
+* Docker Compose 
+* Testcontainers
+* banner.txt
+
+### Development Desk Check
+* the Spring JavaFormat Plugin 
+	* Python, `gofmt`, your favorite IDE, and 
+* the power of environment variables
+* SDKMAN
+	* `.sdkman`
+* direnv 
+	*  `.envrc`
+* a good password manager for secrets 
+
+### Data Oriented Programming in Java 21+ 
+* an example
+
+### Beans
+* dependency injection from first principles
+* bean configuration
+* XML
+* stereotype annotations
+* lifecycle 
+	* BeanPostProcessor
+	* BeanFactoryPostProcessor
+* auto configuration 
+* AOP
+* Spring's event publisher
+* configuration and the `Environment`
+* configuration processor
+
+### AOT & GraalVM
+* installing GraalVM 
+* GraalVM native images 
+* basics
+* AOT lifecycles
+
+### Scalability 
+* non-blocking IO
+* virtual threads
+* José Paumard's demo
+* Cora Iberkleid's demo 
+
+
+### Cloud Native Java (with Kubernetes)
+ * graceful shutdown 
+ * `ConfigMap` and you 
+ * Buildpacks and Docker support
+ * Actuator readiness and liveness probes
+
+### Data 
+* `JdbcClient`
+* SQL Initialization
+* Flyway
+* Spring Data JDBC
+
+### Web  
+* clients: `RestTemplate`, `RestClient`, declarative interface clients
+* REST
+	* controllers
+	* functional style
+* GraphQL 
+	* batches
+* gRPC
+	* building a client 
+	* building a service
+	* security 
+	* observability
+
+### Observability 
+* distributed tracing, logging, and metrics  
+* Micrometer.io
+* Actuator
+	* CycloneDX SBOMs
+	* Git commit 
+
+### Architecting for Modularity
+* Privacy
+* Spring Modulith 
+* Externalized messages
+* Testing 
+
+### Batch Processing 
+* Spring Batch
+* load some data from a CSV file to a SQL database
+
+### Messaging and Integration
+* "What do you mean by Event Driven?"
+* Messaging Technologies like RabbitMQ or Apache Kafka
+* Spring Integration
+* files to events
+
+### Kafka 
+* a look at Spring for Apache Kafka 
+* Spring Integration 
+* Spring Cloud Stream
+* Spring Cloud Stream Kafka Streams
+
+### Microservices
+* centralized configuration 
+* API gateways 
+	* reactive or not reactive
+* event bus and refreshable configuration
+* service registration and discovery
+
+### Security 
+* adding form login to an application
+* authentication 
+* authorization
+* passkeys
+* one time tokens
+* OAuth 
+	* the Spring Authorizatinm Server
+	* OAuth clients
+	* OAuth resource servers
+	* protecting messaging code
+
+### AI 
+* LLMs, models, oh my 
+* just chatting..
+* RAG
+* MCP
+
+## Q&A 
+* I may not know, but I probably know who does know...
+
+
+## Changelog
+- 2024-12-30 4:43:40 - 
+- 2025-01-25 0:21:38 - See also [[2024-12-10 | My spring YouTube Tutorial]]
+- 2025-02-17 2:9:4 - the code ill use to prepare for devnexus and other places is https://github.com/joshlong-attic/2025-workshop-derust 

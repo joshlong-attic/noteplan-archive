@@ -1,0 +1,28 @@
+# 2024-08-22 | hawaii transient accomodations tax
+
+i got the following letter telling us about some sort of tax frequency changing a few months back. not sure what all to make of it. 
+![file](2024-08-20%20%20transient%20accomodations%20tax%20for%20state%20of%20hawaii_attachments/transient%20accomodations.pdf)
+today i open the mail and got the following bill from state of hawaii department of taxation 
+
+![image](2024-08-20%20%20transient%20accomodations%20tax%20for%20state%20of%20hawaii_attachments/bill-export.png)
+
+i've sent sent an email to todd at vacation maui to ask what all to make of it. i went to the website hitax.hawaii.gov and created an account (check bitwarden). there, it shows there's an action item for *'transient accomodations' but doesn't show me how much i need to pay. instead it wants me to file taxes. right there in line on the form. not sure what numbers to input. so i logged out. filing doesnt seem the right trick especialy since i have a bill right before me. clearly someone else has effectively filed for me
+
+here's the hitax create login confirmation 
+![image](2024-08-20%20%20transient%20accomodations%20tax%20for%20state%20of%20hawaii_attachments/Screenshot%202024-08-20%20at%2010.32.08.png)
+i logged into chase and paid them here's the confirmation. i overpaid them because thjey might penalize me. not sure at all to be honest.
+![image](2024-08-20%20%20transient%20accomodations%20tax%20for%20state%20of%20hawaii_attachments/Screenshot%202024-08-20%20at%2011.00.59.png)
+i logged into the hitax site and it asked me for my hawaii taxpayer ID. no idea what this is. they have a handy search form and i entered my full legal name `Joshua Boylan Long` and it showed me _two_ results with two different tax IDs. I chose the one that started with `TA-` since i saw a TA number somewhere recently in all these forms. both entries in the search results had the same business start date (which seemed about the same time as we started our airbnb in maui in summer 2022). 
+
+here's the confirmation i (over)paid (just in case) that, one too
+![image](2024-08-20%20%20transient%20accomodations%20tax%20for%20state%20of%20hawaii_attachments/Screenshot%202024-08-20%20at%2011.08.14.png)
+![image](2024-08-20%20%20transient%20accomodations%20tax%20for%20state%20of%20hawaii_attachments/Screenshot%202024-08-20%20at%2011.08.55.png)
+
+
+
+
+## Changelog
+- 2024-08-20 11:7:9 - created a hitax online account since today the 20th of august appears to be the deadline.
+- 2024-08-20 11:9:9 - sent them $100 via chase bill pay. the problem is that it'll arrive in 5 days and im not sure they'll even know how to route it. fingers crossed.
+- 2024-08-20 11:18:35 - i tried calling the state of hawaii's phone number - 808 587 4242 - which said they open at 7:45am weekdays. it was 7:55 am when i called and was told they're closed, to call back on the next business day. will try that again.
+- 2024-08-22 15:22:26 - i saw an email saying it was confirmed. good enough. not gonna sweat this until i here otherwise.

@@ -1,0 +1,7 @@
+# 2023-02-23 | blog gateway 
+https://github.com/developer-advocacy/blog-gateway 
+Build a blog gateway for the contentful api and for my joshlong.com api 
+
+
+## Changelog
+- 2023-02-23 14:5:20 - 

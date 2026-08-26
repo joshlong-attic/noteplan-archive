@@ -1,0 +1,7 @@
+# 2022-11-09 | spring tips: observation 
+I should do a metrics + tracing demo on new micrometer `Observation ` API 
+
+Check out the Reactor `tap` integration https://projectreactor.io/docs/core/release/reference/#_observation
+
+## Changelog
+- 2022-11-09 15:29:16 - 

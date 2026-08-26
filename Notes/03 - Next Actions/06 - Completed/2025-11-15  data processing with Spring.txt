@@ -1,0 +1,63 @@
+# 2025-11-15 | data processing with Spring
+
+Develop a Spring Batch and distributed systems talk for Edward Jones! 
+- the title only has Spring Batch but i think it should cover other thing slike Spring Integration , JobRunr, GraalVM, and Flowable  
+- spring batch 
+  — jobs 
+  — step scopes 
+  — repositories
+  — step flows 
+  — batch partitioning/chunking ?  [GitHub - joshlong/batch-spring-boot-starter: provides auto configuration for distributed computing idioms with Spring Batch](https://github.com/joshlong/batch-spring-boot-starter)
+  —
+
+## graalvm 
+- running a spring batch job as a graalvm native image makes a _ton_ of sense if ur using something like autosys or bmc or whatever and wantt he app to start up ane be self-contained
+
+## jobrunr
+-  can run the batch jobs in response to requests 
+- run-only-once 
+- show how that can play nicely with the job parameters mechanism 
+
+
+## spring integration
+- show how u can use channels to coordinate between nodes eg, via filesystems or rabbitmq 
+
+## remote chunking 
+i buitl a starter that automates away a lot of this. time to update it, convert the build into pom.xml, and maybe publish to maven central like i have some of the other projects thanks to andres' help. 
+
+
+### chicago crimes 
+Large, clean, engaging.
+- Millions of crime reports
+- Columns: date, location, type, arrest flag, coordinates
+- Useful analytics:
+	- Crimes by time of day
+	- Which areas have more arrests
+	- Crime type distribution
+- Partitionable by **year** or **district**
+Download:
+https://data.cityofchicago.org/Public-Safety/Crimes-2001-to-Present/ijzp-q8t2
+Why it’s great: Real-world, compelling insights and very fun for audiences.
+
+
+### nyc taxi trips
+
+NYC Taxi Trips Dataset (Yellow/Green Taxi)
+**Best overall choice** for Spring Batch demos.
+- Open data, CSV, parquet, millions of rows
+- Super intuitive schema: pickup time, dropoff, trip distance, fare, tip, payment type
+- Easy insights:
+	- Average fare per borough
+	- Surge trends by hour
+	- Tip percentage distribution
+	- Longest trips
+- Partitionable by: **month**, **day**, or even **borough**
+Download:
+https://www1.nyc.gov/site/tlc/about/tlc-trip-record-data.page
+Why it’s great: You can show Spring Batch doing **parallel file processing**, per-month partitions, chunking, and generating analytics fast.
+---
+---
+
+
+## Changelog
+- 2025-11-15 18:43:11 - i need to give a talk for Edward Jones right before the workshop on Tuesday in NYC so ill need to brush off some older demos 

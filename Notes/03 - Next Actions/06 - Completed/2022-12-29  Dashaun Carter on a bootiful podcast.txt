@@ -1,0 +1,14 @@
+# 2022-12-29 | Dashaun Carter on a bootiful podcast
+
+## intro 
+## description 
+
+Hi, Spring fans! this episode, we turn it to 11 and ring in the new year with a fantastic human being, father, friend, engineer, and fellow Spring Developer Advocate: DaShaun Carter (@dashaun). Happy new year!
+
+## title
+Amazing human being, father, friend, engineer, and fellow Spring Developer Advocate DaShaun Carter - Happy New Year!
+
+ 
+## Changelog
+- 2022-12-29 14:59:36 - publishing this episode now; the last episode of the year!
+- 2022-12-29 15:2:50 - published!

@@ -1,0 +1,5 @@
+# 2022-03-01 | move the hints for Spring GraphQL to my 
+io.cloudnativejava:hints project if it's not already there. It should be possible to add that jar, and build out a GraphQlSourceCUstomizer, and get the exact same code that works on JRE and Native, including the GraphQL console 
+
+## Changelog
+- 2022-03-01 21:42:10 - 

@@ -1,0 +1,4 @@
+# 2023-01-10 | Youtube to Twitter synchronizer.
+Need to build a batch job to pull in new videos from YT and then promote them to joshlong.com (which in turn now gets tweeted automatically)
+
+## Changelog

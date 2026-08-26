@@ -1,0 +1,12 @@
+# 2023-01-12 | CS | elementary.io - an ethical replacement for macOS and Windows
+
+https://developer.elementary.io
+
+This is a _really_ slick looking Linux desktop that bills itself as an ethical replacement for windows and macOs. I think i could do a compelling video about this; especially if it was short and sweet 
+
+Could i just run it in parallels? 
+
+What would my definition of success look like? 
+
+## Changelog
+- 2023-01-12 22:27:45 - mark heckler pointed hadi Harari and me to this on twitter just a few minutes ago 

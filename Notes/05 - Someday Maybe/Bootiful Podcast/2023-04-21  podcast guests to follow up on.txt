@@ -1,0 +1,10 @@
+# 2023-04-21 | podcast guests to follow up on
+
+Aleksandra Leonenko <aleksandra.leonenko@bell-sw.com> bell software graalvm 
+
+sara.torrey@axoniq.io
+
+Hans dokter 
+
+## Changelog
+- 2023-04-21 11:1:55 - I need to sort these out 

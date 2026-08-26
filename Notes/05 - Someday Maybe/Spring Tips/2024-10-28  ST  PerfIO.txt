@@ -1,0 +1,8 @@
+# 2024-10-28 | ST | PerfIO 
+The performance on this looks amazing compared to standard JDK IO 
+
+
+[GitHub - szeiger/perfio](https://github.com/szeiger/perfio)
+
+## Changelog
+- 2024-10-28 18:39:48 - 

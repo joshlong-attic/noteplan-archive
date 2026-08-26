@@ -1,0 +1,4 @@
+# hacking with Raible 
+
+- PKCE - proof key for code exchange 
+- a way to secretly transmit the code in the world where browsers can now do CORS (which implicit auth assumed wasn't possible) 

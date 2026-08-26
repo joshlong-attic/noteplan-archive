@@ -1,0 +1,4 @@
+# 2022-06-18 | build a smarter, faster, newer feed processor that can run as a CronJob on my k8s cluster for joshlong.com and that will update the tanzu developer portal 
+
+## Changelog
+- 2022-06-18 17:27:50 - this ideas should do what the original feed processor did but it should run as a `CronJob` on my k8s cluster for joshlong

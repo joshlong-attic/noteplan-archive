@@ -1,0 +1,6 @@
+# 2026-05-23 | get chris sterling on podcast
+
+Tasha wants somebody to talk about tanzu spring essentials and spring security patches 
+
+## Changelog
+- 2026-05-23 14:3:54 - 

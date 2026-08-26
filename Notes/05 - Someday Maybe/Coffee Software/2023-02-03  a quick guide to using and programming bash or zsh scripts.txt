@@ -1,0 +1,11 @@
+# 2023-02-03 | CS | a quick guide to using and programming bash or zsh scripts 
+
+- variables 
+- the shebang header
+- control flow 
+- pipes and filters 
+- redirection
+- stdin/stdout/stderr 
+
+## Changelog
+- 2023-02-03 22:27:56 - it occurs to me that a ton of people dont know the basics of manipulating the shell. 

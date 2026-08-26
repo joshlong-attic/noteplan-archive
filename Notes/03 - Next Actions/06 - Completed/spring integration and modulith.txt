@@ -1,0 +1,14 @@
+# 2024-10-12 | register for Vaadin Create with code
+
+got this from marcus hellberg today: 
+
+```
+Can you sign up for Vaadin Create here with the 100% discount code VaadinChampion@VaadinCreate 🙏
+
+```
+https://www.eventbrite.com/e/vaadin-create-2024-tickets-916354269287
+
+## Changelog
+- 2024-10-12 2:59:38 - gotta register for this show for which im doing the keynote in a few weeks.
+- 2024-10-12 2:59:54 - registered. the pdf of the tickets is included below.
+![file](spring%20integration%20and%20modulith_attachments/916354269287-10713873129-ticket.pdf)

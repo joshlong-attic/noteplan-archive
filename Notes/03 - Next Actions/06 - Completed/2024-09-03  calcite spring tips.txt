@@ -1,0 +1,211 @@
+# 2024-09-03 | calcite spring tips
+from Rod Johnson:
+
+"Fun night! Thanks.
+You have access to my private repos (this is in the calcite branch of kg-core), but here's the code we write last night:"
+
+```
+import org.apache.calcite.DataContext
+import org.apache.calcite.jdbc.CalciteConnection
+import org.apache.calcite.linq4j.AbstractEnumerable
+import org.apache.calcite.linq4j.Enumerable
+import org.apache.calcite.linq4j.Enumerator
+import org.apache.calcite.rel.type.RelDataType
+import org.apache.calcite.rel.type.RelDataTypeFactory
+import org.apache.calcite.schema.ScannableTable
+import org.apache.calcite.schema.Table
+import org.apache.calcite.schema.impl.AbstractSchema
+import org.apache.calcite.schema.impl.AbstractTable
+import org.junit.jupiter.api.Test
+import org.springframework.beans.factory.annotation.Autowired
+import org.springframework.boot.test.context.SpringBootTest
+import org.springframework.boot.test.context.TestConfiguration
+import org.springframework.context.annotation.Bean
+import org.springframework.jdbc.core.JdbcTemplate
+import org.springframework.jdbc.datasource.SimpleDriverDataSource
+import java.sql.Connection
+import javax.sql.DataSource
+import kotlin.test.assertEquals
+
+@SpringBootTest
+class CalciteTest {
+
+    @Autowired
+    private lateinit var jdbcTemplate: JdbcTemplate
+
+
+    @TestConfiguration
+    open class TestConfig {
+        @Bean
+        open fun dataSource(): DataSource {
+            val dataSource = object : SimpleDriverDataSource(
+                org.apache.calcite.jdbc.Driver(),
+                "jdbc:calcite:"
+            ) {
+                override fun getConnection() = calcifyConnection(super.connection as CalciteConnection)
+            }
+            return dataSource
+        }
+
+        @Bean
+        open fun jdbcTemplate(dataSource: DataSource): JdbcTemplate {
+            return JdbcTemplate(dataSource)
+        }
+    }
+
+
+    @Test
+    fun testCalcite() {
+        val count = jdbcTemplate.queryForObject<Int>("SELECT 2+2", Int::class.java)
+        assertEquals(4, count)
+    }
+
+    @Test
+    fun `count employees`() {
+        val sql = """
+            SELECT count(1) FROM HR.employees
+        """.trimIndent()
+        val count = jdbcTemplate.queryForObject(sql, Int::class.java)
+        assertEquals(3, count)
+    }
+
+    @Test
+    fun `no join`() {
+        val sql = """
+            SELECT name FROM HR.EMPLOYEES
+        """.trimIndent()
+        val r = jdbcTemplate.queryForList(sql)
+        println(r)
+    }
+
+    @Test
+    fun `test join`() {
+        val sql = """
+            SELECT d.name AS department_name, COUNT(e.id) AS employee_count
+            FROM HR.DEPARTMENTS d
+            LEFT JOIN HR.EMPLOYEES e ON d.id = e.departmentId
+            GROUP BY d.name
+        """.trimIndent()
+        val r = jdbcTemplate.queryForList(sql)
+        println(r)
+    }
+
+    @Test
+    fun inspectMetadata() {
+        jdbcTemplate.execute<Boolean> { connection: Connection ->
+            val metadata = connection.metaData
+            val tables = metadata.getTables(null, null, null, null)
+            while (tables.next()) {
+                val tableName = tables.getString("TABLE_NAME")
+                println("Table: $tableName")
+                val columns = metadata.getColumns(null, null, tableName, null)
+                while (columns.next()) {
+                    val columnName = columns.getString("COLUMN_NAME")
+                    val columnType = columns.getString("TYPE_NAME")
+                    println("  Column: $columnName ($columnType)")
+                }
+            }
+            true
+        }
+    }
+
+
+}
+
+
+class Employee(
+    val id: Int,
+    val name: String,
+    val departmentId: Int
+)
+
+class Department(
+    val id: Int,
+    val name: String
+)
+
+val EMPLOYEES: List<Employee> = listOf(
+    Employee(1, "Alice", 1),
+    Employee(2, "Bob", 2),
+    Employee(3, "Charlie", 1)
+)
+
+val DEPARTMENTS: List<Department> = listOf(
+    Department(1, "HR"),
+    Department(2, "IT")
+)
+
+
+fun calcifyConnection(connection: CalciteConnection): CalciteConnection {
+    val rootSchema = connection.rootSchema
+    rootSchema.add("HR", SimpleSchema())
+    return connection
+}
+
+class SimpleSchema : AbstractSchema() {
+
+    override fun getTableMap(): Map<String, Table> {
+        return mapOf(
+            "EMPLOYEES" to SimpleListTable(
+                EMPLOYEES.map { arrayOf(it.id, it.name, it.departmentId) },
+                listOf("ID", "NAME", "DEPARTMENTID"),
+                listOf(Int::class.java, String::class.java, Int::class.java)
+            ),
+            "DEPARTMENTS" to SimpleListTable(
+                DEPARTMENTS.map { arrayOf(it.id, it.name) },
+                listOf("ID", "NAME"),
+                listOf(Int::class.java, String::class.java)
+            ),
+        )
+    }
+}
+
+class SimpleListTable(
+    private val data: List<Array<Any?>>,
+    private val columnNames: List<String>,
+    private val columnTypes: List<Class<*>>
+) : AbstractTable(), ScannableTable {
+
+    override fun getRowType(typeFactory: RelDataTypeFactory): RelDataType {
+        val types = columnTypes.map { clazz ->
+            when (clazz) {
+                Int::class.java -> typeFactory.createJavaType(Int::class.java)
+                Long::class.java -> typeFactory.createJavaType(Long::class.java)
+                Double::class.java -> typeFactory.createJavaType(Double::class.java)
+                String::class.java -> typeFactory.createJavaType(String::class.java)
+                Boolean::class.java -> typeFactory.createJavaType(Boolean::class.java)
+                else -> throw IllegalArgumentException("Unsupported type: ${clazz.simpleName}")
+            }
+        }
+        return typeFactory.createStructType(types, columnNames)
+    }
+
+    override fun scan(root: DataContext): Enumerable<Array<Any?>> {
+        return object : AbstractEnumerable<Array<Any?>>() {
+            override fun enumerator(): Enumerator<Array<Any?>> {
+                return object : Enumerator<Array<Any?>> {
+                    private var index = -1
+
+                    override fun current(): Array<Any?> = data[index]
+
+                    override fun moveNext(): Boolean {
+                        index++
+                        return index < data.size
+                    }
+
+                    override fun reset() {
+                        index = -1
+                    }
+
+                    override fun close() {}
+                }
+            }
+        }
+    }
+}
+
+```
+
+## Changelog
+- 2024-09-03 14:9:4 - 
+- 2024-09-03 14:10:3 - got this a few days ago from our hangout session the night before

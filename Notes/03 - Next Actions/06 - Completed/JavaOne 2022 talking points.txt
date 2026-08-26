@@ -1,0 +1,62 @@
+# 2022-10-20 | JavaOne 2022 talking points 
+
+This is part of [[2022-10-21 | JavaOne 2022]]
+
+- two modules, `client` and `service` 
+- make sure to use the snapshots 
+- `service`
+	- star
+	- t dot spring dot io 
+	- Java 17 (morally superior; version number)
+	- tomcat, actuator
+	- greetings http controller 
+		- use record (look ma! No Lombok!) 
+		- add validation of the first character being uppercase
+	- need to make this code more robust in production 
+		- centralize error handling by using `@ContollerAdvice` and `ProblemDetail`
+		- inject the `HttpServletRequest`, show people that the app is now using Jakarta EE types 
+		- lets instrument it! add `Observation` today to see some of the new APIs to time the time it takes to return a `Greeting`
+		- show that in `/actuator/metrics`
+		- we also want to enable the health probes 
+		- show that in `/actuator/health`
+	- let's go to production 
+		- containers && buildpacks.io 
+		- but I care about graalvm 
+			- explain graalvm w/ jokes about how it hates your code
+		- `mvn -Pnative native:compile` and run 
+		- show the memory 
+- `client` 
+	- start dot spring dot io 
+	- `reactive web`
+	- build a `WebClientAdapter` 
+```
+    @Bean
+    WebClientAdapter webClientAdapter (WebClient.Builder builder) {
+        return WebClientAdapter
+                .forClient(builder.baseUrl("http://localhost:8080/").build());
+    }
+```
+	- new `HttpServiceProxyFactory`     (sadly, deprecated)
+```
+    @Bean
+    HttpServiceProxyFactory  hf (WebClientAdapter wca ) {
+        return new HttpServiceProxyFactory(wca);
+    }
+```
+	- create the client itself 
+		- joke about im gonna do soothing you should Never ever do not even when youre all by yourself 
+```
+	  @Bean 
+	  GreetingsClient greetingsClient(
+HttpServiceProxyFactory proxyFactory) {
+        return proxyFactory.createClient(GreetingsClient.class);
+    }
+```
+	- before you can use that, tho, you need to prepare it for GraalVM. Two hints on the bean definition itself are required: the proxy and the payload. 
+		- `@RegisterReflectiveBinding(Greeting.class)`
+		- runtime hints registrar for the JDK proxy accounting for 
+			- `GreetingsClient`, `SpringProxy`, `Advised`, and `DecoratingProxy`
+	- then create a listener to run the client ad get the results 
+	- native and run 
+## Changelog
+- 2022-10-20 11:49:18 - my talk for javaone

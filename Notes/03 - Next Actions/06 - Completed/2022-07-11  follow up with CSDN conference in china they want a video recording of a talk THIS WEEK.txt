@@ -1,0 +1,110 @@
+# 2022-07-17 | Alibaba CSDN conference in china they want a video recording of a talk THIS WEEK
+
+---
+The code lives in https://github.com/spring-tips/bootiful-kubernetes-redux-2022 
+
+---
+## my chinese greetings
+da jia hao! (Big family hello)  
+---
+hao jiu bu jian! (long time since weve seen each other!) 
+---
+Zuijin ("zuyjeen", recently), wo shì (trying) zhe xué le yi dian (diar?) zhoongwen 
+Zuijin wo shi zhe xue le yi dian zhoongwen 
+---
+I wish I could be there with you, but unfortunately its not possible. 
+Wo zhen xi wang neng qu zhongguo he nimen zai yi qi , danshi xianzai bu keuyi. 
+---
+I have prepared a short simple presentation about Spring boot an dSpring cloud in Kubernetes 
+Wo wei nimen zhunbei le yi ge guanyu Spring Boot he Spring Cloud zai Kubernetes de jianduan jieshao 
+---
+Wo jew de wo de yingwen bi wo de zhongwen hao, sui yui....
+---
+Are you ready? 
+Nimen zhunbei hao le ma? 
+![image](2022-07-11%20%20follow%20up%20with%20CSDN%20conference%20in%20china%20they%20want%20a%20video%20recording%20of%20a%20talk%20THIS%20WEEK_attachments/Screen%20Shot%202022-07-16%20at%2011.40.16.png)
+
+ 
+---
+da jia hao!
+hao jiu bu jian! 
+Zuijin wo shi zhe xue le yi dian zhoongwen 
+Wo zhen xi wang neng qu zhongguo he nimen zai yi qi , danshi xianzai bu keuyi. 
+Wo wei nimen zhunbei le yi ge guanyu Spring Boot he Spring Cloud zai Kubernetes de jianduan jieshao 
+Wo jew de wo de yingwen bi wo de zhongwen hao, sui yui....
+Nimen zhunbei hao le ma? 
+
+
+---
+"Hi Josh, the organizer from CSDN has sent you an email  regarding the following schedule. They wonder you have received or not. The recorded video is expected to provided a little earlier as they would like to add Chinese subtitles to help more Chinese developers to have better understanding on your talk. :)" 
+
+Thanks. Great to hear that. My email is huxing.zhang@gmail.com 
+
+"Hi Josh, I am Huxing from Alibaba. CSDN (one of the famous Developer community in China, which has a large impact to developers in China) would like to hold a cloud native summit, and come up with a track dedicated to Spring Cloud, they reach out to me and wants to confirm with Spring Community, is it possible to have "Spring Cloud"  in the name of the track? Also, if possible, they would like to invite Spring community to give a talk about Spring Cloud, it is completely virtual and the talk can be pre-recorded. I am wondering if you are interested or not. :) Please let me know your thought."
+
+## Notes from me 
+- This is supposed to be about Spring Cloud 
+- i should ask Spencer Gibb how he’s doing 
+- I should show allllll the things K8s , perhaps over several quick modules that are loosely related b/c i dont know if i can do s-c-k8s and GraalVM native images 
+	- Build an app 
+	- actuator + probes 
+	- Conditions configuration 
+	- Graalvm native images 
+	- Containerization 
+	- Spring cloud k8s 
+		- Reloadable `ConfigMap` support 
+		- Spring Cloud `DiscoveryClient` support 
+	- using Spring to write a K8s client with graalvm native hints 
+	- 
+
+
+### idea flow 
+
+- create a cloud native service w/ typical reactive stuff like webflux + r2dbc + actuator 
+	- show health endpoints and probes
+	- show spring native and build packs. make sure to use the following builder:  `<builder>dashaun/java-native-builder-arm64:7.19.0</builder>` and make sure to do `docker run`. This will go fast because I can fast forward 
+- build edge service
+	- add `nitty-all` 
+	- show spring cloud gateway 
+	- reactive 
+	- graphql 
+	- we need configuration, so show a `ConfigMap` and do a little animation showing how it can be mounted as an environment or as a config tree volume. (Basically do voice overs here and on screen show a `ConfigMap` yaml file and then show what those get turned into in your shell (`export FOO=bar`) and in your mounted volume (`cat /config/foo` 
+	-  > `bar`)
+		- show spring boot handling env variables (`SERVER_PORT`)
+	- add `Cloud Bootstrap` on the Initializr 
+```
+<dependency> 
+    <groupId>org.springframework.cloud</groupId>
+    <artifactId>
+      spring-cloud-starter-kubernetes-client-config
+    </artifactId>
+</dependency>
+```
+ - then show reloadable config : ` curl  -Hcontent-type: application/json -XPOST -d{} http://localhost:9999/actuator/refresh  ` 
+
+### demo 1 
+Reactive app, actuator health probes, events 
+
+## demo 2 
+Integration w/  gateway and grapqhl 
+
+## demo 3
+Low level k8s client with spring native. Use `kubectl run nginx --image=nginx` to deploy Nginx and then build a client that looks at Pods 
+
+## demo 4
+Configuration 
+ - env 
+ - configtrees  
+ - s-c-k8s-config 
+ - refresh events + actuator
+
+
+
+They want “Spring Cloud” contributors to do talks 
+“Spring Cloud Track in CSDN cloud native summit” is the email subject to josh@joshlong.com 
+
+## Changelog
+- 2022-06-19 15:55:51 - Got an email a day ago 
+- 2022-07-11 22:5:47 - talked to the guy on twitter today Huxing Zhang 
+- 2022-07-15 23:11:27 - i've recorded the four parts but the runtime of all four videos is already closer to an hour.  i need trim some fat to get it down below 40m 
+- 2022-07-17 13:30:16 - the video has gone out 

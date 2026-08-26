@@ -1,0 +1,162 @@
+# 2024-08-04 | improve the Spring AI component model
+
+
+## Referencing arbitrary methods 
+
+I think we can do something like this 
+
+ client.functions(funcCtx →       funcCtx.record(someInjection ).call( funcCtx.payload() ));
+
+The idea is that they’d provide a lambda which would be given the function context and the parameters for a given arbitrary method. The lambda would have stub parameters when it’s first called. We’d then invoke it for the user passing all the parameters in that beans annotated method handler 
+
+
+
+ foo → record(bean).callback(“josh”)
+
+## Todo 
+
+* an HttpServiceProxyFactory equivalent but for AI invocations
+	* like Spring Data repositories
+* we want to provide a new `Tool` abstraction
+	* it in turn should support functions of arbitrary complexity with a new annotation component model 
+	* should support function @Beans (but with `@Tool`, instead)
+	* should support name/description/lambda definitions
+
+```
+
+package com.example.demo;
+
+import org.springframework.beans.BeansException;
+import org.springframework.boot.ApplicationRunner;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.ApplicationContextAware;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Description;
+import org.springframework.core.annotation.AliasFor;
+import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
+
+import java.lang.annotation.*;
+import java.util.function.Function;
+
+@SpringBootApplication
+public class DemoApplication {
+
+    public static void main(String[] args) {
+        SpringApplication.run(DemoApplication.class, args);
+    }
+
+    @ToolBeanComponent(description = "this is a description")
+    Function<String, String> function() {
+        return s -> s;
+    }
+
+    String foo(String i) {
+        return null;
+    }
+
+
+    String bar(String boo, String foo) {
+        return "blah";
+    }
+
+    @Bean
+    ApplicationRunner runner(ApplicationContext applicationContext) {
+        return (args) -> {
+
+            AiFunction from = AiFunctions.from("name", "description", this::foo);
+            AiFunction[] tools = AiFunctions.fromFunctionBeans("foo", "bar");
+            AiFunction[] tools = AiFunctions.fromBean("foo", "bar");
+
+            chatClient.defaultFunctions(tools ... )
+
+        };
+    }
+
+
+    @Component
+    static class AiFunctions implements ApplicationContextAware {
+
+        private static final ThreadLocal<ApplicationContext> APPLICATION_CONTEXT_THREAD_LOCAL
+                = new ThreadLocal<>();
+
+        @Override
+        public void setApplicationContext(ApplicationContext applicationContext) throws BeansException {
+            APPLICATION_CONTEXT_THREAD_LOCAL.set(applicationContext);
+        }
+
+        private static ApplicationContext getApplicationContext() {
+            return APPLICATION_CONTEXT_THREAD_LOCAL.get();
+        }
+
+        static <I, O> AiFunction fromFunctionBeans(String name, String description, Function<I, O> func) {
+            return null;
+        }
+
+        static AiFunction[] fromFunctionBeans(String... beanNames) {
+            var ac = getApplicationContext();
+            return null;
+        }
+
+    }
+}
+
+interface AiFunction {
+}
+
+/// AiFunctions.getFunctionsFromContext (ApplicationContext)
+
+// chatclient.defaultFunctions (ToolBeanComponent ... )
+
+// ToolBeanComponent
+
+
+@ToolBeanComponent(description = "this is a foo")
+class MyFunction implements Function<String, String> {
+
+    @Override
+    public String apply(String s) {
+        return "";
+    }
+}
+
+
+@Target({ElementType.METHOD, ElementType.ANNOTATION_TYPE, ElementType.TYPE})
+@Retention(RetentionPolicy.RUNTIME)
+@Documented
+@Component
+@Bean
+@Description("")
+@interface ToolBeanComponent {
+    @AliasFor(annotation = Component.class, attribute = "value")
+    String name() default "";
+
+    @AliasFor(
+            annotation = Description.class, attribute = "value"
+    )
+    String description();
+}
+
+
+@Service
+class ServiceExposedToClient {
+
+    @Tool
+    String foo(String one, String voice) {
+        return "three";
+    }
+}
+
+interface CustomerClient {
+
+    Actor findActorsInFilm(@UserParam ("find all actors in the file {movie}") String movie) ;
+}
+
+
+```
+
+## Changelog
+- 2024-06-02 10:37:2 - 
+- 2024-08-04 11:7:37 - I just had an idea! What if we let the client specify a bean method as a function using the same sort of spring hateos link method mechanism where the client gets a pointer to a bean that’s a proxy. You invoke the method and pass in arguments and it in turn records the invocation.

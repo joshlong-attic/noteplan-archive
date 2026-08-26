@@ -1,0 +1,7 @@
+# 2023-05-18 | josh burns on a bootiful podcast
+
+We're crossing the streams, again! This time we talk to Grubhub's John Burns (twitter: @wakingrufus mastodon: @wakingrufus@bigshoulders.city) about dogfooding human food, Grubhub's tech stack, and more 
+
+
+## Changelog
+- 2023-05-18 17:59:15 - going to publush this todya

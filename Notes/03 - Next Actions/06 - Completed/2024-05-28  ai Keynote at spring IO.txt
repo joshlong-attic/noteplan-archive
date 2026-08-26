@@ -1,0 +1,6 @@
+# 2024-05-28 | ai Keynote at spring IO 
+
+[playground-flight-booking/src/main/java/ai/spring/demo/ai/playground/services/CustomerSupportAssistant.java at main · tzolov/playground-flight-booking · GitHub](https://github.com/tzolov/playground-flight-booking/blob/main/src/main/java/ai/spring/demo/ai/playground/services/CustomerSupportAssistant.java)
+
+## Changelog
+- 2024-05-28 9:8:3 - 

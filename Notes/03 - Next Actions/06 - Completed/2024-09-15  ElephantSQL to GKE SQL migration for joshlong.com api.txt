@@ -1,0 +1,14 @@
+# 2024-10-12 | ElephantSQL to GKE SQL migration for joshlong.com api
+
+the old db is https://api.elephantsql.com/console/00c515da-c676-4748-99da-2bbc2c4ff6d2/details 
+
+i need to download the file and then upload it to the `developer_advocacy` database in GKE SQL.
+
+i think i want to go back to elephantsql. it's just less mysterious and, as it happens, the perofrmance bottleneck is the spring auth server, not my choice of db. after all, i can provision a crunchydb in the same exact region on gcp... 
+
+## Changelog
+- 2024-09-15 18:28:30 - 
+- 2024-09-20 16:14:51 - im gonna try to get the joshlong.com db working again on crunchydata
+- 2024-10-12 19:48:9 - i think i managed to get joshlong.com working but not mogul? or something? im not sure. either way, time to figure this out and consolidate DB!...
+- 2024-10-12 20:43:27 - everything's moved over. im not going to delete everything just yet. let's get through one successful podcast publication...
+- 2024-10-12 20:50:43 - i created a `mogul-archived` folder in Bitwarden containing the old information including the old crunchydata stuff

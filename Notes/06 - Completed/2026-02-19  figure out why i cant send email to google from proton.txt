@@ -1,0 +1,7 @@
+# 2026-02-20 | figure out why i cant send email to google from proton?
+
+related [[2026-02-19 | weird issue when sending email from !@coffeesoftware to a gmail account.]]
+
+## Changelog
+- 2026-02-19 23:16:57 - 
+- 2026-02-20 0:17:49 - fixed

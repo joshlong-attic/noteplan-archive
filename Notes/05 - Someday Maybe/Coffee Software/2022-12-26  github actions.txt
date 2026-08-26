@@ -1,0 +1,33 @@
+# 2022-12-30 | CS | github actions
+
+I use Github Actions all the time. I'd love to show how to use it. 
+
+I could show how to write a simple github action program, too. I could show how to use the `joshlong/java-version-export-github-action`, for example:
+
+```yaml
+      - uses: joshlong/java-version-export-github-action@v17
+```
+
+I can then use the exported value like this:
+```
+      - uses: actions/setup-java@v3
+        with:
+          java-version: ${{ env.JAVA_MAJOR_VERSION }}
+```
+
+Or like this:
+
+```yaml
+      - uses: joshlong/java-version-export-github-action@v17
+        id: jve
+
+      - uses: actions/setup-java@v3
+        with:
+          java-version: ${{ steps.jve.outputs.java_major_version }}
+
+
+```
+## Changelog
+- 2022-12-26 12:34:36 - had the idea
+- 2022-12-29 23:58:55 - could I include a discussion  [[2022-12-29 | CS | build jet]] build jet? 
+- 2022-12-30 0:0:46 - here's a video I could draw inspiration from https://www.youtube.com/watch?v=cP0I9w2coGU

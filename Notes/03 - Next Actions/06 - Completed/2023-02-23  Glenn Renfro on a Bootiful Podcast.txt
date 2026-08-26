@@ -1,0 +1,12 @@
+# 2023-02-23 | Glenn Renfro on a Bootiful Podcast 
+
+## intro
+
+## title 
+It's Glenn Renfro!
+## description 
+
+Hi, Spring fans! Today [Josh Long (@starbuxman) ]() talks to Atlanta JUG, Devnexus, Spring Cloud Task, Spring Integration, Spring Cloud Dataflow luminary and the embodiment of the word "joy:" [Glenn Renfro (@cppwfs)]()
+
+## Changelog
+- 2023-02-23 12:51:12 - 

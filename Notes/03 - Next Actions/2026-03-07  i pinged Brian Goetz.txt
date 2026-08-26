@@ -1,0 +1,4 @@
+# 2026-03-07 | i pinged Brian Goetz
+
+## Changelog
+- 2026-03-07 1:59:46 - would love to get him on the show before Java 26/JavaOne 

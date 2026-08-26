@@ -1,0 +1,10 @@
+# 2024-09-23 | figure out how to publish to maven central in 2024 
+
+this project - https://github.com/joshlong/lucene-spring-boot-starter/tree/fb5a09a7619555fdb6e24c5664955d3770866adc/lucene-spring-boot-starter - no longer deploys safely to maven central. i have several others that'll need updating soon enough. apparently they've discontinued access to something called ossrh 
+
+here's a blog explaining the new process such as it is: https://medium.com/@lionzxy/how-to-publish-a-library-to-the-maven-central-portal-in-2024-a64ad67751c9
+
+alternatively, maybe i just need to figure out why the old process is so broken. here's some guides. https://maven.apache.org/repository/guide-central-repository-upload.html and https://central.sonatype.org/publish/publish-guide/  and specifically https://central.sonatype.org/publish/publish-maven/#deployment
+
+## Changelog
+- 2024-09-23 7:29:35 - 

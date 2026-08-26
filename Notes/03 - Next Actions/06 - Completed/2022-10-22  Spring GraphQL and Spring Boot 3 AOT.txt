@@ -1,0 +1,6 @@
+# 2022-10-22 | Spring GraphQL and Spring Boot 3 AOT 
+
+See this repository https://github.com/joshlong/spring-boot-3-aot-graphql 
+
+## Changelog
+- 2022-10-22 19:40:0 - I created a code repository 

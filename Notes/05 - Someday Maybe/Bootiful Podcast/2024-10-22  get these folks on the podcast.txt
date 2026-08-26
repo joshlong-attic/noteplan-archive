@@ -1,0 +1,7 @@
+# 2024-10-22 | get these folks on the podcast
+
+Bother Rustam and gis, Spencer, Michael Carducci, Ken Sipe, for a podcast
+Follow up w Terrence Lee and Brian Goetz  podcast
+
+## Changelog
+- 2024-10-22 16:17:54 - 

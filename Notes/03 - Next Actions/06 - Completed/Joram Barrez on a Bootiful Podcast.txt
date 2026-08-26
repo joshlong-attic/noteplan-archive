@@ -1,0 +1,23 @@
+# 2022-08-18 | Joram Barrez on a Bootiful Podcast
+
+## title
+Flowable founder Joram Barrez on a Bootiful Podcast on workflow, business process management, and more
+
+## introduction 
+Hi, Spring fans! How're you doing? I'm doing well, thanks for asking. I'm in Redmond, Washington, meeting with my friends on the Spring team and from Microsoft. It's pretty exciting being back in-person with other folks! And we're cooking up exciting stuff, too (as always!) 
+
+I love opportunities to collaborate	 and I've so missed doing them in person. It feels like that is slowly but surely returning, and if we can do it safely, im all for it. 
+
+Which brings me to todays guest, Joram Barrez. Joram and I have known each for more than a decade. It all started with a fellow named Tom. Tom created the jBPM project, which eventually landed at JBoss. jBPM was an interesting project, where todays guest Joram would join the effort. Joram worked on jBPM 4 and helped, among other things, make jBPM more accessible to Spring developers. I loved jbpm and even wrote an article for the then very popular theServerSide.com. I knew he and I would be friends. Eventually, Joram and tom left jboss and founded a new project, Activiti, with a reimagining of the ideas behind workflow, a new Apache 2 license, and - best yet - an open-for-extension approach to building software. Dr. Dave Syer - cofounder of the Spring Batch, Spring Boot, Spring Cloud projects and Spring Framework contributor - started contributing core support for configuring Activiti with Spring. Basically, support so that it could be configured with dependency injection, and the like. Contemporaneously, I contributed support for using Activiti with Spring Integration. Workflow is very important of any integration toolkit; it's even in Gregor Hohpe and bobby Woolf's book 'Enterprise Integration Patterns' as the _Process Manager_ pattern. I got some initial code in along with Dr. Syer's and sort of left it at that. A few years later, Spring Boot came along, and I returned to contribute the auto configuration for Activiti. A few years after that, Joram and team forked the Activiti project and created yt another new project with a new direction, Flowable. Flowable is much more ambitious, supporting not just workflow but other styles of data management like decisions. Flowable is _awesome_. I even di a Spring Tips video about it a few years ago. Well, some of it. I surely need to revisit it and incorporate some of the other stuff that goes beyond process management. Needless to say, I love this stuff. Its such an interesting way to build software that optimizes for the longevity and maintainability of business processes. So, imagine my delight to learn that my friend Joram would be coming to y home city of San Francisco! I leapt a the chance to hang out with him, record this podcast, and show him and his family around my humnle city. 
+
+I had so much fun recording this episode and I hope you find it even half as interesting as I did. Enjoy! 
+
+
+
+## description 
+
+Hi, Spring fans! In this installment, Josh Long (@starbuxman) talks to Flowable founder Joram Barrez (@jbarrez) about workflow, business process management (BPM), decision management, rules, and so much more
+
+## Changelog
+- 2022-08-18 8:35:9 - going to publish this episode today
+- 2022-08-18 23:8:59 - published

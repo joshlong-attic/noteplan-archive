@@ -1,0 +1,12 @@
+# 2023-01-18 | gdpr cookies and joshlong.com
+
+Here is an interesting breakdown of requirements for compliance: https://www.termsfeed.com/blog/consent-opt-in-out-best-practices-compliance/#:~:text=you%20do%20business.-,What%20is%20an%20Opt%2DOut%3F,'ve%20already%20opted%2Din.
+
+This looks _very_ promising: 
+https://www.termsfeed.com/cookie-consent/
+
+## Changelog
+- 2023-01-18 18:18:32 - I need to figure out what to show to be in compliance with GDPR. Cookiebot might me able to help? I asked it to generate a report and send it to joshlong.com 
+- 2023-01-18 18:18:59 - https://www.osano.com/ seems to have a solution
+- 2023-01-18 18:23:51 - so does cookiebot.com and https://www.datagrail.io/ and ethyca 
+- 2023-01-18 19:25:9 - I deployed termsfeed.com and it seems to work so far?? 

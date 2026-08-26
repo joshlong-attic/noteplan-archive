@@ -1,0 +1,8 @@
+# 2025-12-08 | spring batch video
+
+[GitHub - coffee-software-show/2025-12-06-spring-batch: hi Spring fans! in this isntallment we look at the amazing new Spring Batch 6 release](https://github.com/coffee-software-show/2025-12-06-spring-batch)
+
+
+
+## Changelog
+- 2025-12-08 11:40:3 - 

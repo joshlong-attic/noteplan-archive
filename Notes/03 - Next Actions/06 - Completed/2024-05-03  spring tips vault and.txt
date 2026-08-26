@@ -1,0 +1,249 @@
+# 2024-05-03 | spring tips vault and reloadable configuration 
+
+## intro
+* this isnt the first time weve talked about vault on this channel. i looked at hashicorp vault - briefly -as part of a longer demo on configuration _way back_ in 2020! https://spring.io/blog/2020/04/23/spring-tips-configuration there's even a video on it, too 
+## demo 
+
+add: `org.springframework.cloud : spring-cloud-vault-config-databases` and `org.springframework.cloud : spring-cloud-vault-config`
+
+we need a sql db, and vault. so docker compose to the rescue
+
+```
+services:
+
+  postgres:
+    image: 'postgres:14.11'
+    environment:
+      - 'POSTGRES_DB=payments'
+      - 'POSTGRES_PASSWORD=postgres-admin-password'
+      - 'POSTGRES_USER=postgres'
+    ports:
+      - '5432:5432'
+
+  vault:
+    image: hashicorp/vault:1.16.1
+    restart: always
+    command: [ 'vault', 'server', '-dev', '-dev-listen-address=0.0.0.0:8200' ]
+    environment:
+      VAULT_DEV_ROOT_TOKEN_ID: "secret"
+    ports:
+      - "8200:8200"
+    cap_add:
+      - IPC_LOCK
+```
+
+once that's up and running we'll need to configure our vault 
+
+```
+#!/bin/bash
+set -e -o pipefail
+
+vault kv put secret/vault db-password=tiger
+
+vault secrets enable -path='database' database
+
+vault write database/config/payments \
+	plugin_name=postgresql-database-plugin \
+	connection_url='postgresql://{{username}}:{{password}}@postgres:5432/payments' \
+	allowed_roles="payments-app" \
+	username="postgres" \
+	password="postgres-admin-password"
+
+vault write database/roles/payments-app \
+	db_name=payments \
+	creation_statements="CREATE ROLE \"{{name}}\" WITH LOGIN PASSWORD '{{password}}' VALID UNTIL '{{expiration}}'; \
+		GRANT ALL PRIVILEGES ON payments TO \"{{name}}\";" \
+	default_ttl="1m" \
+	max_ttl="2m"
+
+```
+
+we need some environment variables in play, so 
+
+```
+#!/usr/bin/env bash
+
+export VAULT_ADDR=http://127.0.0.1:8200 
+export VAULT_TOKEN=secret
+
+```
+
+```
+spring.application.name=vault-demo
+
+# vault
+spring.config.import=vault://
+#
+spring.threads.virtual.enabled=true
+#
+spring.cloud.vault.uri=${VAULT_ADDR:http://127.0.0.1:8200}
+spring.cloud.vault.token=${VAULT_TOKEN:secret}
+#
+spring.cloud.vault.config.lifecycle.min-renewal=30s
+spring.cloud.vault.config.lifecycle.expiry-threshold=10s
+#
+spring.sql.init.mode=always
+#
+spring.cloud.vault.database.enabled=true
+spring.cloud.vault.database.role=payments-app
+spring.cloud.vault.database.backend=database
+#
+spring.datasource.url=jdbc:postgresql://localhost/payments
+spring.datasource.username=postgres
+spring.datasource.password=postgres-admin-password
+#
+#logging.level.org.springframework=trace
+#
+kv.refresh-interval=180000
+```
+
+what about leases? you can see them in the background. 
+```
+vault list sys/leases/lookup/database/creds/payments-app 
+```
+
+dont forget to initialize the database!
+
+```
+set time zone 'UTC';
+create extension if not exists pgcrypto;
+
+CREATE TABLE if not exists payments
+(
+    id              VARCHAR(255) PRIMARY KEY NOT NULL,
+    name            VARCHAR(255)             NOT NULL,
+    billing_address VARCHAR(255)             NOT NULL,
+    created_at      TIMESTAMP                NOT NULL
+);
+
+delete from payments ;
+insert into payments (id, name, billing_address, created_at)
+values ('1', 'test', '123 Street St', NOW()) ;
+```
+
+```
+package com.example.vault;
+
+import org.apache.commons.logging.Log;
+import org.apache.commons.logging.LogFactory;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.ApplicationRunner;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.boot.autoconfigure.jdbc.DataSourceProperties;
+import org.springframework.boot.jdbc.DataSourceBuilder;
+import org.springframework.cloud.context.config.annotation.RefreshScope;
+import org.springframework.cloud.context.refresh.ContextRefresher;
+import org.springframework.cloud.endpoint.event.RefreshEvent;
+import org.springframework.context.ApplicationEventPublisher;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.jdbc.core.simple.JdbcClient;
+import org.springframework.scheduling.annotation.EnableScheduling;
+import org.springframework.scheduling.annotation.Scheduled;
+import org.springframework.stereotype.Controller;
+import org.springframework.vault.core.lease.SecretLeaseContainer;
+import org.springframework.vault.core.lease.event.SecretLeaseExpiredEvent;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ResponseBody;
+
+import javax.sql.DataSource;
+import java.time.Instant;
+import java.util.Collection;
+
+@SpringBootApplication
+public class VaultApplication {
+
+    public static void main(String[] args) {
+        SpringApplication.run(VaultApplication.class, args);
+    }
+
+    @Bean
+    ApplicationRunner configRunner(@Value("${db-password}") String password) {
+        return args -> System.out.println("the password is " + password);
+    }
+
+    @Bean
+    @RefreshScope
+    DataSource dataSource(DataSourceProperties properties) {
+        var log = LogFactory.getLog(getClass());
+        var db = DataSourceBuilder //
+                .create()//
+                .url(properties.getUrl()) //
+                .username(properties.getUsername()) //
+                .password(properties.getPassword()) //
+                .build();
+        log.info(properties.getUrl() + ':' +
+                properties.getUsername() + ':' +
+                properties.getPassword());
+        return db;
+    }
+}
+
+record Payment(String id, String name, String address, Instant createdAt) {
+}
+
+@Controller
+@ResponseBody
+class PaymentsController {
+
+
+    private final JdbcClient db;
+
+    PaymentsController(DataSource dataSource) {
+        this.db = JdbcClient.create(dataSource);
+    }
+
+    @GetMapping("/payments")
+    Collection<Payment> hello() {
+        return this.db
+                .sql("select * from payments")
+                .query((rs, rowNum) -> new Payment(
+                        rs.getString("id"),
+                        rs.getString("name"),
+                        rs.getString("billing_address"),
+                        rs.getTimestamp("created_at").toInstant()
+                ))
+                .list();
+    }
+}
+
+
+@Configuration
+@EnableScheduling
+class VaultConfiguration {
+
+    private final Log log = LogFactory.getLog(getClass());
+
+    private final ContextRefresher contextRefresher;
+
+    private final ApplicationEventPublisher publisher;
+
+    VaultConfiguration(@Value("${spring.cloud.vault.database.role}") String databaseRole,
+                       @Value("${spring.cloud.vault.database.backend}") String databaseBackend,
+                       SecretLeaseContainer leaseContainer,
+                       ContextRefresher contextRefresher, ApplicationEventPublisher publisher) {
+        this.contextRefresher = contextRefresher;
+        this.publisher = publisher;
+        leaseContainer.addLeaseListener(event -> {
+            if (String.format("%s/creds/%s", databaseBackend, databaseRole)
+                    .equals(event.getSource().getPath())) {
+                if (event instanceof SecretLeaseExpiredEvent) {
+                    publisher.publishEvent(new RefreshEvent(this, null, "vault or bust!"));
+                }
+            }
+        });
+    }
+
+    @Scheduled(initialDelayString="${kv.refresh-interval}",
+            fixedDelayString = "${kv.refresh-interval}")
+    void refresher() {
+        contextRefresher.refresh();
+        log.info("refresh KV secret");
+    }
+}
+
+```
+
+## Changelog
+- 2024-05-03 15:51:22 - 

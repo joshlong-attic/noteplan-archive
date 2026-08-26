@@ -1,0 +1,86 @@
+# 2024-07-22 | get setup with cloud foundry
+
+
+Mark Fynes
+  7:00 AM
+Hey Josh - sorry mate.. it’s been too long getting back to you.. I finally found something you might be able to use - turns out you can use this site apps.sys.dhaka.cf-app.com to get to a cloud foundry instance on the internet - no vpn needed, just your broadcom login creds.. I’d recommend you ping David Stevenson to get a quota increase from the anemic default of just 5GB, and the foundation isn’t very fast but the good news it that it has one of the most comprehensive marketplaces - even has the GenAI service running with llava LLM ‘as a service’.
+hit this site and use link at bottom to sign in with “Broadcom Okta Prod”.. then when you use the cf cli, login as follows
+cf login -a https://api.sys.dhaka.cf-app.com --sso
+I had a tonne of fun last week doing a ‘cf 101’ pitch to canadian army last week throwing staticfile buildpack served reactjs and a spring rest service over postgres both behind spring cloud gateway in like 5 commands and almost no yaml… :slightly_smiling_face:
+-Mark
+
+i setup an org , `bootiful`,  and a space `dev`:
+
+`cf target -o bootiful -s dev `
+
+now i can enumerate the apps 
+
+`cf apps`
+
+there are some amazing offerings:
+
+```
+Getting all service offerings from marketplace in org bootiful / space dev as joshua.long@broadcom.com...
+
+offering                    plans                                                   description                                                                                                                                                                                                                   broker
+app-autoscaler              standard                                                Scales bound applications in response to load                                                                                                                                                                                 app-autoscaler
+credhub                     default                                                 Stores configuration parameters securely in CredHub                                                                                                                                                                           credhub-broker
+smb                         Existing                                                Existing SMB shares (see: https://code.cloudfoundry.org/smb-volume-release/)                                                                                                                                                  smbbroker
+scheduler-for-pcf           standard                                                Scheduler service                                                                                                                                                                                                             scheduler-for-pcf
+csb-azure-mysql             mini                                                    Azure Database for MySQL servers                                                                                                                                                                                              cloud-service-broker-azure
+csb-azure-postgresql        mini                                                    Azure Database for PostgreSQL                                                                                                                                                                                                 cloud-service-broker-azure
+p-cloudcache                extra-small, dev-plan                                   VMware GemFire for Tanzu Application Service(version "2.0.1-build.7", VMware GemFire version "10.0.2-rc.1") offers the ability to deploy a VMware GemFire cluster as a service in VMware Tanzu Application Service for VMs.   cloudcache-broker
+p-redis                     shared-vm                                               Redis service to provide pre-provisioned instances configured as a datastore, running on a shared VM.                                                                                                                         p-redis
+p.redis                     on-demand-cache                                         Redis service to provide on-demand dedicated instances configured as a cache.                                                                                                                                                 redis-odb
+p.mysql                     db-small, db-leader-follower, db-small-ha, db80-small   Dedicated instances of MySQL                                                                                                                                                                                                  dedicated-mysql-broker
+p.rabbitmq                  single-node                                             RabbitMQ service to provide dedicated instances of this high-performance multi-protocol messaging broker                                                                                                                      rabbitmq-odb
+csb-google-mysql            gcp-mysql8-tiny                                         MySQL is a fully managed service for the Google Cloud Platform.                                                                                                                                                               cloud-service-broker-gcp
+csb-google-postgres         gcp-postgres-tiny                                       PostgreSQL is a fully managed service for the Google Cloud Platform.                                                                                                                                                          cloud-service-broker-gcp
+csb-google-storage-bucket   example-plan                                            Google Cloud Storage that uses the Terraform back-end and grants service accounts IAM permissions directly on the bucket.                                                                                                     cloud-service-broker-gcp
+postgres                    on-demand-postgres-small                                Postgres service to provide on-demand dedicated instances configured as database.                                                                                                                                             postgres-odb
+p.config-server             standard                                                Service to provide configuration to applications at runtime.                                                                                                                                                                  scs-service-broker
+p.service-registry          standard                                                Deploys Eureka server as a service registry for application clients.                                                                                                                                                          scs-service-broker
+p-dataflow                  standard                                                Deploys Spring Cloud Data Flow servers to orchestrate data pipelines                                                                                                                                                          p-dataflow
+p-dataflow-messaging        proxy                                                   Proxies to the Spring Cloud Data Flow messaging service instance                                                                                                                                                              p-dataflow
+p-dataflow-relational       proxy                                                   Proxies to the Spring Cloud Data Flow datastore service instance                                                                                                                                                              p-dataflow
+p.gateway                   standard                                                Spring Cloud Gateway for VMware Tanzu                                                                                                                                                                                         scg-service-broker
+wavefront-proxy             standard                                                Proxy service to send points to a Wavefront instance                                                                                                                                                                          wavefront-service-broker
+minio                       small, large-ha                                         Bitnami MinIO®                                                                                                                                                                                                                minio
+genai                       shared                                                  GenAI on Tanzu Platform for Cloud Foundry provides integrations with a wide range of generatitive AI models via an AI API proxy.                                                                                              genai-service
+
+TIP: Use 'cf marketplace -e SERVICE_OFFERING' to view descriptions of individual plans of a given service offering.
+
+```
+
+
+
+## using graalvm 
+
+[1:321:33https://github.com/tfynes-pivotal/cf-java-tools/tree/main1:331:341:36](https://vmware.slack.com/archives/D06LQDEV29Y/p1721680561617079)
+oh that’s where the story gets even better.. there’s a v3 graalvm buildpack up there.. you can even have the platform do the native compilation for you..
+it’s slow and could timeout on anything more than hello world.. but it’s turn-key for simple demos
+
+[https://github.com/tfynes-pivotal/cf-java-tools/tree/main](https://github.com/tfynes-pivotal/cf-java-tools/tree/main) 
+i cf push helloworld with -Pnative and graalvm tools in the pom.xml.. but it’s just a JIT pushed app..
+
+then i run that cf-java-optimizer.sh script telling it the app name in TAS..
+the script pulls the java back down off the platform, and redeploys it to be staged using native image buildpack (takes about 15mins).. but then it wires the native version of the app to the same cf ingress route so you hopefully get the JIT and native images load-balanced in one command
+again reallyjust working for helloworld now with the relative youth of the beta v3 buildpack.. but i love running native java in 32MB for helloworld and < 128MB for spring jpa apps on postgres (samples in that repo) (Please excuse my horrible java here…)
+
+
+
+
+
+
+
+
+
+
+
+Joshua Long
+  1:17 PM
+
+## Changelog
+- 2024-07-22 13:18:5 - 
+- 2024-07-22 13:21:21 - just logged in. the redirect in browser for CF itself didn't work but it didn't matter as i was already signed in so it let me then do the cf login
+- 2024-07-22 13:37:9 - mark spilled the delicious tea on GraalVM native imags on CF 

@@ -1,0 +1,174 @@
+# 2023-01-16 | CS manifold is like Lombok on steroids 
+
+[GitHub - manifold-systems/manifold: Manifold is a Java compiler plugin, its features include Metaprogramming, Properties, Extension Methods, Operator Overloading, Templates, a Preprocessor, and more.](https://github.com/manifold-systems/manifold)
+
+code: github.com/coffee-software-show/manifold 
+
+
+## script 
+Add this the `plugins` stanza in your gradle build 
+```    id "systems.manifold.manifold-gradle-plugin" version "0.0.2-alpha" 
+```
+
+In your dependencies stanza add the following: 
+
+```
+    def manifoldVersion = manifold.manifoldVersion.get()
+
+    implementation "systems.manifold:manifold-tuple-rt:${ manifoldVersion }"
+    implementation "systems.manifold:manifold-json-rt:${manifoldVersion}"
+    implementation "systems.manifold:manifold-science:${manifoldVersion}"
+    implementation "systems.manifold:manifold-collections:${ manifoldVersion}"
+    implementation "systems.manifold:manifold-text:${ manifoldVersion}"
+
+    annotationProcessor "systems.manifold:manifold-props:${manifoldVersion}"
+    annotationProcessor "systems.manifold:manifold-tuple:${manifoldVersion}"
+```
+
+Register the following plugin and configuration: 
+
+```
+
+manifold {
+    manifoldVersion = '2022.1.38'
+}
+```
+
+Then at the bottom of the build.gradle, add the following to register some customizations for gradle 
+
+```
+tasks.named('jar') {
+ manifest {
+   attributes('Contains-Sources':'java,class')
+ }
+}
+
+tasks.withType(JavaCompile) {
+    options.compilerArgs += ['-Xplugin:Manifold']
+}
+
+```
+
+Then, you're done. 
+
+Then show them how to install the plugin for their favorite IDE. Im using IntelliJ so I'll show them how to use it there. I don think there are really competitive plugins for emacs / visual studio code / eclipse as yet, but who knows. Maybe one day? 
+
+## tricks 
+
+
+```java
+
+@Slf4j
+@SpringBootApplication
+public class ManifoldApplication {
+
+    public static void main(String[] args) {
+        SpringApplication.run(ManifoldApplication.class, args);
+    }
+
+    @Bean
+    ApplicationRunner runner() {
+        return args -> {
+
+            //
+            @Jailbreak
+            Cart cart = new Cart(new Customer("Josh", new Address("777 Spring Street", "88888")));
+            log.info("the total is {}", cart.total.get());
+            cart.total.set(100D);
+            log.info("the total is {}", cart.total.get());
+            cart.recalculate();
+
+            //
+            var anonymousTuple = (1, 2);
+            var namedTuple = (name:"Josh", age:39);
+            log.info("anonymousTuple value #1: {}", anonymousTuple.item1);
+            log.info("namedTuple value 'name': {}", namedTuple.name);
+
+            //
+            var distanceInKm = (Length) (4 * 2km);
+            log.info("the distance is {}", distanceInKm);
+
+            // import static manifold.collections.api.range.RangeFun.*;
+            for (var i : 2to 5) {
+                log.info("i={}", i);
+            }
+
+            //
+            cart += new LineItem("spam", 22.5f);
+            cart += new LineItem("eggs", 42.0f);
+            log.info("the total is {}", cart.total.get());
+
+            //
+            var data = new ArrayList<Number>(List.of(1, 1, 2, 3, 4, 5));
+				log.info(data.chaos().toString());
+
+				log.info("the customer lives on {}", cart.customer.address.street);
+
+
+        };
+    }
+}
+
+
+class Cart {
+
+    private final List<LineItem> lineItems = new ArrayList<>();
+
+    private final AtomicReference<Double> total = new AtomicReference<>();
+
+    private final Customer customer;
+
+    Cart(Customer customer) {
+        this.customer = customer;
+    }
+
+    private void recalculate() {
+        synchronized (this.lineItems) {
+            this.total.set(this.lineItems.stream()
+                    .map(LineItem::price)
+                    .mapToDouble(Float::doubleValue)
+                    .sum());
+
+        }
+    }
+
+    public Cart plus(LineItem lineItem) {
+        this.lineItems.add(lineItem);
+        this.recalculate();
+        return this;
+    }
+}
+
+record Address(String street, String zipCode) {
+}
+
+record Customer(String name, Address address) {
+}
+
+record LineItem(String product, float price) {
+}
+
+
+
+```
+
+
+
+
+## Notes 
+You can configure the Maven or Gradle plugin then add the requisite dependencies. Usually, for any given module, it's of the form 
+
+`implementation foo-rt` 
+`annotationProcessor foo`
+
+So, `foo-rt` and `foo` together 
+
+It only works in IntelliJ. No VS code or Eclipse support so far as I can tell. 
+
+Which got me wondering, what about the Spring javaformat plugin. Perhaps this is irrelevant, but the Spring Javafornat Maven plugin does its work by embedding the Eclipse code formatter. 
+Anyway, I applied it and, yah, it doesnt know what to do with any of the weird syntax. It just leaves all Manifold-tainted lines of code untouched. Itll reformat stuff above and below it, tho, which can wreak havoc on the indents since now things are inconsistent. 
+So, as much as it pains me to say it, maybe this time it's actually better to just use IntellIJ's inbuilt code formatter. If youre using Manifold, the assumption is youre using IntelliJ, anyway. Or emacs. Nobody uses emacs tho. Emacs uses you to carry out its will as our text editing overlord.
+
+
+## Changelog
+- 2023-01-16 10:3:54 - It adds things like tuples, multiple return values, and more 

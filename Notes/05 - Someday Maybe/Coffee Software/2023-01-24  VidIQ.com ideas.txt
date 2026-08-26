@@ -1,0 +1,26 @@
+# 2023-01-24 | CS | VidIQ.com ideas 
+
+These are all suggestions for videos that have a high probability of taking off 
+
+Spring Boot: Deploying to Heroku	
+Spring Boot: Scaling Out to Multiple Servers	
+Spring Boot: Securing Your Applications with Spring Security	
+Spring boot: Use this guide to help unleash the power of this Java Framework.	
+How to use Spring Boot to build a reliable event processing system.	
+Spring Boot: Deploying a RESTful Web Service	
+Spring Boot: Install, Configure, and Use Maven	
+Why Spring Boot makes it easy to build microservices	
+Spring Boot: Method Level Security	
+Spring boot: The best Java development tools for building microservices.	
+Java in the Enterprise: Tips and tricks for building successful Java applications.	
+Java tips for building a real-time web application with Spring Boot and PostgreSQL.	
+Java for Event Processing: Learn how to take advantage of the power of Java to process events quickly and easily.	
+Journey through the Past, Present, & Future of Java	
+Modern Java microservices in the cloud	
+Behind our app, there's a lot of Java!	
+GitHub Skyline: your GitHub contributions in 3D #shorts	
+Reimagining Java for the Age of Cloud (Ben Evans)	
+
+
+## Changelog
+- 2023-01-24 19:4:36 - started this list and subscription today

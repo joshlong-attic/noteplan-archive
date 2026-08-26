@@ -1,0 +1,7 @@
+# 2024-04-19 | figure out why the API for the new Mogul system isn't working
+
+i think i need just a health check or something, because my stock standard http app returning http `200` on `:8080/` works fine.
+
+
+## Changelog
+- 2024-04-19 12:42:38 - 

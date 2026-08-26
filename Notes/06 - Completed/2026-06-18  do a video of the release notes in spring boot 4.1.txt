@@ -1,0 +1,4 @@
+# 2026-06-18 | do a video of the release notes in spring boot 4.1
+
+## Changelog
+- 2026-06-18 0:44:2 - 

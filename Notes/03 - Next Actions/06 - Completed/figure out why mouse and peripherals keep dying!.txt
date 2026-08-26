@@ -1,0 +1,11 @@
+# 2022-03-01 | figure out why mouse and peripherals keep dying! 
+
+I am going to try just attaching the mouse and the monitor directly  
+
+## look into some of these? Maybe theyre more reliable. 
+https://www.laptopmag.com/best-picks/best-usb-c-hub-for-macbook-pro 
+https://www.laptopmag.com/articles/best-docking-stations 
+[Best USB-C Hub in 2022 - CNET](https://www.cnet.com/tech/computing/best-usb-c-hub-docking-station/) 
+
+## Changelog
+- 2022-03-01 21:40:11 - 

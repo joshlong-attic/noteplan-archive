@@ -1,0 +1,7 @@
+# 2022-09-01 | try this to visualize finances 
+
+
+[SankeyMATIC: Build a Sankey Diagram](https://sankeymatic.com/build/)
+
+## Changelog
+- 2022-09-01 11:48:43 - saw this last night 

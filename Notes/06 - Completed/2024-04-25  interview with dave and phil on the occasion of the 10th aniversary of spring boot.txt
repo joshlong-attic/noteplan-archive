@@ -1,0 +1,91 @@
+# 2024-04-26 | interview with dave and phil on the occasion of the 10th aniversary of spring boot
+
+## questions 
+
+### my questions 
+- who are u? 
+- what was the genesis of the project? why do this instead of writing an even cooler XML namespace or something? 
+- what were you both working on prior to this? why were you here, at that time, able to do this? it's not like the spring team often has a lot of spare hands
+- was paul maritz knocking on our doors demanding a new convention over configuration story for java, or did it have roots in something less profound, like embedded web servers? 
+- what's the timeline? contextualize this for us. we'd just started pivotal. then what? did we start this effort before or after that? 
+- why `start.spring.io` ? why not maven archetypes or spring roo or whatever? 
+- why not roo, or grails?  
+- boot starters: how and why 
+- inquiring minds want to know: did we develop the ASCII art first, and then the framework, or did we develop the framework then the ASCII art? 
+- I remember seeing GitHub stars sort of light up on that. Also, the migration to GitHub was relatively new. this was one of the first projects, IIRC, that didn't use JIRA, but GitHub issues. did Github play a role in Boot's surge in popularity? 
+- spring framework 4 introduced conditionals beans. was that to support boot, or did boot arise from it? 
+- autoconfiguration is such an incredibly good idea. we used springs service loader mechanism, which in turn delegates to the JDK service loader mechanism. why hadnt we done this before? it just seems so dang natural when u realize u can now distribute a jar that does something interesting just by being there. 
+- what were influences on boot? dropwizard? grails? roo? rails? 
+- observability and production-readiness have also been top of mind from the jump. like, i dont think anybody would argue we didnt care about production before, but we stressed it. actuators. metrics. self cotnained jars. was there a purposful study of all things production worthy? memory isnt so good. did we embrace the 12 factor manifesto before boot (cuz we had CF) or did it start making sense once we had boot? 
+- how did our cloud initiatives figure into boot's success? 
+- microservices. fad or fact ? was it lightning in a bottle that boot came out batteries included around the same time as boot ? 
+- spring cloud
+	- originally ramnivas' project
+	- got partners like gcp, azure, alibaba, aws 
+	- was the first spring project to build on _top_ of boot, not under it.
+	- now we have spring cloud data flow, Spring AI, Spring Modulith
+- there are tons of ecosystem integrations as well and its sorta weird cuz we get the low level bit _and_ the high level bit in the same project: eg, mybatis-spring, and then a mybatis autoconfiguration and starter, in effect biffurcating the dependency graph 
+- which of you is paul and which is john?  
+
+
+### chatgpt 
+Interviewing the co-founders of a significant project like the Spring Boot Java framework offers a fantastic opportunity to delve into their experiences, insights, and personal journeys. Here's a mix of probative and amusing questions that should keep your interview engaging and informative:
+
+1. **Background and Inspiration:**
+   - What initially inspired you to develop Spring Boot?
+   - Can you share a pivotal moment in your career that led you to this point?
+
+2. **Challenges and Solutions:**
+   - What was the biggest technical challenge you faced while developing Spring Boot, and how did you overcome it?
+   - Is there a feature you wished to implement but had to abandon or revise significantly?
+
+3. **Technical Insights:**
+   - How do you ensure Spring Boot stays relevant with the evolving tech landscape?
+   - What are some underutilized features of Spring Boot that you wish more developers knew about?
+
+4. **Community and Collaboration:**
+   - How has the community shaped the development of Spring Boot?
+   - Could you share a memorable piece of feedback from a user that led to a change or improvement?
+
+5. **Future Vision:**
+   - Where do you see Spring Boot in the next five years?
+   - Are there any upcoming features or projects related to Spring Boot that excite you?
+
+6. **Advice for Developers:**
+   - What advice would you give to developers starting with Spring Boot today?
+   - What common mistakes do you see developers making with Spring Boot?
+
+7. **Leadership and Team Dynamics:**
+   - How do you foster innovation within your team?
+   - What’s your approach to resolving disagreements within the team about a project’s direction?
+
+8. **Personal Reflections:**
+   - If you weren't working on Spring Boot, what other project would you love to tackle?
+   - Looking back, is there anything you would have done differently in Spring Boot’s development process?
+
+9. **Amusing and Light-hearted:**
+   - If Spring Boot were an animal, what would it be and why?
+   - Have you ever included an Easter egg in Spring Boot? If not, what would you imagine it could be?
+
+10. **Rapid Fire Round:**
+    - Favorite programming language (besides Java)?
+    - Tabs or spaces?
+    - The best piece of code you’ve ever written?
+    - Coffee or tea during coding sessions?
+
+11. **Closing Thoughts:**
+    - What's the one message you want every Spring Boot user to take away from this interview?
+    - How can aspiring developers contribute to the Spring Boot project or its community?
+
+These questions should help you cover a broad spectrum of topics, from technical details and community interaction to personal anecdotes and future aspirations.
+
+
+## Resources
+
+* August 06th, 2013 - Simplifying Spring for Everyone - https://spring.io/blog/2013/08/06/spring-boot-simplifying-spring-for-everyone
+
+
+## Changelog
+- 2024-04-25 22:25:24 - i need a thumbnail picture and i need to prepare some interview questions 
+- 2024-04-25 23:13:42 - gathering resources
+- 2024-04-26 10:9:57 - a rousing success! i need to download the files from streamyard

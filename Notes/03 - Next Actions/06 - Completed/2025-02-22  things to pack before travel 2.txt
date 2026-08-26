@@ -1,0 +1,16 @@
+# 2025-02-25 | things to pack before travel
+
++ [x]  extra libre 3 sensor 
++ [x] pills 
++ [x] asthma inhaler
++ [x] sanitizing wet wipes (for glasses _and_ to apply the libre 3 sensor)
++ [x] ROG
++ [x] Microphone set
++ [x] laptop
++ [x] heavy jacket
++ [x] adhesives for the libre 3 sensor
++ [x] passport
+
+## Changelog
+- 2025-02-22 23:25:38 - I'm starting to travel on tuesday. 
+- 2025-02-25 0:38:14 - my laptop died! like the day befoire i was set to board! weird freakout! kernel panics aplenty. sadness. took it to apple store and they said theyd return it by march 1 to my home.

@@ -1,0 +1,12 @@
+# 2022-03-01 | check the response from the adobe premiere pro community forum
+
+- right now ive got an attempt at pre-rendering the green screen of me against the gs when im typing stuff out. I launched it 6h ago (@14:00) and it's got another 5h to go until it's finished. Right now , `aerendercore` has 32gb of RAM
+- I managed to get this video of the green screen encoded so it no longer needs AE. Let's add it to the TL 
+- I tried doing render & replace and that didn't quite do the trick. It omits the opacity even if I chose QuickTime; let me fiddle with the codec [Render and replace media in Premiere Pro](https://helpx.adobe.com/premiere-pro/using/render-replace-effects-compositions.html) fta: " The only preset that supports alpha is the GoPro CineForm With Alpha preset. All other presets flatten any alpha channel."
+
+
+- I posted a question on [the adobe premiere pro community forum](https://community.adobe.com/t5/premiere-pro-discussions/how-to-retroactively-render-amp-replace-an-ae-comp-after-it-s-been-cut-a-number-of-times/td-p/12746779)
+
+## Changelog
+- 2022-03-01 21:39:30 - 
+- 

@@ -1,0 +1,10 @@
+# 2023-03-11 | ST | grpc spring native
+
+Work on grpc spring native at 17:00 maybe I could put this in my github.com/bootiful-spring-native/hints project?
+
+## Changelog
+- 2022-03-01 21:44:27 - [Getting grpc-netty-shaded working in a GraalVM Native Image Build? · Issue #7534 · grpc/grpc-java · GitHub](https://github.com/grpc/grpc-java/issues/7534) 
+- [gRPC | Build Native Java Apps with GraalVM](https://build-native-java-apps.cc/framework/samples/spring-native/grpc/) 
+- 2022-12-01 11:44:56 - revisiting this, I wonder what it would look like to do serializatino of grpc types with spring boot 3 aot's code generation facilities?
+- 2022-12-07 16:27:35 - dr. syer put together a trivial example with AOT support https://github.com/dsyer/native-grpc
+- 2023-03-11 23:21:43 - optimizing latency jn grpc https://medium.com/@knowledge.cafe/optimizing-for-latency-and-throughput-grpc-and-spring-boot-6e127561901b

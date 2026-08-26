@@ -1,0 +1,15 @@
+# 2024-01-12 | tanzu spring runtime or vmware spring runtime 
+per michael minella 
+TSR
+Pricing - $500/core. There is also an “all you can eat” option for 9000+ cores which is list around $4.5m but can be drastically reduced.
+What is included - See spring.io/support (we recently updated this page and included an FAQ at the bottom that should help)
+What are the support timelines - All support timelines are as they are displayed on the project pages on spring.io. For example, the support timeline for Spring Boot can be found at https://spring.io/projects/spring-boot#support
+SLA/SLO/etc - We follow the Tanzu SLAs found here: https://tanzu.vmware.com/support/offerings
+The private repository - We have had many customers ask why they should pay for something that we are giving away for free. This also enables us to have a mechanism for delivering other add ons that are commercial (see Adib’s list for example). The private repository also comes with added support concepts
+     Historically, buying support meant that you had the opportunity to open a support ticket to have us backport a fix to an older, commercially supported, version. But you still had to make the request and we wouldn’t do a release unless you did. Going forward, all projects will do quarterly releases of all commercially supported versions to the private repo. This allows users to get dependency updates/etc proactively for the life of the version without needing to request it, but it also allows users to predict and schedule when a commercially supported version is released (think Microsoft patch Tuesday).
+     For versions that align with Spring Boot 2.x, only Spring Boot will be in the private repository. Everything else will be the status quo. For versions that align with Spring Boot 3.x, the entire portfolio will be in the private repository. Once a version goes out of OSS support and into commercial support it will only be available via the private repository. Code updates will be made via a private fork that is not available to the public and releases will only be done to repo.spring.vmware.com.
+Support will still work the same in that if a customer has a request, they will still open a ticket and it will go through the same levels of support. They are not granted any additional/special access to the engineering team, etc.z
+We are working on adding additional value add to the TSR offering. The Spring Health Assessment Report is a small sampling of what we hope to do with Application Analyzer. There we plan to provide insights into each Spring app an enterprise has as well as automated upgrades using OpenRewrite recipes. More of this is to come.
+
+## Changelog
+- 2024-01-12 12:43:44 - 

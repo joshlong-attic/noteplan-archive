@@ -1,0 +1,5 @@
+# 2022-11-17 | follow up with Rabbitmq Arnaud cologi
+
+## Changelog
+- 2022-10-18 12:16:53 - we had a podcast but it keeps getting pushed back 
+- 2022-11-17 14:17:22 - the episode has since been recorded and went out last week. huzzah

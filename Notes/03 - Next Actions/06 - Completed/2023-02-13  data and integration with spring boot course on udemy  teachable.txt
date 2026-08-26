@@ -1,0 +1,23 @@
+# 2023-02-13 | data and integration with spring boot course on udemy / teachable 
+
+Im going to use the livestreams as a way to explore various technologies, the applications that result from that ill then re-code, live, for my teachable course or udemy course 
+
+Its going to be awesome 
+
+- spring batch https://github.com/coffee-software-show/lets-code-spring-batch 
+- esper https://github.com/coffee-software-show/complex-event-processsing-with-esper
+- spring integration 
+	- reactive integration https://github.com/coffee-software-show/graphql-subscriptions-and-integration
+- flowable 
+- spring data itself 
+- spring cloud stream 
+- spring cloud function https://github.com/spring-cloud/spring-cloud-function/tree/main/spring-cloud-function-samples/function-sample-aws-native
+- graphql / rsocket  / other reactive first approaches 
+- data flow 
+- drools? 
+- rabbitmq 
+- kafka and kafka streams 
+- 
+
+## Changelog
+- 2023-02-13 2:49:42 - 

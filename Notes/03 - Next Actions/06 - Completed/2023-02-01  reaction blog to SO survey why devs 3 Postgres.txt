@@ -1,0 +1,272 @@
+# 2023-02-05 | reaction blog to SO survey why devs <3 Postgres
+
+
+
+Here are the files I gave to Jen Krazit
+![file](2023-02-01%20%20reaction%20blog%20to%20SO%20survey%20why%20devs%203%20Postgres_attachments/output.docx)![file](2023-02-01%20%20reaction%20blog%20to%20SO%20survey%20why%20devs%203%20Postgres_attachments/psql.md)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+## draft 
+# Reaction Blog to Why Devs Love PostgreSQL 
+
+
+The Stackoverflow 2022 survery report is out, and it's jam packed with good stuff. I want to take a moment to analse one  section of the report that's near and dear to my heart: databases. Sure, I normally spend my time thining about ways to build applications that benefit from solid databaswes, but this years report really excited me. They asked some 63k+ people which databases they most preferred to use.  In toto, across all respondants, MySQL won out - 46.85% to 43.59% for PostgrSQL. But across those who selfidentifeid as a professional, PostgreSQL won 46.48 to 45.68. Just barely, but it did. And I think this is a _phenomenal_ thing. 
+
+Now, obviously im a bit biased. I bought the domain mysqlforkedalloverthefloor.com when Oracle bought and then spoiled MySQL some years ago. I dont use MySQL or particularly enjoy it, and for some good reasons: I think Postgresql is the better tool and deserves to be more popular. 
+
+I am also a wee bit worried that MySQL won out across those who self identified as learning to code. I can only hazard guesses as to why it seems to be the thing people first reach for in 2023. I know some of the reasons why it was the first thing folks reached 20 years ago. it was everywhere. it's the "M" in the "LAMP" architecture ffs! It was ewasy to install on every operating system, and it was opensource. 
+
+Contrast this with PostgreSQL which didnt even work on Windows, the platform on whcih most developers write code, until version 8.0 in  2005, and you can imagine why PostgreSQl's upkeep was so much slower. imagine, not having a native server build for wndows a full 13 years after formally debuting! needless to say, PostgreSQl missed out on a lot of ground. 
+
+so while mysqls inertia means its still the first thing those learning to code reach for, I hoep that will change. postgresql is an amazing tool. and in todays worldl with Docker containers, its trivially easy to get a working PostgreSQL _or_ mySQl instance up and running. Here's a defintion you could use for your `docker-compose.yaml` file: 
+
+
+```yaml
+version: '3'
+services:
+  postgres:
+    image: postgres:latest
+    environment:
+      - POSTGRES_USER=postgres
+      - PGUSER=postgres
+      - POSTGRES_NAME=postgres
+      - POSTGRES_PASSWORD=postgres
+    ports:
+      - "5432:5432"
+```
+
+Then just run: 
+
+```shell
+docker-compose up 
+```
+
+Yoyu can connect using: 
+
+```shell
+PGPASSWORD=postgres psql -U postgres -h localhost postgres 
+```
+
+Easy!  
+
+while I dont fully understand mysqls dominance for those learning to code, I can definitely see why the so called professionals love it. its about as good as it gets, and its hard to beat the price! now, would I say it does _everything_ you'd ever need, as well as the most expensive databases, like oracle database? Proably not. but thats not the valye  proposition, for me, at least. for me it's the fact that it does  _most_ of what I want. and the community fills in the gaps. 
+
+I remember  in 2008 learning bout something called [compiere](https://en.wikipedia.org/wiki/Compiere), an open source ERp system written using java (and swing!) that made extensive use of oracle database. But somebody - I forget who (EnterpriseDB, maybe?) - had managed to introduce a few compatibility features to postgresql such that this robust era system could be made to run on postgresql. There are a _ton_ of projects aimed at building on PostgreSQL and adding oralcledb compatibility. I think the one in question might have been **EnterpriseDB**, a company and project that endures today, albeit as a brand of Great Hill Partners since 2019. Amazing! 
+
+and enterprisedb isnt alone. there are a good many projects out thtere that purport to teach postgresql new tricks and extend its oracle compatability layer. https://github.com/orafce/orafce is one effort. EnterpriseDB is one possible option. Another is https://github.com/IvorySQL/IvorySQL, which builds on the aforementioned orafce. 
+
+
+
+and this, my friends, speaks to the heart of why I lvoe postgresql so much: it's extensible! there are a ton of projects that extend PostgreSQl, as infrasturcture. 
+
+* citrus 
+* pgpool
+* greenplum
+* timescale
+* postgis 
+* neon cloud
+* yugabytedb
+* enterprisedb
+* pgbouncer
+* pgbackrest
+
+
+not to mention that there are tons of extensions extend Postgres' type system 
+* btree_gin 
+* btree_gist 
+* cites. (Case insensitive strings) 
+* cube (multidimensional cubes) 
+* dblink 
+* dict_int
+* earthdistance
+* file_fdw
+* foreign data wrappers
+* http 
+* isn 
+* pg_cron 
+* pg_freesspacemap
+* pg_prewarm 
+* pg_trgm 
+* pg_audit 
+* pgcrypto 
+* plcoffee - run coffee script in PostgreSQL with PL/Coffeescript (v8)
+* pljava https://tada.github.io/pljava
+* pl LS (livescript) 
+* plpgsql - postgresql procedural language) 
+* plv8 (run javascript!) 
+* sslinfo 
+* uuid-ossp 
+* vector
+* unaccent
+* rum - GIN-like index for text search
+
+the usual features also make postgresql attractive: 
+
+acid compliance, scalability, data integrity, great security, etc. etc. basically, lots of tools to ensure the integrity - consistency and security - of your data
+
+now I know youre not all that impressed with this stuff, today, when plenty of databases purport to offer this stuff, but its important! Remember, there was a time when MySQL's default backend engine MyIASM 3 and earlier - would silently accept DDL constraints enforcing data integrity and then just ignore it, letting the users put whatever they wanted in. Oh, but it's web scale. Give me a break! 
+
+
+I love it because it works well in a spring and java pp, too. Whether youre using reactive APIs, or plan on using the new project Loom with the traditional JDBC APIs, you can bet your bottom dollar postgresql will ship with great support, perform well, and meet youre usecases. Going a step further, Postgresql was one of the early databases to support mvcc, a pattern designed to support consistency for both reads and writes, without blocking each other 
+
+from the docs: 'The main advantage of using the MVCC model of concurrency control rather than locking is that in MVCC locks acquired for querying (reading) data do not conflict with locks acquired for writing data, and so reading never blocks writing and writing never blocks reading. PostgreSQL maintains this guarantee even when providing the strictest level of transaction isolation through the use of an innovative Serializable Snapshot Isolation (SSI) level.' 
+
+
+
+---
+## notes 
+- https://survey.stackoverflow.co/2022/#most-popular-technologies-database-prof they talk about how professionals are just ever so slightly to like Postgres more than MySQL these days. 
+- of all respondents, 46.85% chose mysql, 43.59% chose postgresql. But among professionals,postgresql eked out the win: 46.48% 
+- worryingly, for those learning to code, postgresql wasn't even in the top 3! Mysql Mongodb and sqlite all had to spots.
+	- I wonder about this a lot. people should use postgresql over mysql first. But u have to sort of consider how mysql took root. It was installed everywhere, and insecure and ready to use out of the box. 
+	- contrast that with Postgres. Postgres didnt event run on windows - the platform people use more than anything else to develop software, according to the same survey -up until version 8.0! Sure, Postgresql is now at version  14, and version 8 just came out in 2005. The first formal release came out in 1997, 13 years earlier!
+	- so maybe mysql has inertia and people just reach for it? It was such a lynchpin part of the LAMP stack for decades, after all! Theres a ton of documentation. So maybe inertia and ease-of-use help explain mysql proliferation? Who knows. But I dont know why. These days, either one of them is really easy to use in docker. 
+	- and, importantly, I think postgresql is just a better piece of kit. 
+- im super biased, of course. one of the reasons I learned unix and linux in particular was to be able to work with and use postgrealq without having to ssh into to a box at work in 2001! I jus wanted to be able to run postgrsql.. 
+- what really sells me is the various efforts at making postgresql oracle compatible. I think oracledb is probably the most mture of the databases out there, but with oracle prices and licensinging, and given that postgresql can do 95% of what folks want, why would you bother? 
+- in 2008 I remember learning bout something called [compiere](https://en.wikipedia.org/wiki/Compiere), an open source ERp system written using java (and swing!) that made extensive use of oracle database. But somebody - I forget who - had managed to introduce a few compatibility features to postgresql such that this robust era system could be made to run on postgresql. There are a _ton_ of projects aimed at building on PostgreSQL and adding oralcledb compatibility. I think the one in question might have been **EnterpriseDB**, a company and project that endures today, albeit as a brand of Great Hill Partners since 2019. 
+	- there are a good many such offerings that aim to extend postgresql to improve its compatibility with oracle's offerings. 
+- and this, my friends, is the real reason I think professionals love postgresql: its extensible. 
+- there are tons of full blown projects extending postgresql the server 
+	- https://supabase.com/docs/guides/database/extensions
+	- citrus 
+	- pgpool
+	- greenplum
+	- timescale
+	- postgis 
+	- neon cloud
+	- yugabytedb
+	- enterprisedb
+	- pgbouncer
+	- pgbackrest
+- not to mention that there are tons of extensions extend Postgres' type system 
+	- btree_gin 
+	- btree_gist 
+	- cites. (Case insensitive strings) 
+	- cube (multidimensional cubes) 
+	- dblink 
+	- dict_int
+	- earthdistance
+	- file_fdw
+	- foreign data wrappers
+	- http 
+	- isn 
+	- pg_cron 
+	- pg_freesspacemap
+	- pg_prewarm 
+	- pg_trgm 
+	- pg_audit 
+	- pgcrypto 
+	- plcoffee - run coffee script in PostgreSQL with PL/Coffeescript (v8)
+	- pljava https://tada.github.io/pljava
+	- pl LS (livescript) 
+	- plpgsql - postgresql procedural language) 
+	- plv8 (run javascript!) 
+	- sslinfo 
+	- uuid-ossp 
+	- vector
+	- unaccent
+	- rum - GIN-like index for text search
+- the usual features also make postgresql attractive: 
+	- acid compliance, scalability, data integrity, great security, etc. etc. basically, lots of tools to ensure the integrity - consistency and security - of your data
+	- now I know youre not all that impressed with this stuff, today, when plenty of databases purport to offer this stuff, but its important! Remember, there was a time when MySQL's default backend engine MyIASM 3 and earlier - would silently accept DDL constraints enforcing data integrity and then just ignore it, letting the users put whatever they wanted in. Oh, but it's web scale. Give me a break! 
+- I love it because it works well in a spring and java pp, too. Whether youre using reactive APIs, or plan on using the new project Loom with the traditional JDBC APIs, you can bet your bottom dollar postgresql will ship with great support, perform well, and meet youre usecases. Going a step further, Postgresql was one of the early databases to support mvcc, a pattern designed to support consistency for both reads and writes, without blocking each other 
+	- from the docs: 'The main advantage of using the MVCC model of concurrency control rather than locking is that in MVCC locks acquired for querying (reading) data do not conflict with locks acquired for writing data, and so reading never blocks writing and writing never blocks reading. PostgreSQL maintains this guarantee even when providing the strictest level of transaction isolation through the use of an innovative Serializable Snapshot Isolation (SSI) level.' 
+
+
+
+## I asked chatgpt about why folks like postgresql 
+
+Here are ten reasons why professional developers might prefer PostgreSQL over MySQL:
+
+Advanced SQL features: PostgreSQL supports advanced SQL features such as advanced data types, functions, and stored procedures.
+
+ACID Compliance: PostgreSQL is fully ACID (Atomicity, Consistency, Isolation, Durability) compliant, which ensures that database transactions are completed in a consistent and reliable manner.
+
+Scalability: PostgreSQL is known for its ability to scale horizontally, allowing for near-linear performance increases as the number of nodes increases.
+
+Open-Source: PostgreSQL is open-source and has a strong community of developers and users who contribute to its development and growth.
+
+Data Integrity: PostgreSQL provides robust data integrity features, including constraints, triggers, and rules, which help ensure that data remains consistent.
+
+No vendor lock-in: PostgreSQL is an open-source database and does not come with the vendor lock-in associated with proprietary databases like MySQL.
+
+Cross-platform compatibility: PostgreSQL runs on multiple platforms, including Windows, Linux, and macOS.
+
+Extensibility: PostgreSQL is highly extensible and supports a large number of extensions and plugins, allowing developers to add custom functionality.
+
+Good performance: PostgreSQL has good performance, especially when dealing with complex queries, transactions, and large datasets.
+
+Strong security features: PostgreSQL has strong security features such as role-based access control, SSL encryption, and advanced auditing capabilities.
+
+
+
+## I asked chatgpt about projects that extend postgresql 
+what are some good examples of projects and products that build on or extend the open source PostgreSQL database to deliver enhanced features, improved compatibility, entirely different datatypes? I can think of a few examples: Timescale, PostGIS, Greenplum, EnterpriseDB, Citrus, Neon Cloud, YugabyteDB, etc. What are some others in that vein and style? 
+
+Here are some other examples of projects and products built on or extending PostgreSQL:
+
+Citus: an open source extension for PostgreSQL that transforms it into a horizontally scalable database, allowing you to handle big data workloads with fast performance.
+
+Pgpool-II: a connection pooler for PostgreSQL that provides load balancing, connection pooling, and replication.
+
+PgAdmin: a popular open source administration and management tool for PostgreSQL, designed to meet the needs of both novice and experienced PostgreSQL users.
+
+PgBouncer: a lightweight connection pooler for PostgreSQL that helps reduce the overhead of establishing new connections to the database.
+
+pgBackRest: an efficient, reliable, and easy-to-use backup and restore system for PostgreSQL that can be used for both on-premises and cloud deployments.
+
+PgOleDb: an OLE DB provider for PostgreSQL that allows applications developed with Microsoft tools to access PostgreSQL databases.
+
+HypoPG: a PostgreSQL extension that provides support for hypothetical indexes, allowing you to test the performance of potential index changes without actually applying them.
+
+
+
+
+
+
+
+
+## prompt from Jen Krazit 
+a reaction piece to the Stack Overflow survey that talks about why Devs :heart: prostgres?
+1:28
+we can through in some stuff from the SoS spring survey though I do not know if we asked anyrthing about it in there
+
+https://survey.stackoverflow.co/2022/#databases
+Stack Overflow
+Stack Overflow Developer Survey 2022
+In May 2022 over 70,000 developers told us how they learn and level up, which tools they’re using, and what they want. (308 kB)
+https://survey.stackoverflow.co/2022/#databases
+
+
+
+Joshua Long
+  1:29 PM
+send me a link and ill give a g
+1:29
+there it is :slightly_smiling_face:
+
+
+
+
+
+
+
+
+## Changelog
+- 2023-02-01 13:29:46 - 
+- 2023-02-04 2:29:10 - i should put this togeterh as a vdeo on my channel, too 
+- 2023-02-05 0:12:51 - done and delivered; i even turned it into a video on youtube

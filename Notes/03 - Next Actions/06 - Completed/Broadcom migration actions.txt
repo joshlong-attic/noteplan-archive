@@ -1,0 +1,50 @@
+# 2023-11-27 | Broadcom migration actions
+
+
+[Box](https://ent.box.com/s/eo9q4e45dd4379krr82exkjlpzg48qpy)
+---
+Broadcom System Credentials and Instructions
+
+ 
+
+This is an automated email notification.
+
+Please do not reply to this message as replies will not be read or responded to.
+
+ 
+
+Accessing Online IT Services and Applications
+
+Hello Joshua, 
+
+ 
+
+Your Okta SSO login credentials including temporary password are shown below. You will use these credentials when accessing your email and other SSO applications.
+
+
+·       Okta SSO Username: jl019037@broadcom.net
+ 
+
+·       Initial Temporary Password: J>61@4!5
+ 
+
+·       Email Address: joshua.long@broadcom.com  
+
+
+
+Required Actions 
+
+Setup your Okta account. Instructions on your initial Okta login can be found here
+Follow the Day 1 Transfer Activities Checklist to complete your Broadcom Services transfer activities.  
+Review this page, which contains important information and training materials to assist in using the new services and applications.  
+ Where to go for Support
+
+If you need assistance with password reset or any other Services transfer related issue, contact the Broadcom Service Desk.
+
+ 
+
+ 
+## Changelog
+- 2023-11-27 14:26:20 - day 1; got an email from broadcom at my vmware email prompting me to migrate
+- 2023-11-27 14:31:24 - i specified josh@joshlong.com as my secondary login
+- 2023-11-27 14:38:16 - i've changed the password and stored it securely in bitwarden

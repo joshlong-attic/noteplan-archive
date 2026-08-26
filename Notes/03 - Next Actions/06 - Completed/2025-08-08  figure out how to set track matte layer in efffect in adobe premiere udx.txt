@@ -1,0 +1,17 @@
+# 2025-08-08 | figure out how to set track matte layer in efffect in adobe premiere udx
+
+Figure out how to set an effect value in UDX adobe premiere pro
+i asked here on their forums 
+
+[How do i change properties for a given effect? - Premiere Pro - Adobe Creative Cloud Developer Forums](https://forums.creativeclouddeveloper.com/t/how-do-i-change-properties-for-a-given-effect/11275)
+
+some related and interesting answers here
+
+[Unable to set value of a 2D point component parameter - Premiere Pro - Adobe Creative Cloud Developer Forums](https://forums.creativeclouddeveloper.com/t/unable-to-set-value-of-a-2d-point-component-parameter/10456)
+
+i said i'd pay somebody instead
+[I want types or help - Premiere Pro - Adobe Creative Cloud Developer Forums](https://forums.creativeclouddeveloper.com/t/i-want-types-or-help/11283)
+
+
+## Changelog
+- 2025-08-08 13:50:14 - 

@@ -1,0 +1,7 @@
+# 2024-04-14 | get Mogul deployed to GKE!
+
+
+
+## Changelog
+- 2024-04-13 12:33:36 - i needed a PostgreSQL instance. i set one up at CrunchyData. it's in bitwarden as `bw get item crunchydata-mogul-db-product`
+- 2024-04-14 17:20:0 - got Mogul deployed. 

@@ -1,0 +1,18 @@
+# 2025-01-21 | Spring AI.next video content 
+
+* We should do a video looking at agentic patterns with spring ai 
+* we need to do a video looking at spring ai MCP client and server
+
+I need to read [Building Effective Agents with Spring AI (Part 1)](https://spring.io/blog/2025/01/21/spring-ai-agentic-patterns) by christian 
+
+We are building an ai experimental contributions org with clear guidance on how to nurture a module and get it added to mainline 
+
+Ive got some amazing code I need to read and understand, too: `git@github.com:spring-projects/spring-ai-examples.git`; ive got it cloned on my MacBook Pro laptop under `/Users/jlong/code/spring-projects/spring-ai-examples/spring-ai-examples`
+Here's an MCP server looking at all the projects in spring itself: [spring-io-api-mcp/src/main/java/org/springframework/ai/mcp/springapi/McpConfig.java at main · martinlippert/spring-io-api-mcp · GitHub](https://github.com/martinlippert/spring-io-api-mcp/blob/main/src/main/java/org/springframework/ai/mcp/springapi/McpConfig.java) by our very own Martin Lippert 
+
+It's easy to setup MCP clients with Claude desktop, just modify the config file. 
+
+I could add existing servers to Claude desktop to then ask it to do searches on brave, worth with GitHub, work with mogul to create podcasts, etc., etc.  s
+
+## Changelog
+- 2025-01-21 10:28:51 - 

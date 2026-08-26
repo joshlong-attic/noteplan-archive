@@ -1,0 +1,9 @@
+# # 2022-02-05 | liquibase spring native hints 
+You're going to need this to support building the hints for flowable, anyway: see [[Flowable spring native]]]] 
+
+JHipster has some working hints for Liquibase: [GraalVM Support by nvoxland · Pull Request #2005 · liquibase/liquibase · GitHub](https://github.com/liquibase/liquibase/pull/2005) 
+
+[liquibase/liquibase-core/src/main/resources/META-INF/native-image at 9a0b484616406bb95e4340345e94d7c48eef5228 · liquibase/liquibase · GitHub](https://github.com/liquibase/liquibase/tree/9a0b484616406bb95e4340345e94d7c48eef5228/liquibase-core/src/main/resources/META-INF/native-image) this might work 
+Liquibase has some hints in a PR that we could use but it's not being used by default so I think I should provide some hints for that
+[spring-boot/spring-boot-tests/spring-boot-smoke-tests/spring-boot-smoke-test-liquibase at main · spring-projects/spring-boot · GitHub](https://github.com/spring-projects/spring-boot/tree/main/spring-boot-tests/spring-boot-smoke-tests/spring-boot-smoke-test-liquibase) <-- here's a working jRE liquibase example 
+I put the hints in  [GitHub - bootiful-spring-graalvm/hints: this is an integration of all the Spring Native hints that don&#39;t yet have another home](https://github.com/bootiful-spring-graalvm/hints)

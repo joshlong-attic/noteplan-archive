@@ -1,0 +1,39 @@
+# 2025-05-02 | GOTO Conferences: Invitation to the State of the Art Series
+ancatrusca0@gmail.com
+---
+Hi Josh,
+
+
+We’d like to invite you to contribute to GOTO Conferences’ State of the Art [YouTube](https://www.youtube.com/@GOTO-) series—an ongoing collection of 25–30 minute presentations from leading voices in tech. This series showcases forward-looking insights on current innovations, focusing on actionable ideas and emerging trends. We’re especially interested in having you speak about **Java**. The series will also be covering areas like software architecture, functional programming, AI and prompt engineering, containers, and more. 
+
+
+Your talk should highlight recent developments, key challenges, and evolving best practices. We have come up with a list of things but we are welcoming any suggestions.
+
+Presentations will be recorded remotely via [Riverside.fm](http://riverside.fm/). Our team will support you with preparation and logistics throughout the process.
+
+
+  
+Looking forward to hearing from you.
+
+
+
+-- 
+Anca TruscaGrowth Hacker GOTO- Let's grow together
+[LinkedIn](https://www.linkedin.com/in/ancatrusca/) - [Portfolio](https://bit.ly/2MJ8zOG)
+---
+[YouTube](https://www.youtube.com/@GOTO-)
+
+Glad you answered me. We were thinking of framing the talk using these questions but as you are the expert we are happy to tweak them:
+
+
+- What are the most significant real-world challenges organizations face when implementing or scaling [TOPIC], and what practical strategies have proven most effective in overcoming these obstacles?
+- How has [TOPIC] evolved over the past 1-2 years, and what emerging patterns or approaches should teams be exploring today to stay ahead of industry trends?
+- What common misconceptions or outdated practices persist around [TOPIC], and how should teams rethink their approach to maximize benefits while minimizing risks?
+Looking forward to hearing from you.
+
+
+
+Anca
+
+## Changelog
+- 2025-05-02 14:22:5 - 

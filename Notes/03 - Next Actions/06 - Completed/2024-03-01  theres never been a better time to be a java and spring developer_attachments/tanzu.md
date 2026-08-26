@@ -1,0 +1,15 @@
+# There's Never Been a Better Time to Be a Java and Spring Boot Developer
+
+Hi, Spring fans! I'm excited to be keynoting and giving a talk at Microsoft's JDConf this year. There's never been a better time to be a Java and Spring Boot developer. We live in an age of incredible opportunity: it's trivial to build scalable applications and services that wield artificial intelligence, and run in minimal form factors and start up instantly, using abstractions that cater to your business logic in minimal code, and then deploy to a production environment that'll scale as your needs do. All in one sitting!
+
+AI is here, obviously. It's huge! There's a whole pipeline in AI, from ingesting data, storing it in vector stores, and connecting our LLMs to that data, that our nascent project, Spring AI, supports. Join me, and we'll learn how [Spring AI](https://spring.io/projects/spring-ai) makes integrating AI, like [Azure OpenAI](https://azure.microsoft.com/en-us/products/ai-services/openai-service), easy and awesome.
+
+A good application is a production-worthy application, and Spring Boot aims to make it as easy as possible to build good applications. There are several concerns ("-ities") you'll need to think about before you even think about production: observability, scalability, and go-vroom-vroom-in-production-ability.
+
+The core conceit of observability is simple: given an application, tell me what's happening by its outputs. Things like logging, distributed traces, and metrics. Here, Spring Boot integrates with the [Micrometer.io](https://micrometer.io) library, making it trivial to integrate with observability stacks such as what's provided when deploying to Azure Spring Apps.
+
+Java 21 is here, and it brings with it virtual threads, which give you the same vaunted scalability - the ability to handle manifold more users at the same time in IO-bound services - of something like reactive programming without the paradigm-breaking refactorings. Join me, and we'll look at what virtual threads are and how Spring Boot makes it trivial to leverage them. If you're deploying on cloud infrastructure like [Azure Spring Apps or Azure Spring Apps Enterprise](https://azure.microsoft.com/en-us/products/spring-apps/), then of course it's trivial to scale up and out your applications and services, but still, what if you didn't _need_ to scale quite so much anymore?
+
+Scalability is only one dimension of production; we'll also need to think about packaging the application. We're going to want to create as small and optimized an operating system and architecture-specific native image as possible, using the amazing [GraalVM project](https://graalvm.org). Spring Boot's AOT engine makes this trivial. Then we're going to need to package the application as an OCI image, or a Docker container, which we can do [with Buildpacks](https://buildpacks.io).
+
+Join me, and I'll introduce you to the latest and greatest in Spring Boot, and we'll see together why, truly, there's never been a better time to be a Java and Spring Boot developer!

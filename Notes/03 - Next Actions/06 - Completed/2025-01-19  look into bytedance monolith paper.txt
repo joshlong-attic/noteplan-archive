@@ -1,0 +1,15 @@
+# 2025-01-19 | look into bytedance monolith paper 
+
+@arman on Twitter is en engineer there. He was there for two years. Somebody asked him if he’d let his teenager kids use TikTok and he said: ‘hardest no possible.’ 
+
+The foundational algorithm is open source and shown github.com/bytedance/monolith 
+
+
+
+
+![image](2025-01-19%20%20look%20into%20bytedance%20monolith%20paper_attachments/758E63B1-A263-4D3E-AB28-8F651E0A38B4.png)
+
+
+
+## Changelog
+- 2025-01-19 17:5:22 - 

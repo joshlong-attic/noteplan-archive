@@ -1,0 +1,15 @@
+# 2024-04-21 | github actions Ci log output immediately after git push
+
+merci a https://twitter.com/piotrfleury/status/1781982036896493743?s=61&t=u5R6AB9efVxyynKaLs23DQ pour sa reponse presente ici:
+--------
+Hi @starbuxman 
+I see 2 ways :
+1- use Github API https://t.co/dQQRnLNffV
+2- use Github CLI https://t.co/wMvfz89O3G
+
+The CLI got a reference option which can give you workflow summary for a specific commit.
+
+Hope this will help
+--------
+## Changelog
+- 2024-04-21 12:5:51 - 

@@ -1,0 +1,24 @@
+# 2022-04-28 | podcast with Chandra Guntur
+
+
+
+
+https://twitter.com/thedonraab/status/1467951785956593666?s=21
+
+https://github.com/BNYMellon/spring-kata  < 400+ stars for the spring katas ! 
+
+@cguntur - twitter 
+Apache maven series
+jUnit series
+cguntur.me 
+
+
+https://www.youtube.com/watch?v=rhgwIhB58PA
+I forget the company he is at atm its in the first five minutes 
+Gs collections / eclipse collections 
+Code katas 
+bny melon 
+
+## Changelog
+- 2022-03-01 21:44:32 - "hi my friend im not sure we ever rescheduled. are you free sometime this month after the 15th and before the 25th? " is what I sent him 
+- 2022-04-28 14:21:13 - started talking  

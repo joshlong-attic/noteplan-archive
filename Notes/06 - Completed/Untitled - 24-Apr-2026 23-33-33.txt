@@ -1,0 +1,16 @@
+# 2026-04-24 | endoscopy 
+
+This is the result of the endoscopy I had in March 2026 
+
+  ![file](Untitled%20-%2024-Apr-2026%2023-33-33_attachments/Long,%20Joshua%20-%20Surgital%20Pathology%20and%20Endoscopy.pdf)
+
+AI says: 
+
+t is helpful to know you aren't taking NSAIDs, as that rules out one common cause of the irritation seen in your stomach. Based on your report, there isn't anything immediately alarming, but there are a few findings that explain your symptoms and guide your treatment.
+The Main Takeaways
+• No Infection: Your biopsy was specifically tested for H. pylori and was negative.  
+• No Cancer: The pathology found "reactive/chemical gastropathy," which is a non-cancerous form of irritation.  
+• Structural Cause for GERD: The endoscopy found a 2 cm sliding hiatal hernia and a Hill Grade 2 valve. These physical factors are likely why you experience acid reflux, as they prevent the "door" between your stomach and esophagus from closing tightly.
+
+## Changelog
+- 2026-04-24 23:34:11 - yay. 

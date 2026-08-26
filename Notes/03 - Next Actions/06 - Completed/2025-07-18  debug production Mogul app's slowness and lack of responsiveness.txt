@@ -1,0 +1,6 @@
+# 2025-07-18 | debug production Mogul app's slowness and lack of responsiveness
+
+` kubectl debug -it <pod-name> --image=busybox --target=<container-name> `
+
+## Changelog
+- 2025-07-18 17:32:9 - 

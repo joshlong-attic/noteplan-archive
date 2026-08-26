@@ -1,0 +1,54 @@
+# 2023-04-06 | rabbitmq streams for @coffeesoftware YouTube channel  
+
+Artem Bilan
+:flag-ua:  1:03 PM
+Hi, Josh!
+
+
+
+
+
+1:03
+See RabbitStream DSL factory
+1:04
+and here is something in the docs: https://docs.spring.io/spring-integration/docs/current/reference/html/amqp.html#rmq-streams
+1:07
+Of course, you need start from here: https://docs.spring.io/spring-amqp/reference/html/#stream-support
+
+
+Joshua Long
+  1:07 PM
+thanks! :slightly_smiling_face:
+New
+
+
+Artem Bilan
+:flag-ua:  1:08 PM
+So, you need an Environment for connection:
+1:08
+		Environment env = Environment.builder()
+				.lazyInitialization(true)
+				.addressResolver(add -> new Address("localhost", RabbitTestContainer.streamPort()))
+				.build();
+1:08
+Well, this test should give you a good view: https://github.com/spring-projects/spring-integration/blob/main/spring-integration-amqp/src/test/java/org/springframework/integration/amqp/outbound/RabbitStreamMessageHandlerTests.java
+RabbitStreamMessageHandlerTests.java
+/*
+ * Copyright 2021-2022 the original author or authors.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+Show more
+<https://github.com/spring-projects/spring-integration|spring-projects/spring-integration>spring-projects/spring-integration | Added by GitHub
+1:09
+Environment first. As a bean OK
+1:10
+Then RabbitStreamTemplate to inject in the end into a RabbitStream.outboundStreamAdapter() for producing into Rabbit stream
+
+
+
+
+
+
+## Changelog
+- 2023-04-06 13:10:23 - 

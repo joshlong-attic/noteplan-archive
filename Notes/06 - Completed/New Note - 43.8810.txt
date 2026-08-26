@@ -1,0 +1,34 @@
+# 2026-05-29 | Cameron Purdy
+
+
+Getting the chance to pick the brain of Cameron Purdy—co-founder of Tangosol, creator of Coherence, former Oracle Senior VP, and current CEO of Xnative—is a goldmine for anyone interested in distributed systems, enterprise software, and tech leadership.
+To help you make the most of it, here are 20 high-impact questions divided by category, ranging from deep-tech architecture to startup philosophy.
+**🧠 Distributed Systems & Architecture**
+1. When you first designed **Coherence (Tangosol)**, the concept of in-memory data grids was nascent. What was the biggest architectural gamble you took that ended up paying off?
+2. If you were redesigning a distributed caching solution from scratch today, given modern hardware (like NVMe and massive RAM capacities), what would you do differently?
+3. How do you view the trade-offs between linearizability and availability in modern, global-scale cloud applications? Are we relying too much on eventual consistency?
+4. What is a common architectural anti-pattern you see companies fall into when they try to scale their data tier?
+5. With the rise of edge computing, how do you see the state management layer evolving? Should the edge be stateless, or are we moving toward a fully distributed edge-to-cloud fabric?
+**🚀 Startups, Business, & Oracle Days**
+1. Tangosol was famously bootstrapped and highly profitable before being acquired by Oracle. What is the biggest lesson you learned about building a tech company *without* venture capital?
+2. How did you maintain the engineering culture of a tight-knit startup after transitioning into a massive corporate environment like Oracle?
+3. What is the most common mistake you see technical founders make when trying to transition from "builder" to "CEO"?
+4. When evaluating early-stage enterprise tech startups today, what is the number one signal that tells you a product has true market fit potential?
+5. Looking back at the Oracle acquisition, what was the hardest negotiation point, and what advice would you give founders facing a major M&A exit?
+**💻 The Future of Development & Xnative**
+1. With **Xnative**, you are tackling application platform efficiency. What is the fundamentally broken assumption about the modern cloud-native stack that you are trying to fix?
+2. Kubernetes has become the de facto standard for cloud orchestration, but it’s notoriously complex. Is Kubernetes the endgame, or is it just a stepping stone to something simpler?
+3. How do you see the role of traditional software engineers changing now that generative AI is writing boilerplate, and how should devs adapt to stay invaluable?
+4. What language or runtime innovations are you currently most excited about (e.g., Rust, WebAssembly/Wasm, GraalVM)?
+5. How do we solve the "cloud spend" crisis? Many enterprise companies are shocked by their AWS/Azure bills—is the answer repatriation or better architecture?
+**🦉 Leadership, Philosophy, & Soft Skills**
+1. You’ve mentored countless engineers over the decades. What is the rarest skill to find in a senior engineer that separates the good from the truly legendary?
+2. How do you personally handle the balance between deep technical focus and the high-level strategic demands of leadership without burning out?
+3. What is a tech opinion you held deeply 10 years ago that you have completely changed your mind about today?
+4. If you could force every computer science student to read just one book or paper before entering the industry, what would it be?
+5. What is the most contrarian belief you hold about the future of technology that most of Silicon Valley disagrees with?
+Which angle of Cameron's career are you aiming to focus on the most for this conversation?
+
+
+## Changelog
+- 2026-05-29 17:12:53 - 

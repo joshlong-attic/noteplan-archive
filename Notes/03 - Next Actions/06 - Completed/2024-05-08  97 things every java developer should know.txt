@@ -1,0 +1,46 @@
+# 2024-05-10 | 97 things every java developer should know
+
+## my text
+Production is my first favorite place on the internet. I love production. You should love production. Go as early and often as possible. Bring the kids. Bring the family. The weather is amazing. It’s the happiest place on Earth. It’s better than Disneyland! Getting there isn’t always easy, but trust me: once you get there, you’re going to want to stay. It’s like Mauritius. You’ll love it! Here are some tips to make your journey as pleasant as possible: Take the continuous delivery highway. There’s no faster way to production. Continuous delivery lets you move quickly and consistently from the latest Git commit to production. In a continuous delivery pipeline, code moves automatically from developer to deployment, and every step in between, in one smooth motion. Continuous integration tools like Travis CI or Jenkins help, but try to mine information gleaned while in production. Canary releases are a technique to reduce the risk of introducing a new software version in production by slowly rolling out the change to a small cross-section of users. Continuous delivery tools like Netflix’s Spinnaker can automate this sort of nuanced deployment strategy. Production can be surprising.
+
+Be prepared! Services will fail. Don’t leave your clients in the lurch. Specify aggressive client-side timeouts. Service-level agreements (SLAs) dominate a lot of technical discussions. Use service-hedging — a pattern in which multiple idempotent calls to identically configured service instances on discrete nodes are launched and all but the fastest response discarded — to meet SLAs. Failures will happen. Use circuit breakers to explicitly define failure modes and isolate failures. Spring Cloud has an abstraction, Spring Cloud Circuit Breaker, that supports reactive and nonreactive circuits. In production, nobody can hear your application scream. Embrace observability from the get-go. Production is a busy place! If everything goes well, you’ll have more users and demand than you’ll know what to do with. As demand increases, scale. Cloud infrastructure like Cloud Foundry, Heroku, and Kubernetes have long supported horizontal scale out by fronting an ensemble of nodes with a load balancer. This is particularly easy if you’re building stateless, 12-Factor-style microservices. This strategy works even if your application monopolizes otherwise precious resources like threads. Your code shouldn’t monopolize threads. Threads are super expensive. The best solutions to this problem — cooperative multithreading — are about giving signals to the runtime about when it can move work on and off a finite set of actual, operating-system threads. Learn about things like reactive programming as supported by Project Reactor (fairly common on the server side) and Spring Webflux and RxJava (fairly common on Android). If you understand how reactive programming works, it’s a natural next step to embrace things like Kotlin’s coroutines. Cooperative multithreading lets you multiply the number of users supported or divide infrastructure costs.
+
+Be prepared! Services will fail. Don’t leave your clients in the lurch. Specify aggressive client-side timeouts. Service-level agreements (SLAs) dominate a lot of technical discussions. Use service-hedging — a pattern in which multiple idempotent calls to identically configured service instances on discrete nodes are launched and all but the fastest response discarded — to meet SLAs. Failures will happen. Use circuit breakers to explicitly define failure modes and isolate failures. Spring Cloud has an abstraction, Spring Cloud Circuit Breaker, that supports reactive and nonreactive circuits. In production, nobody can hear your application scream. Embrace observability from the get-go. Production is a busy place! If everything goes well, you’ll have more users and demand than you’ll know what to do with. As demand increases, scale. Cloud infrastructure like Cloud Foundry, Heroku, and Kubernetes have long supported horizontal scale out by fronting an ensemble of nodes with a load balancer. This is particularly easy if you’re building stateless, 12-Factor-style microservices. This strategy works even if your application monopolizes otherwise precious resources like threads. Your code shouldn’t monopolize threads. Threads are super expensive. The best solutions to this problem — cooperative multithreading — are about giving signals to the runtime about when it can move work on and off a finite set of actual, operating-system threads. Learn about things like reactive programming as supported by Project Reactor (fairly common on the server side) and Spring Webflux and RxJava (fairly common on Android). If you understand how reactive programming works, it’s a natural next step to embrace things like Kotlin’s coroutines. Cooperative multithreading lets you multiply the number of users supported or divide infrastructure costs.
+
+ ## demo flow (5 mins!)
+- i love production, you should love production. you should go as eartly and often as possible. bring the kids, bring the family. the weather is amazing. it's the happiest place on earth! It is better than disneyland! 
+- i say this all the time! but what does it look like to get there?
+- first of all, its gotta be as streamlined an effort as possible.
+- embrace convention over configuration and frameworks like spring boot and continuous delivery pipelines early and always; this stuff is free folks! Github actions , Java, spring boo
+- this removes boilerplate and allows u to both stand up new services quickly and, one stood up, focus on building stuff u like. 
+- you can of course have a proejct starter - a template - and if that's the case then might want the code for this very demo here https://github.com/joshlong-attic/devoxx-co-uk-2024-nintety-seven-things
+- but of course these sorts of things quickly rot, that is they become irrelevant or obsolete without maintenance. 
+- so, it should also be easy to initialize new projects with things like `start.spring.io`
+- its also a REST API! curl `start.spring.io` 
+- its the same REST API that amazing tools like Trisha and my's IntelliJ IDEA use in the file new project wizard 
+- likewise visual studio code and eclipse and netbeans and emacs and whatever
+- https://start.spring.io, second favorite place on the internet, _after_ production 
+	- add: `actuator`, `graalvm`, `web`, `retry`, `circuit breaker`, `load balancer`
+- you can fork `start.spring.io`! it's opensource! 
+- nobody wants to feel like theyre doing drugery. it's bad for morale. people who are happier do a better job. they feel invested in their work.
+- "If you want to build a ship, don't drum up people to collect wood and don't assign them tasks and work, but rather teach them to yearn for the vast and endless seas." -antoine st. exupery
+- the vast and endless seas - production - can be very beautiful but the waters can be a little choppy! u need to design ur code to survive 
+- once u have a new project there are heaps of amazing libraries that u can use to handle things like retries, circuit breakers, client side load balancing, etc.
+- here's an example of a service, where ive got two instances. it has a failure riddled endpoint.
+- ive got a service registry that keeps tracking of the service. this allows me to demonstrate load balancing. but of course ur favorite kubernetes, ur favorite cloud vendor, etc., will have ingress and load balancing support, too
+- and now we look at the client which will use an HTTP client to make a call to that flaky downstream service. weve wrapped the problematic call in a circuit breaker.
+- wha tabout scale? enable java's virtual threads! threads are xpensive: don't block the threads! `spring.threads.virtual.enabled=true` easy win and easy scale thanks to java! 
+- right, lets get to production! we want this to be as fast as possible and RAM efficient as possible. 
+- we need to override config:
+- 12 factor style configuration 
+	- show using environmetn variables to override some config 
+- we need observability! actuator metrics, micrometer.io
+- Java's already super fast and scalable! see the new stack blog from 2018 where they look at the most energy efficient languages. java's top 5, along with C, Rust, C++ (yuck!), and Ada! amazing! 
+- and here's gunnar morling's 1BRC contest where they find the fastest java code to parse 13GBs of text data; java does it in 1.5s! amazing! 
+- lets do the same! zoom! 
+- easy! So: how about now? do you yearn for the vast and endless seas? 
+
+
+## Changelog
+- 2024-05-08 11:25:9 - im giving a talk at devoxx uk that should show the highlights of my contribution to the book 
+- 2024-05-10 10:45:33 - i was the only one to get cheering and raucus applause 

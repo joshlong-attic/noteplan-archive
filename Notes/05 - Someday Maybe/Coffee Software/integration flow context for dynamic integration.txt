@@ -1,0 +1,6 @@
+# 2022-12-28 | CS | integration flow context for dynamic integration
+
+- https://docs.spring.io/spring-integration/api/org/springframework/integration/dsl/context/IntegrationFlowContext.html
+ 
+## Changelog
+- 2022-12-28 1:56:59 - the idea is that its possible to dynamically launch Spring Integration `IntegrationFlow` instances. Show the audience how. 

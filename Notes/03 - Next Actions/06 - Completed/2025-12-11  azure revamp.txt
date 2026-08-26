@@ -1,0 +1,6 @@
+# 2025-12-11 | azure revamp
+
+target-uri https://josh-1816-resource.services.ai.azure.com/anthropic/v1/messages
+api key G9s6tuovyWTICDPQNJUl0wOLKyh7fbYudJ53DYPVxgfuvYccsGw2JQQJ99BLACHYHv6XJ3w3AAAAACOGwt5U
+## Changelog
+- 2025-12-11 10:51:28 - 

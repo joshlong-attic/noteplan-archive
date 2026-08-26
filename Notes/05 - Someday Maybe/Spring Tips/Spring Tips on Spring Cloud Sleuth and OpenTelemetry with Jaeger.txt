@@ -1,0 +1,8 @@
+# 2022-07-07 | Spring Tips: Spring Cloud Sleuth and OpenTelemetry with Jaeger
+
+This post seems rather prescient https://betterprogramming.pub/distributed-tracing-with-opentelemetry-spring-cloud-sleuth-kafka-and-jaeger-939e35f45821  
+
+But also there's new spring boot 3 observation api so maybe just do that instead? 
+
+## Changelog
+- 2022-07-07 18:7:54 - gotta get this done soon. it looks promising 

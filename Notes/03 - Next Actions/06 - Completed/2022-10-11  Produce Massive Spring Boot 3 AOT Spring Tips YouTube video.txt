@@ -1,0 +1,13 @@
+# 2022-11-20 | Spring Boot 3 AOT Spring Tips video production
+
+- the original screenplay note is here [[2022-09-28 | Spring Boot 3 AOT Spring Tips Script]]
+
+## Changelog
+- 2022-10-11 0:14:53 - there's already so much going on in the screenplay ticket that I'll simply refer to that from this to keep the notes on video production proper a bit more crisp/clear
+- 2022-10-11 0:15:35 - I just started transcoding all the `.mov` and `.mp4` files (from `camera` and `screencasts`) that I've got as inputs from Quicktime to Prores 
+- 2022-10-11 0:31:52 - it's already ticked past `basics.mov` and `beanfactorypostprocesors.mov`. Now, of course, there are still like a couple dozen left. But oh well. 
+- 2022-10-11 2:4:50 - ok, going to export all but the first two (which were fine) as of now. we have 981.71 gb of space left. good luck everybody! 
+- 2022-10-11 2:37:21 - its already used 100gb and it's not even done with just the screencasts. I'm gonna delete the AME conversions for the camera footage until I've seen the screencasts go the distance
+- 2022-11-20 14:13:27 - it's just over 2h long! I'm starting to export it for publication right now.
+- 2022-11-20 14:18:5 - estimated time to completion? 5h20m!
+- 2022-11-20 17:45:40 - it's done. uploaded and set to premiere this wednesday. thank buddha!

@@ -1,0 +1,25 @@
+# 2026-03-07 | I can potentially increase - RSU withholding
+
+| Now available: Opportunity to potentially increase the amount of U.S. federal income tax withheld when your RSUs vest. |
+| ---------------------------------------------------------------------------------------------------------------------- |
+|  |
+| The previous practice. When your restricted stock units (RSUs) vest, you have taxable income based on the fair market value of the underlying shares, and Broadcom must withhold taxes on that amount. Today, Broadcom applies a 22% withholding rate for U.S. federal income taxes until your supplemental income (income from RSUs and bonuses) exceeds $1 million for the calendar year. After that point, Broadcom applies a 37% withholding rate. |
+|  |
+| The new election. You can now elect to have Broadcom use a 37% withholding rate for your RSU income and, if applicable, PSU income, when the 22% rate would otherwise apply. You cannot elect a different percentage. |
+|  |
+| How to make a new tax election. Elections must be made online through the Schwab Equity Award Center. To review or adjust your tax withholding, go to Schwab.com or go to Broadcom SSO,* use the "Charles Schwab" app, and go to Equity Award Center > Quick Links > View Tax Rate Election. |
+|  |
+| The window to make an election for 2026 will close at 11:59 p.m. ET on March 10, 2026. The election you make during this window will be used for all RSU vestings in 2026, including the RSUs scheduled to vest on March 15, as long as you continue to reside in the United States. If you do not make an election, Broadcom will follow its current practice described above. |
+|  |
+| Will I be able to change my election for 2026 once the election window closes? No. Your election will remain in effect for the rest of 2026. Starting in late 2026, we expect that U.S.-based participants will have a window late each calendar year to change their election for the following calendar year. If you don't make a change during the annual window, your election on file will continue. |
+|  |
+| What about state/local income taxes? This election will have no impact on state or local tax withholding. Broadcom will continue its existing practices on state and local tax withholding. |
+|  |
+| Why might I consider changing my tax withholding? Depending on your taxable income, you may find that having your RSU income withheld at 22% until you reach the $1 million threshold results in you having to make estimated tax payments or owing money when you file your taxes. Making the new election may help you have more taxes withheld during the year. |
+|  |
+| Consider talking to an expert.  As always, tax decisions are personal and can be complex, so you may want to check with your tax advisor to decide what's right for you. |
+|  |
+| Help is just a phone call away.  If you have questions about how your Schwab account works or the election options available to you, Schwab has answers. Call 800-654-2593 from 7 a.m. U.S. ET on Monday through 9 p.m. U.S. ET on Friday, or get international dialing instructions. |
+## Changelog
+- 2026-03-02 12:4:49 - 
+- 2026-03-07 1:23:48 - this is done. ratched it up to 36%

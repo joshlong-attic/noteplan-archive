@@ -1,0 +1,24 @@
+# 2022-12-01 | publish Gunnar morling on a bootiful podcast
+
+This is the [[2022-11-22 | Gunnar morling on Bootiful Podcast]] episode
+
+## title 
+
+Java Champion Gunnar Morling about messaging middleware, Debezium, change data capture, and more. 
+
+## description 
+
+Hi, Spring fans! In this installment, Josh Long talks to Java Champion Gunnar Morling about messaging middleware, Debezium, and more. 
+
+I accidentally forgot to publish an episode last week! Im so sorry! I was a little distracted. We dropped spring boot 3 AND it was thanksgiving and my family was in town. Oops! Thats my first missed week I think :( im really sad about that. Sorry friends. 
+
+Theres so much goodness in the new spring boot 3 release! 
+
+## intro 
+- HI, Spring fans! 
+- spring boot 3 is out
+- 
+
+## Changelog
+- 2022-12-01 11:28:14 - gonna publish this one today
+- 2022-12-01 14:46:9 - this one is done

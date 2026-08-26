@@ -1,0 +1,15 @@
+# 2023-03-23 | mark Thomas on a bootiful podcast
+
+## description 
+Hi, Spring fans! Welcome to another installment of A Bootiful Podcast! In this installment, Josh Long talks to longtime Apache Tomcat contributor extraordinaire Mark Thomas 
+- https://tanzu.vmware.com/content/white-papers/spring-boot-3
+- https://www.youtube.com/watch?v=nyR-qzj7O3w
+- https://twitter.com/java/status/1638195008162471936
+- https://www.youtube.com/watch?v=Y2gZz8-yK7Y
+
+## title 
+Apache Tomcat contributor and legend Mark Thomas  
+
+## Changelog
+- 2023-03-23 9:35:12 - going to publish the episode today!
+- 2023-03-23 12:36:0 - published

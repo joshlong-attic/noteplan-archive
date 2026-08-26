@@ -1,0 +1,10 @@
+# 2025-01-21 | read 'Just Use PostgreSQL' 
+
+for examples on what I could do. Maybe I could do full text search with it alone?
+
+I have purchased the MEAP `.pdf` and put it in `~/Drive/to-read`
+
+![file](2025-01-21%20%20read%20'Just%20Use%20PostgreSQL'_attachments/Just_Use_Postgres_v1_MEAP.pdf)
+
+## Changelog
+- 2025-01-21 10:27:46 - 

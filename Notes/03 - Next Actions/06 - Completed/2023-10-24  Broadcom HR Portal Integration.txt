@@ -1,0 +1,17 @@
+# 2023-11-23 | Broadcom HR Portal Integration
+
+Broadcom Inc. (Customer) - Welcome to Broadcom Inc. (Customer)!
+
+As mentioned in your letter from Broadcom, you have been pre-registered for the Integration Portal that will help answer basic questions you may have about what will be the same – or different – in regards to HR matters when the transaction closes.
+Click the following link to activate your account:
+
+Activate Account
+Your username is jolong@vmware.com
+Broadcom’s sign-in page is login.broadcom.com
+
+
+## Changelog
+- 2023-10-24 19:16:2 - created - just got this email from Broadcom HR
+- 2023-10-24 19:26:20 - I added the password to LastPass 
+- 2023-10-29 1:29:45 - see also [[2023-12-15 | Broadcom job offer]]
+- 2023-11-23 0:26:56 - i don't know what all is going to change, but vmw consumated the deal with broadcom and vmw is no more; more the mondat after thanksgiving 

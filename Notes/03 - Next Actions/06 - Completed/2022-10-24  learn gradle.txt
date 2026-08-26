@@ -1,0 +1,471 @@
+# 2022-12-23 | Learn Gradle
+
+Most of the following notes are from Tom Gregory’s “gradle hero” course, but there are some alternatives: 
+
+- this is the course I purchased and am following https://learn.tomgregory.com/courses/gradle-hero 
+- [Introduction to Gradle Build Tool | Gradle Enterprise ](https://gradle.com/training/introduction-to-gradle-build-tool-4/?time=1668038400) 
+
+## spring team's use of gradle 
+
+
+### Basics 
+- Gradle is a build tool that lets you define build techniques 
+- Theres a built in wrapper, `gradlew`, that is added in each project.
+- You an bootstrap the new project with `gradle init` with your OS-global `Gradle`, but everyone thereafter should use the `gradlew` wrapper
+- You can version control everything that `gradle invite` creates except `.gradle`
+- it provides no defaults, but its concise enough that you do’t feel like you’re doing more work. I guess
+- Here’s how you tell Gradle youre going to build a Java app 
+```
+plugins {
+ id 'java'
+}
+```
+- it enables custom tasks like `compileJava`, `test`, `assemble`, `build`, etc. 
+- Lets say you want to compile against a depdency, you’d add that in the `dependencies` stanza:
+```
+dependencies {
+  implementation 'group:artifact:version'
+  testImplementation 'group:artifact:version' 
+} 
+```
+
+- This adds dependencies for compiling your app and for running your app and for compiling your tests and running your tests
+- now of course the obvious question is how you download that dependency. You need to specify a repository
+```
+repositories {
+ mvnCentral()
+} 
+```
+- Its not the default, anyway, but the nice thing is you can also specify `jcenter()` and others easily for each build in this way 
+- Lets say you want to customize some of the default tasks, you can either mention the name of the task, eg,
+` jar  { … } `
+- or you could explicitly customize the task by looking it up 
+``` 
+tasks.named('jar') {}
+```
+- You might override the default behavior of the `jar` task to contribute a `MANIFEST.MF`
+- You might override the default behavior of the `test` plugin to tell it to `useJunitPlatform()` (get junit jupiter)
+- You normally put tings like the project name in the `settings.gradle`
+```
+rootProject.name = 'demo'
+```
+- Here’s a full working `build.gradle`
+```
+plugins {
+	id 'org.springframework.boot' version '2.7.5'
+	id 'io.spring.dependency-management' version '1.0.15.RELEASE'
+	id 'java'
+}
+
+group = 'com.example'
+version = '0.0.1-SNAPSHOT'
+sourceCompatibility = '17'
+
+repositories {
+	mavenCentral()
+}
+
+dependencies {
+	implementation 'org.springframework.boot:spring-boot-starter'
+	testImplementation 'org.springframework.boot:spring-boot-starter-test'
+}
+
+tasks.named('test') {
+	useJUnitPlatform()
+}
+```
+
+- You can se what tasks are available by running `gradlew tasks`
+- You can see what build a project by doing `gradlew build`
+- You can test it by calling `gradlew test`
+- Some tasks are aggregate tasks: they exist simply to depend on a bunch of other tasks that we want: `build` depends on `assemble` and `check` 
+- there's a single site that you can explore all the available plugins for gradle including plugins.gradle.org
+- there's a `Test Suites` section in his training which is quite interesting and well worth a look in any video I produce. The video I produce should have a discussion of test suites and their use in thing like Integration Tests  https://learn.tomgregory.com/courses/take/gradle-hero/lessons/26938254-adding-integration-tests-to-a-project 
+- gradle can compile things faster if it know which dependencies influence the shape of the library. That is, suppose your code depends on a library `a` that in turn uses logging. You care about `a` but not the logging library. You could say that the `a` library has a dependency type of `api`, but the logging library is just an `implementation`.  If the logging library changes but its just an implementation, then no need to recompile code that depends on it 
+- if you want to publish a library, apply the java-library plugin and specify `version` and `groupId` in the root of the `build.gradle.kts`
+- You're writing a Java library and need to use in your code the class HttpClient from the library `org.apache.httpcomponents:httpclient:4.5.13`
+The only class in your library that uses httpclient is as follows:
+```
+package com.gradlehero.themepark;
+
+import org.apache.http.client.HttpClient;
+
+public class HttpClientWrapper {
+    private final HttpClient client;
+
+    public HttpClientWrapper(HttpClient client) {
+        this.client = client;
+    }
+}
+```
+You've already applied the `java-library` plugin to your Gradle project. Being careful to consider which classes are within the Application Binary Interface of the above class, which dependency configuration should you use for the new library? Using the `api` dependency configuration means any consumers of this library will put the httpclient library on their runtime and compile classpaths. This is required, since the class `HttpClient` is on the ABI of your library, so it's needed by consumers of your library during compilation. if you used implementation, your consumer would fail to compile, assuming they were using the HttpClientWrapper class
+if you used `runtimeOnly`, your library would fail to compile. 
+- you can use `dependencies` constraints to pin a version globally:
+```
+dependencies {
+    Implementation ( "com.google.guava:guava:31.0.1-jre")
+    Constraints { 
+       Implementation ("org.checkframework:checker-qual:3.13.0"){  
+        Because ("previous version have security bulbs")
+  }
+   }
+ } 
+
+```
+- use dependency-level excludes to exclude a dependency from a single direct dependency 
+- use configuration-level excludes to exclude across entire configuration 
+- use module replacement to replace a module group/name with another 
+- there's spring boot specific guidance for module replacement, too: https://docs.spring.io/spring-boot/docs/current/reference/htmlsingle/#howto.logging.log4j 
+- project properties get pulled in from an external source. 
+- let's look at our old example that publishes to a Maven repository, which you can publish with `./gradlew publish`
+
+```
+ plugins {
+	id 'java'
+	id 'maven-publish'
+}
+
+group 'org.gradlehero'
+version '1.0-SNAPSHOT'
+
+publishing {
+	publications {
+		maven (MavenPublication) {
+		 from components.java
+		}
+	}
+	repositories {
+	  maven { 
+	  	url 'https://anartifactorynexusawscodeartifactrepo.com/maven/demo'
+	  	credentials {
+	  	  username 'aws'
+	  	  password 'supersecretpasswordthatshouldnotbehere'
+	  	}
+	  }
+	}
+}
+```
+- you could swap out the crednetials with variable references, like this: 
+````
+   repositories { 
+      maven { 
+        url '...'
+        credentials { 
+          username mavenUsername
+			 password mavenPassword
+		  }
+      }
+   }
+```
+Then run it with 
+`./gradlew publish -DmavenUsername=... -DmavenPassword=...`
+
+Or, you could use `PasswordCredentials`: 
+```
+publishing { 
+
+  publications {
+	  maven(MavenPublication) {
+        from components.java 
+    } 
+  }
+  repositories { 
+    maven { 
+      name 'maven' 
+	 	 credentials (PasswordCredentials)
+       url 'https://artifactory.com'
+    }
+  }
+}
+```
+`gradlew` will look for a username and password whose name starts with the name you specified for the repository, thus, since ours is named `maven`, it would look for a property called `mavenUsername` and `mavenPassword`, just as above
+You could use project properties to override memory usage, database connection strings, deployment credentials, etc 
+Here are some ways to pass in properties to the build, very much like Spring Boot: 
+- `./gradlew <task-name> -PmyPropName=myPropValue`
+- `./gradlew <task-name> -Dorg.gradle.project.myPropName=myPropValue`
+- `ORG_GRADLE_PROJECT_myPropName=myPropValue ./gradlew publish`
+- create a `$HOME/gradle.properties` file entry: `myPropName=myPropValues`
+
+## multi project builds 
+
+
+
+## using artifactory and gradle 
+
+If you want to use artifactory to `Set Me Up` for a gradle repository then you must have at least one 'specialized' `gradle` type repository in artifactory. Choose `set me up` and you'll get the following configuration for gradle groovy. It needs to be converted to kotlin. Also, change the repoKey to reflect the one you wanted 
+
+```
+buildscript {
+    repositories {
+        maven {
+            url 'https://cloudnativejava.jfrog.io/artifactory/plugins-release'
+            credentials {
+                username = "${artifactory_user}"
+                password = "${artifactory_password}"
+            }
+        }
+        
+    }
+    dependencies {
+        //Check for the latest version here: http://plugins.gradle.org/plugin/com.jfrog.artifactory
+        classpath "org.jfrog.buildinfo:build-info-extractor-gradle:4+"
+    }
+}
+
+allprojects {
+    apply plugin: "com.jfrog.artifactory"
+}
+
+artifactory {
+    contextUrl = "${artifactory_contextUrl}"   //The base Artifactory URL if not overridden by the publisher/resolver
+    publish {
+        repository {
+            repoKey = 'bootiful-gradle'
+            username = "${artifactory_user}"
+            password = "${artifactory_password}"
+            maven = true
+            
+        }
+    }
+    resolve {
+        repository {
+            repoKey = 'libs-release'
+            username = "${artifactory_user}"
+            password = "${artifactory_password}"
+            maven = true
+            
+        }
+    }
+}
+```
+
+When we create a `java` application with `gradle init`, it defaults to a multi module build. 
+
+A subproject can reference other subprojects with 
+
+```
+dependencies { 
+  implementation project(':service')
+  testImplementation 'group:artifact:version'
+  implementation 'anothergroup:anotherartifact:version'
+}
+```
+To execute a task within a particular subproject, e.g.: to run the boot jar in a particular project:
+
+`gradlew :app:bootJar --console=verbose` 
+
+## centralizing conventions 
+Great answer from Scott Frederick: you can use `buildSrc` in the root to write custom plugins in Java/Kotlin that centralize configuration. Boot has an extensive example of this:
+https://github.com/spring-projects/spring-boot/tree/main/buildSrc/src/main/java/org/springframework/boot/build
+
+Those plugins are applied to the build like this:
+https://github.com/spring-projects/spring-boot/blob/main/spring-boot-project/spring-boot-autoconfigure/build.gradle#L5-L7
+
+Alternatively you can put a build.gradle[.kts] file in the project root and centralize things that way like this:
+https://github.com/spring-projects/spring-credhub/blob/main/build.gradle#L35-L192
+- you can easily build your own custom plugins, too. They can be written as yet another build script, or a java class, or groovy class, etc. https://github.com/tkgregory/gradle-hero/tree/master/file-diff-plugin 
+
+### Building software with gradle
+- Gradle entered the market in 2007 combingin manu of the benefits of maven and ant 
+- It ditched XML, but also retained Ants flexibility 
+- According to Snyk ecosystem developer, 38% use Gradle. 76% use Maven.
+- With OSS tool on github, gradle is the most popular build tool 
+- It focuses on developer productivity engineering 
+- It gives people the fast most efficient way to do things 
+- It also makes developers happier since they can maintain their state of flow
+- an awesome quote by Hans Docker, Gradle founder:
+“In many industries, there are engineering disciplines dedicate to the practice of making production efficient and effective, such as chemical engineering and industrial or process engineering. They have their own degrees and are much respected within their broader field.”
+“Developer productivity engineeering is of similar importance when it comes to the production of software. The software industry is at the beginning of this realization. It is a very exciting time to work in this area!” 
+Hans Dockter, Gradle founder  
+
+- One such example of a feature designed to make things go faster is incremental compilation 
+- Spring boot 2.3.0.M1 is the first to be built with Gradle (20-30 times faster)
+- ElasticSearch, Kafka, Mockito, etc., all use Gradle 
+
+### gradle fundamentals
+- The highest level concept in Gradle is a `Project`
+- Gradle projects can be big or small 
+- A project consists of a project directory and a `settings.gradle`, which contains `rootProject.name=‘hello’s
+- A gradle build is a Gradle project 
+- A `settings.gradle` is technically all you need to have a working Gradle project 
+- You need to add a `gradle.build` script
+- You have two choices here: groovy or Kotlin 
+- You could just write groovy code in `gradle.build`: `println ‘this is the 30 second project’`
+- Then run `gradle` and itll evaluate that command 
+- defining `Gradle` builds requires very little coding. 
+- You assemble tasks, plugins, and other elements to configure your build scripts 
+- To start creating useful build scripts, we use tasks , which represent a unit of work to get done in your code 
+- You can easily create your own tasks 
+- In your build.gradle, well define a task to copy a file from one place to another 
+	- Well use the `copy` tasks
+- you register a task with 
+```
+tasks.register(‘copyMessage’, Copy) {
+  from 'important-message.txt'
+  into "$buildDir" 
+}
+```
+
+- Then you can run `gradle copyMessage` and youll get a `build` directory with the file you specified 
+- Tasks can be executed from the CLI, they can be prepackaged or custom tasks too
+- Plug-ins allow us to add new tasks for the build project
+- Plug-ins automatically register tasks in our project ; apply the plugin and then use the tasks it exposes 
+- Plug-ins allow us to add rich functionality to our gradle project, including multiple tasks that work together. 
+- Use the simple apply plugin syntax 
+- Lets look at an example with the most common plugin, `base` 
+- You need to apply plugins before everything else, so make sure its specified at the very top
+```
+plugins { id 'base' }
+```
+
+- Then run `gradlew tasks` and youll get 3 new tasks, including `clean`
+- You can easily register your own custom tasks, like this: 
+```
+tasks.regisrer('generateDescriptions', Copy){ 
+  from 'descriptions' 
+  into "$buildDir/descriptions" 
+  filter(ReplaceTokens, tokens: [THEME_PARK_NAME: "Grelephant's Wonder World"])
+}
+
+```
+Or 
+```
+tasks.register ('zipDescriptions', Zip){ 
+ from "$buildDir/descriptions/"
+ destinationDirectory = buildDir
+ archiveFileName = 'descriptions.zip'
+}
+```
+
+### Interacting with `gradle`
+
+- By the end of this chapter well have the knowledge and practical skill to create new projects; interact with the `gradle` CLI
+- Running a build is the same as running a task 
+- You can create a new project by typing `gradle init`
+	- You’ll be asked what language you want (groovy or Kotlin). Choose groovy for now
+	- What kinda app do u want to build? Library? Application? Gradle Plugin? Etc. Choose Application
+- Run `gradle tasks` to see what tasks are available 
+- Run `ls -la` should show you the files on the console 
+- the gradle wrapper allows three benefits:
+	- Force the version 
+	- Download the gradle build if it doesnt exist 
+	- Have a version-controllable artifact to specify the version of the project 
+	- `gradle-wrapper.properties` specifies the repository to point to to download the right artifact; it also specifies where to download the relevant gradle distro 
+- always use the gradle wrapper, unless youre working outside of a project, such as when you use `gradle init`
+- you can add the wrapper to any gradle project by running `gradle wrapper`; by default itll use whatever the latest version on your operating system 
+- You can update the wrapper to use a different version of `gradle`. You can see that version you’re using `gradlew —version`
+- `gradle wrapper —gradle-version=6.9`  will update the version to point to a different version 
+- All the gradle wrapper downloaded versions are stored in  `.gradle/wrapper/dists`
+- by the end of this lesson youll be totally comfortable w/ the layout of a gradle project, what should be version controlled, and what should be ignored 
+- The `build` directory is the defaul directory into which gradle generates artifacts 
+- If youve used maven, then `build` is the equivalent to the Maven `target` directory
+- You can reference the directory with the variable `buildDir` variable 
+- The `.gradle` in the repository is used by gradle internally, and largely ou can ignore 
+- `buildSrc` encapsulates build logic outside of the manic ode 
+- `gradle.properties ` contains properties related to the build itself; more on this in later lessons  
+- Add `build` and `.gradle` to `.gitignore`; this happens automatically if you’re using `gradle init`
+- tasks are bits of functionality that run in a gradle script 
+	- tasks are registered as instances and refer to a task class 
+	- sometimes tasks dont refer to a class, theyre called ad-hocs tasks 
+	- you can use `tasks.register(''){ }`
+	- in Kotlin u can do 
+
+## amazing notes from my pal chris bono 
+sh, how goes it? I saw your thread on the spring-gradle channel and wanted to give you my take on what I have found w/ the plugin situation here as I went through this a few months back w/ spring-pulsar. Since that is a channel shared w/ Gradle team I figured I would just DM you.
+Also I wanted to say “hey” and “happy holidays” and I hope all is well w/ you and fam - all good down here in Austin.
+There is a long winded manifesto that follows this. No rush on digesting. I just wanted to share what I have found w/ you.
+:thread: :arrow_heading_down:
+7 replies
+
+
+Chris Bono
+  3 days ago
+You will probably have some of the same questions as I did here https://vmware.slack.com/archives/C055WVBRV/p1657333259639439
+Namely, why are copy/pasta’ing the builds rather than have them in a common place shared by all so they are consistent etc.. I felt like I had to reinvent the wheel for spring-pulsar build. Everyone is doing 90% of the same things more or less. Good news is it sounds like Rob Winch is looking at sharing some of the plugins from spring-security.
+Here is my summary on Gradle plugins...
+When we need to write some build logic we basically have these options in Gradle:
+1) Write the code directly in `build.gradle` or in other `.gradle` files and use `apply` from `build.gradle`.
+2) write the code in buildSrc
+3) write the code in plugin repo (full blown Gradle plugin)
+As I go down the list the complexity increases and the visibility decreases. IOW - when the logic is in `build.gradle`, I see it and I can trace through it and get an idea whats going on w/o needing to know any magic in buildSrc plugins.  When I move to buildSrc that easy trace through the logic disappears and you have to start digging through plugin code. Somewhat of a learning curve.
+For spring-pulsar I ended up copying some plugins from Spring Boot and some from Spring Security (those originated from the same build codebase I believe one copied the other etc.) but they are now diverged a bit.
+The above repos are mainly using buildSrc - as is spring-pulsar.
+One benefit of using buildSrc is Gradle provides some testing goodness and you can actually unit test your plugins. Spring Boot does more of this than Spring Security IIRC. Another benefit is you can share it easy amongst your sub-modules.
+The next big choice you get is what language to write code in buildSrc...
+* Java
+* Groovy
+* Kotlin
+There are quite a few Java plugins in SB/SS/SP. In hindsight I would just use Groovy. The Java ones are 2x the size,  most examples you find are in Groovy, and it can annoying trying to figure out how to do the Java impl for some thing you know how to do in Groovy (it is not a 1-1). I am sure you will run into this.
+Here is my “In hindsight” of the build in Spring Pulsar.
+- if I was not distributing any plugins (not option 3 from above) I would use Groovy
+- I would consider even using buildSrc for simple things and instead go w/ option 1 as I have seen some projects do this well and it's much simpler.
+Happy to answer any questions, bounce ideas, whatever. Ping me anytime my friend.
+
+
+Chris Bono
+Not quite sure where to ask this so it landed in the “common denominator” channel...
+Question:
+How are we handling overlap of custom Gradle plugins across Spring projects?
+Background:
+We have a new experimental Spring Gradle based project (spring-projects-experimental/spring-pulsar) that needs to do common things that other Spring Gradle projects do (eg. build, publish, release). Up to this point we are basing the build.gradle on other spring-projects that all seem to do the above tasks in different ways. There are plugins that we would like to use that live in spring-security and some that live in spring-boot etc.. First reaction is to just copy/pasta the ones that we want over to our rep… Show more
+Thread in spring | Jul 8th | View message
+
+
+Chris Bono
+  3 days ago
+This way of doing conventions is much cleaner/simpler than doing this in Java IMO
+https://github.com/apache/pulsar-client-reactive/tree/main/buildSrc/src/main/groovy
+
+
+Chris Bono
+  3 days ago
+I would also take look at spring-framework and spring-integration as well to see some other variants.
+SF is done simpler than SB/SS.
+SI has many sub-modules so does all of its build in the root build.gradle.
+
+
+Chris Bono
+  3 days ago
+If you don’t have a BOM you are publishing but you want that ability in your repo you will want to take a look at Gradle Java Platform support. By far one of my favorite things in our build
+https://github.com/spring-projects-experimental/spring-pulsar/blob/main/spring-pulsar-dependencies/build.gradle
+build.gradle
+plugins {
+    id 'java-platform'
+}
+
+javaPlatform {
+    allowDependencies()
+}
+
+ext {
+    googleJsr305Version = '3.0.2'
+    protobufJavaVersion = '3.21.5'
+    testcontainersVersion = '1.17.3'
+    pulsarVersion = '2.10.2'
+    pulsarClientReactiveVersion = '0.1.0'
+    springBootVersion = '3.0.0'
+    springCloudStreamVersion = '4.0.0'
+}
+
+dependencies {
+    api platform("org.springframework.boot:spring-boot-dependencies:$springBootVersion")
+    api platform("org.testcontainers:testcontainers-bom:$testcontainersVersion")
+    constraints {
+        api "com.google.code.findbugs:jsr305:$googleJsr305Version"
+        api "com.google.protobuf:protobuf-java:$protobufJavaVersion"
+        api "org.apache.pulsar:pulsar-client-all:$pulsarVersion"
+        api "org.apache.pulsar:pulsar-client-reactive-adapter:$pulsarClientReactiveVersion"
+        api "org.apache.pulsar:pulsar-client-reactive-producer-cache-caffeine:$pulsarClientReactiveVersion"
+        api "org.springframework.cloud:spring-cloud-stream:$springCloudStreamVersion"
+    }
+}
+
+
+
+
+
+## Changelog
+- 2022-10-24 0:31:10 - i need to do this now that `start.spring.io` is defaulting to Gradle 
+- 2022-10-24 0:31:58 - The confirmation number is ORD005081
+- 2022-10-24 7:50:49 - 
+- 2022-12-23 15:5:22 - just finished the core mandatory five lessons! there are two more BONUS lessons, but im gonna leave it here. ive had and heard enough, and besides the whole thing is a bit intense anyway

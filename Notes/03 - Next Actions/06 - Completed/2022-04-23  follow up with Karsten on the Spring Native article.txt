@@ -1,0 +1,9 @@
+# 2022-04-23 |  Karsten on the Spring Native article
+
+Put in a proper title.
+Please provide 5 key takeaways. I put placeholders in.
+The article is a bit too long. Please shorten it. We published the GraalVM article already. So you can cut at least from the first two sections.
+
+## Changelog
+- 2022-04-12 11:50:30 - got an email in early April. 
+- 2022-04-23 11:50:37 - fixed it

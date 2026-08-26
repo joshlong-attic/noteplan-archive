@@ -1,0 +1,7 @@
+# 2022-04-20 | Payslip for year end 2020 showing bonus
+The auditors want the payslip for year end 2020 to show bonus. I dont know how to even get it. Ive put in a help ticket with Helpdesk in vmw source 
+
+
+## Changelog
+- 2022-04-20 13:42:51 - I cant get it in workday. Filed an issue TKT5764559 with the following subject "TKT5764559 Created | hi there - I need a copy of my end-of-year payslip from 2020 showing m" 
+- 2022-04-20 13:46:52 - heres the link : https://help.vmware.com/ticket/TKT5764559/RITM5922059

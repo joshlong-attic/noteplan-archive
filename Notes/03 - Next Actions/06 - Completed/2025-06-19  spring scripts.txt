@@ -1,0 +1,61 @@
+# 2025-06-19 | spring scripts
+
+PROMPT: what can we do to, along with JBang, make writing scripts based on Spring Boot a _lot_ easier with the upcoming implicit classes in Java 25? 
+
+Run the following with `jbang Main.java` and it just works. But it's verbose.  
+The following works, sort of, but its super verbose. what if there were a `SpringScript.run( ApplicationContextInitializer<GenericApplicationContext>)` variant that used cglib to generate the static main class and add the requisite annotations. and that let me initialize beans a la Jafu and Kofu with the functional bean registration style instead ? or maybe the SpringScript.run() logic could do a special component scan for classes nested in the top level implicit main one, but nothing else? so it'd search the auto configurations, but also just the user code
+
+Todo I need to try writing a SpringScript.run that synthesized the main class and then call `SpringApplication.run`.
+```
+
+//DEPS org.springframework.boot:spring-boot-starter-web:3.5.0
+//JAVA 24+ 
+//COMPILE_OPTIONS --enable-preview --source 24
+//RUNTIME_OPTIONS --enable-preview 
+
+import org.springframework.context.annotation.*;
+import org.springframework.boot.*;
+import org.springframework.stereotype.*;
+import org.springframework.boot.autoconfigure.*;
+
+@EnableAutoConfiguration
+@Configuration
+static class Main {
+
+	@Bean
+	ApplicationRunner runner (){
+	 	return args -> System.out.println("hello, world");
+	}
+}
+
+void main(){ 
+ SpringApplication.run(Main.class ,new String [0]);
+}
+
+
+```
+
+
+Why couldn't something like the following work? 
+
+
+```
+@Bean 
+Foo foo(){ .. }
+
+@Component 
+static class Runner { 
+
+ Runner (Foo foo) { 
+   System.out.println("Runner") ;
+ }
+}
+
+void main() { 
+ SpringScript.run( context -> 
+    context.registerBean(... )); 
+}
+```
+
+## Changelog
+- 2025-06-19 3:15:15 - 

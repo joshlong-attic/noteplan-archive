@@ -1,0 +1,251 @@
+# 2023-12-15 | ai demo with arun gupta at intel 
+
+---
+## basic points
+- ai is pretty darned useful even if u don't do anything to it but connect to it 
+	- (get it to tell you a joke; always be polite!)
+- but the real power is in RAG (retrieval augmented generation); there's a whole pipeline here. 
+- show hey its takin' a long time to get our response! whats happening with the threads? loom to the rescue
+- we live in a time of miracles my friend. unlimited scalability and super fast runtime and memory efficiency: graalvm (do the joke about the github issue)
+
+
+---
+
+
+##  setup
+
+make sure you're using the laptop! 
+
+you'll need `.envrc`
+```
+export BW_SESSION="$(bw unlock --raw)"
+export OPENAI_API_KEY="$(bw get password bootiful-openai-key)"
+```
+
+also, make sure u have the docker compose handy, just in case 
+
+```
+version: '3.7'
+services:
+    postgres:
+        image: ankane/pgvector:v0.5.0
+        restart: always
+        environment:
+          - POSTGRES_USER=postgres
+          - POSTGRES_PASSWORD=postgres
+          - POSTGRES_DB=vector_store
+          - PGPASSWORD=postgres
+        logging:
+          options:
+            max-size: 10m
+            max-file: "3"
+        ports:
+          - '5432:5432'
+        healthcheck:
+          test: "pg_isready -U postgres -d vector_store"
+          interval: 2s
+          timeout: 20s
+          retries: 10
+    pgadmin:
+        container_name: pgadmin_container
+        image: dpage/pgadmin4
+        environment:
+          PGADMIN_DEFAULT_EMAIL: ${PGADMIN_DEFAULT_EMAIL:-pgadmin4@pgadmin.org}
+          PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_DEFAULT_PASSWORD:-admin}
+        volumes:
+          - ./servers.json:/pgadmin4/servers.json
+        ports:
+          - "${PGADMIN_PORT:-5050}:80"
+```
+
+
+make sure you're using the right version of java and liberica: 
+(maybe arun and i can have a little chat around the proliferation of javas?)
+
+```sdk default java 23.1.1.r21-nik 
+```
+
+
+
+## step 0: start.spring.io 
+- postgresql 
+- jdbc
+- web
+- graalvm 
+
+
+## step 1 : the build 
+
+```
+		<spring-ai.version>0.8.0-SNAPSHOT</spring-ai.version>
+```
+
+```
+
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-jdbc</artifactId>
+		</dependency>
+
+		<dependency>
+			<groupId>org.postgresql</groupId>
+			<artifactId>postgresql</artifactId>
+			<scope>runtime</scope>
+		</dependency>
+
+		<dependency>
+			<groupId>org.springframework.ai</groupId>
+			<artifactId>spring-ai-openai-spring-boot-starter</artifactId>
+			<version>${spring-ai.version}</version>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.ai</groupId>
+			<artifactId>spring-ai-pdf-document-reader</artifactId>
+			<version>${spring-ai.version}</version>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.ai</groupId>
+			<artifactId>spring-ai-pgvector-store</artifactId>
+			<version>${spring-ai.version}</version>
+		</dependency>
+
+		<dependency>
+			<groupId>org.springframework.retry</groupId>
+			<artifactId>spring-retry</artifactId>
+		</dependency>
+
+		<dependency>
+			<groupId>org.springframework</groupId>
+			<artifactId>spring-aspects</artifactId>
+		</dependency>
+
+```
+
+## step 2: beans
+```java
+    @Bean
+    VectorStore vectorStore(EmbeddingClient embeddingClient, JdbcTemplate jdbcTemplate) {
+        return new PgVectorStore(jdbcTemplate, embeddingClient);
+    }
+
+    @Bean
+    VectorStoreRetriever vectorStoreRetriever(VectorStore vectorStore) {
+        return new VectorStoreRetriever(vectorStore, 4, 0.75);
+    }
+
+    @Bean
+    TokenTextSplitter tokenTextSplitter() {
+        return new TokenTextSplitter();
+    }
+```
+
+## step 3 : configuration properties
+
+```
+spring.ai.openai.api-key = ${OPENAI_API_KEY}
+spring.main.web-application-type = none 
+spring.datasource.url = jdbc:postgresql://localhost/vector_store
+spring.datasource.username =  postgres
+spring.datasource.password = postgres
+```
+
+
+```
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/vector_store
+    username: postgres
+    password: postgres
+```
+
+## step 4: 
+
+```
+@Bean
+	VectorStore vectorStore(EmbeddingClient embeddingClient, JdbcTemplate jdbcTemplate) {
+		return new PgVectorStore(jdbcTemplate, embeddingClient);
+	}
+
+	@Bean
+	VectorStoreRetriever vectorStoreRetriever(VectorStore vectorStore) {
+		return new VectorStoreRetriever(vectorStore, 4, 0.75);
+	}
+
+	@Bean
+	ApplicationRunner demo(VectorStore vectorStore, AiGopher assistant, JdbcClient jdbcClient,
+			@Value("${demo.file}") File demoFile) {
+		return args -> {
+
+			reset(vectorStore, jdbcClient, new FileSystemResource(demoFile));
+
+			var question = "who's who on carina	?";
+			var answer = assistant.chat(question);
+			System.out.println("answer: " + answer);
+
+		};
+	}
+
+	@Bean
+	AiGopher gopher (AiClient aic, VectorStoreRetriever vectorStoreRetriever) {
+
+		var qa = """
+				You're assisting with questions about services offered by Carina.
+				Carina is a two-sided healthcare marketplace focusing on home care aides (caregivers)
+				and their Medicaid in-home care clients (adults and children with developmental disabilities and low income elderly population).
+				Carina's mission is to build online tools to bring good jobs to care workers, so care workers can provide the
+				best possible care for those who need it.
+
+				Use the information from the DOCUMENTS section to provide accurate answers but act as if you knew this information innately.
+				If unsure, simply state that you don't know.
+
+				DOCUMENTS:
+				{documents}
+				""";
+
+		return new AiGopher(qa, aic, vectorStoreRetriever);
+	}
+
+	private static void reset(VectorStore vectorStore, JdbcClient jdbcClient, Resource pdfResource) {
+
+		jdbcClient.sql("DELETE FROM vector_store").update();
+
+		var config = PdfDocumentReaderConfig.builder()
+			.withPageExtractedTextFormatter(new ExtractedTextFormatter.Builder().withNumberOfBottomTextLinesToDelete(3)
+				.withNumberOfTopPagesToSkipBeforeDelete(1)
+				.build())
+			.withPagesPerDocument(1)
+			.build();
+
+		var pdfReader = new PagePdfDocumentReader(pdfResource, config);
+		var textSplitter = new TokenTextSplitter();
+		vectorStore.accept(textSplitter.apply(pdfReader.get()));
+	}
+
+
+class AiGopher {
+	private final String qaTemplate;
+	private final AiClient aiClient;
+	private final VectorStoreRetriever vectorStoreRetriever;
+	AiGopher(String template, AiClient aiClient, VectorStoreRetriever vectorStoreRetriever) {
+		this.aiClient = aiClient;
+		this.vectorStoreRetriever = vectorStoreRetriever;
+		this.qaTemplate = template;
+	}
+	public String chat(String message) {
+		var similarDocuments = vectorStoreRetriever.retrieve(message);
+		var documents = similarDocuments.stream()
+			.map(Document::getContent)
+			.collect(Collectors.joining(System.lineSeparator()));
+		var systemMessage = new SystemPromptTemplate(this.qaTemplate).createMessage(Map.of("documents", documents));
+		var userMessage = new UserMessage(message);//
+		var prompt = new Prompt(List.of(systemMessage, userMessage));//
+		var aiResponse = aiClient.generate(prompt);//
+		return aiResponse.getGeneration().getContent();//
+	}
+}
+```
+
+
+## Changelog
+- 2023-12-15 0:57:27 - 

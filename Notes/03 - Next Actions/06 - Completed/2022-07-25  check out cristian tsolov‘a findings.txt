@@ -1,0 +1,14 @@
+# 2022-08-25 | check out cristian tsolov‘s findings
+
+
+https://vmware.slack.com/archives/DH8DFNALV/p1658774795703489
+
+Just wanted to check if once you are back, you would be interested to share/show you my finding with the Streaming Runtime before it is parked for good.
+IMO, there are some interesting observations and bits that can be salvaged for the Stream Cloud Stream or even perhaps for the Boot worlds….
+
+
+Here is the docs:  https://vmware-tanzu.github.io/streaming-runtimes/streaming-runtime-overview
+
+## Changelog
+- 2022-07-25 9:21:12 - He sent me a slack DM just now but I’m on vacation
+- 2022-08-25 11:12:51 - it looks like there are `Stream` and `Processor` crds. are these using Spring Native and Spring Boot, I wonder? 

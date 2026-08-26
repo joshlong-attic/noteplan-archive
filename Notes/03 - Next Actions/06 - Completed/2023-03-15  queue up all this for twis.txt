@@ -1,0 +1,21 @@
+# 2023-03-15 | queue up all this for twis
+
+Hey Josh,
+long time no conference ;-)
+Hope all is well!
+
+I've been pretty busy and did a lot of Spring related content that I just forgot to send your way.
+
+I did a from scratch tutorial for learning Java on youtube here: https://www.youtube.com/watch?v=1Bum2gYETUQ&list=PL8GhfcywW9YMucwRw2IbpeCp1FBMEgsmk
+
+I reached Spring Boot in the last three videos and teach it from scratch (no prior experience programming necessary for the course).
+
+Also have a video on Spring Native for more experienced developers: 
+https://www.youtube.com/watch?v=delrnaidO4I&list=PL8GhfcywW9YNuNHrG0FAg5xiprfYcYyuL&index=12
+
+I also have this post which talks about Spring Boot and the Modulith project as well as a general architectural discussion (there's also a video there too): https://debugagent.com/is-it-time-to-go-back-to-the-monolith 
+
+Thanks!
+
+## Changelog
+- 2023-03-15 14:15:20 - 

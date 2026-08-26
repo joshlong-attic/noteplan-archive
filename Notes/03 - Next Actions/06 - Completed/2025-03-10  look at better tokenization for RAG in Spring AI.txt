@@ -1,0 +1,11 @@
+# 2025-03-10 | look at better tokenization for RAG in Spring AI
+This is a good read: [Advanced RAG — Sentence Window Retrieval](https://glaforge.dev/posts/2025/02/25/advanced-rag-sentence-window-retrieval/)
+
+Here's the code from a 3h deep-dive Guillaume did
+[GitHub - datastaxdevs/conference-2024-devoxx: From naive to advanced RAG: the complete guide](https://github.com/datastaxdevs/conference-2024-devoxx) 
+
+And here's the video of the 3h deep dive he did, as well:
+[From naive to advanced RAG: the complete guide by Cédrick Lunven, Guillaume Laforge](https://www.youtube.com/watch?v=RN7thifOmkI)
+
+## Changelog
+- 2025-03-10 18:3:34 - 

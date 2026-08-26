@@ -1,0 +1,133 @@
+# 2022-03-25 | Spring Tips and YugabyteDB
+
+## EDL
+Im cutting the screen portion towards the end. Some where before that I should have a section showing how to get a new cluster and how to bootstrap the project 
+---
+LE:
+Reactive Spring Meets Distributed SQL and Developers Rejoice
+
+ABSTRACT:
+Microservices and big-data increasingly confront us with the limitations of traditional input/output. Join Spring Developer Advocate, author and respected trainer Josh Long for practical hands-on guidance on how to combine the wonderful world of Reactive Spring with the scalability and resiliency of a modern distributed SQL database, like YugabyteDB.
+
+SESSION OVERVIEW:
+
+Microservices and big-data increasingly confront us with the limitations of traditional input/output. In traditional IO, work that is IO-bound dominates threads. This wouldn't be such a big deal if we could add more threads cheaply, but threads are expensive on the JVM and most other platforms. Life for the developer becomes even harder when we consider the limitations of traditional databases, whether it’s the scale and resiliency challenges of legacy SQL or the consistency and unfamiliar APIs of NoSQL offerings. 
+Join Spring Developer Advocate, author and respected trainer Josh Long for guidance and valuable tips on combining the wonderful world of Reactive Spring with the scalability and resiliency of a modern distributed SQL database. We’ll get into the technical details as Josh walks us through parts of building and deploying a reactive microservice using Spring and YugabyteDB.
+That's the abstract they gave me 
+---
+- it'll be one hour long 
+- the keynote would be for Asia timezones 
+- 31st march 2022
+- but: I can record it for them before leaving on the 26th 
+- cloud.yugabyte.com I can create an instance there w/ no problems too or I can use the below docker incantation 
+
+
+## 
+## Docker image 
+- https://download.yugabyte.com/#docker 
+```
+docker pull yugabytedb/yugabyte:2.13.0.1-b2
+docker run -d --name yugabyte  -p7000:7000 -p9000:9000 -p5433:5433 -p9042:9042 yugabytedb/yugabyte:2.13.0.1-b2 bin/yugabyted start --daemon=false --ui=false 
+```
+
+The problem is that 7000 is apple file share protocol port on macOS so this doesn't work well ootb 
+
+## Cloud
+
+I created a cloud.yugabyte.com:  
+
+Cluster: dss-asia-2022
+YSQL Username: admin
+YSQL Password: AueNPXfR878UAnKTrgZmTOJnZdGJhB
+YCQL Username: admin
+YCQL Password: AueNPXfR878UAnKTrgZmTOJnZdGJhB
+
+I have a dss-asia cluster https://cloud.yugabyte.com/a/0a85bc79-e750-4670-b9db-1cb5f7e50b2c/p/a1310065-1dbf-412a-b72d-9a192b95240e/clusters/240d6b08-7159-4fa1-82f4-a313ca922d15/tabOverview 
+
+## Cloud.Yugabyte.COM 
+The username is josh@Joshlong.com and the PW is stored in LastPass 
+
+## Connecting 
+
+https://docs.yugabyte.com/latest/yugabyte-cloud/cloud-examples/connect-application/
+
+## Changelog
+- 2022-03-21 13:39:58 - im having a call with them right now 
+- 2022-03-21 13:51:29 - They gave me some credits
+- 2022-03-22 14:4:35 - Hey Josh, Nikhil has emailed you the resolution on the Yugabyte cloud issue we hit yesterday 
+- 2022-03-23 15:11:35 - try to keep it at 40m or less
+- 2022-03-24 0:9:50 - I finished producing the episode just now. I need to cut it. 
+- 2022-03-24 16:1:16 - hit a weird issue where my screen footage was truncated when brought into Premiere. It only had 9s of2h of footage. its the variable framerate. encoding the video with `ffmpeg -i input.mov outpout.mp4` fixed it
+- 2022-03-24 16:1:52 - apparently HandBrake would do a good job here as well. It's OSS and ive got it installed via HomeBrew. Beware tho that there's a backend and a CASK UI
+- 2022-03-25 18:18:6 - This is produced, uploaded, and staged to YouTube complete with a card. 
+
+## EDL
+
+the first part o the video is me on green screen for the introduction. 
+
+Then i have several aborted attempts at doing the onscreen code-driven section of the demo. Go to the very end of the video and then work backwards to get the stuff that we’ll actually keep! Look for a long-ish silence in between takes.
+
+
+
+
+
+
+## The Script 
+
+### Intros 
+
+- hi Spring fans! I 
+- Ah, yes, databases. We all love databases. They give us our data. Our data will outlive our applications, so we want our date to be well taken care of. It’s for this same reason that we fear data loss. Data loss is the database administrator equivalent of a jump scare in a horror movie. It’s like finding out that your security software’s cloud component is running PHP. The horror! 
+- Databases are key to everybody’s imagination of what useful computers do. They occupy a big part of the culture of technologists. And sometimes this begets terribad humor like the notorious [MongoDB YouTube meme “It’s web scale”  [Episode 1 - Mongo DB Is Web Scale](https://youtu.be/b2F-DItXtZs)  and this  stinker from TechCrunch [Yugabyte stores up $188M more for its open-source distributed SQL database model, now valued at $1.3B+ &#8211; TechCrunch](https://techcrunch.com/2021/10/28/yugabyte-stores-up-188m-more-for-its-open-source-distributed-sql-database-model-now-valued-at-1-3b/) or 
+- Nobody wants to lose data. And a huge part of the discussion from the last 20 years, the era of big data, has been around how to bend the rules of physics to break the CAP theorem. How do i get data consistency, availability, and partition-ability? (Show CAP theorem triangle). Its been a long journey. 
+- Early 2000s google creates map/reduce 
+- Then Doug Cutting creates Apache Hadoop working at "Yahoo!" (Whole seinfeldian thing about companies named with punctuation marks) 
+- todo: I need to register to A Bootiful Podcast: HBase and Cassandra cofounder and Yugabyte CTO Karthik Ranganathan
+- Hadoop was criticized for being too low level [MapReduce - Wikipedia](https://en.wikipedia.org/wiki/MapReduce?wprov=sfti1) a programming model. So it was only natural that solutions purporting to address the query language and processing gaps arose. Those solutions took many shapes and sizes, but they all were trying to plug the considerable usability gaps in modeling, querying, and processing on top of map/reduce. 
+- There were several attempts at this including Hive, Pig, and of course Apache HBase, which was a columnar database created by, among others, Yugabyte CTO and founder Karthik Ranganathan [A Bootiful Podcast: HBase and Cassandra cofounder and Yugabyte CTO Karthik Ranganathan](https://spring.io/blog/2021/12/23/a-bootiful-podcast-hbase-and-cassandra-cofounder-and-yugabyte-cto-karthik-ranganathan). HBase was dope! 
+- Karthik would also go on to help create Apache Cassandra.
+- Spring tried to bring as much of this ecosystem close to the application as possible, with projects like Spring for Apache Hadoop (TM). (Show a screenshot of that) 
+- Karthik worked on two early so-called NoSQL databases. At the time, NoSQL more often than not meant NOT SQL, as opposed to the more contemporary definition of “Not Only SQL.”:   Cassandra prioritizes availability where HBase prioritized consistency. 
+- Everything has caveats. 
+- There were a ton of interesting databases models that gained traction including the likes of mOngDB, Cassandra, Redis, CouchDB and Membase (which became Coucbase), and more. One trend that you can’t ignore however is that a lot of these databases are working to  make it easier to support SQL-like DDL and queries. Couchbase has its NiCL, Cassandra has its CQL, Google Spanner has a small subset of SQL, etc.
+- There’s always some provisio. Some caveat. 
+- Then along comes the new generation of options. The NewSQL database vendors, inspired in part by the likes of google’s spanner's globe spanning nature. This is the stuff I've been waiting for! 
+- This generation of databases is all about getting us a SQL-like client that is, for all intents and purposes, standard SQL. And there are few if any databases that offer more interesting features than PostgreSQL. So, what ive always wanted was something that felt like POstgreSQL but scaled and deployed like Apache Cassandra. 
+- <YugabyteDB enters the chat>
+- how is it different than the things that came before it? Well, its a distributed database engine behind the scenes that uses the PostgresSQL SQL front end. It’s amazing! And so today were going to build a typical SQL application using the reactive support in the Spring world and then well use Spring Native to get a native image. The best part about all of this is how typical and caveat free it all is. It just works. Boring is good.
+- :: footage of someone excitedly explaining, with a smile, something terrible: "our production datacenter are all on fire!" And then the caption: "This never happened!" 
+- Were going to get the best of all worlds: 
+- Were going to build something that scales - both he backend and the application will do the right to scale. The app will get this benefit bu taking t advantage of reactive programing.  :explain what reactive programming is: and of course were going to take advantage of YugabyteDB managed cloud offering.  Were also going to get the most memory efficient version of the code because were using Spring Native. 
+- So we need to run the database. There are many ways we could run the database - using the Docker image or the binaries - but yugabyte cloud doesn’t even require ay of those be setup on the local machine and they managed the scale up and out in production, which is a win-win. (Show docker and binary webpages) 
+- It was easy for me to get started. I went to cloud.YugabyteDB.com (or whatever it is0 and then signed up for an account. It hen provisioned a cluster. (Show me provisioning a cluster and downloading the cert and then setting that up as environment variables on the local machine for my app to access the DB 
+- With that done, your ready to write some code, which well do - as usual - by going to start.spring.IO 
+
+
+
+
+--- 
+scale: 
+Create a paid cluster 
+Go to settings → infrastructure → update nodes 
+While thats happening I can still make requests to the DB 
+---
+## Connection Credentials 
+spring.sql.init.mode=always
+spring.r2dbc.username=admin
+spring.r2dbc.password=AueNPXfR878UAnKTrgZmTOJnZdGJhB
+spring.r2dbc.url=r2dbc:postgresql://240d6b08-7159-4fa1-82f4-a313ca922d15.gcp.ybdb.io:5433/yugabyte?ssl=true&sslMode=require
+
+
+*****
+## The resolution to the connectivity issue i was having when connecting to YugabyteDB cloud 
+Hey Josh,
+
+We were able to get the Spring reactive app working with Yugabyte Cloud. We had to use sslMode=require as part of the connection string. 
+
+Here is the updated connection string - 
+r2dbc:postgresql://<cloud_host_ip>:5433/yugabyte?ssl=true&sslMode=require
+
+Please let us know what time works for you today for a quick sync today, we've tested the app connectivity on our end it works fine.
+
+Thanks,
+Nikhil

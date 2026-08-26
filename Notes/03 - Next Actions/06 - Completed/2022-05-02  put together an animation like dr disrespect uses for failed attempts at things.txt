@@ -1,0 +1,9 @@
+# 2022-05-19 | put together an animation like dr. disrespect uses for failed attempts at things
+
+It’s the CYMK / RGB test colors and a beep. His has his dr disrespect logo on top. I could put the spring leaf. The logo is like pixelated. I could make this an Adobe after effects library element for reuse in my 
+
+[The True Elden Ring King, DrDisrespect](https://youtu.be/pexSeAIMS5c) 
+
+## Changelog
+- 2022-05-02 23:27:53 - Got the inspiration today 
+- 2022-05-19 6:3:41 - finished this. it's an animatino called Reset Screen (CRT-style) in the Spring Tips Library

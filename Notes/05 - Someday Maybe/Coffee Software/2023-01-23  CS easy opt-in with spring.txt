@@ -1,0 +1,8 @@
+# 2023-01-23 | CS | easy opt-in with spring 
+
+Two mechanisms: 
+
+`@Enable\*` and auto configuration 
+
+## Changelog
+- 2023-01-23 15:32:4 - I just had this idea seeing this blog https://link.medium.com/GGPxsjLCPwb

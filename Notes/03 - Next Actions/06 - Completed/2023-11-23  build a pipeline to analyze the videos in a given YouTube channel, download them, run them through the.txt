@@ -1,0 +1,5 @@
+# 2023-11-23 | build a pipeline to analyze the videos in a given YouTube channel, download them, run them through the
+
+## Changelog
+- 2023-11-23 1:2:9 - this could use the services we built in github.com/youtube-atoms 
+- 2023-11-23 1:2:36 - does youtube's api support downloading each of the videos? 

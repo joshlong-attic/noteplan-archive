@@ -1,0 +1,9 @@
+# 2024-03-27 | odd double delivery issue
+
+
+I am talking to apple representative who said:
+And if your carrier provider stated that there is nothing wrong on their end. You can contact us back here again using the same case id `102259919298`. So that we can further assist you with this and escalate this to our senior advisor.
+
+
+## Changelog
+- 2024-03-27 15:59:27 - 

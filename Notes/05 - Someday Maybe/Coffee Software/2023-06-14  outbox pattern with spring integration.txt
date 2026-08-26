@@ -1,0 +1,10 @@
+# 2023-06-14 | CS | outbox pattern with spring integration 
+
+This Is an interesting thing and there is already code demonstrating it so it should be fun to look at. 
+
+- https://github.com/artembilan/microservices-patterns-spring-integration
+- https://ik.am/entries/745/en
+- https://spring.io/blog/2023/01/25/introducing-microservices-patterns-with-spring-integration
+
+## Changelog
+- 2023-06-14 16:29:56 - 

@@ -1,0 +1,5 @@
+# 2024-12-20 | apps and casks I install with homebrew on macOS
+
+## Changelog
+- 2024-12-20 3:59:19 - 
+- ![file](2024-12-20%20%20apps%20and%20casks%20I%20install%20with%20homebrew%20on%20macOS_attachments/formulae.md)![file](2024-12-20%20%20apps%20and%20casks%20I%20install%20with%20homebrew%20on%20macOS_attachments/casks.md)

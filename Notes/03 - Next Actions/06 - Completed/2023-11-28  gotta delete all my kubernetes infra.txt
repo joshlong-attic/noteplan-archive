@@ -1,0 +1,39 @@
+# 2023-11-30 | gotta delete all my kubernetes infra
+
+Ugh. This is going to suck. I wish id gotten the podcast system working already. 
+See Broadcom email subject `GCP Project Cleanup/Deletion - WWCO`
+
+Apparently in the last five months my cluster cost $4k ! Yiiikes 
+
+Need to consolidate, and quickly 
+
+Here's everything that's running. What can I delete without caring right now? 
+
+![image](2023-11-28%20%20gotta%20delete%20all%20my%20kubernetes%20infra_attachments/Screenshot%202023-11-28%20at%2011.48.35%E2%80%AFPM.png)
+![image](2023-11-28%20%20gotta%20delete%20all%20my%20kubernetes%20infra_attachments/overview-networking.png)
+
+![image](2023-11-28%20%20gotta%20delete%20all%20my%20kubernetes%20infra_attachments/overview-security.png)
+![image](2023-11-28%20%20gotta%20delete%20all%20my%20kubernetes%20infra_attachments/k8s-workloads.png)
+
+![image](2023-11-28%20%20gotta%20delete%20all%20my%20kubernetes%20infra_attachments/ip-addresses.png)
+
+
+
+---
+## Todo 
+
+Things we'll need to delete:
+- this-week-in-spring
+- bootiful-podcast
+- spring-tips
+- developer-advocacy
+Thought experiment: could I create but one authorization-server, one configuration-server, etc? Then smush all the java code in my life into one big joshlon-api ? Do I really need all those other orgs? could Spring Moduliths  help me here? What if I just moved everything to be full GraphQL and OAuth and config server everywhere ? 
+
+
+Here's a list of the projects and their users. This includes me. Ugh. I need to get off this offing list. 
+
+![file](2023-11-28%20%20gotta%20delete%20all%20my%20kubernetes%20infra_attachments/GCP%20-%20Projects%20Mapping.xlsx)
+---
+## Changelog
+- 2023-11-28 23:40:32 - 
+- 2023-11-30 12:33:14 - this is done but it's going to cost me personally a lot of money so i need to rethink this

@@ -1,0 +1,11 @@
+# 2023-11-07 | a blog on the latest in hammer spoon fun
+
+
+Here's how to get Hammerspoon working in 2023
+
+- install Hammerspoon: `brew install --cask hammerspoon`
+- then install the Spoon (a "plugin" for Hammerspoon) called `hammerspoon-shiftit` : [GitHub - peterklijn/hammerspoon-shiftit: A ShiftIt like Hammerspoon window management configuration](https://github.com/peterklijn/hammerspoon-shiftit#spooninstall)
+- there are three steps described in the `README.md`: follow them! Now you don't need Matt's genius configuration 
+
+## Changelog
+- 2023-11-07 21:21:16 - things have gotten even simpler. 

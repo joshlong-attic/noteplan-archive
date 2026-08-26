@@ -1,0 +1,29 @@
+# 2024-04-01 | alternatives to elephantsql
+
+
+got an email saying its EOL by january 2025 
+
+i asked on twitter for alternatives and got some good info.  need to follow up. perhaps this can be part of the refactoring that im doign to mvoe to a new system? 
+
+https://twitter.com/starbuxman/status/1762577509307277780?s=61&t=ohHvJLZC3o0PcrIDMzj8sw
+
+## some options 
+plenty - @neondatabase @tembo_io @gokoyeb @digitalocean @render, @postgresml  ... some have free tier as well! 
+digitalocean 
+niledatabase
+yugabyte
+supabase
+cockroachdb (greg turnquist is there!? collab?)
+crunchybase
+greenplum
+google alloydb (dynamically store compute and storage layers); they ennd up with the same or 400x performance! 
+cockroach and yugabyte are MOST distributed; alloy is more like its original postgres and extensions (along with enterprise capability); dont have to pre-plan. autoscales and you dont have time
+
+
+
+
+## Changelog
+- 2024-02-27 12:46:38 - 
+- 2024-04-01 16:7:22 - i need to compare some options which i asked about on twitter
+- 
+- 2024-04-01 16:11:14 - putting together a spreadsheet here https://docs.google.com/spreadsheets/d/142R1cK_gCvD2idkNCjGsaQ3OTd8kWmjvmqBgchea3Uw/edit#gid=0

@@ -1,0 +1,11 @@
+# 2024-04-04 | parsing SpEL expressions to pro-actively register bean definitions for graalvm
+
+maybe i could do a coffee software youtube video on this? this is awesome! 
+
+https://github.com/spring-projects/spring-security/issues/14652
+
+https://github.com/marcusdacoregio/spring-security/commit/872267cd3a0487d0062a8025aa7e045054745c97
+
+## Changelog
+- 2024-03-21 12:9:23 - 
+- 2024-04-04 19:8:45 - done

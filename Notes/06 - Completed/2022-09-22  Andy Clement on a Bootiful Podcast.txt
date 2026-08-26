@@ -1,0 +1,5 @@
+# 2022-09-23 | Andy Clement on a Bootiful Podcast
+
+## Changelog
+- 2022-09-22 13:5:55 - starting soon the interview 
+- 2022-09-23 13:57:30 - we talked about azure spring apps and AOT in Spring Boot 3 and SpringOne and more

@@ -1,0 +1,30 @@
+# 2025-09-30 | dev2next 2025 talk : dogumentary 
+
+`adoptions`
+- peanut and prancer 
+- setup dog db 
+- start.spring.io
+- java 25 scripts && jbang.dev 
+- AI, resource server, web, GraalVM, actuator, devtools, data jdbc, pgvector
+- 3 endpoints: /dogs, /me , /ask (returns `{“reply”:”answer”}`)
+
+`auth`
+- in memory users 
+- Passkeys, OTT, login
+
+`gateway`
+- OAuth clients 
+- Gateway
+- Router functions with order + token relay and rewrite pointing to `ui` and `api`
+
+`production`
+Apply the following on the gateway since it’s less complicated and will go quicker 
+- Docker for gateway
+- Virtual threads 
+- GraalVM 
+	- Music
+- 
+
+
+## Changelog
+- 2025-09-30 21:28:48 - 

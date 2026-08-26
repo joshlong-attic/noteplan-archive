@@ -1,0 +1,5 @@
+# 2022-03-02 | respond to LinkedIn messages
+
+## Changelog
+- 2022-03-01 21:44:37 - I first gave this issue a time stamp 
+- 2022-03-02 4:28:32 - I learned the fact that my automatically works on ios

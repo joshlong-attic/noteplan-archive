@@ -1,0 +1,38 @@
+# 2024-04-19 | look at Dr Pollacks' updates to Spring AI 
+
+In the Spring AI branch chat-engine there is now code along the lines of what we discussed way pack, partially captured in this issue.  There is a bunch of other stuff in there as well, but take a look at the test OpenAiChatCallIT and the classes in org.springframework.ai.chat.call.   Here is a teaser
+
+https://github.com/spring-projects/spring-ai/issues/108
+
+```
+@Test
+	void simpleChain() {
+		Function<String, String> composedFunction = generateSynopsis.andThen(generateReview);
+		String result = composedFunction.apply("Tragedy at sunset on the beach");
+		System.out.println(result);
+	}
+
+	private Function<String, String> generateSynopsis = title -> {
+		String synopsisInput = """
+				You are a playwright. Given the title of play, it is your job to write a synopsis for that title.
+
+				Title: {title}
+				Playwright: This is a synopsis for the above play:
+				""";
+		return this.chatCall.execute(synopsisInput, Map.of("title", title));
+	};
+
+	private Function<String, String> generateReview = synopsis -> {
+		String synopsisInput = """
+				You are a play critic from the New York Times. Given the synopsis of play, it is your job to write a review for that play.
+
+				Play Synopsis:
+				{synopsis}
+				Review from a New York Times play critic of the above play:""";
+
+		return this.chatCall.execute(synopsisInput, Map.of("synopsis", synopsis));
+	};
+```
+
+## Changelog
+- 2024-04-19 12:39:46 - he left me with a note asking me to try the `chat-engine` branch of Spring AI, so here i go.

@@ -1,0 +1,31 @@
+# 2022-10-21 | JavaOne 2022
+
+## Key Dates
+- 10/16/2022 - 10:10 - board UNITED 358 @ SFO 
+- 10/16/2022 - 18:00 - meet brad at his condo in LV then go to his home
+- 10/17/2022 - 19:00 - Treasure Island - Mystere Theater, Las Vegas, NV, USA (507208133)
+- 10/18/2022 - 11:00 - half an hour with Claire Hultin to promote SpringOne 2022 
+- 10/18/2022 - 13:00 - lunch with Asir at Hell's Kitchen 
+- 10/19/2022 - 15:45-16:30 - my presentation 'kubernetes native java' (Kubernetes Native Java [LRN1401]) 
+- 10/19/2022 - 18:00-20:00 - possible dinner w/ ex-Pivots/VMW peeps and Kevin Takenega. Wed 19th @ 6:30 Lavo. near Palazzo lobby. Dress coat: collared shirt 
+- 10/19/2022 - 21:00-00:00 - saw Steve Miller Band concert at Oracle Appreciation Event (thanks to VMware for securing a badge for tammie)
+- 10/20/2022 - 22:00-13:00 - Duke Dumont  @ Zouk, Las Vegas, NV (confirmation numbers: tammie: 507207970; josh: 507207935)
+
+## Made new friends 
+- Cameron Mckenzie (theserverside) ‭+1 (716) 398-8794‬
+- Tony guan (linkedin) ‭+1 (408) 357-0816‬
+
+## Things To Do 
+- https://twitter.com/bbenz/status/1581396746667597825?s=21&t=dANKmqJ-mn_55iYsi3rS_A <- great thread from Brian Benz with information on going to Las Vegas 
+- https://las-vegas.events/dates/cirque-du-soleil-oct-17-2022-7-00-pm/ 
+- https://www.stubhub.com/duke-dumont-las-vegas-tickets-10-20-2022/event/150410202/?quantity=2 (I got us two tickets on stubhub.com see email 
+- https://www.visitwynn.com/documents/In-Room-Newsletter.pdf
+- Menu for Wynn in room dining https://www.visitwynn.com/documents/in_room_dining_online.pdf
+
+## talks at JavaOne worth sharing 
+
+- Kubernetes Native Java 
+
+## Changelog
+- 2022-10-15 21:50:48 - oops! I forgot to book tammie's ticket! Lol omg 
+- 2022-10-21 19:4:35 - its over and im home and exhausted 

@@ -1,0 +1,9 @@
+# 2026-03-07 | CS | Secure all the things video
+
+- start.spring.io 
+- PasswordEncoders
+- JDBC users
+- 
+
+## Changelog
+- 2026-03-07 2:3:43 - CS | secure all the things video

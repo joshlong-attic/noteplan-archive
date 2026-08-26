@@ -1,0 +1,25 @@
+# 2026-08-23 | video production workflow 
+
+### setup
+Plug laptop into display 
+Choose `Default display` and `Optimize for MacBook Pro `
+
+### quicktime screen record
+The screen is the most important part so make sure to choose the RX microphone for that one
+
+### quicktime movie
+Choose Studio Display for the audio for that one
+Make sure to choose the Ryzer for the webcam
+
+### premiere pro settings
+4k @ 16:9 video ratio is 3840 × 2160
+
+| Resolution Name | Width × Height (Pixels) | Total Megapixels |
+| --------------- | ----------------------- | ---------------- |
+| 4K (UHD) | 3840 × 2160 | 8.3 MP |
+| QHD (1440p) | 2560 × 1440 | 3.7 MP |
+| FHD (1080p) | 1920 × 1080 | 2.1 MP |
+| HD (720p) | 1280 × 720 | 0.9 MP |
+
+## Changelog
+- 2026-08-23 17:1:13 - 

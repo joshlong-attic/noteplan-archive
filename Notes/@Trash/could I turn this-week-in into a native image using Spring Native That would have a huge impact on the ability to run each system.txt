@@ -1,0 +1,1 @@
+#  turn this-week-in into a native image using Spring Native? That would have a huge impact on the ability to run each system in the helm chart

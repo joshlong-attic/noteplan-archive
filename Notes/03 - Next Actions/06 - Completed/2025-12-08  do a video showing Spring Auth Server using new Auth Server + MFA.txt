@@ -1,0 +1,8 @@
+# 2025-12-08 | do a video showing Spring Auth Server using new Auth Server + MFA
+
+the fixed version should be out by Dec 15th. 
+
+[spring-authorization-server-samples/demo-authorizationserver/src/main/java/sample/config/AuthorizationServerConfig.java at main · jgrandja/spring-authorization-server-samples · GitHub](https://github.com/jgrandja/spring-authorization-server-samples/blob/main/demo-authorizationserver/src/main/java/sample/config/AuthorizationServerConfig.java)
+
+## Changelog
+- 2025-12-08 11:25:12 - 

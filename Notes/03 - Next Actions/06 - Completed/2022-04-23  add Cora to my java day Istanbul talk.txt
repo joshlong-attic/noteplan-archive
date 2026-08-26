@@ -1,0 +1,4 @@
+# 2022-04-23 | add Cora to my java day Istanbul talk 
+
+## Changelog
+- 2022-04-23 12:11:15 - I just sent them an email to nursel@javaday.istanbul asking if I could add her 

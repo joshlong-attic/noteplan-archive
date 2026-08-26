@@ -1,0 +1,46 @@
+# 2025-09-06 | bootiful spring  @ javazone w/ James Ward
+
+we present at 10:30 am to 11:30 am on thursday the 4th of September, 2025
+here's the link [JavaZone2025](https://2025.javazone.no/en/program/4b6fbc69-2152-4c9d-b84e-7788d9ab8054?__EXPO_ROUTER_key=undefined-B5481gJJ-eS0t4UzvnGb9)
+
+## intro
+- hard to find the right demo 
+- petclinic, peanut, prancer 
+- start.spring.io 
+- java 25!
+- java.. scripts!
+
+## dogs
+- api version api for retreiving dogs v1 and v2
+- `beanregistrar` 
+- virtual threads
+- graalvm 
+- resource server 
+- auth
+- passkeys 
+- ott 
+- oauth 
+- auth server 
+
+## gateway
+- gateway 
+- oauth client
+- ui 
+
+## ai assistant
+- bedrock !!
+- assistant
+- rag
+- prompt 
+- tools 
+- mcp client for scheduler 
+- mcp client for google calendar
+
+## mcp scheduler
+- scheduler
+
+
+## Changelog
+- 2025-09-03 18:4:51 - 
+- 2025-09-06 13:52:43 - heres one video https://vimeo.com/1115787476
+- 2025-09-06 13:52:54 - heres' the other https://vimeo.com/1115917659

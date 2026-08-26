@@ -1,0 +1,39 @@
+# 2022-03-08 |  Jan Svoboda on Bootiful Podcast  
+
+
+INCLUDE IN BIO: he was born in Prague, the same place as Franz Kafka! He's the only person born in the same place as Kafka at Confluent 
+
+
+- confluent 
+- kafka inspired by James watters 
+- event streaming 
+- https://de.linkedin.com/in/svobodajan
+- spring cloud streams 
+
+---
+## Spring and Kafka together 
+
+
+### use cases 
+Apache Kafka is a tech that allows you to produce and consume events. U can think of it as a distributed log. Establish communications between different systems.
+legacy system db offloading - take data off legacy systems and put the data in Kafka 
+Proxy pattern - use the q to add indirection to older DBs
+cqrs 
+Event driven architecture 
+
+
+
+## Changelog
+- 2022-03-08 13:9:37 - started podcast at 13:10 
+
+---
+## educational content 
+- education portal [Confluent Developer: Your Apache Kafka® Journey begins here](https://developer.confluent.io/)
+- Kafka summit in London  Europe end of April 2022 [Kafka Summit London 2022 | April 25-26 | London, UK](https://www.kafka-summit.org/events/kafka-summit-london-2022/about)
+- twitter.com/jansvoboda 
+- is the us event public? 
+
+## To Do 
+
+Edit the public mention of Kafka summit US 2022 towards the last ten minutes of the audio! It's mentioned on mongoldb website tho [MDB Kafka AMER | MongoDB](https://www.mongodb.com/events/mdb-kafka-amer)  
+

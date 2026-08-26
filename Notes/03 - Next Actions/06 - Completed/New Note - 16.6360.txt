@@ -1,0 +1,6 @@
+# 2022-03-01 | liquibase spring tips video
+
+Recorded, produced, and published and scheduled for 2022-03-02 
+
+## Changelog
+- 2022-03-01 21:37:22 - 

@@ -1,0 +1,102 @@
+# 2024-11-09 | partitioning for `managed_file` table
+
+
+I'll help you understand PostgreSQL table partitioning, which is crucial for managing large tables efficiently.
+
+PostgreSQL Table Partitioning Examples
+Click to open code
+
+
+Let me break down the key concepts of PostgreSQL partitioning:
+1. Types of Partitioning:
+
+- Range: Best for chronological data or numerical sequences
+- List: Good for categorical data
+- Hash: Ideal for evenly distributing data when no natural partitioning key exists
+
+- Common Use Cases:
+
+- Time-series data (logs, orders, transactions)
+- Geographic data (regional sales, user data)
+- Customer data (distributed by ID)
+
+- Best Practices:
+
+- Choose partition key based on your most common query patterns
+- Create indexes on each partition
+- Plan partition sizes to be roughly equal
+- Regular maintenance of old partitions (archival/removal)
+
+- Benefits:
+
+- Faster queries through partition pruning
+- Easier maintenance of large datasets
+- Improved backup and restore operations
+- Better write performance
+
+Would you like me to explain more about any specific partitioning strategy or show how to manage existing partitions?
+
+
+```
+-- Example 1: Range Partitioning by Date
+CREATE TABLE orders (
+    order_id serial,
+    order_date date not null,
+    customer_id integer,
+    amount decimal(12,2),
+    status varchar(20)
+) PARTITION BY RANGE (order_date);
+
+-- Create partitions for different date ranges
+CREATE TABLE orders_2023 PARTITION OF orders
+    FOR VALUES FROM ('2023-01-01') TO ('2024-01-01');
+
+CREATE TABLE orders_2024 PARTITION OF orders
+    FOR VALUES FROM ('2024-01-01') TO ('2025-01-01');
+
+-- Example 2: List Partitioning by Region
+CREATE TABLE sales (
+    sale_id serial,
+    sale_date date,
+    region text,
+    amount decimal(12,2)
+) PARTITION BY LIST (region);
+
+-- Create partitions for different regions
+CREATE TABLE sales_north PARTITION OF sales
+    FOR VALUES IN ('NORTH', 'NORTHEAST', 'NORTHWEST');
+
+CREATE TABLE sales_south PARTITION OF sales
+    FOR VALUES IN ('SOUTH', 'SOUTHEAST', 'SOUTHWEST');
+
+-- Example 3: Hash Partitioning for Even Distribution
+CREATE TABLE customers (
+    customer_id serial,
+    name text,
+    email text
+) PARTITION BY HASH (customer_id);
+
+-- Create 4 hash partitions
+CREATE TABLE customers_0 PARTITION OF customers
+    FOR VALUES WITH (MODULUS 4, REMAINDER 0);
+CREATE TABLE customers_1 PARTITION OF customers
+    FOR VALUES WITH (MODULUS 4, REMAINDER 1);
+CREATE TABLE customers_2 PARTITION OF customers
+    FOR VALUES WITH (MODULUS 4, REMAINDER 2);
+CREATE TABLE customers_3 PARTITION OF customers
+    FOR VALUES WITH (MODULUS 4, REMAINDER 3);
+
+-- Create indexes on partitioned tables
+CREATE INDEX ON orders(order_date);
+CREATE INDEX ON sales(region);
+CREATE INDEX ON customers(customer_id);
+
+-- Example of partition pruning query
+EXPLAIN ANALYZE
+SELECT * FROM orders 
+WHERE order_date BETWEEN '2023-06-01' AND '2023-12-31';
+```
+
+
+## Changelog
+- 2024-11-09 0:12:8 - 

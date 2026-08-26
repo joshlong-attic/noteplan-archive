@@ -1,0 +1,32 @@
+# 2022-03-15 | spring shell & native spring tips
+
+https://github.com/jvalkeal/initializr-cli/blob/main/src/main/java/org/springframework/experimental/initializrcli/config/InitializrNativeConfiguration.java
+
+Use with  2.1.x: either 2.1.0-M3 or snapshots.
+
+I can how to do multiple builds across multiple OSes using https://github.com/jvalkeal/initializr-cli/blob/main/.github/workflows/ci.yml or https://github.com/graalvm/setup-graalvm
+---
+## Testing 
+### macOS 
+This one's easy: just download the binary and run it on your Mac
+
+### Linux 
+Basically you'll need to create a Docker container (on your **Intel** MBP!) and then run the binary inside that. 
+
+`docker run -it ubuntu bash`
+Make sure to note the container ID (it shows up in the prompt, after `root@...` where `...` is the container ID.
+then, in a separate shell, 
+`docker cp $LINUX_SHELL_CLI $RUNNING_DOCKER_CONTAINER_ID:/`
+
+
+ The result is https://github.com/spring-tips/spring-shell-native and it includes a working native build for macOS and Linux. It wouldn't be hard to add Windows, I suppose.
+
+Here's a successful build for two operating systems: https://github.com/spring-tips/spring-shell-native/actions/runs/1922029014 
+
+## Changelog
+- 2022-03-01 21:45:10 - Janne sent me a hints class and some version ranges 
+- 2022-03-02 3:13:33 - I managed to get it working and it is _glorious_. I think the next thing to do would be to show setting up a GH action using the graalvm plugin that built and distributed binaries for many operating systems https://github.com/oracle/graal/discussions/4150 https://github.com/graalvm/setup-graalvm
+- 2022-03-02 3:57:34 - I will use this as the basis for my CODE episode later today
+- 2022-03-02 15:11:25 - ive recorded the on-cam segments recording the demo and the greenscreen. now I need to cut everything together
+- 2022-03-15 13:36:11 - started render at 13:36 
+- 2022-03-15 13:37:15 - eta 1h13m

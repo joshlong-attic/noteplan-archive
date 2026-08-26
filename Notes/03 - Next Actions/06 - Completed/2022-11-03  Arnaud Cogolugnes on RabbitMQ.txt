@@ -1,0 +1,12 @@
+# 2022-11-03 | Arnaud Cogolugnes on RabbitMQ on a Bootiful Podcast Recording
+---
+## Notes he sent me after the recording 
+Hey, Josh. Thanks again for your time last night. Here are the links we talked about at the end of the podcast yesterday, maybe you'd like to add them in the announcement post:
+The RabbitMQ blog: https://blog.rabbitmq.com/
+Streams blog post series: https://blog.rabbitmq.com/categories/streams/
+My blog posts: https://blog.rabbitmq.com/authors/acogoluegnes/
+My GH profile: https://github.com/acogoluegnes
+
+## Changelog
+- 2022-11-03 0:44:37 - starting podcast
+- 2022-11-03 3:15:28 - this was an awesome episode in which we deep dived into the nature of classical queues and rabbitmq streams

@@ -1,0 +1,46 @@
+# 2022-02-09 |  Spring Boot in Practice forward due 2/11
+
+
+## My Foreword 
+
+
+I never know what to write when I get asked to do these sorts of things 
+Its not like any one book could possibly introduce u to every conceivable thing u can do to get things done w/ spring boot in the enterprise. I want depth, but didn't expect it. 
+I more appreciate breadth. After all, the goal is to take the sweeping whole of the Spring and enterprise JVM ecosystem and integrate them in a way that makes getting to production easier and more reliable and more pleasant. So, depth And breadth. Cake, and eat it too.
+Spring boot remains the dominant choice for building micro services since its debut in 2013. It provides the best integrations for all the 
+
+
+### We might be on to something 
+
+I remember sitting with cloud luminaries and my then colleagues, James Watters and Andrew Clay Shafer, in a cafe in Santa Monica in 2015. We were at a crossroads. We on the Spring team had launched Spring Boot in 2013. It had gone GA in 2014. And in 2015, it was taking off. We knew people were excited about the possibilities, and we knew people were embracing it, but we also knew we hadn't quite gotten there. It was too big to know when or where _there_ was. I still don't know if we know. It's early 2022 as I write this and the project is growing day by day. I still don't know if we know where there is. "We might be on to something," indeed.
+
+
+
+
+
+
+---
+## Guidelines 
+### Foreword Authoring Guide
+Thank you again for contributing a foreword to a Manning book. Please keep these things in mind as you’re writing:
+1) Length: The perfect length for a foreword is 400–700 words.
+2) Endorsement of the book: Please be specific about what you like about the book—a couple paragraphs is great. (Many forewords endorse a technology in general rather than the book in particular.)
+3) Quotability: We oftentimes pull a quote from the foreword for the back cover or Amazon copy.
+4) Name and title: Include your full name and title as you would like it to appear in the printed book.
+
+### an example foreword 
+A sample forward is below. Please notice that it devotes a couple paragraphs to the book specifically (marked in red).
+Foreword to Real-World Functional Programming (400 words)
+For the past couple of decades, object-oriented programming has dominated the industry. Its ability to hide complexity and provide structure and intuition provide a major boost to software development.
+Not all kinds of complexity submit willingly to the mechanisms of encapsulated shared state and virtual methods. Some domains of computation, analysis, and transformation were not much helped by objects, and, looming bigger every day, the demand for concurrency is placing new pressure on the object-oriented paradigm.
+From an obscure existence in academic institutions and research labs, functional and declarative techniques have gradually crept into mainstream languages to counter those challenges. In C#, for instance, we added generics, anonymous functions, and monadic query expressions. But a full-fledged commercial functional programming language with the extensive libraries and tools that are crucial to developer productivity has been lacking. I believe F# is a magnificent milestone: one of those turning points that we will look back on and say that’s when we turned the corner.
+F# reaches back pragmatically over the language divide, comfortably embracing the full object model of the .NET framework. But now, we have to distinguish between functional programming and functional programming languages. As languages become multi-paradigmatic, what used to be a binary choice up front (object-oriented or functional) morphs into a broadened set of opportunities at every turn in your program. You can use functional programming techniques in C# to great benefit, though it is easier and more natural to do so in F#. You can settle on a preferred flavor in your choice of programming language, but your problem-solving options remain open.
+The great genius of this book is how it teases apart the functional mindset from the F# language itself. By showing both the C# and F# embodiments of functional programming patterns, the reader is well served. The developer who wants to embark on coding in F# gets a leg up from seeing the patterns used in a (presumably) familiar language. The programmer with good reasons to stay in C# can appreciate the principles in their pure form from the F# examples.
+Functional programming is a state of mind. It is a way of thinking differently about the problem. It is not just a bag of useful tricks (though it is that too), but a perspective from which the gnarliest knots prove to be approachable. In this book, as practical and hands-on as it is, Tomas and Jon gently and bravely insist on stressing the principles underneath. Read it at your own peril; you will never look at your own code the same way again!
+Mads Torgersen
+C# Language Program Manager
+Microsoft Corporation
+
+After you submit your completed foreword, it will be copyedited and sent back to you for approval if there are any major changes.
+
+Thank you again for your time and contribution to this project! Please let the developmental editor know if you have any questions. 

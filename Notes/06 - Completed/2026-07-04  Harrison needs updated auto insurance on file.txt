@@ -1,0 +1,6 @@
+# 2026-07-04 | Harrison needs updated auto insurance on file
+
+![file](2026-07-04%20%20Harrison%20needs%20updated%20auto%20insurance%20on%20file_attachments/card.pdf)
+
+## Changelog
+- 2026-07-04 15:5:34 - I uploaded the proof of insurance from geico for the tesla but the AI failed to process it and said it'd need manual review. Key and Peele: "*OK...*"

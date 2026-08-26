@@ -1,0 +1,57 @@
+# 2022-11-27 | conflict of interest inquiry to vmware so I can make a video series called "Kubernetes Native Java."
+
+I filled out the [VMW "conflict of interest" form](https://vmware-coi.tap.thinksmart.com/prod/Portal/ShowWorkFlow/ShowWorkflowDetail/2d706978-4999-4833-b393-2ab5efe6d546) and sent the following answers to the following questions 
+My VP is Betty Junod and her email si bettyj@vmware.com 
+---
+1. Describe your planned project in detail. *
+
+I'd like to put together a video series called "Kubernetes Native Java" and self-publish it as a series. I wrote a book for O'Reilly years ago called "Cloud Native Java," and that book was all about Spring and Cloud Foundry. This would of course be all about Spring and Kubernetes. I'd be showing Kubernetes, including VMware Tanzu's offerings. I have done videos with Pearson that are distributed on the O'Reilly Safari network. That was before I got really good at video production, and now I feel like I could do a great job of producing and publishing these videos for sale, by myself. I try to do one big project every year. It forces me to think about our bigger story, and generates content that I can then carve out and use in my ongoing efforts. It also connects me with audiences I wouldn't necessarily reach producing content on Spring.io/blog and on our Spring Youtube channel. I've written more blogs and produced more videos about Spring than anybody in the history of Spring on those two channels, by the way. It's not even close.
+
+
+2. How did you come across this opportunity? *
+
+I made the opportunity for myself, sort of. Over the years, I've written a half dozen books (all about Spring or Spring and the cloud, where "cloud" used to mean Cloud Foundry but today refers to Azure Spring Apps and -more often than not- Kubernetes). I've also taught a dozen (or so?) video training courses for Pearson/Addison Wesley via Safari, too. Most of these books and videos are best-sellers. These projects attract a huge audience and are one of the reasons I was given the honor of being hired at VMware as the first Spring Developer Advocate way back in 2010. Pivotal even bought "sampler" copies of my book "Cloud Native Java" and gave them out at industry events and as a freebie ebook for people that registered. It was the #1 lead generator in 2017. Pivotal even gave me license to use the official Spring logo in 2018 for the cover of my book "Reactive Spring." So, I like to work on short and longer form content about Spring and Kubernetes. The longer form efforts (videos, books) in turn beget inspiration that I can carve out for shorter term content like blogs and YouTube videos. It's my creative process. And as we're restricting travel again, it looks like I'll have my weekends back again. I'd like to make good use of that and get something out there.
+
+3. Will this activity be related to any VMware product line? *
+
+Spring and Kubernetes (and Tanzu Community Edition)
+
+4. Will you be working on this project during office hours?
+
+No
+
+5. Where will the work be performed (location or facilities)? *
+
+my home "studio" in San Francisco, where I live. My home "studio" is what I call the professional video camera, green screen, and studio lights that I paid for and set up in my bedroom in my condo. I may pay (personally) to rent a studio tho. it's up in the air.
+
+6. Describe any equipment or resources you will be using for this project. 
+
+I don't need anything from VMware except of course the permission to proceed. I personally own outright everything that I'll use to put the video series together, including the $6000 laptop, the $1k microphone, the $8000 camera/lenses and $200 in mounts, the $200 green screen, and the $1500 NAS. I also paid, personally, for the training required to learn the skills to do all this. The concepts and code, like Spring and Kubernetes, that I'll be introducing have trademarks, but are open-source projects. I'll be respectful of the trademarks.
+
+---
+Got the following email a minute after submitting the form: 
+
+“Thank you for submitting your Conflict of Interest Request # 00660.
+“If we need additional information, you will receive an email notification asking you to provide “more details. You can follow the status of the review by clicking on your dashboard. “ (the word ‘dashboard’ was a link, which now points to [OpenSSO - SP initiated SSO](https://nam04.safelinks.protection.outlook.com/?url=https%253A%252F%252Fvmware-coi.tap.thinksmart.com%252Fprod%252FPortal%252FWorkflowDashboard&data=05%257C01%257Cjolong%2540vmware.com%257C591c6571f6e7477921a608da6aa3237c%257Cb39138ca3cee4b4aa4d6cd83d9dd62f0%257C0%257C0%257C637939546160053798%257CUnknown%257CTWFpbGZsb3d8eyJWIjoiMC4wLjAwMDAiLCJQIjoiV2luMzIiLCJBTiI6Ik1haWwiLCJXVCI6Mn0%253D%257C3000%257C%257C%257C&sdata=bgZEr9vggBEustd7wUKlVBBxadPKw23DbgKn0VzJkmk%253D&reserved=0))
+“If you have any questions or need help, please contact COIAdmin@vmware.com”
+“Thank you!”
+---
+![image](follow%20up%20with%20conflict%20of%20interest%20inquiry_attachments/ajay-patel-approved-it.png)
+Here's the status in the COI portal. 
+Here's the copy of the email from Ajay Patel:
+---
+From: Ajay Patel <ajayp@vmware.com>
+Sent: Thursday, August 18, 2022 5:52:08 PM
+To: Joshua Long <jolong@vmware.com>
+Subject: Fwd: Reminder: New Conflict of Interest Request # 00660, Joshua Long
+ 
+Hope all well. Sorry for the delay. I approved it again today 
+![image](follow%20up%20with%20conflict%20of%20interest%20inquiry_attachments/email.png)
+
+---
+
+## Changelog
+- 2022-07-20 15:58:31 - i filled out their form just now 
+- 2022-08-18 22:53:17 - I got an approval from Ajay Patel today :) 
+- 2022-08-18 23:8:43 - it's approved!
+- 2022-11-27 14:15:32 - this was request # 00660

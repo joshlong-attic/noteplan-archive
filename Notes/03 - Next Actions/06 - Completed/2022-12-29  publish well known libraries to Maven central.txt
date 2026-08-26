@@ -1,0 +1,9 @@
+# 2022-12-29 | publish well known libraries to Maven central 
+
+- `hints` is already in maven central (should I upgrade that to include boot 3?)
+- git-spring-boot-starter 
+- 
+
+
+## Changelog
+- 2022-12-29 4:27:21 - I have maybe a dozen libraries. I need to get religion about having familiar / consistent builds that all result in sites, docs, etc. , a github pages, and a maven central release. 

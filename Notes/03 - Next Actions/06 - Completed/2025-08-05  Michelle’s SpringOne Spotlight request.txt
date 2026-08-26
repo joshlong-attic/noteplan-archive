@@ -1,0 +1,13 @@
+# 2025-08-13 | Michelle’s SpringOne Spotlight request
+
+michelle asks for hi there can you do me a solid and write up a blog or social post for spring.io encouraging people to sign up for springone spotlight -- right now we only have 21 registered.  I have a blog going out tomorrow and if you write one as well that would be great.. I have my blog attached in case your interested. https://docs.google.com/document/d/1b1qMWn_Z1qwaAXZPXMZ3Uyb6XB7oWlegn7YeACB6TKw/edit?usp=sharing
+
+—-
+I could do a quick video on SpringSourceDeveloper asking Dashaun, Cora, and Dan what they’re doing at SpringOne 
+
+
+
+## Changelog
+- 2025-08-05 18:40:16 - 
+- 2025-08-10 20:49:33 - i got everyone on teh advocacy team to record a quick bit. i need to produce it tomorrow
+- 2025-08-13 17:27:49 - after a lot of back-and-forths, the video's been scheduled to go live on youtube tomorrow.

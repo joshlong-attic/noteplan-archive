@@ -1,0 +1,27 @@
+# 2023-01-05 | Ramnivas Laddad on a bootiful podcast
+
+## title
+Spring legend Ramnivas Laddad 
+
+## description
+Hi, Spring fans! In this installment, Josh Long (@starbuxman) talks to Ramnivas Laddad 
+
+## introduction
+Hi, Spring fans! Welcome to another installment of A Bootiful Podcast! Its 2023! I can't believe it! Happy new year!
+
+It's always hard to pick the guest I open a new year with, but this year I've got someone special lined up: Ramnivas Laddad. Ramnivas is an engineer and entrepreneur. He's more recently created Clay Tip, which is an amazing Rust-powered platform for developers. Words dont really do it justice - you kinda have to go see it. 
+
+He also created LearnRaga.com. Per the internet: a raga  is a melodic framework for improvisation in Indian classical music akin to a melodic mode. The rāga is a unique and central feature of the classical Indian music tradition, and as a result has no direct translation to concepts in classical European music. 
+
+It's sounds beautiful and it is _interesting_! 
+
+He also worked on the Spring team for many years in the early days, and his contributions are a huge part of the reason Spring stands tall today! He's known for a number of things, including being an expert on AspectJ and key to its integration in Spring in Spring Framework 2.0. He was one of the earliest engineers working on wha would later become the Platform-as-a-Service called Cloud Foundry. And he was the creator of the project known today as the Spring Cloud Connectors. 
+
+That's the long and short of it, but it doesn't even begin to suffice to describe him, which is why Im so so grateful he agreed to be on todays show. Lets get into it.
+
+## Changelog
+- 2022-12-16 15:2:31 - just joined the call
+- 2022-12-16 15:21:25 - starting conversation
+- 2022-12-16 16:33:28 - https://learnraga.com/
+- 2022-12-16 16:35:17 - https://www.claytip.com/
+- 2023-01-05 14:31:7 - published

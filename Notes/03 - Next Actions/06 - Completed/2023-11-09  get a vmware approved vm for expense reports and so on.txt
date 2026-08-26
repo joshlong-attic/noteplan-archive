@@ -1,0 +1,11 @@
+# 2023-11-09 | get a vmware approved vm for expense reports and so on
+
+Per dan baskette from about a year ago! (2022!) 
+
+So either grab the Fusion ARM version, or download the free trial of parallels. Create a Windows 11 VM (windows 11 is free if you don't mind the nag in the corner) then browse to https://getwsone.com/  
+
+It worked before so ill do it again 
+
+## Changelog
+- 2023-11-09 12:17:45 - 
+- 2023-11-09 12:52:46 - it works!  super fast too

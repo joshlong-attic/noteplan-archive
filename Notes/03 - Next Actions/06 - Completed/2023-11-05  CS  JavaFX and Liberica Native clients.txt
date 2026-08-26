@@ -1,0 +1,24 @@
+# 2023-11-29 | CS | Liberica java desktop swing and graalvm 
+
+
+
+I tried this w/ the itext guy and it was cool  
+
+Here's the distribution you need to install [Link](https://bell-sw.com/pages/downloads/native-image-kit/#nik-23-%28jdk-21%29) for graalvm, java 21, and javafx 
+
+Here's the source code [GitHub - coffee-software-show/desktop-java-and-graalvm: hi Java fans! in this video we look at the unthinkable: Desktop Java and native images! What a day to be alive!](https://github.com/coffee-software-show/desktop-java-and-graalvm)
+---
+Tha build supports javafx, 21, and graalvm 
+
+es: https://bell-sw.com/pages/downloads/native-image-kit/#nik-23-(jdk-21). For the end user to work with OpenJFX one has to use the "Full" package, which is supported on Windows x86_64, Mac x86_64, Mac AArch64, Linux x86_64.
+bell-sw.combell-sw.com
+Download Liberica Native Image Kit, NIK 21, Linux, macOS | BellSoft Java
+Download Liberica Native Image Kit for Linux, Windows, macOS. A tool to boost Java and JVM-based applications. Built from open source GraalVM CE and OpenJDK.
+
+Alexey Voitylov
+  17 minutes ago
+Note that Webkit and Media components of OpenJFX are not supported in native image mode at this point.
+
+## Changelog
+- 2023-11-05 1:44:51 - 
+- 2023-11-29 22:4:34 - Done

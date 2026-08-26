@@ -1,0 +1,11 @@
+# 2026-08-01 | e-SiMs on iPhone
+
+Things that need to happen to use e-sims 
+- The phone needs to be unlocked. I bought the iPhone i have outright so its unlocked 
+- Sign up for an eSIM. Some dont even require a first/last name! Insane. I have accounts with Nomad, TropiTrade, and Airalo. 
+- Make sure the eSIM is on
+- Make sure u go to settings > cellular, and for cellular data, choose the newly minted eSIM 
+- Turn OFF ‘allow cellular data switching’. This option detects if a sim is slow an switches to the other stronger signal, which would be T-Mobile, which will cost me an arm and a log or - worse - not work.
+
+## Changelog
+- 2026-08-01 1:6:59 - i need to find a suitable alternative to T-Mobile which sucks and has kicked me off their amazing roaming service.

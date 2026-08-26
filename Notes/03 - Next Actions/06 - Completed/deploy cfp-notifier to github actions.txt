@@ -1,0 +1,13 @@
+# 2022-07-30 | turn the entire `developer-advocacy` system into a fluxCD pipeline  
+where will the database live? 
+to github actions ?
+I think this should be deployed as a `CronJob` on k8s 
+
+I think I could probably deploy this to the same k8s cluster that hosts joshlong.com 
+
+This would be a great chance to pick up and use flux. I imagine that this cluster will have lots of interesting images (josh long-site, the api, the cfp-notifier, the twitter organizer, the AWS lambda cfp thing I wrote years ago that could be moved over, etc.) that I will want to deploy. But I dont want to move each of these github pipelines. Instead, I should have the cluster pull down the images it cares about whenever theyre updated and then have them update the system and run `kubectl apply` 
+
+Right now the binary is graalvm native capable. But I need to get it deployed to a container registry and handle it from there 
+
+## Changelog
+- 2022-07-30 19:49:20 - this is a big idea which I need to consider in smaller chunks; so im moving this to `archive`

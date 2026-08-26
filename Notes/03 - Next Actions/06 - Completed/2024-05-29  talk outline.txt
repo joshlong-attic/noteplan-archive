@@ -1,0 +1,16 @@
+# 2024-05-29 | talk outline
+- jean claude van damme
+- never been a better time ot be a java and spring dev (history of spring)
+- start.spring.io (java 21 is morally superior)
+- graalvm, web, devtools, modulith, data jdbc, docker compose postgresql , openai
+- sql file / disable docker compose and expose port 
+- records for domain (data oriented programming )
+- use events to decouple (martinfowler)
+- AI story time
+- how do i get to production 
+- buildpacks 
+- graalvm native images and startup/ram 
+- thank you
+- 
+## Changelog
+- 2024-05-29 10:1:3 - 

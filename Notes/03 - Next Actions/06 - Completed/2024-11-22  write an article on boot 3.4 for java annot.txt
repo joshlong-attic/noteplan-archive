@@ -1,0 +1,7 @@
+# 2024-11-22 | write an article on boot 3.4 for java annot
+ated monthly  
+
+Hey Josh, since there is a Spring release just out, I was wondering if maybe you'd like to write a Featured Content section for the next Java Annotated Monthly? We would need it by next Monday. Sorry it's a bit short notice, I had someone else lined up for this month but they had to postpone. Totally fine if you can't just thought I'd ask. If you're interested I'll email you the detail info. It would be just a short section, a few paragraphs on what you're working on / excited about / content you'd like to share.
+
+## Changelog
+- 2024-11-22 1:12:37 - 

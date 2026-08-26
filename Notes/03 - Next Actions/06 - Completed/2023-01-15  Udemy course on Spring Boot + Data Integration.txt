@@ -1,0 +1,4 @@
+# 2023-01-15 | Udemy course on Spring Boot + Data Integration
+
+## Changelog
+- 2023-01-15 2:59:51 - this could show people how to do things like Spring Integration, Spring Batch, Spring and Esper CEP, Spring Kafka Streams, Spring Cloud Function and Serverless (AOT baby!), Flowable, Drools, Spring Data itself, R2DBC vs JDBC, Gateway, Graphql , Spring Cloud Data Flow, PostgreSQL and Spring Integration, RabbitMQ, etc

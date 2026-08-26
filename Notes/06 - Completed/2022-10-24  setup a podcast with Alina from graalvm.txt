@@ -1,0 +1,5 @@
+# 2022-12-05 | setup a podcast with Alina from graalvm
+
+## Changelog
+- 2022-10-24 13:11:11 - she and i talked at javaone and she’s down to do a show with me 
+- 2022-12-05 14:29:22 - she wants to be reminded in two weeks time, mid December 2022

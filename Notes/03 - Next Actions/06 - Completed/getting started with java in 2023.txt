@@ -1,0 +1,29 @@
+# 2023-10-08 | CS
+
+- install sdkman
+- sdk man env  
+- install graalce 
+- make it the default
+- install an IDE 
+	- vscode (cmd shift e? Or whatever?) 
+	- IntelliJ idea community  (cmd shift a)
+	- spring tool suite   (command 3)
+- Docker 
+- generate a new project 
+	- u need a build system and need things to be in the proper directory structure 
+	- u want tests and everything else to be in the right place
+	- u could use maven archetypes, but these days I use the spring boot initializer 
+	- there are many ways to do this
+		- start.spring.io 
+		- curl 
+		- IntelliJ idea 
+		- eclipse 
+	- the nice thing is that these days the IDEs can all treat your java build files as the metadata for the project descriptors themselves. 
+	- generate one with gradle and another with maven 
+	- add a dependency to the builds (gradle and maven)
+	- run the code
+	- run the tests
+
+## Changelog
+- 2023-10-07 13:35:28 - CS
+- 2023-10-08 1:23:33 - publishing 

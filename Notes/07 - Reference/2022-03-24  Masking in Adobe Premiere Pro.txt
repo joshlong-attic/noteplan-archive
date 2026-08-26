@@ -1,0 +1,9 @@
+# 2022-03-24 | Masking in Adobe Premiere Pro 
+
+- how to retain the shape of the mask 
+- how to resize a mask 
+- how to blur something out of the video 
+https://www.youtube.com/watch?v=gHX6BaGLYHE
+
+## Changelog
+- 2022-03-24 13:50:1 - this happens a lot and this video explains how to resize the shape of the masks in Adobe Premiere Pro

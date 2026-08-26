@@ -1,0 +1,17 @@
+# 2023-01-30 | dependency versions actuator info
+
+
+build an actuator endpoint that shows the libraries on the class path and exports the spring boot version 
+
+Do I need a plugin? 
+
+
+Not related: this `versions` maven plugin is useful for changing the version across all the projects https://www.mojohaus.org/versions/versions-maven-plugin/examples/setaggregator.html
+Here’s a solution using an existing maven plugin.  [java - List of dependency jar files in Maven - Stack Overflow](https://stackoverflow.com/a/708473) 
+Maybe there’s something similar for gradle ? 
+
+If so, I could write an actuator endpoint that parses the output of both setups and then displays the info accordingly.
+
+## Changelog
+- 2023-01-11 18:12:35 - supply chain ftw
+- 2023-01-30 19:59:29 - I built something that works for both gradle and maven, in native and non-native

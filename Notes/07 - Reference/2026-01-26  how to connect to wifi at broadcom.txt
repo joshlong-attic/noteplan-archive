@@ -1,0 +1,7 @@
+# 2026-01-26 | how to connect to wifi at broadcom
+
+join `BCLMT-personal`
+enter broadcom okta id (`jl019037`, no need for `@broadcom.net`) and the password (see Bitwarden entry `broadcom.okta.com`)
+
+## Changelog
+- 2026-01-26 11:5:13 - finally figured this out

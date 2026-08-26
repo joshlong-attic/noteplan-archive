@@ -1,0 +1,19 @@
+# 2022-07-21 | Ryan Baxter on a Bootiful Podcast
+
+## title 
+Spring Cloud and Spring Cloud Kubernetes contributor Ryan Baxter 
+
+## Intro 
+- hi, Spring fans! 
+- I polished a new episode of Spring Tips yesterday. This episode is a revision (a redux) of all things Spring and Kubernetes. You might know some
+-  of those, but hopefully you'll get something out of it. It turns out this is one of those evergreen topics I can't really cover enough.  In the video we look at everything from packaging, observing, and configuring Spring Boot applications deployed to Kubernetes and we look at extending Kubernetes with Spring Boot applications. It's an indepth video and I can tell you, it only scratches the surface. 
+- i'm so glad I get to work on Kubernetes. I hate YAML, but I love how much potential Kubernetes extends me. The original version of Spring also offered ubrbidaled potential. Sometimes, however, people want opinions and constraints on their potential. Focused potential equals results, after all. And in that respect, I love what my company, VMware Tanzu, is doing around the Tanzu Application Platform. It brings focus to the potential that Kubernetes offers.  
+- My family and I are off to Maui, Hawaii later today, Thursday the 21st of July,  but wanted to make sure I got this episode got out. Ill be putting out episodes while I'm on vacation, of course, but you'll forgive me if I don't ramble to the extent that I usually do in the beginning of these episodes. I think you've probably heard enough at this point! How many episodes has it been? More than 3.5 years. So that's gotta be 180... 190 episodes. That's a lot! And I think I've _finally_ figured out how to get decent sound _when I'm home_! I still have to figure something out for when I'm traveling... 
+- Right. What did I _just say_ about rambling? I've gotta get some sleep and catch a plane soon, so let's get to the good stuff, today's guest! 
+- In todays episode, I talk to a person who knows better than most the amazing, well, _potential_ in the words "Spring" and "Cloud," Ryan Baxter. Ryan is a contributor to Spring Cloud Kubernetes and Spring Cloud, proper. He's got an interesting and amazing history that spans different generations of service architectures. I loved being able to finally sit down with him on a recent SpringOne Tour installment and catch up, and I hope you do too! 
+ 
+
+## Description  
+Hi, Spring fans! In this episode, Josh Long (@starbuxman) talks to a person who knows more than most about the awesome implications of both the words "Spring" and "Cloud," Spring Cloud Kubernetes lead Ryan Baxter (@ryanjbaxter).
+## Changelog
+- 2022-07-21 12:19:54 - published this early this morning so i don't have to worry about it on vacation

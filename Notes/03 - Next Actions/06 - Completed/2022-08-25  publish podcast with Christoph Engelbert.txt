@@ -1,0 +1,25 @@
+# 2022-08-25 | publish podcast with Christoph Engelbert 
+
+He's on twitter https://twitter.com/noctarius2k  
+
+## title 
+Fellow Java Champion and TimescaleDB developer advocate Christoph Engelbert 
+
+## intro 
+
+Hi, Spring fans! Welcome to another installment of _A Bootiful Podcast_! How re you this fine Thursday afternoon? It's Thursday the 25th of August as I write this and, I confess, I'm a bit forlorn. The summer is almost out! And soon we begin the dark and disturbing portion of the year. Sigh. 
+
+It's ok I guess. I'll just have more time to get stuff done, I suppose. And the summer, here in the northern hemisphere, isn't completely out yet! But it sure feels like it. The sun is now setting a full hour or more earlier than when it set at the zenith a month ago or so. My daughter's back in school. She's a _senior_ in high school! Amazing! So im gonna do my best to maximize the sun to code ratio for the next few months, esp. as im working on so much stuff.
+
+And of course, even if the days become shorter, theres still a lot to love about the later fall and winter months. One thing i've long since missed and that's become a sort of tradition? Devoxx! I haven't spoken in Belgium since before the pandemic. I miss it so. And i'm happy to report that i'll be there, with my friend James ward from google to speak at this year's edition! In person! Woo! I lvoe Devoxx. They have done *such* an amazing job of balancing safety with community, and have unfortunately had to cancel their in-person events in Belgium for 20220 and 2021. I applauded them for doing that then - it was the right thing to do for everyone - and i can not wait to return this year to in-person Devoxx. Im also speaking at javaone this year! Thats not just the first javaone since the pandemic, its the first javaone in like five years! Remember, they had a brief period even before the pandemic where they dropped the javaone moniker and had something, em, else instead. so these final few months of the year? Theyre gonna be special in their own ways, too. 
+
+And of course im keeping busy. Working on tons of new spring tips videos. working on maximizing the value of the spring tips twitter handle, too! Please follow `@SpringTipsLive` for more information. You *probably* won't be disappointed. 
+
+You know what else isn't disappointing and that I used to enjoy a lot before the pandemic? Bumping into my friend, and fellow java champion, Christoph Engelbert. Christoph's one of those folks I bumped into enough at various shows around europe and the world at large that I almost felt at home hanging out with him in whatever random airport we happened to be in. he's an amazing member of the java community. I loved his work on hazel cast before ad now he's at timescale db, which is a PostgreSQL-based time series database company. I love observability and I love PostgreSQL and I love learning from Christoph, so as you can imagine this episode was very special to me. I hope you enjoy it, too! 
+
+
+## description 
+Hi, Spring fans! In this installment, Josh Long (@starbuxman) talks to fellow Java Champion and TimescaleDB developer advocate Christoph Engelbert (@noctarius2k) about PostgreSQL, Java, time series databases, observability, and so much more. 
+
+## Changelog
+- 2022-08-25 13:5:44 - im publishing this episode today

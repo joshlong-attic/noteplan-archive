@@ -1,0 +1,7 @@
+# 2022-07-11 | refactor YouTube ingest to not be a spring batch job
+
+
+
+
+## Changelog
+- 2022-07-11 22:7:54 - right now its too complocated and its costing me a ton of my daily quota 

@@ -1,0 +1,11 @@
+# 2023-12-07 | add a settings table with encryption
+
+`mogul_id`, `category`, `key`, `value`
+
+`value` should be encrypted 
+
+I could then search for, for example, `podbean_account` and `client_id` to find the client_id for a given user
+
+## Changelog
+- 2023-12-06 9:34:24 - 
+- 2023-12-07 14:20:59 - done

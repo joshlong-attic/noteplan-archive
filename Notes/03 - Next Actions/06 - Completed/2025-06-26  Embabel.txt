@@ -1,0 +1,17 @@
+# 2025-06-26 | Embabel 
+
+I should send the following to Rod 
+
+- can we set logging theme w a property in application.properties ? 
+- the @Enable* pattern is sort of not spring boot idiomatic ; the starter should be the signal not the annotation 
+- can the description attributes support property placeholders? Point to a Spring resource?
+- we should talk about how spring security plugs in at the method level and - soon - the MCP layer 
+- the shell should have two signals: a .enabled = true property AND the starter, so that we don’t have to recompile the code to move to prod; just disable the property externally 
+- Is the unique agent instance Implemented as a spring scope ? 
+- Plugin an option to automatically publish embabel events as application events 
+- Actuator integration? 
+￼
+
+
+## Changelog
+- 2025-06-26 17:6:42 - 

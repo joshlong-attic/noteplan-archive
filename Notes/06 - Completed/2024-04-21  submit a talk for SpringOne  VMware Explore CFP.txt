@@ -1,0 +1,5 @@
+# 2024-04-21 | submit a talk for SpringOne / VMware Explore CFP
+
+## Changelog
+- 2024-04-21 13:49:30 - 
+- 2024-04-21 13:54:56 - submitted bootiful spring boot - got session ID `1399`

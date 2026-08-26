@@ -1,0 +1,26 @@
+# 2024-12-10 | ST | the road to modularity 
+
+## synopsis of a longer discussion I had with SAP
+
+* h2, graalvm, web, spring data jdbc, devtools
+* customer service, datasource
+* spring = portable service abstractions & di & aop & autoconfig
+* why DI 
+* ingest
+* beandefinitions
+* beanfactorypsotprocessors 
+* portable service abstractions: `JdbcClient`
+* beans
+* beanpostprocessors 
+* an app is more than just beans 
+* environment 
+* events
+* but all we have is just a simple bunch of objects and there's a lot of stuff to do 
+* boot can do it for us 
+* autoconfig 
+* now we have a production worthy app
+* but how do we scale it out? as a team? 
+* modulith
+
+## Changelog
+- 2024-12-10 20:44:34 - 

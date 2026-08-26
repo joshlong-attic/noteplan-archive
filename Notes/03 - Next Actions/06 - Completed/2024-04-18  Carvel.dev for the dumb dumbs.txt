@@ -1,0 +1,54 @@
+# 2024-04-18 | Carvel.dev for the dumb dumbs
+
+* [the site](https://carvel.dev)
+
+
+
+## installation 
+
+On github actions i'd likley use 
+
+` curl -L https://carvel.dev/install.sh | bash`
+
+on my local mac i'd likely use 
+`brew tap carvel-dev/carvel && brew install ytt kbld kapp imgpkg kwt vendir kctrl` 
+
+## vendir 
+makes it easy to include remote files locally. it'll litereally just pull the git repositoruy or http or github release or whatever as a source and then sync it to your local directory. 
+* write a vendir file 
+* then use `vendir sync` to have it effectuate the sync, creating folders on the local file system
+
+## kbld 
+you pass it any YAML that contains oci container image references (like `gcr.io/foo/bar:latest`) and it'll resolve the sha, spitting out the YML file with the fully resolved paths 
+
+try :`echo "image: alpine:latest" | kbld -f -`
+
+## imgpkg 
+
+distribute your (YAML, or really any) files as an OCI image registry 
+instead of distributing a runnable OCI image, your packaging data in an OCI image. This helps you create an immutable reference to data. Also, your k8s cluster has access to this registry 
+
+`imgpkg push -b localhost:5000/josh/carvel:demo -f . `
+in that example localhost:5000 is the OCI registry of your specifycation 
+`imgpkg pull -b localhost:5000/josh/carvel:demo --output output`
+this will pull the bundle and dump the remote files to your local system
+alternatively, you could copy the bundle to another registry with: 
+`imgpkg copy -b localhost:5000/josh/carvel:demo --to-repo gcr.io/foo `
+
+itll recursively copy all the files and all the resolved files (using `kbld`, basically, to resolve nested container references)
+
+
+### ytt 
+
+here's an example of a valid `ytt` file. it uses python-like exptessions to handle functions, variables, for-loops, etc. 
+given the following file, we could prodcess the programming language expressions by saying `ytt -f config.yml ` or `ytt -f . `. in the latter example it will recurse, visiting all files in the directory 
+![file](2024-04-18%20%20Carvel.dev%20for%20the%20dumb%20dumbs_attachments/config.yaml)
+
+### kapp 
+- provides a new unit of deplomeen above low level `kubectl`. instead of using namespaces to bundlea bunch of related things together, you can use `kapp`. 
+
+
+
+
+## Changelog
+- 2024-04-18 16:8:17 - 

@@ -1,0 +1,15 @@
+# 2023-11-18 | Sam Altman out at OpenAI 
+
+* [OpenAI announces leadership transition](https://openai.com/blog/openai-announces-leadership-transition)
+* they mention greg brockman, but he resigned (seemingly in solidarity) [Link](https://twitter.com/gdb/status/1725736242137182594?s=61&t=u7BxRnby-YOHKzK9bMQEyw)
+* [Sam Altmantalks about leaving openai ](https://twitter.com/sama/status/1725631621511184771?ref_src=twsrc%5Egoogle%7Ctwcamp%5Eserp%7Ctwgr%5Etweet)
+* Microsoft are feeling it! 
+* so too are openai employees [OpenAI's $86 billion share sale in jeopardy after Altman firing- The Information | Reuters](https://www.reuters.com/technology/openais-86-bln-share-sale-jeopardy-following-altman-firing-information-2023-11-18/) whose tender stock offer is now in the balance 
+* reportedly he's already talking to investors about new opps: [OpenAI Co-Founder Altman Plans New Venture — The Information](https://www.theinformation.com/articles/openai-co-founder-altman-plans-new-venture)
+* [letter from musk, others, calling for pause on AGI](https://www.cnbc.com/2023/04/14/openai-ceo-altman-addresses-letter-from-musk-wozniak-calling-for-ai-pause.html)
+* this comes as gemini (google's big bet) is delayed [Google’s next-generation ‘Gemini’ AI model is reportedly delayed. - The Verge](https://www.theverge.com/2023/11/16/23964937/googles-next-generation-gemini-ai-model-is-reportedly-delayed). Could sam's outing be a leg up on the competition for google? 
+* [GitHub - spring-projects/spring-ai: An Application Framework for AI Engineering](https://github.com/spring-projects/spring-ai) like Hugging Face 
+* 
+
+## Changelog
+- 2023-11-18 12:48:21 - 

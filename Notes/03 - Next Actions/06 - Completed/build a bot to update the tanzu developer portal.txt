@@ -1,0 +1,8 @@
+# 2022-06-26 | build a bot to update the tanzu developer portal
+
+- got the domain bit.ly/tanzudev  
+- im writing a bot that lives in https://github.com/developer-advocacy/tanzu-developer-portal-feed-processor 
+
+## Changelog
+- 2022-06-23 3:8:54 - ive started this work two days ago. Im working with Brian McClain to setup a mechanism whereby I can get my `.md` content automatically pulled into my TDC profile page. So I just put a comment in the profile page with a URL in there and hell write a post-processor to parse that URL and include that content. That way, I can use whatever mechanism I desire to host the markdown that the program above generates. What I'd like to do is to use the `JGit` client to clone a repo, write the change, and then commit it. 
+- 2022-06-26 13:12:33 - I did this - it works and is now deployed on a k8s cluster as a `CronJob`

@@ -1,0 +1,4 @@
+# 2024-09-03 | one time token in spring security 6.4
+
+## Changelog
+- 2024-09-03 18:17:26 - 

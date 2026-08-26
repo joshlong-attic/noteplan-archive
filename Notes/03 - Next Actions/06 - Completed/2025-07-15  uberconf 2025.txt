@@ -1,0 +1,26 @@
+# 2025-07-15 | uberconf 2025 
+
+
+
+## bootiful deep dive
+13:30-18:30 - 5h
+
+should i do everything? grpc, graphql, rest, scalability, modulith, graalvm, data jdbc, 
+
+[GitHub - joshlong-attic/2025-07-17-uberconf-spring-deep-dive: Hi, Spring fans!](https://github.com/joshlong-attic/2025-07-17-uberconf-spring-deep-dive)
+
+## spring ai 
+(90 mins)
+
+- use the slides that dr. Pollack and I put together 
+- [GitHub - joshlong-attic/2025-javaone-bootiful-apps-and-ai: Hi, Spring fans! In this installment we're going to look at how to create production-worthy, scalable AI apps and services](https://github.com/joshlong-attic/2025-javaone-bootiful-apps-and-ai)
+
+
+## dogumentary 
+(90 mins)
+
+
+
+
+## Changelog
+- 2025-07-15 22:18:37 - 

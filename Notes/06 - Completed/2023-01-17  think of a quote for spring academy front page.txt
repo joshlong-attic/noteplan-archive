@@ -1,0 +1,19 @@
+# 2023-01-17 | think of a quote for spring academy front page
+
+
+
+Got this from chatgpt 
+
+"As a software developer using the Spring Framework, you are part of a community of innovative and skilled individuals who are constantly pushing the boundaries of what is possible. The Spring Academy online learning platform is an invaluable resource for expanding your knowledge and skills in this powerful framework. Whether you're a beginner or an experienced developer, the Spring Academy offers a wide range of courses and tutorials that will help you take your skills to the next level. Embrace the opportunity to learn from experts in the field and connect with other passionate developers. The Spring Framework is constantly evolving, and staying up-to-date with the latest developments will give you a competitive edge in the industry. Take the first step and sign up for the Spring Academy today."
+
+"As a Spring developer, you're part of a community of innovative and skilled individuals constantly pushing the boundaries of what's possible. Spring Academy is an invaluable resource for expanding your knowledge and skills. Whether you're a beginner or an experienced developer, the Spring Academy offers tutorials that will help you take your skills to the next level. Embrace the opportunity to learn from and connect with experts in the field. The Spring e ecosystem is constantly evolving, and staying up-to-date with the latest developments will give you a competitive edge in the industry. Take the first step on your journey to production and sign up for the Spring Academy today."
+
+
+
+
+
+
+
+## Changelog
+- 2023-01-17 15:52:5 - I got an ask from Lauren Manuel 
+- 2023-01-17 17:16:21 - done

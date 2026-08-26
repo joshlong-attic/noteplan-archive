@@ -1,0 +1,6 @@
+# 2022-03-09 | Watch Justins Redis videos 
+
+[Redis Streams Explained](https://youtu.be/Z8qcpXyMAiA) 
+
+## Changelog
+- 2022-03-09 20:44:58 - Brian sam bodden shared this with me 

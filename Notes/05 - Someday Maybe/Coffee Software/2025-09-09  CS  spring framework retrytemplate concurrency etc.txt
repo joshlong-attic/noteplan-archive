@@ -1,0 +1,8 @@
+# 2025-09-09 | CS | spring framework retrytemplate concurrency etc 
+
+
+[Link](https://spring.io/blog/2025/09/09/core-spring-resilience-features)￼
+￼
+
+## Changelog
+- 2025-09-09 9:7:47 - 

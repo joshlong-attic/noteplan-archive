@@ -1,0 +1,337 @@
+# 2024-07-10 | service connections in spring boot 3.1
+
+## act 1 
+
+- hi spring fans!
+- talk about a nice feature in boot 3.2 called service connections 
+- start.spring.io: `client` (add `docker compose` and `testcontainers`) and `PgVector`  and `OpenAI`
+- the outward manifestation of this feature is visible almost all the time: go start.spring.io, select testcontainers or docker compose and then add ur database of choice (like PostgreSQL)
+- check ur tests in the testcontainers case 
+- check ur `compose.yml` file in the root of the folder 
+- u can start the app during development and itll start the docker compose file 
+	- specify properties to manage its lifecycle (start only) 
+- make sure to be using devtools! this will make life after startup just that much nice
+- u could also do this during tests with testcontainers. the spring initializr even generates a test-only `main` method for you. the effect is that it registers a bean of type `Container` and then instantiates that along with your application 
+- in both cases, we never specified a credential. you didnt see me specify `spring.dataasource.url`, etc.
+- how does it know? its because of this very important interface, on whcih half the spring boot team worked: `ConnectionDetails`
+- u see, spring has a way to discover that u have a container running and then to derive from that the credentials required to connect to it. those credentials are then used to hydrate the relevant objects, eg. a `DataSource`.  
+- ultimately, it's doing this based on the naem of the docker image being run in ur local docker daemon.
+- in this case, im using PostgreSQL. but what if i wanted to use another image for postgres? eg, my own corporate blesses container. or the millions of postgresql distributions like pgvector, whcih is a postgres distribution with a vector store plugin enabled.
+- u can tell spring boot what's going on with a bit of configuration in `compose.yml`, specifying a label: 
+```
+services:
+  pgvector:
+    image: 'pgvector/pgvector:pg16'
+    environment:
+      - 'POSTGRES_DB=mydatabase'
+      - 'POSTGRES_PASSWORD=secret'
+      - 'POSTGRES_USER=myuser'
+    labels:
+      - "org.springframework.boot.service-connection=postgres"
+    ports:
+      - '5432'
+```
+
+- now it's able to match `postgres` with the canonical image name and do the right thing, all completely transparently to you.
+- in the testcontainers case, ur working with particular `Container` types
+
+```
+
+@TestConfiguration(proxyBeanMethods = false)
+class TestcontainersConfiguration {
+
+  @Bean
+  @ServiceConnection
+  PostgreSQLContainer<?> pgvectorContainer() {
+    return new PostgreSQLContainer<>(DockerImageName.parse("pgvector/pgvector:pg16"));
+  }
+
+}
+
+```
+
+- These clues give Spring Boot the ability to figure out what to do with your DatsaSource. 
+
+## act 2
+- start.spring.io - two new projects: `demo` and `autoconfigure`. add both docker compoise, testcontainers, web. 
+- OK, so weve looked at the various ways to use the support for existing infrasturcture, but what about something custom? 
+- why would you want to do this? suppose you have some piece of infrastructure on which your company depends. something that spring boot doesnt (yet) support. 
+- lets look at an example. were going to look at the amazing RethinkDb project. I say it's amazing, but to be quite honest, i've no idea. 
+- anyway, here's how its used. add the followngt maven dependency 
+```
+ <dependency>
+     <groupId>com.rethinkdb</groupId>
+     <artifactId>rethinkdb-driver</artifactId>
+     <version>2.4.4</version>
+ </dependency>
+```
+- then u use it 
+```
+
+    @Bean
+    ApplicationRunner rethinkDbClient(RethinkDB rethinkDB, Connection connection) {
+        return args -> {
+            var db = "test";
+            var table = "tv-shows";
+
+            try {
+                rethinkDB.dbDrop(db).run(connection);
+            }//
+            catch (Exception e) {
+                // don't care
+            }
+
+            rethinkDB.dbCreate(db).run(connection);
+            rethinkDB.db(db).tableCreate(table).run(connection);
+            rethinkDB.table(table).insert(rethinkDB.hashMap("name", "Star Trek TNG")).run(connection);
+            var scifiResult = rethinkDB.table(table).run(connection);
+            scifiResult.stream()
+                    .map( o -> (Map<?,?>)o )
+                    .map( m -> m.get("id") +"::"+ m.get("name"))
+                    .forEach(System.out::println);
+        };
+    }
+```
+- just.. don't run it! it won't work! there's no rethinkdb running.  
+```
+docker run  -p 8000:8080 -p 29015:29015 -p 28015:28015  rethinkdb
+```
+- that'll work. let's just try it out. 
+- ah, right. no `Connection`, either. there's no autoconfig and no container. so let's learn about how to packge support for infrastructurer like this in a Spring boot application.
+- go tot autoconfigure mdule, remove the build plugin. add the maven dependency. 
+- auto config:
+```
+package bootiful.services.autoconfigure;
+
+import com.rethinkdb.RethinkDB;
+import org.springframework.boot.autoconfigure.AutoConfiguration;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
+import org.springframework.boot.context.properties.EnableConfigurationProperties;
+import org.springframework.context.annotation.Bean;
+
+@AutoConfiguration
+@EnableConfigurationProperties(RethinkDbProperties.class)
+class RethinkDbAutoConfiguration {
+
+    @Bean
+    @ConditionalOnMissingBean({RethinkDbConnectionDetails.class})
+    RethinkDbConnectionDetails rethinkDbConnectionDetails(RethinkDbProperties properties) {
+        return new RethinkDbPropertiesConnectionDetails(properties);
+    }
+
+    @Bean
+    RethinkDB rethinkDB() {
+        return RethinkDB.r;
+    }
+
+    @Bean
+    com.rethinkdb.net.Connection rethinkDbConnection(
+            RethinkDB rethinkDB, RethinkDbConnectionDetails connectionDetails) {
+        System.out.println(connectionDetails);
+        return rethinkDB
+                .connection()
+                .hostname(connectionDetails.host())
+                .port(connectionDetails.port())
+                .connect();
+    }
+
+
+}
+
+
+
+```
+- register in `META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports` 
+- the auto config assumes some properties for the host and port. `RethinkDbProperties`: 
+```
+import org.springframework.boot.context.properties.ConfigurationProperties;
+
+@ConfigurationProperties(prefix = "rethinkdb")
+record RethinkDbProperties(String host, int port) {
+}
+
+```
+- the autoconfig depends on something called a ConnectionDetails. Let's see what that looks like: 
+```
+package bootiful.services.autoconfigure;
+
+class RethinkDbPropertiesConnectionDetails implements RethinkDbConnectionDetails {
+
+    private final RethinkDbProperties properties;
+
+    RethinkDbPropertiesConnectionDetails(RethinkDbProperties properties) {
+        this.properties = properties;
+    }
+
+    @Override
+    public String host() {
+        return this.properties.host();
+    }
+
+    @Override
+    public int port() {
+        return this.properties.port();
+    }
+}
+
+
+```
+- import that into the demo, with rethinkdb running in docker, and run demo . 
+- specify the `application.properties` values: 
+```
+rethinkdb.host=127.0.0.1
+rethinkdb.port=28015
+```
+- does it work? yes. it connects and u can visit `localhost:8000` to see as much. great. i had to plugin the connection details and start up the container myself. 
+-  lets say we want automatic docker compose support. add `compose.yml` rto the demo project. 
+```
+services:
+
+  rethinkdb:
+    image: 'rethinkdb'
+    ports:
+      - '29015:29015'
+      - '28015:28015'
+      - '8000:8080'
+```
+- what's going to detect that and make it work? the docker compose support. it in turn only works if i tknows about these types of containerrs. so u will need a factory.
+```
+package bootiful.services.autoconfigure.docker;
+
+import bootiful.services.autoconfigure.RethinkDbConnectionDetails;
+import org.springframework.boot.docker.compose.core.RunningService;
+import org.springframework.boot.docker.compose.service.connection.DockerComposeConnectionDetailsFactory;
+import org.springframework.boot.docker.compose.service.connection.DockerComposeConnectionSource;
+
+class RethinkDbDockerComposeConnectionDetailsFactory
+        extends DockerComposeConnectionDetailsFactory<RethinkDbConnectionDetails> {
+
+    static class RethinkDbDockerComposeConnectionDetails
+            extends DockerComposeConnectionDetails implements RethinkDbConnectionDetails {
+
+        private final RunningService runningService;
+
+        RethinkDbDockerComposeConnectionDetails(RunningService runningService) {
+            super(runningService);
+            this.runningService = runningService;
+        }
+
+        @Override
+        public String host() {
+            return this.runningService.host();
+        }
+
+        @Override
+        public int port() {
+            return this.runningService.ports().get(28015);
+        }
+    }
+
+    RethinkDbDockerComposeConnectionDetailsFactory() {
+        super("rethinkdb", "com.rethinkdb.RethinkDB");
+    }
+
+    @Override
+    protected RethinkDbConnectionDetails getDockerComposeConnectionDetails(DockerComposeConnectionSource source) {
+        return new RethinkDbDockerComposeConnectionDetailsFactory.RethinkDbDockerComposeConnectionDetails(source.getRunningService());
+    }
+}
+
+```
+-  register it in `META-INF/spring.factories`:
+```
+org.springframework.boot.autoconfigure.service.connection.ConnectionDetailsFactory=\
+  bootiful.services.autoconfigure.docker.RethinkDbDockerComposeConnectionDetailsFactory 
+```
+- note that this class is responsibole for returning a `ConnectionDetails` type that in turn will supersede the stuff we had earlier. we have that `@ConditionalOnMissingbean` for a reason! 
+- nb: this implementation is getting the configuration from the docker image itsedlf. the `RunningService`.
+- OK, go back to the `demo` and comment out the properties. clean the `target` directory. clean anything in `docker ps`.  restart. we should see spring boot spinning up the docker compose file in the root of the demo project. Nice! 
+- we can get the same amzing experience with testcontainers, too. 
+```
+package bootiful.services.autoconfigure.testcontainers;
+
+import bootiful.services.autoconfigure.RethinkDbConnectionDetails;
+import org.springframework.boot.testcontainers.service.connection.ContainerConnectionDetailsFactory;
+import org.springframework.boot.testcontainers.service.connection.ContainerConnectionSource;
+import org.testcontainers.containers.Container;
+
+///
+class RethinkDbContainerConnectionDetailsFactory
+        extends ContainerConnectionDetailsFactory<Container<?>, RethinkDbConnectionDetails> {
+
+    public RethinkDbContainerConnectionDetailsFactory() {
+        super("rethinkdb", "com.rethinkdb.RethinkDB");
+    }
+
+    @Override
+    protected RethinkDbConnectionDetails getContainerConnectionDetails(ContainerConnectionSource<Container<?>> source) {
+        return new RethinkDbContainerConnectionDetailsFactory.RethinkDbContainerConnectionDetails(source);
+    }
+
+    static class RethinkDbContainerConnectionDetails
+            extends ContainerConnectionDetails<Container<?>>
+            implements RethinkDbConnectionDetails {
+
+        RethinkDbContainerConnectionDetails(ContainerConnectionSource<Container<?>> source) {
+            super(source);
+        }
+
+        @Override
+        public String host() {
+            return getContainer().getHost();
+        }
+
+        @Override
+        public int port() {
+            return getContainer().getMappedPort(28015);
+        }
+    }
+}
+
+```
+- register it as well in `spring.factories`. 
+- go back to demo and standup a test main class with a generic container, like this: 
+```
+package bootiful.services;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.test.context.TestConfiguration;
+import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
+import org.springframework.context.annotation.Bean;
+import org.testcontainers.containers.Container;
+import org.testcontainers.containers.GenericContainer;
+import org.testcontainers.utility.DockerImageName;
+
+class TestServiceConnectionsApplication {
+
+    public static void main(String[] args) {
+        System.setProperty("spring.docker.compose.enabled", "false");
+        SpringApplication.from(ServiceConnectionsApplication::main)
+                .with(TestcontainersConfiguration.class).run(args);
+    }
+
+}
+
+
+@TestConfiguration(proxyBeanMethods = false)
+class TestcontainersConfiguration {
+
+    @Bean
+    @ServiceConnection ( name = "rethinkdb")
+    Container<?> rethinkdbContainer() {
+        return new GenericContainer<>(DockerImageName.parse("rethinkdb"))
+                .withExposedPorts(28015);
+    }
+
+}
+
+```
+- make sure that's in the TEST code. 
+- you could of course also just use spring boot testjars, if all we're trying to do is work with and use another spring boot project.
+- 
+
+
+
+## Changelog
+- 2024-07-02 13:19:31 - 
+- 2024-07-10 11:24:31 - 

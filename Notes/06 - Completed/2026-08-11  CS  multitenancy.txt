@@ -1,0 +1,88 @@
+# 2026-08-11 | CS | multitenancy in spring
+---
+
+## filming flow 
+- tenant basics (and intro arconia tenant basics)
+- Tenancy By database 
+- tenancy by schema 
+- Tenancy by table 
+- Tenancy by discriminator column
+- Using arconia and oauth
+
+---
+
+### Introducing arconia multitenancy
+- use Arcadia's multi tenant module 
+
+### Introducing spring security multitenancy
+- use Spring Security and get it from the claim 
+#### notes: 
+- see [Multi-tenancy OAuth with Spring Security 5.2](https://youtu.be/ke13w8nab-k?is=MQqO9VwNgAGCqsY1) , the code for this amazing demo is [GitHub - jzheaux/springone2019: Demo steps for Spring One 2019 · GitHub](https://github.com/jzheaux/springone2019) it has a multi tenant AuthenticationProvider for OAuth. And, somewhere, I'm sure, it shows how the claim got put in the OAuth token and how we can get it out
+
+### database per tenant 
+- Show the `TenantAwareDataSource`
+- show the custom and layered `Flyway` migrations 
+
+###  schema per tenant 
+- its also possible to just use the same datasource but change the schema on each call. Schemas are a lightweight construct in postgresql. In theory a user with the right permissions could run a join across two schemas. But well simply disallow those joins and ensure that the user is scoped to the schema we've given them
+
+### tenant discriminator columns 
+- we've got a few ways to make this work:
+#### notes
+	- my favorite approach: PostgreSQL row-level security which requires us to implement a DelegatingDataSource that requires us to set a local session variable for each time the `connection` is requested. Then in our DDL we'll need to ensure the policy is placed. Also make sure were not logging in as an owner or admin level account, otherwise the policy wont apply.
+	- use SpEL in spring data repositories. 
+	- use hibernate's massive multi tenant support. [Link](https://spring.io/blog/2022/07/31/how-to-integrate-hibernates-multitenant-feature-with-spring-data-jpa-in-a-spring-boot-application)
+
+
+
+
+## things to cover
+* database per tenant 
+* table per tenant
+* column per tenant (row level security)
+* tenant w/ security and oauth 
+
+---
+## notes 
+SpeL for security checks [Multi-tenancy OAuth with Spring Security 5.2](https://youtu.be/ke13w8nab-k?si=iqangwKZUODMqcRX)
+
+[Arconia Multitenancy :: Arconia](https://docs.arconia.io/arconia/latest/multitenancy/)
+[Dynamic Multi Tenancy with Spring Boot, Hibernate and Liquibase Part 2: Outlining an Implementation Strategy for Multi Tenant Data Access | Callista](https://callistaenterprise.se/blogg/teknik/2020/09/20/multi-tenancy-with-spring-boot-part2/)
+
+[how-to-integrate-hibernates-multitenant-feature-with-spring-data-jpa-in-a-spring-boot-application](https://spring.io/blog/2022/07/31/how-to-integrate-hibernates-multitenant-feature-with-spring-data-jpa-in-a-spring-boot-application)
+
+This gives u the tenant aware ds proxy 
+[Dynamic Multi Tenancy with Spring Boot, Hibernate and Liquibase Part 6: Implementing the Shared Database with Discriminator Column pattern using Postgres Row Level Security | Callista](https://callistaenterprise.se/blogg/teknik/2020/10/24/multi-tenancy-with-spring-boot-part6/)
+
+
+Im going to use the learnings from this video to also work on the chapter for the secure all the things book 
+
+## notes
+- *tenant* is a group of users who share a common access with specific privileges to the software instance. Everything should be shared, except for the different customers’ data, which should be properly separated. Despite the fact that they share resources, tenants aren’t aware of each other, and their data is kept totally separate.
+- As usual with architectural patterns, a multi-tenant architecture has to balance two partly conflicting needs or forces: On one hand, we would like to share as much as possible, in order to achieve:
+	- Better use of resources: One machine reserved for one tenant isn’t efficient, as that one tenant is not likely to use all of the machine’s computing power. By sharing machines among multiple tenants, use of available resources is maximized.
+	- Lower costs: With multiple customers sharing resources, a vendor can offer their services to many customers at a much lower cost than if each customer required their own dedicated infrastructure
+	- Elasticity and Agility: With a shared infrastructure, onboarding new tenants can be much easier, quicker and cost efficient
+- On the other hand, we would like to have a fool-proof separation of between tenants, in order to guarantee the privacy, confidentiality and consistency of each tenant’s data. We also have to avoid the problem with “noisy neighbors”, where a tenant that misbehaves potentially can disturb its neighboring tenants.
+- there are several multi tenancy patterns:
+	- database per tenant (could show this with AbstractRoutingDataSource)
+	- schema per tenant
+	- shared database using a discriminator column
+- if we used the first or second patterns, we'd need to know _ahead_ of time which tenant to route the request to. different tenants might even have different identity providers! For example, tenant 1 might use Okta, tenant 2 uses Active Directory. So we dont even have the same shared set of users. The tenant is the discriminator. Think of it like the workspace. 
+
+### Common Scenarios Where Spring Security Alone Fails
+	- u have **broken object level authorization:** user makes a request to /api/invoices/1002 (which they own). They could make a request to /api/invoices/1003 (which they dont own). Spring security says the user has the ROLE_INVOICES, so both should work. We need the tenant to confirm and distinguish access.
+	- if every company shares the same database, u need to ensure every query automatically filters by tenant_id. Tenancy mechanisms like hibernate fibers, Postgres Row Level Security, or dynamic schema routing ensure that even if a developer forgets to type WHERE tenant_id = 123 in their query, data wont leak across tenants.
+	- different identity providers per tenant
+- if services share a common IDP, then u could have the user make a request to the gateway, and then add the downstream headers or JWT claim for the tenant id on the downstream requests to the backend services, kinda like a token relay
+
+### PostgreSQL Row Level Security 
+[](https://www.postgresql.org/docs/current/ddl-rowsecurity.html)
+
+### tenancy is a cross-cutting concern 
+If u do DB per tenant, then u will only need to handle it in routing to the DB
+If u do schema per tenant, then u will need to route to the right table 
+
+## Changelog
+- 2026-08-07 16:36:59 - im doing work here https://github.com/coffee-software-show/2026-08-07-multitenancy
+- 2026-08-11 1:16:20 - I did the first video looking at **tenant per database**.

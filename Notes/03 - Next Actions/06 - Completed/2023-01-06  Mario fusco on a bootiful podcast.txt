@@ -1,0 +1,22 @@
+# 2023-01-11 | Mario fusco on a bootiful podcast
+
+## introduction 
+
+## title 
+Mario Fusco, the Drools rules engine project lead and fellow Java Champion
+
+## description 
+
+Hi, Spring fans! In this episode I talk to Drools lead Mario Fusco (@mariofusco) about the rules engine Drools and its integrations with Spring, Olivetti computers, and so much more 
+
+
+## Changelog
+- 2023-01-06 0:4:19 - were recording on epiphany! 
+- 2023-01-06 0:10:00 - started
+- 2023-01-06 0:15:26 - we started talking 5 mins ago
+- 2023-01-06 1:22:40 - great conversation! we spoke about his background, the history of java, drools, latin words, the holiday of epiphany, etc. 
+- 2023-01-06 1:41:55 - he wants I should include https://en.m.wikipedia.org/wiki/Olivetti_computers
+- 2023-01-11 23:24:21 - downloading the audio files; I almost forgot! 
+- 2023-01-11 23:25:9 - fuck it; going to publish this one now since I need an episode out before getting on the plane tomorrow 
+
+

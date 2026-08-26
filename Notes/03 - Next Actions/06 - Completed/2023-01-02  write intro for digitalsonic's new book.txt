@@ -1,0 +1,39 @@
+# 2023-01-09 | write intro for digitalsonic's new book
+
+Recommendation for my new Spring book
+Inbox
+
+digitalsonic.dxf@gmail.com
+Attachments
+Sun, Jan 1, 5:50 AM (1 day ago)
+to me
+
+Hi Josh,
+
+Happy new year, my buddy. 
+
+Last time, I told you that I was writing a book about Spring. It has been finished now. 
+May I ask if you would be willing to write a foreword for my new book? About one page is O.K.
+I know you are on Christmas vacation now. If you don't have time to write some paragraphs, a short review with a couple of sentences will be fine.
+Since they will be printed in the book, would you please reply to me before January 6th.
+
+I'm looking forward to hearing from you. Thank you.
+
+Xuefeng
+
+
+P.S.
+
+The title of the book is "Mastering Spring - From Getting Started to Hands-On Projects" .
+I've translated the Preface and Content with the help of DeepL and ChatGPT. I believe they will help you quickly understand the content and ideas in this book.
+I've attached the trail, but it's the Chinese version. Chapter 1 is translated by DeepL, I didn't modify this chapter at all. 
+Maybe the sample codes would be another way to go through the book. They're available at https://github.com/digitalsonic/learning-spring-samples .  
+
+4
+ Attachments
+  •  Scanned by Gmail
+![file](2023-01-02%20%20write%20intro%20for%20digitalsonic's%20new%20book_attachments/Trail%20ch1-10.pdf)![file](2023-01-02%20%20write%20intro%20for%20digitalsonic's%20new%20book_attachments/Preface.pdf)![file](2023-01-02%20%20write%20intro%20for%20digitalsonic's%20new%20book_attachments/Content.pdf)![file](2023-01-02%20%20write%20intro%20for%20digitalsonic's%20new%20book_attachments/Chapter%201.pdf)
+
+## Changelog
+- 2023-01-02 15:58:22 - he reached out to me and I responded just now
+- 2023-01-09 10:0:5 - I finished this and sent it out, also put a copy in my NAS/creativity/writing folder. Xuefeng liked it

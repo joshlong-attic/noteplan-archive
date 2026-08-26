@@ -1,0 +1,20 @@
+# 2023-12-03 | why is authorization.joshlong.com not working??
+
+I cut out the front end config and redeployed everything 
+![file](2023-12-03%20%20why%20is%20authorization.joshlong.com%20not%20working_attachments/front-end-config.yaml)
+Let's see if it works. Who knows. 
+You gotta put it back in the folder _and_ restore the annotation for ti in the ingress, I think 
+
+```
+apiVersion: networking.gke.io/v1beta1
+kind: FrontendConfig
+metadata:
+  name: joshlong-authorization-api-frontend-config
+spec:
+  redirectToHttps:
+    enabled: true
+```
+
+
+## Changelog
+- 2023-12-03 0:39:12 - the DNS seems b0rked in k8s

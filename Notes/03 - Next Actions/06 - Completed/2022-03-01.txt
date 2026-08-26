@@ -1,0 +1,7 @@
+# 2022-03-02 | figure out why the latest podcast hasn't been reflected
+joshlong.com blog isn't updated to reflect the latest podcast episode?
+
+## Changelog
+- 2022-03-01 23:43:40 - I just noticed it was broken right now. It's still stuck on Juergen's episode
+- 2022-03-01 23:43:57 - also update the spreadsheet with the more recent spring tips since that's now starting to get stale
+- 2022-03-02 1:35:34 - updated the Spring Tips spreadsheet and just refreshed things to get the podcasts to update. I also logged into k8s and  `k rollout restart deployments/api` 

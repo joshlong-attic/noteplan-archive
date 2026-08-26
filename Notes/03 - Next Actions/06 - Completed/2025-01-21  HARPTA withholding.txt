@@ -1,0 +1,25 @@
+# 2025-01-29 | HARPTA withholding
+Trisha Spencer kitayama sent me an email with a form we must complete and Fedex to her by paper soon. Subject: `ACTION NEEDED: 679 S. Kihei Road #B102 / HARPTA WAIVER APPLICATION / FHAW142504511-TSK`
+
+well have to use the lobby to take care of this.
+
+---
+Here's what she said to do:
+
+|  |
+| - |
+| Aloha Joshua and Tam Mie, Thank you so much for taking the time to speak with me!  As discussed, the State of Hawaii imposes a tax withholding of 7.25% of the sales price for every non-Hawaii resident seller. If you are making a gain on the sale, Escrow must collect the withholding amount and submit it to the State of Hawaii at closing.  Thereafter, you may apply for a tentative refund post-closing.  However, if you are taking a loss on the sale, you may apply for a waiver of the HARPTA withholding during escrow. The waiver must be approved 3 business days prior to our closing date to avoid the remittance of said withholding.  Kindly note that the State of Hawaii typically takes approximately 5-10 business days to review and process an application.  Below are some notes to assist you in completing the waiver application: Item 1, please fill in Joshua's SSN.   Item 2, please fill in Tam Mie's SSN and address.  Item 3 - I will complete the Buyer Information.  Item 5 - Please mark Item either "5a” or "5b”, whichever is applicable and complete page 2 accordingly.   Item 6 – You must select yes or no, whichever is applicable.  If it is marked "yes”, you will need to supply a copy of the most recent depreciation schedule from your taxes, and will need to include the depreciation information in your cost basis.  If you do have a General Excise Tax number, please enter.  If you do not, just mark it "not available.” Please be sure that you both sign BOTH Copy A & B On Page 2, please complete section 5a OR 5b in accordance to your answer for Item 5. Please let me know if you need an estimated closing statement for this sale for calculation purposes. Once completed, please return the completed, original form with supporting documentation to me via FedEx.  A label has been attached for your reference.  This waiver must be submitted at least 10 business days prior to closing; forms submitted within 10 business days of closing may be automatically rejected. If Escrow does not receive the approved N-288B from the State of Hawaii prior to closing, the withholding must be remitted to the State of Hawaii at the close of escrow, and the Seller may apply for a tentative refund once the State acknowledges receipt of said funds (typically 6-8 weeks after closing). If you have any questions regarding completion of the form, or calculations of your net loss or gain, I suggest you contact either the Maui HARPTA office directly at 808-984-8500, or a CPA familiar with HARPTA, such as Brad Konishi with HARPTA Help at (808) 737-4412. Mahalo!! |
+![image](2025-01-21%20%20HARPTA%20withholding_attachments/Screenshot%202025-01-21%20at%2023.04.16.png)
+---
+Here are the two attachments she sent. 
+
+![file](2025-01-21%20%20HARPTA%20withholding_attachments/FedEx%20for%20N288B.pdf)
+![file](2025-01-21%20%20HARPTA%20withholding_attachments/N-288B.pdf)
+![file](2025-01-21%20%20HARPTA%20withholding_attachments/harpta-depreciation-Josh%20Long.pdf)
+
+## Changelog
+- 2025-01-21 23:3:19 - 
+- 2025-01-23 12:1:6 - I asked accountant bruce berman to help me with the depreciation and stuff. he sent back the following. I need Luke Teems to help figure out the proper valus for the sellers cost tho. I asked him to get me something I could show bruce that he'd be able to use to input the right values.
+- 2025-01-26 10:41:17 - we forgot to sign copy A _and_ B, so had to re-send those. They should've gone out yesterday 
+- 2025-01-28 23:39:24 - they also need *proof* of the depreciation. no idea what this is. ive looped trish aand bruce together.
+- 2025-01-29 11:8:52 -  Bruce said that he's sending it directly to escrow (which is fidelity national title, I think)

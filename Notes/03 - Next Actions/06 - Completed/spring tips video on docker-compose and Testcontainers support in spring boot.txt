@@ -1,0 +1,59 @@
+# 2023-04-30 | spring tips video on docker-compose and Testcontainers support in spring boot 
+
+## docker-compose support 
+- start.spring.io (devtools, web, postgres, data jdbc, testcontainers) 
+- add `spring-boot-docker-compose` as `implementation` to the build 
+- add `docker-compose.yml` for postgresql 
+- create a `schema.sql` and ` data.sql` and set `spring.sql.init.mode=always` 
+- create an `ApplicationRunner` that enumerates all the data in the DB
+- create an HTTP controller that returns the data from the DB
+- show that if you do nothing it creates and destroys the container 
+- change the lifecycle for docker-compose to `start_only` and you'll see it doesn't shut the container down which means you get durable data. 
+	- change the `data.sql` to have a `delete from customer` and change `schema.sql` to have a `create table customer if not exists`
+	- delete the custom lifecycle and make sure to do a manual `docker compose down` on the CLI so that it's truly purged. The next time u run the thing it'll init the container  
+- what about Devtools? add a new http endpoint in the controller (`byName`, which delegates to a new finder method, `repository#findByName`) and then hit CMD + F9 
+	- the container is still running - not restarted or anything - and the new endpoints available in the browser! Hurray! 
+
+## testcontainers support 
+- delete the docker-compose support in `build.gradle` and delete the `docker-compose.yml` file 
+- delete all the test code provided out of the box
+- add a new `TestContainersConfiguration` and put the following inside of it:
+```
+@TestConfiguration
+class TestContainersConfiguration {
+
+    @Bean
+    @ServiceConnection
+    PostgreSQLContainer postgreSQLContainer() {
+        return new PostgreSQLContainer("postgres:15.2-alpine");
+    }
+}
+
+```
+
+- add the following `TestDemoApplication` and put the following 
+```
+package com.example.demo;
+
+
+import org.springframework.boot.SpringApplication;
+
+public class TestDemoApplication {
+
+    public static void main(String[] args) {
+        SpringApplication
+                .from(DemoApplication::main)
+                .with(TestContainersConfiguration.class)
+                .run(args);
+    }
+}
+
+```
+
+- add _another_ http endpoint and use devtools. Note that it works, but the results are slow. Add `@RestartScope` to the bean and restart the app, then repeat the same Devtools modification. This time note the much smaller restart time. On my machine, it goes from `1.3s` to `0.2s`.
+- change the `Devtools` to have the `implementationTest` scope only  in the build
+- make sure when using your Keychron that you use the `fn` button just to the left of the spacebar to reload changes with the `Devtools`
+ 
+
+## Changelog
+- 2023-04-30 12:11:47 - 

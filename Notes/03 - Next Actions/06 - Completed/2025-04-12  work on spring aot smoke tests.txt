@@ -1,0 +1,8 @@
+# 2025-04-12 | work on spring aot smoke tests 
+
+The code I have is git@github.com:joshlong/spring-aot-smoke-tests.git 
+
+github.com/joshlong/spring-aot-smoke-tests 
+
+## Changelog
+- 2025-04-12 12:19:25 - ive got some progress on them but I need to go through and add as many smoke tests as I can for vectors, models, etc

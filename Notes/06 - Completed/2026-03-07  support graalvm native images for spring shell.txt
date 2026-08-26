@@ -1,0 +1,8 @@
+# 2026-03-07 | support graalvm native images for spring shell 
+
+i sent mahmoud a sample app here that makes it work 
+
+[2026-03-07-spring-shell-4-aot/src/main/java/com/example/shell/ShellApplication.java at main · joshlong-attic/2026-03-07-spring-shell-4-aot · GitHub](https://github.com/joshlong-attic/2026-03-07-spring-shell-4-aot/blob/main/src/main/java/com/example/shell/ShellApplication.java)
+
+## Changelog
+- 2026-03-07 1:33:34 - 

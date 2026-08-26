@@ -1,0 +1,4 @@
+# 2022-10-11 | JHipster and Spring Boot 3 AOT
+
+## Changelog
+- 2022-10-11 1:46:44 - 

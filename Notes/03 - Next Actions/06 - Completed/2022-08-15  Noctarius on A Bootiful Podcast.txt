@@ -1,0 +1,13 @@
+# 2022-08-15 | Chris Engelbert on A Bootiful Podcast
+
+His twitter is `@Noctarius2k` 
+He's a java champion 
+
+- hazelcast 
+- instana
+- timescaledb 
+
+## Changelog
+- 2022-08-15 1:1:16 - adding him now 
+- 2022-08-15 1:2:51 - starting podcast now
+- 2022-08-15 2:41:51 - we recorded this but there was an error

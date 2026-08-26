@@ -1,0 +1,8 @@
+# 2024-10-21 | integrate social into mogul
+
+i have Ayrshare, obviously, and i can also builkd a custom integration with the following library to automate posting to Bluesky
+
+https://github.com/uakihir0/kbsky
+
+## Changelog
+- 2024-10-21 18:57:0 - 

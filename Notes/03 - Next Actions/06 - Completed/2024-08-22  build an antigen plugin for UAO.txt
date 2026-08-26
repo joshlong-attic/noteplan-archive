@@ -1,0 +1,17 @@
+# 2024-08-22 | build an antigen plugin for UAO
+
+see this eample for an example 
+https://github.com/rwinch/zsh-plugins
+
+```
+
+antigen bundle rwinch/zsh-plugins antora-rename
+antigen bundle rwinch/zsh-plugins copy
+antigen bundle rwinch/zsh-plugins gh-update
+antigen bundle rwinch/zsh-plugins git-recent
+antigen bundle rwinch/zsh-plugins gw
+
+
+```
+## Changelog
+- 2024-08-22 12:53:19 - 

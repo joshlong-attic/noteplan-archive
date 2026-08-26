@@ -1,0 +1,12 @@
+# 2026-08-06 | CS  | idempotency keys
+
+[GitHub - ravocode/AvoOnce: A simple idempotency handler for your REST APIs. · GitHub](https://github.com/ravocode/AvoOnce)
+[Atlancia-Labs/spring-idempotency-kit: A lightweight Spring Boot 3.x starter for idempotent API operations. Annotation-driven, Redis-backed, with configurable failure strategies and concurrent request handling.](https://github.com/Atlancia-Labs/spring-idempotency-kit)
+
+Whats the difference? 
+
+Alos: both of these do not exist on Maven central as of this note (august 6 2026)
+
+## Changelog
+- 2026-08-05 0:14:54 - 
+- 2026-08-06 14:4:24 - neither exists on maven central. putting this one in the icebox for nwo

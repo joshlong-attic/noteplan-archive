@@ -1,0 +1,73 @@
+# 2022-09-05 | refactor github actions to draw the version of java from the `pom.xml`
+
+https://twitter.com/brunoborges/status/1565783443216416768?s=21&t=yctGJzBiU4PXZQaOnf6LEw 
+The question I have is: if the expression returns something like 17.0.4 or something, who's to say that there'll be a version in the `setup-java` action that supports that? I should reduce it down to `17` - that'll always work, surely? 
+Maybe I could do some scripting so that I return just the major version? I need to write a github actions that runs that test and exports and env variable
+
+Also, he used `maven.compiler.release`, for `@springBoot` it would `java.version` . 
+
+I figured out that I could use `maven.compiler.target` and that seems to work.
+
+
+TODO : 
+
+I need to rename the github action before I respond to bruno Borges with a tweet pointing people to it. 
+
+I can put it under its repo and folder, I think? 
+
+[GitHub - github-developer/javascript-action: Create a JavaScript Action with tests, linting, workflow, publishing, and versioning. An opinionated alternative template to actions/javascript-action to bootstrap the creation of a JavaScript action. 🚀](https://github.com/github-developer/javascript-action)
+
+---
+## Here’s how to use it
+```YAML 
+
+
+
+name: Java Version Exporter Test
+
+on:
+
+  push:
+
+    branches: [main]
+
+jobs:
+
+  build:
+
+    runs-on: ubuntu-latest
+
+    steps:
+
+      - uses: actions/checkout@v2
+
+
+      - uses: joshlong/java-version-export-github-action@v17
+
+        id: jve
+
+      - uses: actions/setup-java@v1
+
+        with:
+
+          java-version: ${{ steps.jve.outputs.java_major_version }}
+
+      - run: java --version
+
+```
+
+You can also rely on the environment variables. It's more concise. Here's an example: 
+
+```yaml 
+      - uses: joshlong/java-version-export-github-action@v17
+
+      - uses: actions/setup-java@v1
+        with:
+          java-version: ${{ env.JAVA_MAJOR_VERSION }}
+```
+
+## Changelog
+- 2022-09-02 21:39:21 - this was a tweet from bruno today. It's an awesome idea. 
+- 2022-09-04 19:17:16 - I might want to also do a 'composite' github action that merges this new typescript one that I'm building with the `setup-java` github action. here are some interesting 'composite' github actions to study https://github.com/raycast/github-actions  and [this in particular seems straightforward enough ](https://github.com/raycast/github-actions/blob/master/get-changed-extensions/action.yml)
+- 2022-09-05 1:29:2 - Its working. You can now use it 
+- 2022-09-05 14:4:59 - 

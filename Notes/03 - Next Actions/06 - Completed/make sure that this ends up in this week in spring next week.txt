@@ -1,0 +1,3 @@
+### 2022-02-09  | make sure that this ends up in this week in spring next week 
+
+https://tanzu.vmware.com/content/webinars/feb-1-whats-new-in-spring-boot-2-6

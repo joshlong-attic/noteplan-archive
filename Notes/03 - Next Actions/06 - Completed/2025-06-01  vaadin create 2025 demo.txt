@@ -1,0 +1,48 @@
+# 2025-09-09 | vaadin create 2025
+
+
+
+---
+alicia guntur sent me an email asking for help in confirming dates at the show 
+Hi Josh,
+We are thrilled to have you as a speaker at Vaadin Create 2025! The team at Vaadin will provide 1 complimentary ticket and cover 2 nights at the
+  [JW Marriott Hotel Frankfurt](https://www.marriott.com/en-us/hotels/frajw-jw-marriott-hotel-frankfurt/overview/).
+Register for your
+  [complimentary ticket at this link](http://www.eventbrite.com/e/1373227673939/?discount=Speaker%40VaadinCreate).
+ 
+
+In order to get your hotel booked, please let us know your arrival and departure days as soon as possible.
+  **We must have your travel dates by September 20th.**
+There will be a technical rehearsal Monday night from 20:00 to 22:00. Sessions kick off bright and early on Tuesday morning with everything wrapping up on Wednesday afternoon.
+Let us know if you have any questions.
+Thank you,
+ 
+Alicia + Robin 
+---
+
+[Vaadin Create 2025 – Full-Stack Java Conference](https://vaadin.com/vaadin-create-2025)
+
+**october 21-22, 2025!** in frankfurt, germany
+
+
+The signals stuff is looking really cool. Forms a nice bit of state between components AND business logic. Imagine if we could adapt it automatically to / from spring ApplicationEvents 
+
+We could trivially build an outlook like inbox and compose email thing 
+
+Imagine u have spring integration apps polling some pre-configured (spring cloud config server) email inbox and as emails arrive signals are updated by publishing events for which listeners listen to update signals. The master detail view could be used to update the grid of new emails on the left. The count of emails also gets updated. And as soon as somebody selects the email, they can see it on the right. 
+This master/detail view would be possible with [Master-Detail component | Vaadin components](https://vaadin.com/docs/latest/components/master-detail-layout)
+
+The compose button would use the rich text editor [Rich Text Editor component | Vaadin components](https://vaadin.com/docs/latest/components/rich-text-editor) 
+
+And it could use Spring AI to intelligently spell check / rewrite the text for the user before sending, which would then be handled again by spring integration 
+
+The UI logic and the backend spring integration code might be a touch complex, but the heart of the logic is just a handful of signals - the emails, email count, selected email, etc. 
+
+If we keep those things clear, the user will know across all this complexity what's going on. And that's how they allow us to scale. And since theyre reactive, they'd integrate naturally with other async/event driven things like Spring Integtration 
+
+## Changelog
+- 2025-06-01 1:16:10 - they invited me to do Vaadin create again in October (I put it in the sheet)
+- 2025-06-01 1:16:38 - here's a demo done by their cto leif looking at the amazing signals work [V-learn - Flow signal. Access state. (Leif) - 2025/04/17 14:55 EEST - Recording - Google Drive](https://drive.google.com/file/d/1DsDHHR97pP65Jp5YSzHhKJWmkVURtZbN/view)
+- 2025-06-01 1:18:46 - dr pollack might be there and we might do our ai talk together, or not
+- 2025-09-09 13:12:47 - got a message from alicia guntur
+- 2025-09-09 13:13:3 - got a message from joonas and marcus confirming that marcus is leading product and joonas prolly wont be at vaadin create 2025

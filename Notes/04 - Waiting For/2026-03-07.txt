@@ -1,0 +1,42 @@
+# 2026-03-07 | security improvements
+I sent a bunch of proposals and PRs to various Spring Security integrations across the ecosystem that I'd love to see land to make working with Spring Security a lot easier
+
+rob and i did a talk at devnexus that highlighted a bunch of issues. here's the code. things worked for our demo, of course, but the fact remains it could'v ebeen a bit easier. 
+
+[GitHub - joshlong-attic/2026-03-05-devnexus-bootiful-spring-security: Hi Spring fans! In this installment Rob Winch and I look at the amazing Spring Security ecosystem · GitHub](https://github.com/joshlong-attic/2026-03-05-devnexus-bootiful-spring-security)
+
+---
+### Spring AI MCP Security
+I pinged Daniel Garnier Moiroux with a proposal to remove much of the configuration 
+
+#### mcp client 
+- auto configure the two beans (McpSyncCustomizer, and that other one with the impossibly long name that requires the Oauth2AuthrozedClientMsnager but inject a @configurationproperty bound to a pojo to specify which client registration id to use )
+#### mcp server 
+- Autoconfig / register the with(mcpServerSecurity(), Customizer.withDefaults() ), injecting the resource server issuer uri as appropriate, inside a spring security 7 Customizer <HttpSecurity> with a conditional on missing bean SecurityFilterChain 
+#### auth server 
+- autoconfig/register the with(), but also conditional on missing bean for SecurityFilterChain
+---
+### Spring gRPC
+I proposed a bear token interceptor sublcass that knows about spring security's `SecurityContextHolder`. Dave and Chris Bono said thed look at it. there are questions on threading and such. 
+[please provide an implementation of the bearer token support that works OOTB with Spring Security · Issue #378 · spring-projects/spring-grpc · GitHub](https://github.com/spring-projects/spring-grpc/issues/378)
+---
+ ###  Spring Security - CLI Device Code support
+ 
+ this required a _ton_ of code and Rob Winch said he'd try to devise an interceptor like the one we have for authorization grant flows
+ 
+---
+ ### Spring Integration support 
+ right now there's an extra interceptor i need to write to make it work, but i'm not sure i should need ot. i'd like to contribute the equivalent of a resource server class to Spring Integration 
+
+  ####  Spring Security - declarative interface clients 
+ - there's a bean required for the `@RegisterdClient("spring")` annotation to work on beans discovered in the Spring Boot application context.  Phil said he'd look into it. 
+
+
+---
+also chris bono replied with this emote on broadcom gchat and its hysterical 
+
+![image](2026-03-07_attachments/IMG_2560.jpg)
+---
+
+## Changelog
+- 2026-03-07 2:9:17 - 

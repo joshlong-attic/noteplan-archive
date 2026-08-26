@@ -1,0 +1,10 @@
+# 2023-01-02 | setup the blog promotion engine for my personal blog joshlong.com!
+
+Can I use the same instance as already is deployed for spring.io? 
+
+Probably not, since there's no team page. I'd need to make it more extensible. Hide that piece behind a property or something ? 
+
+## Changelog
+- 2022-12-28 1:9:38 - I had this idea yesterday. 
+- 2022-12-29 2:51:1 - the code's been updated and it's even Spring Boot 3 AOT-ready, all I have to do is get it renamed on github and then deployed. fingers crossed? 
+- 2023-01-02 18:25:8 - this is done

@@ -1,0 +1,29 @@
+# 2022-12-15 | Brian Benz on a bootiful podcast
+
+
+## introduction 
+
+
+- hi spring fans!
+- been busy preparing for SpringOne Essentials, which airs 24-26 January 2023 
+- so much in store for you! 
+- last week I got to hang out with some of the spring team 
+- its a sense of camaraderie you get with working for people who've put in their all for a very long time. You feel lucky to be in the room
+- I'm hanging out with my friend and teammate Dashaun Carter. I adore working with him. 
+- I'm also working a lot on the new AOT engine, looking for ways to better explain and explore it. The possibilities are endless. Did u see the spring tips video I did a couple of weeks ago, btw? It's 2h long! Theres a ton of stuff in there. If youre looking for something binge-worthy, you might check that out 
+- so much good stuff 
+- and now the holiday season is upon us. I love this time of year. Its a great time for me to get some work done (in between celebrating with my family ion course) unburdened by meetings 
+- and its also a great time to learn. This is the time to secrete away and put on some audio books or podcasts. Passive learning is still learning, friends, and it's better done when u dont have other things on your mind. Indeed it becomes borderline active learning if ur free of distractions. 
+- one person I always learn a lot from is Brian Benz, who is a friend and counterpart over at microsoft. Hes one of those people ive known for a long time and who works tirelessly to advance the state java. Hes a good egg.  Hes straight up one of the few people I was just very happy to hang out with over zoom calls during the pandemic when the world was in lockdown. 
+- so, given that weve had so many conversations, 
+
+## description 
+
+Hi, Spring fans! In this installment, Josh Long (@starbuxman) talks to Microsoft's Brian Benz (@bbenz)
+
+## title
+Microsoft's Brian Benz on the state of Java, Microsoft, Azure, and so much more
+
+## Changelog
+- 2022-12-15 10:21:0 - publishing this episode today
+- 2022-12-15 11:1:7 - published

@@ -1,0 +1,9 @@
+# 2022-12-01 | eBay
+
+hi josh, and here the name for the talk about springboot, that u offered. please connect with Justin Abrahms jabrahms@ebay.com - i'm very much looking forward to this one, even if i can't participate in person or even live via zoom :D
+
+## Changelog
+- 2022-09-20 10:1:5 - I managed to find out eBay uses spring and I offered to do a talk for them. My contact is @lars_opitz, who’s been exceedingly kind and sent me the message above to which I need to respond 
+- 2022-09-20 12:1:59 - I sent Justin an email titled 'Spring at eBay' 
+- 2022-09-29 12:28:5 - I just replied to the thread and suggested doing a 90m talk. I'm waiting on a reply
+- 2022-12-01 11:51:43 - this *just* got scheduled! hurray! Doing the 9th of december around 11 or noon California time. (Most of the ebay crowd is in west coast California)

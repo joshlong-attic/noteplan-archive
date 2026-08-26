@@ -1,0 +1,8 @@
+# 2024-06-12 | Vaadin redux 
+
+[x.com](https://x.com/marcushellberg/status/1800838559269818370?s=46&t=n-UflcIbnx1lage-TBk0Cg) There’s a new release 24.4 
+
+they asked me to do a keynote with them too 
+
+## Changelog
+- 2024-06-12 23:8:10 - 

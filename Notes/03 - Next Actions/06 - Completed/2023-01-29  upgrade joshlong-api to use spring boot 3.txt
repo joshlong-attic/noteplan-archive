@@ -1,0 +1,11 @@
+# 2023-01-29 | upgrade joshlong-api to use spring boot 3
+
+The project might need its kubernetes deployments updated as well
+
+It would be good, also to get the 'about.html' content treated as another `contentService` in the same way as the blogs or appearances or whatever. Right now I have to update the vue.js app to update the content in about.html, which is unacceptable 
+
+I also want to add a feature to post-date blogs so that they get published at some point asap after a time in UTC. Right now each blog in the index has a manifest with a published date. Make it so that a blog is only public if it says `public` and the `date` is older than the one in the manifest (in UTC).
+
+
+## Changelog
+- 2023-01-29 13:15:46 - there are a few things that I'll need to do first, including moving to the new autoconfig format. All my libraries will also need to work with the new autoconfiguration format.  See [[2022-12-29 | publish well known libraries to Maven central]] as a pre-requisite 

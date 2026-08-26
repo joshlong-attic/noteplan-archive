@@ -1,0 +1,139 @@
+# 2022-05-04 | Spring Tips: Wiremock for RSocket
+
+## script 
+- hi spring fans 
+- testing is a good thing (tm) 
+- how else are we going to know if what were building is what we built? 
+- I dont know about you, but my code has _bugs_. tons of bugs. not like PHP bugs. but bugs. as a rule, I dont lke bugs in real life or in my code. and my bugs are bad. like the cockroaches back east in places like florida. I once had a cockroach hold me up at gunpoint in new york city and speak to me in a rather untowards manner before flying into down some alley or something. and lets not even get started on PHP code u know I dont love it! i... i... I! I forgot what I was talking about oh yah right bugs! ya gotta test, champs. u gotta test if ur gonna excise those awful bugs! 
+- have we learnd nothing from the fable of Windows ME? What's that? it was a _real_ operating system? not just a storu we tell kids to scare them into behaving? 
+- spring beep color card animation
+- we as an industry have gotten really good about testing. test driven developmnet. integration testing. unit testing. fuzz testing. mock testing. that last one, mock testing, is super important. mocks let u test the interactions between components. they let u assert that a particular method was called a particular way and in a particular frequency. On the jRE - and I distinguish the JRE here from in a graalvm nativ eimage context because it's a completely different and less rosy picture in that context - you can either write a mock version of your API or using a mocking library like Mockito. Mocking libraries use the proxy pattern (and sometimes the Java Proxy API!) to create an object that looks, walks, and talks like your object, but that merely note your interactions with it for consultation later. these mocking libraries are particularly great if u have live-fire resources (like DataSources) that you dont want or need running for ur unit tests. this all makes good sense for objects. You can just provide a Mockito mock of your, lets say, JDBC `DataSource` and your code will be none the wiser, assuming youre using good clean object oriented design to make plugging in a different implementation of the `DataSource` a matter of providing a different reference in the constructor. 
+- you are doing that, aren't you? ....Aren't you?  
+- but what happens if the thing youre building is a network client? This is all the more common a use case these days as an increasing many things become distributed client and services. If you build a service, but there are no clients, did you actually build a service ? Thats an old philosophy question you may have studied in philosophy class. And the answer is, obviously, no, no you did not. 
+- clients are code and therefore clients need to be tested. HTTP enjoys a number of options for mocking out HTTP, including Wiremock. You may well have seen me talk about wire mock in earlier videos where we looked at Spring Cloud Contract, which is a great way to tie the wiremock definitions for an HTTP endpoint to the endpoint itself. I always show Wiremock, by itself, as being insufficient by itself for frequently changing endpoints. Which is true. Youre going to run into the problem of API drift, where the Wiremock client evolves beyond the actual API itself. But if youre api endpoint is relatively stable, then u should absolutely consider using something like Wiremock. 
+- and if your using RSocket, well, have we got good news for you! The good dr. Dave syer put together a project that is in effect wiremock for rsocket. He was nice enough to do all that work and share the results with everyone _last_ year and here I am, ever the slacker, only now talking about it! So, without further ado, lets dive right into it
+- 
+
+## Code: 
+
+- show deploying `dsyer/rsocket-test-server ` 
+- the add 
+```	<groupId>org.springframework.experimental</groupId>	<artifactId>fake-rsocket-server</artifactId>	<version>0.0.1-SNAPSHOT</version>	<name>fake-rsocket-server</name>
+```
+- add `src/test/resources/catalog/cats.json` 
+``` {
+	"pattern": "cats",
+	"frameType": "REQUEST_STREAM",
+	"request": {},
+	"responses": [
+		{
+			"name": "Felix"
+		},
+		{
+			"name": "Garfield"
+		},
+		{
+			"name": "Mr. Bigglesworth"
+		}
+	]
+} 
+```
+- add 
+```java
+package com.example.wiremockforrsocket;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.messaging.rsocket.RSocketRequester;
+import org.springframework.mock.rsocket.MessageMapping;
+import org.springframework.mock.rsocket.RSocketMessageRegistry;
+import org.springframework.mock.rsocket.RSocketServerExtension;
+import reactor.test.StepVerifier;
+
+
+@SpringBootTest
+@ExtendWith(RSocketServerExtension.class)
+class WiremockForRsocketApplicationTests {
+
+    private final CrmClient crm;
+
+    @Autowired
+    WiremockForRsocketApplicationTests(
+            @Value("${test.rsocket.server.port}") int port,
+            RSocketRequester.Builder builder) {
+        this.crm = new CrmClient(builder.tcp("127.0.0.1", port));
+    }
+
+	
+	// do this one first
+    @Test
+    void automaticMapping () {
+        var reply = this.crm.cats() ;
+        StepVerifier
+                .create(reply)
+                .expectNext(new Cat ("Felix"))
+                .expectNext(new Cat ("Garfield"))
+                .expectNext(new Cat ("Mr. Bigglesworth"))
+                .verifyComplete();
+    }
+
+    @Test
+    void dynamicMapping(RSocketMessageRegistry catalog) {
+
+        var messageMapping = MessageMapping
+                .response("hello")
+                .response(new Response("hello, Josh!"));
+        catalog.register(messageMapping);
+
+        var reply = this.crm.hello("Josh");
+        StepVerifier
+                .create(reply)
+                .expectNext(new Response("hello, Josh!"))
+                .verifyComplete();
+
+    }
+}
+```
+- add a client to the main code 
+```java
+
+@Controller
+class CrmClient {
+
+    private final RSocketRequester rSocketRequester;
+
+    CrmClient(RSocketRequester rSocketRequester) {
+        this.rSocketRequester = rSocketRequester;
+    }
+
+    Mono<Response> hello(String name) {
+        return this.rSocketRequester
+                .route("hello")
+                .data(new Request(name))
+                .retrieveMono(Response.class);
+    }
+
+    Flux<Cat> cats() {
+        return this.rSocketRequester
+                .route("cats")
+                .data(new HashMap<>())
+                .retrieveFlux(Cat.class);
+    }
+
+}
+
+record Cat(String name) {
+}
+
+record Request(String name) {
+}
+
+record Response(String message) {
+}
+```
+
+## Changelog
+- 2022-05-04 13:55:7 - 

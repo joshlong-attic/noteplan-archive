@@ -1,0 +1,5 @@
+# 2023-01-15 | Publish esper Config as autoconfig to maven central? It would make the video easier
+
+## Changelog
+- 2023-01-12 16:7:19 - reviewing the code in [[2023-01-06 | CS: Esper CEP]]
+- 2023-01-15 2:55:39 - this is done: `com.joshlong:esper-spring-boot-starter:0.0.1`

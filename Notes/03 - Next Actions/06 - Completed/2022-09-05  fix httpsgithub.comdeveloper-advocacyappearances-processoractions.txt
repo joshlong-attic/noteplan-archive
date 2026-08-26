@@ -1,0 +1,6 @@
+# 2022-09-05 | fix https://github.com/developer-advocacy/appearances-processor/actions
+
+## Changelog
+- 2022-09-05 18:29:11 - for some reason this doesn't seem to be completing successfully
+- 2022-09-05 18:29:36 - this presented a chance to polish the code; I've updated it to use the same modules and code from `calendar-processor`
+- 2022-09-05 18:33:58 - it's now working

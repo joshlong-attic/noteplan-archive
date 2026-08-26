@@ -1,0 +1,110 @@
+# 2025-04-01 | Desjardins security talk with Rob Winch
+
+Hi, Spring fans! In which the heroes secure the way.
+
+For the configuration, https://github.com/coffee-software-show/bootiful-grpc-config.git[see this repo]
+
+- Reset Passkeys! 
+- Reset `~/Downloads/*`
+- |
+
+## where we are (rob + his trusty sidekick josh)
+- both: intros
+
+- introduce authentication in the abstract (call it `auth`)
+	- start.spring.io
+	- jdbc, postgresql, **jdbc**, web, authorization server, security, devtools , testcontainers
+		- Add `webauthn4j` dependency manually!
+	- go to test main method, add `@RestartScope`
+	- RW: security 101 + spring security 101 (authentication, authorization)
+	- introduce in-memory `UserDetailsService` for user management
+	- `PasswordEncoderFactories` to encode passwords
+	- great but this is a password and its in memory
+	- add `schema.sql` and `data.sql`
+	- rename `application.properties` to `application.yml`
+	- run SQL migration
+	    - copy `data.sql` and `schema.sql` to `auth/src/main/resources`
+		- add `sql.init.mode=always` to `application.yml`
+	- inspect SQL DB and verify passwords are sha prefixed: run `bin/db.sh` to login to DB
+	- login
+	- inspect SQL DB again and verify passwords are bcrypt
+	- password migration
+	- JDBC + `JdbcUserDetailsManager` + `UserDetailsPasswordService` (which injects `JdbcUserDetailsManager`)
+	- passkeys: josh does code but no idea where to go after
+	- passkeys + webauthn: `http://localhost:8080`
+	- RL: walk josh through registering and using a passkey via iPhone / separate device
+	- RL: explanation of the details
+	- MAKE SURE TO START QuickTime and use Josh’s iPhone as the camera from macOS so people can see my iPhone activity
+	- alternatively, sometimes u may just want a slightly easier-to-ensure alternative factor. Enter OTT.
+	- one time tokens/magic links: use `localhost:8080`: `login/ott?token=...`
+	- this is great but its only one service, lets centralize. maybe OAuth
+	- RW: OAuth for fun and profit!
+	- turn into a Spring Auth Server
+- stand up a trivial service resource server
+	- `hello, rwinch!`
+- stand up a client  (oauth client)
+	- RestClient + token manually
+
+```
+ 
+
+@SpringBootApplication
+public class ClientApplication {
+
+	public static void main(String[] args) {
+		SpringApplication.run(ClientApplication.class, args);
+	}
+
+	@Bean
+	RestClient restClient(RestClient.Builder builder, OAuth2AuthorizedClientManager authorizedClientManager) {
+		 // intelliJ: OCHRI
+	    var requestInterceptor =
+			new OAuth2ClientHttpRequestInterceptor(authorizedClientManager);
+		requestInterceptor.setClientRegistrationIdResolver(request -> "spring");
+
+		return builder.requestInterceptor(requestInterceptor).build();
+	}
+
+}
+
+@Configuration
+class RouterConfiguration {
+
+	@Bean
+	RouterFunction<ServerResponse> routerFunction(RestClient rest) {
+		return route()
+			.GET("/**", request -> {
+				String body = rest.get()
+					.uri("http://service.local.gd:8081")
+					.retrieve()
+					.body(String.class);
+				return ServerResponse.ok().body(body);
+			})
+			.build();
+	}
+}
+```
+
+	- RestClient + autoconfig
+	- proxy with Spring Cloud Gateway + Oauth client
+	- `/api/**` → `resource`
+	- `/**` → CDN with vue app
+
+== ++ (rob)
+- Testjars
+- Lots of moving parts require a detailed README, but we saw testcontainers can help for database, but what about our apps
+- testcontainers simple for authz and service
+- testcontainers for the real authz and service
+	
+= - method security
+
+== where we're going (rob)
+
+TBD
+
+== curtsy.
+
+TBD
+
+## Changelog
+- 2025-04-01 13:5:58 - 

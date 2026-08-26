@@ -1,0 +1,44 @@
+# 2022-03-01 | # Mary Grygleski and HiveMQ Spring Tips possibilities
+
+---
+published: 2022-02-22
+---
+Im putting this into a spring tips installment due out next week. ive filmed intros and figured out how to do picture-in-picture in a consistent fashion 
+
+Im trying to do a test export just to see what I get and how long it should take to export this ~83m video. It says 1h as of 14:55. I just kicked it off like 2 minutes ago. 
+
+Its been 4 minutes and now it says it can finish it in 54m. 
+
+Elapsed/remaining 
+05:37/53:00=58:37
+10:52/47:34=58:26
+12:02/46:20=58:22
+---
+Ok, its 2022-02-22 @ 20:39 and ive finished production. kicking off export/render 
+
+AME says it'll take 1h or so. This has a LOT more animation and stuff than the test I did had, but its also shorter, by about 22m. 
+
+00:00:54/00:37:54 
+00:08:25/00:37:00
+
+
+
+
+--- 
+On 2022-02-17 Mary sent me the two files os now I need to watch them and then record my intros and some animations and that's next week's episode! Maybe 
+
+----
+
+* [x] follow up with Mary Grygleski on her intro to MQTT. The idea is that id kick off the ST video, she'd do an MQTT and HiveMQ sale, and then I'd show [GitHub - spring-tips/spring-integration-mqtt-and-hivemq: Hi, Spring fans! In this installment we look Spring Integration&#39;s support for MQTT and the HiveMQ broker](https://github.com/spring-tips/spring-integration-mqtt-and-hivemq)
+MQTT & Spring Integration 
+[HiveMQ - Enterprise ready MQTT to move your IoT data](https://www.hivemq.com/)
+[HiveMQ Introduction :: HiveMQ Documentation](https://www.hivemq.com/docs/hivemq/4.7/user-guide/introduction.html)
+[MQTT Support](https://docs.spring.io/spring-integration/reference/html/mqtt.html)
+[Home · mqtt/mqtt.org Wiki · GitHub](https://github.com/mqtt/mqtt.org/wiki) 
+Run it with docker run -p 8080:8080 -p 1883:1883 hivemq/hivemq4 
+[HiveMQ Control Center :: HiveMQ Documentation](https://www.hivemq.com/docs/hivemq/4.7/control-center/introduction.html) the default login for the console on :8080 is admin/hivemq 
+
+I reached out to her on 2022-02-10 15:13 to see if she's made any progress.
+
+## Changelog
+- 2022-03-01 21:42:13 - 

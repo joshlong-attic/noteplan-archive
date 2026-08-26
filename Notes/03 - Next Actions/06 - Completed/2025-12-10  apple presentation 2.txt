@@ -1,0 +1,98 @@
+# 2025-12-10 | apple presentation
+
+# Bootiful Spring *Boop*: A Dogumentary
+
+Josh Long
+Spring Developer Advocate
+Java Champion
+Kotlin Google Developer Expert (GDE, alumnus)
+Microsoft MVP
+
+Youtube:    "Coffee and Software":
+            https://www.youtube.com/@coffeesoftware
+
+E-mail:     josh@joshlong.com
+
+Bluesky:    @starbuxman.joshlong.com
+
+Twitter/X:  @starbuxman
+
+Code:       https://github.com/joshlong-attic/2025-12-09-bootiful-dogumentary
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+## ui 
+* run `serve.sh`
+
+## batch 
+* `schema.sql` (`id`, `name`, `description`)
+* `dogs.csv` -> `dog`
+* `@EventListener` for `JobExecutionEvent`
+
+## adoptions
+* prancer
+* start.spring.io
+* java scripts
+* adoptions (data jdbc, modulith, graalvm, integration)
+* sustainable architecture
+* reduce blast radius of change
+* data jdbc
+* i love records
+* vet
+* test
+
+## assistant 
+* openai + pgvector + chat memory + mcp client
+* system/user prompts
+* memory advisor
+* rag
+* structured output
+* tool calling
+* mcp client 
+
+## scheduler
+* mcp server + actuator + webmvc
+* mcp service 
+
+## security 
+* passkeys 
+* ott 
+* oauth 
+* auth server 
+* install resource server in the adoptions service
+* modify adoptions to show dogs belonging to a particular owner (tied to authenticated principal)
+
+## gateway
+* api gateway 
+* oauth client 
+* routerfunctions for ui and api (api should be first)
+* go back and add resource-server to ui 
+* add a `/dogs` endpoint and a `/me`
+* start `ui`
+
+## production 
+* graalvm for mcp service
+* virtual threads
+
+
+
+
+## Changelog
+- 2025-12-10 9:33:12 - 

@@ -1,0 +1,11 @@
+# 2024-03-01 | theres never been a better time to be a java and spring developer
+
+
+im working with denise martinez who wants a blog on tanzu pointing people to my talk. that's the following.
+![file](2024-03-01%20%20theres%20never%20been%20a%20better%20time%20to%20be%20a%20java%20and%20spring%20developer_attachments/tanzu.md)
+
+i've alos got a _much_ logner form article that is, in effect, my live youtube talk turned into a blog. it's here: https://github.com/joshlong/bootiful-spring-boot-3/blob/main/bootiful-spring-boot-32-outline.md
+
+## Changelog
+- 2024-03-01 20:20:5 - publish this blog and then use it ahead of my jdcof and google cloud next appearances 
+- 2024-03-01 20:21:41 - i just handed off both peices to denise martinez. it should be a ball in her court

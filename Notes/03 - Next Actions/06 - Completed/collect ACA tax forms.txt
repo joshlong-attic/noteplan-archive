@@ -1,0 +1,22 @@
+# 2022-03-01 | collect ACA tax forms 
+This was in my vmware email 
+ACA 1095-C Forms Now Available
+workdaynotification vmware <vmware@myworkday.com>
+Tue 2/22/2022 1:04 PM
+Your Affordable Care Act (ACA) Form 1095-C for tax year 2021 is now available in Workday.
+
+To access your form electronically, navigate to the Workday homepage.
+
+- Click onto the announcement "ACA 1095-C Forms - Now Available!"
+- Click the "View My ACA 1095-C Form" button
+
+Or
+
+- Click the Benefits Worklet from the Workday Home Page
+- Click "View My 1095-C Forms" located under the View section
+
+Even if you opted to receive a hard copy of this form, you also have access to this form electronically. Hard copies will be received on or after March 2, 2022.
+
+
+## Changelog
+- 2022-03-01 21:40:20 - 

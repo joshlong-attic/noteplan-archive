@@ -1,0 +1,13 @@
+# 2022-02-09 | follow up with Sharat regarding java fest live bof he sent me a dm 
+
+My friend. Here's what I need for your BOF - you can send it to: sharat.chander@oracle.com (BTW, pls no mention of GraalVM, sorry):
+Title: 70 characters INCLUDING spaces
+Description: 350 characters INCLUDING spaces
+Professional Title
+Professional Bio
+Company Name
+Photo (optimal 400px x 400px)
+
+
+The Cloud Native Java BOF
+Hi, Spring fans! Java is the beating heart of virtually all major web services, like Google, Netflix, Alibaba, Amazon, eBay, etc. It has obviously earned its keep as a scalable solution for massively distributed systems. In this BOF, we'll look at how - thanks to releases like Java 17 and technologies like Spring Boot - Java continues to be an unbeatable combination of great performance, memory utilization, energy efficiency, productivity and a robust ecosystem. 

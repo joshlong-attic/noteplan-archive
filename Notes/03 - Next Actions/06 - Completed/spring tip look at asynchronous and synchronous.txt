@@ -1,0 +1,4 @@
+# 2022-07-30 | Spring Tips asynchronous vs. synchronous
+
+## Changelog
+- 2022-07-30 19:54:37 - I think ive done something along these lines? or not? Maybe this will change in light of Project Loom? I should integrate that, for sure 

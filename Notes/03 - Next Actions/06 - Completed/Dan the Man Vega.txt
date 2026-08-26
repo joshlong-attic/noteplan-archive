@@ -1,0 +1,14 @@
+# 2022-06-22 | Dan the Man Vega on a Bootiful Podcast
+
+## introduction 
+
+Hi Spring fans! As I record this im sitting in an airport waiting for my flight back to sunny san francisco. Ive just finished a stupendous week in New York City for the SpringOne Tour NYC event. It was an amazing event led by my fearless leader Tasha Isenberg and her teams. If its a Tasha joint, it's going to be great! And this was so no exception. Theres a lot of background noise as I record this, however, and I need to board soon so let's cut to the chase: we've got a great episode for you this week: im joined by a new teammate, Dan Vega, who is a fellow spring developer advocate. He's a friendly fella and an awesome asset that I cant wait for you to meet. Lets five right into the episode!  
+
+## Title 
+Spring Developer Advocate Dan Vega 
+
+## Description 
+Hi, Spring fans! In this installment, Josh Long (@starbuxman) talks to fellow Spring Developer Advocate Dan Vega (@therealdanvega)
+
+## Changelog
+- 2022-06-22 10:37:56 - starting now

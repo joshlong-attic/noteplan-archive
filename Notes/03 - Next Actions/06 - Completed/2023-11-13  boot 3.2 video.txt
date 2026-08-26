@@ -1,0 +1,310 @@
+# 2023-11-23 | boot 3.2 video
+
+## filming order
+
+### operations
+* [x] loom
+* [x] data oriented programming
+* [x] graalvm
+* [x] crac 
+* [x] appcds
+
+### development
+* [x] clients
+* [x] ssl and reloadable ssl
+* observability
+
+
+
+[Spring Boot 3.2.0 M1 Release Notes · spring-projects/spring-boot Wiki · GitHub](https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.2.0-M1-Release-Notes#logged-application-name)
+
+---
+## observability 
+- add `s-b-s-aop`
+- zipkin
+- docker compose 
+- web 
+
+```properties
+management.tracing.sampling.probability=1.0
+management.observations.key-values.region=us-east-1
+management.observations.key-values.machine-user=${USER}
+management.endpoints.web.exposure.include=*
+management.endpoint.health.show-details=always
+management.server.port=${server.port}
+```
+￼
+
+```
+java
+
+package bootiful.observability;
+
+import io.micrometer.observation.annotation.Observed;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.context.annotation.Bean;
+import org.springframework.http.client.JdkClientHttpRequestFactory;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.client.RestClient;
+import org.springframework.web.client.support.RestClientAdapter;
+import org.springframework.web.service.annotation.GetExchange;
+import org.springframework.web.service.invoker.HttpServiceProxyFactory;
+
+@SpringBootApplication
+public class ObservabilityApplication {
+
+    public static void main(String[] args) {
+        SpringApplication.run(ObservabilityApplication.class, args);
+    }
+
+
+    @Bean
+    RestClient restClient(RestClient.Builder builder) {
+        return builder
+                .requestFactory(new JdkClientHttpRequestFactory())
+                .build();
+    }
+
+    @Bean
+    CatFacts catFactClient(RestClient rc) {
+        return HttpServiceProxyFactory
+                .builderFor(RestClientAdapter.create(rc))
+                .build()
+                .createClient(CatFacts.class);
+    }
+}
+
+@Controller
+@ResponseBody
+class CatFactController {
+
+    private final CatFacts facts;
+
+    CatFactController(CatFacts facts) {
+        this.facts = facts;
+    }
+
+    private final Logger log = LoggerFactory.getLogger(getClass());
+
+    @GetMapping("/facts")
+    CatFacts.CatFact catFacts() {
+        var fact = this.facts.fact();
+        log.info(fact.toString());
+        return fact;
+    }
+}
+
+interface CatFacts {
+
+    @Observed(name = "client")
+    @GetExchange("https://catfact.ninja/fact")
+    CatFact fact();
+
+    record CatFact(String fact) {
+    }
+}
+```
+￼
+## security 
+
+
+
+```properties
+spring.ssl.bundle.pem.bootiful.reload-on-update=true
+spring.ssl.bundle.pem.bootiful.keystore.certificate=${HOME}/Desktop/certs/bootiful.crt
+spring.ssl.bundle.pem.bootiful.keystore.private-key=${HOME}/Desktop/certs/bootiful.key
+server.port=8443
+server.ssl.bundle=bootiful
+
+spring.security.user.password=password
+spring.security.user.name=jlong
+```
+---
+
+
+ * build the `.jar`: `./mvnw -DskipTests clean package`
+ * build the `Dockerfile`: `docker build . -t crac:latest`
+ * run the new image: `docker run -it --privileged --rm -p 8080:8080 --name crac crac`. This should dump you  into the Docker image with a shell. 
+ * run the JVM application ready to capture a checkpoint. `java -XX:CRaCCheckpointTo=/opt/crac-files -jar /opt/app/crac-0.0.1-SNAPSHOT.jar  `. Note the PID of the process.
+ * run another shell: `docker exec -it -u root crac /bin/bash`. 
+ * in that second shell, capture the checkpoint itself with: `jcmd $PID JDK.checkpoint`. Your Java process in the first shell should have exited. 
+ * exit the second shell.
+ * check for the checkpointed data: `ls -la /opt/crac-files`
+ * run the program without the checkpoint: `java -jar /opt/app/crac-0.0.1-SNAPSHOT.jar`. hit the endpoint 
+ * run the program with the checkpoint: `java -XX:CRaCRestoreFrom=/opt/crac-files `
+
+NB: Spring can automatically capture a checkpoint once it's done starting up and initializing things. Use `-Dspring.context.checkpoint=onRefresh` when running the program. This allows you to skip all the business with the second shell.
+
+
+---
+gerrit sent me th efollowing demo 
+
+[GitHub - HanSolo/nameservice: A demo SpringBoot application to showcase JLink](https://github.com/HanSolo/nameservice)
+
+This works he says. So lets use it 
+
+---
+Crac support per Phil Webb
+I've not been too involved in those efforts, but I think it's a bit like native. Hard to say exactly what will break
+
+
+
+
+
+2:04
+I think if files are open or sockets are active things fall on the floor
+2:04
+but that's not exactly our fault
+2:04
+There is a CI setup to check things https://ci.spring.io/teams/spring-checkpoint-restore-smoke-tests/pipelines/spring-checkpoint-restore-smoke-tests-3.2.x
+2:05
+Our support is way better than a lot of the competition I think
+:heart:
+1
+Here's a demo from Gerrit Greunwald 
+[GitHub - HanSolo/nameservice: A demo SpringBoot application to showcase JLink](https://github.com/HanSolo/nameservice)
+
+---
+interesting discussion with Stéphane Nicoll:
+
+Since you're here do u mind if I bother u for some spring boot stuff?
+
+
+Stephane Nicoll
+:face_with_thermometer:  9:15 AM
+go
+
+
+Joshua Long
+  9:15 AM
+What’re the key things to focus on in a video for 3.2?
+9:15
+6.1(*Clients)
+9:15
+Crack?
+9:15
+Loom
+9:15
+Spring Virtual threads enabled
+
+
+Stephane Nicoll
+:face_with_thermometer:  9:15 AM
+crack :joy:
+
+
+Joshua Long
+  9:16 AM
+Crac
+
+
+Stephane Nicoll
+:face_with_thermometer:  9:16 AM
+Ouais Loom sounds good
+
+
+Joshua Long
+  9:16 AM
+lol
+
+
+Stephane Nicoll
+:face_with_thermometer:  9:16 AM
+there's the SSL reload stuff that's pretty cool
+
+
+Joshua Long
+  9:16 AM
+I saw moritz blog. That is SUPER cool
+9:16
+Like, not just cool
+9:16
+Mind blowing
+9:17
+And u already have it for the two most common web containers netty and tomcat
+9:17
+So it can help 90% of the market in less than two weeks do certificate rotations
+
+
+Stephane Nicoll
+:face_with_thermometer:  9:17 AM
+The RestClient / JdbcClient stuff
+
+
+Joshua Long
+  9:17 AM
+HUGE deal
+9:17
+I love the clients so much
+9:17
+Anything new to know in AOT-land?
+
+
+Stephane Nicoll
+:face_with_thermometer:  9:18 AM
+I think distributed logs is also finally doing what it should be
+
+
+Joshua Long
+  9:18 AM
+Any deprecations?
+9:18
+Distributed logs?
+
+
+Stephane Nicoll
+:face_with_thermometer:  9:18 AM
+https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.2.0-M1-Release-Notes#logged-application-name
+9:19
+In AOT land we've been focusing on AppCDS. It's not ready for prime time yet but I've been working on https://github.com/spring-projects/spring-boot/issues/38276
+#38276 Improve exploded structure experience for efficient deployments
+The reference guide has a section on unpacking the executable jar to get extra boost. It also has an additional hint for bypassing the bootlader with the impact on losing classpath ordering.
+Our work on AppCDS (see spring-projects/spring-framework#31497) has shown that a predicable classpath has an impact on how effective the cache is going to be. Investigating a bit more, it looks doable to provide the above as a first class concept.
+Here is a proposal that is hacking layertools with an additional extract2(sic) command: snicoll@a67215a
+Ignoring the fact that this does use layertools for convenience, you can execute the following on any repackaged archive:
+java -Djarmode=layertools -jar target/m…
+Show more
+Labels
+status: waiting-for-triage, for: team-meeting
+<https://github.com/spring-projects/spring-boot|spring-projects/spring-boot>spring-projects/spring-boot | Nov 9th | Added by GitHub
+9:19
+You can find some numbers in #spring-performance
+9:19
+Gotta go, the wife is back :slightly_smiling_face: Have fun recording the video
+
+
+Joshua Long
+  9:21 AM
+Have fun bud and feel better
+9:21
+Don’t opensource covid!
+9:21
+You’re great thanks for the great read
+
+
+
+
+
+
+
+
+
+
+
+Message Stephane Nicoll:face_with_thermometer:
+
+
+
+
+
+
+
+
+## Changelog
+- 2023-11-13 11:32:51 - 
+- 2023-11-23 1:42:58 - published! happy thanksgiving! 

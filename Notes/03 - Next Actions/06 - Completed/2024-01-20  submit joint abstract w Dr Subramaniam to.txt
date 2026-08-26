@@ -1,0 +1,42 @@
+# 2024-01-20 | submit joint abstract w Dr Subramaniam to 
+The following shows: 
+- Devoxx UK (cc mark Hazell )
+- Dev2next 
+- Spring io 
+- SpringOne 
+---
+Potential topics:
+- Basics of Loom 
+- Plugging virtual threads into older spring boot versions 
+- the new property in modern spring boot 3.2  
+- the existing stuff is great (servlet, jdbc), but we’re embracing synchronous programming w/ new things like `JdbcClient` and `RestClient`
+- What patterns change in the light of virtual threads: no need for back office services. No need to worry about slightly long running things 
+- 
+
+---
+
+Josh and Mark,
+
+Here’s the abstract.
+
+Please feel free to edit as necessary.
+
+Could you please submit this to DevoxxUK after any changes?
+
+Regards,
+
+Venkat
+
+
+
+
+What's Looming in Spring?
+
+
+With Java 21 supporting Virtual Threads, as part of the Project Loom initiative, developers can see a direct impact on scaling on their servers with little effort. What better way to realize this than seeing in action the power of virtual threads in action, in one of the most popular and highly used frameworks. In this talk Josh Long and Venkat Subramaniam will discuss the power of virtual threads and illustrate how your services implemented on top of Spring Boot will directly reap the benefits.
+
+---
+
+
+## Changelog
+- 2024-01-20 14:39:33 - 

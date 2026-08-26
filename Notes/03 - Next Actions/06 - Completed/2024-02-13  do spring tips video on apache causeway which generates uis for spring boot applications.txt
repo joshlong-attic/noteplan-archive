@@ -1,0 +1,6 @@
+# 2024-02-13 | do spring tips video on apache causeway which generates uis for spring boot applications 
+
+https://causeway.apache.org/docs/latest/about.html
+
+## Changelog
+- 2024-02-13 17:23:55 - 

@@ -1,0 +1,16 @@
+# 2023-12-07 | Bootiful Podcast: Rod and Heather
+
+## title 
+Spring creator Rod Johnson and Oracle vice president Heather VanCura 
+
+## description 
+
+Hi, Spring and software fans! In this installment of the show we have Spring creator and investor [Rod Johnson](https://twitter.com/springrod) and Oracle vice president [Heather VanCura ](https://twitter.com/heathervc) on the show to talk about the premise of her new book - _Developer Career Masterplan_, coauthored with fellow Java luminary Bruno Souza: building your path to senior levels and beyond. 
+
+- [Link](https://www.amazon.com/Developer-Career-Masterplan-practical-insights-ebook/dp/B0CFLBHZXZ)
+- 
+
+
+## Changelog
+- 2023-12-07 13:39:14 - this is going out today
+- 2023-12-07 14:6:11 - published

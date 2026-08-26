@@ -1,0 +1,10 @@
+# 2023-12-02 | I've got 4 outstanding yt videos im working
+
+* `direnv`  [[2023-11-30 | CS | direnv]]
+* unboxing the apple MacBook Pro 2023 m3 max 
+* [x] spring data jdbc [[2023-11-11 | CS |  Spring Data JDBC]]
+* [x] gaalvm and swing and desktop java  [[2023-11-29 | CS | Liberica java desktop swing and graalvm]]
+
+## Changelog
+- 2023-11-28 23:28:20 - 
+- 2023-12-02 17:5:18 - produced the m3 max video cuz it was quick and it's queued for publication

@@ -1,0 +1,45 @@
+# 2026-03-05 | CS | secure all the things video 
+
+---
+## abstract
+- start.sprign.io add security and its already locked down 
+- Auto configured user 
+- Secure a controller and get a java security Principal 
+- We could use SecurityContextHolder
+- You can also use the annotation for authenticated Principal 
+- You can also use meta-annotations and create your own annotation
+- Authentication 
+- InMemoryUDM
+- PasswordEncoders#createDelegatingPassword
+- Password4j 
+- JDBC UserDetailsManager 
+- Password migration 
+- Passwords bad
+- OTT
+- Webauthn 
+- MFA 
+	- AuthorizationmanagerFactories.multiFactor()
+- OAuth Authorization Server 
+	- We get white label pages which we can customize 
+	- Theres all sorts of customization (show the stuff i looked at in the book to use JDBC for various interfaces)
+- HTPP Service  (resource server )
+	- Issuer uri 
+- HTTP client (Oauth client)
+	- inject `@OAuthRegisteredClient RegisterdClient`
+	- RestClient  + interceptor 
+	- Declarative interface clients (AND Oauth2RequestCustomizer.from())
+- HTTP Gateway Client with tokenRelay
+- Spring Shell CLI client with device code flow 
+- MCP service 
+- MCP client 
+- gRPC service
+- gRPC client
+- Spring Integration service
+- Spring Integration client 
+
+---
+
+## waiting on 
+
+## Changelog
+- 2026-03-05 22:49:58 - 

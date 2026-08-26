@@ -1,0 +1,8 @@
+# 2024-10-29 | reza admits what we all know: EJBs suck 
+
+Wow, Reza on that thread, people discussing that they should avoid the impression Jakarta was trying to get rid of EJB:
+
+
+“I have tried very hard to convince users and customers to use EJB for more than fifteen years now. The outcome for me is now firmly established. A small percentage (let's say 5-10%) get convinced and inevitably become ardent advocates. The rest immediately make the decision to choose Spring/Spring Boot instead. For this vast majority, EJB is well understood to be outdated, heavyweight, and bloated. As a result, the practical reality is that Jakarta EE as a whole consistently loses users and customers. If we continue to insist on clutching tightly to EJB, I have no doubt whatsoever that Jakarta EE adoption will never grow enough to sustain a critical mass of stakeholders that will be able to keep investing in it. Continuing the irreparably damaged EJB brand was a mistake in Java EE 5, 6, 7 and 8. It's a mistake I have personally paid a very high price for.”
+## Changelog
+- 2024-10-29 8:29:52 - 

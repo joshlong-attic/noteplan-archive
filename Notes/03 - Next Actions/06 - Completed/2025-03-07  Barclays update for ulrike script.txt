@@ -1,0 +1,41 @@
+# 2025-03-07 | Barclays update for ulrike script 
+
+
+
+- tons of stuff to show ya
+- prancer
+- start.spring.io - `config` - (config server, web)
+- start.spring.io - `service` (web, webflux, config client, PostgreSQLl, grpc, dev tools, modulith, data jdbc, open ai, graphql, resource server, graalvm)
+	- config 
+	- Make sure to then add snapshots and move spring grpc to 0.5.0 snapshots 
+	- Comment out resources server 
+	- define a `WebClient`
+	- new package called `adoptions` 
+	- another package called `vet`
+	- republish outstanding events / schema
+	- write a test
+	- nice but how do we test it
+	- http controller
+	- `http localhost:8080/all `
+	- `http -form POST localhost:8080/adoptions name=jlong`
+	- AI assistant to help understand dogs using Spring ai and the chat client
+	- HTTP controllers: `/all`, `/assistant?question=…`, and `/dogs/{id}/adoptions?name=jlong`
+	- `http GET  http://localhost:8080/assistant question=="how do you deal with neurotic dogs?"`
+	- grapqhl 
+	- grpc
+	- security? Add resource server back 
+- start.spring.io - `auth` (auth server, config client, web)
+	- config 
+	- add `webauthn` maven dependency 
+	- config  
+	- filter chain with : `authorizedHttpEndpoints`, `webAuthn`, `formLogin`, `with(authorizationServer())`
+	- `PasswordEncoder`
+	- `UserDetailsService`
+- start.spring.io - `client` (mvc gateway, config client, web, oauth client)
+	- config 
+	- `RouterFunction` and `route` with `TokenRelayFilterFunctions`
+	- `127.0.0.1:8081/dogs`
+- runtime efficiency (virtual threads, graalvm)
+
+## Changelog
+- 2025-03-07 11:47:22 - 

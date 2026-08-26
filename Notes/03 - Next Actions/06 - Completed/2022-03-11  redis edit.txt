@@ -1,0 +1,8 @@
+# 2022-03-11 | redis edit
+
+Around 11:37 brian talks about how ULIDs are the new UUIDs. I wanna do a meme and then a meta meme. Show the boyfriend boggling the new girl to the disgust of his girlfriend, caption one as ULID (the hot one) and the other as UUID and the guy can be your data architect or soemthing. Then, after that, do the idiot seeing Butterfly and have him saying "is this a meme?" While trying to ge the Butterlfly which in this case will be the ULID/UUID frame from just before that animates from large size to small enough to fit in the guys hand. 
+
+
+## Changelog
+- 2022-03-11 5:19:58 - Redis edit
+- 2022-03-11 21:43:27 - I sent a shareable link for the cut https://Caveconnect.synology.me:5001/d/s/nnEu98PS9GOrImefx9LQBDPEzHD0LJdb/Wpi3CxUZihENcdS3htWcvwnmK0hQmk_3-xryAUXPBXAk 

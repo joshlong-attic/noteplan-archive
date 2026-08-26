@@ -1,0 +1,39 @@
+# 2023-11-10 | Thomas Vitale book club 
+
+I'm going to interview him about topics in the book. Well have a bunch of questions regarding what's in the book 
+
+
+
+
+---
+
+Interview topics: 
+
+
+## the majestic monolith 
+
+## testcontainers, docker-compose: how's a dev supposed to pick-and-choose 
+
+## building for the cloud 
+- 15 factor vs 12 factor
+- configuration 
+
+## resilience 
+- reactor, loom, scalability oh-my 
+
+# infrastructure 
+- the gateway
+
+## ## continuous delivery & gitops 
+
+## observability
+
+## deployment and scale-to-zero 
+- knative 
+- lambda 
+
+
+
+
+## Changelog
+- 2023-11-10 0:31:44 - were going to meet NEXT Friday, so a week from now exactly 

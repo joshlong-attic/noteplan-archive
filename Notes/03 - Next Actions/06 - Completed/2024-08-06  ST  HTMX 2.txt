@@ -1,0 +1,150 @@
+# 2024-08-06 | ST | HTMX
+
+## tabs for browser
+* https://github.com/wimdeblauwe/htmx-spring-boot 
+* htmx.org
+## demo flow 
+* add `graalvm`, `web`, and `thymeleaf`
+* add 
+```
+<dependency>
+ <groupId>io.github.wimdeblauwe</groupId>
+ <artifactId>htmx-spring-boot</artifactId>
+ <version>${htmx.version}</version>
+</dependency>
+<dependency>
+ <groupId>io.github.wimdeblauwe</groupId>
+ <artifactId>htmx-spring-boot-thymeleaf</artifactId>
+ <version>${htmx.version}</version>
+</dependency>
+```
+* create the "domain" :
+```
+class Todos {
+
+ private static final AtomicInteger IDS = new AtomicInteger(0);
+
+ static Todo todo(String title) {
+   return new Todo(IDS.incrementAndGet(), title);
+ }
+}
+
+record Todo(Integer id, String title) {
+}
+```
+* create a controller with a single concurrent skip list set of `Todo` with a comparator comparing the `id`:
+```
+@Controller 
+@RequestMapping ("/todos")
+class TodosController {
+
+  private final Set<Todo> todos = new ConcurrentSkipListSet<>(Comparator.comparingInt(Todo::id)); 
+
+  // this will run when the app starts and we'll use it later.
+  @EventListener (ApplicationReadyEvent.class)
+  void reset () {
+    this.todos.clear();  
+    for (var task : "touch grass,buy milk,learn about hypertext".split(","))
+     this.todos.add(Todos.todo(task));
+  }   
+    
+  // .. 
+
+}
+```
+* create a handler method to return all the `todos`:
+```
+@GetMapping
+String todos(Model model) {
+ model.addAttribute("todos", this.todos);
+ return "todos";
+}
+```
+* this will require a template that does something with the todos collection. we're using thymeleaf. let's try it out with out htmx. add `src/main/resources/todos.html`
+```
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+ <title> My To Do List</title>
+ <script src="https://unpkg.com/htmx.org@2.0.1"></script>
+</head>
+<body>
+
+<div th:fragment="todos" class="todos-list">
+ <h2>To Dos:</h2>
+
+ <div th:each="todo: ${todos}" class="todo">
+
+   <button>Delete</button>
+ | <span th:text="${todo.id}">243</span>
+ | <span th:text="${todo.title}">title</span>
+ </div>
+</div>
+
+</body> 
+</html>
+```
+* note that we're using `th:fragment` to identify that island of HTML as a fragment that could be re-rendered independentantly. 
+* hit http://localhost:8080/todos - all the `todo`s are there. nice. impressive.
+* also, we're using devtools. make a change to the html template. any change. then refresh the browser.
+* this is nice but what if we want to delete a todo. let's add an endpoint. 
+```
+@ResponseBody
+@DeleteMapping(path = "/{todoId}", produces = MediaType.TEXT_HTML_VALUE)
+String delete(@PathVariable Integer todoId) {
+ this.todos.stream()
+ .filter(todo -> todo.id().equals(todoId))
+ .findAny()
+ .ifPresent(this.todos::remove);
+ return "";
+}
+
+```
+* also, normally i'd need to setup a `POST` endpoint, then on the client, configure an HTML form to surround the `button`.
+* nobody wants a big clunky full page reload when we do the delete. let's use htmx to make things a bit smoother. 
+* add HTMX: `<script src="https://unpkg.com/htmx.org@2.0.1"></script>`
+* HTMX to the rescue.  Let's add some attributes to the delete `button`. We can use the `hx-delete` attribute and have it send a `DELETE` call to a mapping on the client. 
+* we're using thymeleaf, tho, so we need to do some fairly convoluted encoding to tell thymeleaf to encode a dynamic attribute on the button based on the dynamic state in the loop.
+```
+th:attr="hx-delete=@{/todos/{id}(id=${todo.id})}"
+```
+* tell htmx to trigger the deletion when the button is clicked: `hx-trigger="click"`
+* ask it to show us a dialog to confirm the deletion: `hx-confirm="Are you sure?"`
+* then finally tell it to reload the closest `.todo` with the html returned from the `delete` endpoint. which, in this case is `""`, or *nothing*: ``
+* nice. 
+* now, all of our data is gone. how do we add it? 
+* time for another form.
+```
+<div id="todos-form" th:fragment="todos-form" >
+ <h2>Add a Todo</h2>
+ <input type="text" name="new-todo" id="new-todo"/>
+ <button> Add
+ </button>
+</div>
+
+```
+* again, we'd need a `form` element for this to work. but, instead we'll let htmx do the heavy lifting for us. 
+* this will use `hx-post`, to send a `POST`, similar to how `hx-delete` sent a `DELETE`. what's going to be posted? some form data, surely. whihc form data? we don't have the natural enclosure of a `form` element to make that clear. so we include it manually: `hx-include="#new-todo"`
+* once it's done, we'll have it re-render the `.todos-list` element using a CSS selector: `hx-target=".todos-list"` 
+* specify that we want the action to be triggered using a click: `hx-trigger="click"`
+* now, for this to work, we'll want to update both the `todos` fragment _and_ the `todos-form` fragment, so we'll need some special support from the nice library by Wim Deblauwe. Let's look at the implementation in the server side code. 
+```
+@PostMapping
+HtmxResponse add(@RequestParam("new-todo") String newTodo,
+    Model model) {
+ this.todos.add(Todos.todo(newTodo));
+ model.addAttribute("todos", this.todos);
+ return HtmxResponse
+   .builder()
+   .view("todos :: todos")
+   .view("todos :: todos-form")
+   .build();
+}
+```
+* to turn it into a graalvm image, make sure to add `@RegisterForReflectiveBinding(Todo.class)` to the configuration somewhere 
+* 
+## Changelog
+- 2024-08-06 17:13:0 - 
+- 2024-08-06 20:29:35 - producing it now
+- 2024-08-06 20:34:58 - recorded.
+- 2024-08-06 22:8:11 - published

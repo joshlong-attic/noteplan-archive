@@ -1,0 +1,17 @@
+# 2023-03-07 | write an intro for the ebook for vmware publication and promotion for Rita and Jen krazits
+
+
+## outline 
+
+- its an amazing damn time to be a java developer! 
+- i think java's two biggest opportunities are in the really big and the really small. That is, how can we make java work in spaces with limited resources (small) and how can we make java the solution for building the biggest of systems (big). 
+- obviously java has acheived some measure of success here. It's the language of implementation for a good many different NoSQL databases already. Data middleware is dollars to donuts going to be written in java. 
+- and obviously there's nothing out there that's done as much for the world of distributed systems and microservices as Java and Spring Boot, in particular. Large sites like Netflix, eBay, Amazon, Alibaba, Twitter, Google, etc., all rely on Java to serve and scale the planet. And most of those use Spring Boot, too! So, clearly Java's doing well when it comes to big. 
+- But how do we make it small? How do we make it the tiny thing that you'd use on a Raspberry Pi? How do we make it the thing you'd deploy as a sidecar for your Kubernetes infrastructure? How do we use it in a server less context? How do we make it the thing that costs so little to run that you'd consider paying for it for your own side projects? 
+- GraalVM is a huge leap forward here. It provides us an ahead-of-time compilation engine that makes it possible to build and compile Spring Boot applications that take next to no RAM and startup in tens of milliseconds, not thousands. It comes with some pitfalls, of course; there's no such thing as a free lunch. But, Spring Boot 3.0 is here and it does 99% of the work required to get your Spring Boot application working as a GraalVM native image. Read this white paper to learn more about GraalVM and Spring Boot 3's new AOT engine. 
+
+
+
+## Changelog
+- 2023-03-07 13:10:53 - 
+- 2023-03-07 13:29:28 - this is done

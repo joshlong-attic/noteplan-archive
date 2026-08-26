@@ -1,0 +1,8 @@
+# 2022-07-30 | add email capabilities to cfp-notifier 
+
+https://github.com/developer-advocacy/cfp-notifier 
+
+# integrate send grid so that I get emailed a digest of all the upcoming conferences or something
+
+## Changelog
+- 2022-07-30 19:48:17 - 

@@ -1,0 +1,16 @@
+# 2022-07-28 | horrible wifi in the condo
+
+1000 megabits per second 
+Docsis 3.1 compatible 
+Spectrum or Charter compatible 
+
+Spectrum compatible router devices 
+
+I need to call and get them recode the modem to the router in order to use a new router 
+
+
+
+## Changelog
+- 2022-07-22 11:4:2 - I'm calling Spectrum right now
+- 2022-07-22 11:10:21 - talked Dexter from Spectrum
+- 2022-07-28 10:8:44 - this has been fixed with a new Spectrum router

@@ -1,0 +1,72 @@
+# 2024-10-22 | Google Cloud GCP Webinar with Dashaun
+
+
+
+## intro 
+* you need to specify your basic gcp key and project and the like.
+* mention that I have this stuff in environment variables so it's already done for my application. forgive me for not leaking my API credentials. just trust that it's done.
+
+## spanner 
+* add `com.google.cloud`:`spring-cloud-gcp-starter-data-spanner`
+* `spring.cloud.gcp.spanner.database=pooch-palace`
+* `spring.cloud.gcp.spanner.instance-id=pooch-palace`
+* create a `public` `Dog` (with a `String` `id`!) and `DogRepository` 
+* then just enumerate the dogs!
+* so many good reasons to love Spanner. But it's not your only choice! Quite the contrary. Some, you'll be pleased to know, are cheap. You can use at least two other different configurations of PostgreSQL, for example. 
+
+## vision and storage
+* add `com.google.cloud`:`spring-cloud-gcp-vision`
+* add `com.google.cloud`:`spring-cloud-gcp-starter-storage`
+* let's say we want to automatically generate usseful descriptions of the doggos, we could use Google Cloud Vision for that. one option is that ive got doggo photos stored in google cloud. like for example here's one of my terrible, terrible dog, Peanut.
+* `gs://bootiful-gcp-2024-redux/peanut.jpg`  
+* inject `ImageAnnotatorClient` 
+
+
+```
+
+@Configuration
+class VisionDemoConfiguration {
+
+    private final Logger log = LoggerFactory.getLogger(getClass());
+
+    @Bean
+    ImageAnnotatorClient imageAnnotatorClient(CredentialsProvider cp) throws Exception {
+        var build = ImageAnnotatorSettings
+                .newBuilder()
+                .setCredentialsProvider(cp)
+                .build();
+        return ImageAnnotatorClient.create(build);
+    }
+
+    @Bean
+    ApplicationRunner visionDemo(
+            @Value("gs://bootiful-gcp-2024-redux/peanut.jpg") Resource dog,
+            ImageAnnotatorClient imageAnnotatorClient) {
+        return (arguments) -> {
+            var catBytes = FileCopyUtils.copyToByteArray(dog.getInputStream());
+            var build = AnnotateImageRequest
+                    .newBuilder()
+                    .addFeatures(Feature.newBuilder().setType(Feature.Type.LABEL_DETECTION))
+                    .setImage(Image.newBuilder().setContent(ByteString.copyFrom(catBytes)))
+                    .build();
+            var response = imageAnnotatorClient.batchAnnotateImages(List.of(build));
+            this.log.info(response.toString());
+        };
+    }
+}
+
+
+```
+
+## pubsub
+* subscribe: `dog-adoptions-sub`
+* publish: `dog-adoptions`
+* don't forget to do `.ack()`!
+
+## gemini 
+* `spring.ai.vertex.ai.gemini.project-id=joshlong`
+* `spring.ai.vertex.ai.gemini.location=us-central1`
+
+
+## Changelog
+- 2024-10-22 16:56:2 - 

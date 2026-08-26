@@ -1,0 +1,22 @@
+# 2025-05-13 | GOTO State of the Art - Spring AI with Josh Long
+
+
+Spring Developer Advocate
+Kotlin Google Developer Expert (GDE)
+Java Champion
+
+Youtube:    "Coffee and Software with Josh Long": 
+            https://www.youtube.com/@coffeesoftware
+code:       https://github.com/joshlong-attic/2025-05-09-devoxx-uk-bootiful-spring-apps
+email:      josh@joshlong.com
+Twitter/X:  @starbuxman
+
+- What are the most significant real-world challenges organizations face when implementing or scaling AI, and what practical strategies have proven most effective in overcoming these obstacles?
+
+- How has AI engineering evolved over the past 1-2 years, and what emerging patterns or approaches should teams be exploring today to stay ahead of industry trends?
+
+- What common misconceptions or outdated practices persist around AI engineering and how should teams rethink their approach to maximize benefits while minimizing risks?
+
+## Changelog
+- 2025-05-13 9:20:55 - 
+- 2025-05-13 10:26:8 - Recorded and done

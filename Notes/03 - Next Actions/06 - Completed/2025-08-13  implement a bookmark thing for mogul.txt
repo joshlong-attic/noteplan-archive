@@ -1,0 +1,91 @@
+# 2026-02-13 | implement a bookmark thing for mogul
+
+JLbleargh. ok, so... hmm. is there a way to load a page in the browser where the user can do the oauth dance and then have the page in the browser send a signal to the plugin to behave like its authenticatd?Yes! This is exactly how many successful extensions handle OAuth. You can have the browser tab complete authentication and then signal back to the extension. Here's a complete implementation: Chrome Extension with Browser Auth + Signal Back
+```
+
+
+Code // ============================================
+// manifest.json
+// ============================================
+{
+  "manifest_version": 3,
+  "name": "URL Saver",
+  "version": "1.0.0",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "tabs"
+  ]How This Works
+
+User clicks "Sign In" in extension → Opens your Vue app in a new tab
+User completes OAuth dance in the browser tab (normal redirects work fine)
+Your Vue app detects successful auth and posts a message
+Content script picks up the message and forwards to extension
+Extension receives token and loads the iframe with authentication
+Tab closes automatically (or user closes it manually)
+
+Key Advantages
+
+✅ OAuth works normally - All redirects happen in a regular browser tab
+✅ Clean UX - User sees familiar login flow, extension updates automatically
+✅ Persistent auth - Token stored in extension, survives popup closes
+✅ Secure - Content script only runs on your domain
+✅ Works with any OAuth provider - Okta, Auth0, Google, etc.
+
+Even Simpler Alternative
+If you don't want the complexity of content scripts, you can just:
+
+Open auth in new tab
+Poll for authentication status:
+
+javascript// In popup.js - simplified version
+document.getElementById('authBtn').addEventListener('click', async () => {
+  // Open auth
+  const authTab = await chrome.tabs.create({
+    url: `${APP_URL}/login?from=extension`
+  });
+  
+  // Poll for completion
+  const pollInterval = setInterval(async () => {
+    try {
+      // Check if tab still exists and its URL
+      const tab = await chrome.tabs.get(authTab.id);
+      
+      // If user completed auth and is now on dashboard/home
+      if (tab.url.includes('/dashboard') || 
+          tab.url.includes('/home') ||
+          tab.url.includes('/auth/success')) {
+        
+        // Execute script to grab token
+        const results = await chrome.scripting.executeScript({
+          target: { tabId: authTab.id },
+          func: () => localStorage.getItem('auth_token')
+        });
+        
+        if (results[0]?.result) {
+          // Got token!
+          clearInterval(pollInterval);
+          chrome.tabs.remove(authTab.id);
+          loadApp(results[0].result);
+        }
+      }
+    } catch (e) {
+      // Tab was closed
+      clearInterval(pollInterval);
+    }
+  }, 1000);
+});
+```
+
+
+This approach is what many popular extensions use (Notion, Linear, Grammarly) - they have you authenticate on their website, then the extension can use that session. The key is the extension initiates the auth flow and captures the result, rather than trying to handle OAuth inside an iframe.
+Would you like me to help you implement either approach for your specific setup?
+
+**strategy**
+- have an extension load that in turn pops up a window in a browser tab wherein the user can login on media-mogul.io as per usual 
+- from that point onward, the extension has access to the cookies that the tab has 
+- but it cna't _send_ the cookie on subsequent requests. it can only read them in javascript. we need someway to read them and transmit them, sidestepping the usual cookie process. i can send them as a header and then turn them into cookies ahead of their arrival on the server side using some sort of gatweway feature, i guess.
+
+## Changelog
+- 2025-08-13 0:5:3 - 
+- 2026-02-13 16:22:57 - i got this sort of working (the husk of it) in bootiful-media-mogul/mogul-clip

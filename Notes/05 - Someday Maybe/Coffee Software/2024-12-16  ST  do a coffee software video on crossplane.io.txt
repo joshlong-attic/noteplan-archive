@@ -1,0 +1,6 @@
+# 2024-12-16 | ST | do a coffee software video on crossplane.io 
+
+[GCP Quickstart · Crossplane v1.18](https://docs.crossplane.io/latest/getting-started/provider-gcp/#create-a-providerconfig)
+
+## Changelog
+- 2024-12-16 18:9:32 - 

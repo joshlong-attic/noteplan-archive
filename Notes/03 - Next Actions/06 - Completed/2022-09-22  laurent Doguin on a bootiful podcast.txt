@@ -1,0 +1,23 @@
+# 2022-09-22 | Laurent Doguin on a Bootiful podcast
+
+## Title 
+Couchbase and Cloud legend Laurent Doguin 
+
+## Introduction 
+
+- Hi, Spring fans! 
+- lot's of stuff we're cooking up! 
+- can't wait for you to see it all! 
+- new content coming, soon! 
+- I'm working on a video on Spring AOT. It's gonna be dope. just when I'm done with the script and have everything I want to show u ready, there's new things that I discover or that get added. U know how wonderful that is ? It sounds like a problem, but it just really means that there are so many cool things that I feel like I *should* relay to you. As any of u know, behind every 1 surface level feature is another 10 subsurface level changes to the codebase, so the fact that im struggling to tamp down  the list of SURFACE LEVEL features in my video? Its a good sign! Its also a sign m probably going to have to update and publish this video again shortly after the release. 
+- thats ok. Thats the nature of these videos. I live on the edge to better prepare as many as I can for what's coming. I try to put out as many videos as I can. Some I can do in a few days, some turn into a month long project. The new and novel stuff turns out to take the longest, simply because its hard to pin things down, narratively. But this one is coming together. Its going to be long, thats for sure. Ive already written 99% of the script. Ive done the animations and storyboarding. Ive written the code. I think I just need to sit down and record, now. Stay tuned!
+- anyway, enough inside baseball. Lets get to todays guest. Im super excited ! Its my pal, mon cher ami, Laurent Doguin, who ive known for nearly a decade. We got tor record this episode LIVE! Ive done less than five of those since march of 2020, whereas historically these used to be all live. Anyway as u can imagine, I loved it. laurent is French but came to visit SF for some meetings and we got to hung out. A true pleasure. Laurent was at Couchbase, and then became an early member of Clevercloud, and then returned to Couchbase after half a decade at Clevercloud. 
+- He and I have done talks on Spring and Couchbase _years_ ago - six or seven or more. And, you know what, I imagine we'll be doing more sooner rather than later! And Im looking forward to that! But today, im looking forward to this interview. I hope you get something out of it as I did. Profitez bien mes amis! 
+
+## Description 
+Hi, Spring fans! In this installment Josh Long (@starbuxman) talks to his friend, fellow Java Champion, and director developer relations and strategy at Couchbase, Laurent Doguin (@ldoguin)
+
+## Changelog
+- 2022-09-06 11:19:27 - Laurent Doguin and I recorded an episode today
+- 2022-09-22 11:19:49 - I want to publish this episode today, if possible 
+- 2022-09-22 13:5:39 - published

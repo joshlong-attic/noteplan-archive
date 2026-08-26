@@ -1,0 +1,35 @@
+# 2025-05-31 | ST: do a video on the new Jetbrains Spring Debugger stuff
+
+Hi Josh,
+ 
+Please find links to the videos:
+ 
+**Spring Debugger** - features showcase. Raw video, pretty slow as you requested
+ 
+[https://drive.google.com/file/d/1I-4cLBfTEMq70WMTcm8W7qDzb7W7PdAI/view?usp=sharing](https://drive.google.com/file/d/1I-4cLBfTEMq70WMTcm8W7qDzb7W7PdAI/view?usp=sharing) 
+ 
+Content: 
+1. Automatic DB connection to docker compose container
+2. Persisting connection for start_only compose integration 
+3. Application state in the project tree: loaded and unloaded beans, loaded app.properties files
+4. Properties values in the config file and navigation 
+5. Bean evaluation
+6. Transactions display and L1 cache tracking
+7. Properties evaluation
+ 
+**Spring Modulith**: 
+[https://drive.google.com/file/d/18q1kvDMZR9GrO-bpYHakzbBx-7w8VKV_/view?usp=sharing](https://drive.google.com/file/d/18q1kvDMZR9GrO-bpYHakzbBx-7w8VKV_/view?usp=sharing)
+Content:
+1. Modules structure in the logical structure view
+2. Bean illegal injection warnings and quick fixes
+3. Module references navigation
+ 
+If you want me to re-record anything, just let me know. 
+
+Thanks,
+Andrey Belyaev
+
+Product Manager for IntelliJ IDEA Ultimate
+
+## Changelog
+- 2025-05-31 15:44:15 - 

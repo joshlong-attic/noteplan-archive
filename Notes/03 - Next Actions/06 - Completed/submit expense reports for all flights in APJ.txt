@@ -1,0 +1,12 @@
+# 2024-09-20 | submit expense reports for all flights in APJ
+
+- to korea 
+- to japan
+	Thai Airways (TG ) 643
+	Thai Airways (TG ) 317 
+- to mumbai
+- to delhi
+- to sfo
+
+## Changelog
+- 2024-09-20 14:43:28 - 

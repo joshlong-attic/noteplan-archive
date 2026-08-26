@@ -1,0 +1,6 @@
+# 2022-11-27 | prepare a sample and file an issue for spring boot and spring framework 6 `Controller` interface example and then tell Stephan Nicoll about it
+
+
+## Changelog
+- 2022-11-22 0:6:40 - he encouraged me to do so in twitter 
+- 2022-11-27 14:16:40 - this was turned into an issue 

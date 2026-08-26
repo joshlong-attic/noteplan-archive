@@ -1,0 +1,35 @@
+# 2022-10-14 | the road to Spring Boot 3 Spring Tip video series 
+
+## videos
+The idea is that wed have videos tat illustrate various things in detail in Spring Boot 3
+
+- Spring framework 6 [[2022-10-16 | spring framework 6 video intro]] (done) 
+- AOT (a huge video!) [[2022-11-20 | Spring Boot 3 AOT Spring Tips video production]] (this is done)
+- Observability with `Observations [[2022-10-16 | get jonatan ivanov’s example working (and in AOT)]]
+- Declarative clients (http , RSocket) 
+- GraphQL on GraalVM (talk with Brian Clozel and Sam Brennan and Juergen Hoeller who helped me to get this working) 
+- 
+
+## code 
+https://github.com/spring-tips/spring-boot-3  
+
+## references 
+- here's one by Brian clozel and Stephane Nicole on spring framework 6 https://www.youtube.com/watch?v=5FWNpaiqYhw&list=PLRsbF2sD7JVolUH45EkGXsT-3spU7cqnS&index=100 
+- AOT and spring boot 3 https://www.youtube.com/watch?v=TS4DpYSmfXk
+- jhipster lite  https://www.youtube.com/watch?v=RnLGnY-vzLI&list=PLRsbF2sD7JVolUH45EkGXsT-3spU7cqnS&index=176
+
+## outline 
+
+I want to do a bunch of small spring tips videos on various aspects of Spring Boot 3 worthy of our attention 
+
+- **problem details jsr**  
+- **aot** 
+- **Jakarta EE apis**  
+- **observability with the new `Observation` API** show it with prometheus (see the the demo explained by Jonatan ivanov in ~/Drive/spring-tips/spring-boot-3/jonatan-prometheus-demo (complete with links to code) This is a good idea because you can do AOT 
+
+
+ 
+
+## Changelog
+- 2022-10-14 21:42:0 - prepare a spring Tips video looking at the latest in Spring Boot 3
+- 2022-10-14 21:43:30 - I have the beginnings of a demo in this repo https://github.com/spring-tips/spring-boot-3 

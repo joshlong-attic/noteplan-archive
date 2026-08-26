@@ -1,0 +1,7 @@
+# 2023-11-20 | eero max 7 mesh setup
+
+Here's how to set it up as a mesh for an existing gateway [How do I set up eero? – eero Help Center](https://support.eero.com/hc/en-us/articles/207937603-How-do-I-set-up-eero-)
+
+## Changelog
+- 2023-11-19 14:29:42 - it's coming tonight 
+- 2023-11-20 20:28:1 - this turned out to be trivial to install. They're now part of the same network. Pops hasn't tried to do any kind of ongoing sustained calls in the bedroom however so we dont yet know. Tomorrow I should try it out 

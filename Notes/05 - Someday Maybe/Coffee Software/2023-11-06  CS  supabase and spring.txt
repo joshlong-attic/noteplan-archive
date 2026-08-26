@@ -1,0 +1,16 @@
+# 2023-11-06 | CS | supabase and spring
+
+Supabase auth spring security 
+
+Hi, I have a tip for new video for you :)
+\Hi, I have a tip for new video for you :)
+
+I recently came across https://supabase.com again and I'm just blown away by it. 
+
+How they have everything beautifully set up, developer ux million :) ... but they are missing a quickstarter for the Spring framework.
+I recently came across https://supabase.com again and I'm just blown away by it. 
+
+How they have everything beautifully set up, developer ux million :) ... but they are missing a quickstarter for the Spring framework.
+
+## Changelog
+- 2023-11-06 12:27:9 - got a tip from @Landsman on an idea for a video

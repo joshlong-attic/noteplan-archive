@@ -1,0 +1,19 @@
+# 2022-03-01 | publish Alex Blewitt podcast episode 
+
+Hi spring fans! Welcome to another installment of A bootiful podcast! 
+- super happy as always to 
+
+---
+Notes:
+ 
+	•	Sponsorship will start on 2/17 with the banked sessions (3)
+	◦	4th Session with be Mark Heckler and last tweet will be someone that Josh picks.
+	•	Josh will tweet the Podcast info as well as a relevant links each week for each episode
+	•	He will not promote on Spring IO blog because of promotion in that community is not smart 😊.
+	•	Josh will mention “Microsoft Azure is sponsoring the hosting of these podcasts and helping this reach the Java Spring Community”  @Josh Long thoughts o
+
+---
+ - [here is the link to the page](https://aka.ms/ads/JoshLong)
+
+## Changelog
+- 2022-03-01 21:42:48 - 

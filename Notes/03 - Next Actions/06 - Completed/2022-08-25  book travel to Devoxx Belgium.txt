@@ -1,0 +1,81 @@
+# 2022-09-20 | book travel to Devoxx Belgium 2022
+
+---
+I'm copresenting with James Ward!
+---
+They want me to book it and they'll reimburse me. Here's some information on the booking: 
+![file](2022-08-25%20%20book%20travel%20to%20Devoxx%20Belgium_attachments/DVX22_expense_report_RGU%207%202%205%204.xlsx)
+---
+### supporting documents for the expense report for purchase of airfare 
+- ![file](2022-08-25%20%20book%20travel%20to%20Devoxx%20Belgium_attachments/expense-report.pdf)
+- ![file](2022-08-25%20%20book%20travel%20to%20Devoxx%20Belgium_attachments/View%20Your%20Itinerary%20&%20Trip%20Details%20-%20United%20Airlines%20Reservations.pdf)
+- ![file](2022-08-25%20%20book%20travel%20to%20Devoxx%20Belgium_attachments/%20my-prepared-expense-report.xlsx)
+---
+
+- Travel tickets that exceed 750 EUR must ALWAYS be approved by Kristien Leyn at payment@devoxx.com before booking.
+
+---
+outgoing: 
+UA 2033  SFO-ORD : 10:54am (11th) - 5:11pm  (11th)
+UA 972     ORD-BRU: 6:05pm(11th) -9:00am (12th)
+
+incoming: 
+UA 973     BRU-ORD  11:00am  (14th) - 1:00pm (14th)
+UA 2169   ORD-SFO  6:25pm  (14th) - 7:00pm (14th)
+
+$2017.77 as of 2022/09/20
+
+
+
+
+
+
+
+
+
+---
+Spring + Kotlin = Modern + Reactive + Productive
+CONFERENCE (INTERMEDIATE LEVEL)
+Thursday the 13th from 13:50
+14:40
+---
+
+Dear Josh
+
+We are pleased to welcome you as a speaker for Devoxx 2022.
+
+Devoxx has agreed to reimburse your travel expenses (not the hotel). We'd appreciate if you book your own flight and send us your reasonable flight expenses by the expense report in the attachment (only economic class can be refunded).
+
+Please fly to Brussels international airport and take the train from the airport to Antwerp
+
+ 
+
+All compensation will be based on the maximum amount to be paid as the lowest airfare from the speaker's
+
+legal residence to the conference site.
+
+
+Please note that our administration will need all original documents to claim back these costs.
+Travel tickets that exceed 750 EUR must always be approved by Kristien Leyn at kle@dev[[2022-02-09 |  dev nexus email followup]]oxx.com before booking.
+
+
+
+Please take into account the guidelines in the expense report and use the form to reimburse the above expenses.
+
+
+
+
+Kind regards,
+
+Kristien
+
+
+Kristien Leyn <kle@devoxx.com>
+
+## Changelog
+- 2022-08-25 12:50:21 - i got a nice email Kristien this morning with instructions on how to proceed. i need to do this on my own credit card and they'll reimburse me
+- 2022-09-20 12:1:13 - i specced the itinerary out with a united rep and then sent it to Kristien
+- 2022-09-20 13:22:41 - i called back like 90 m later and the flight fare had jumped $400! 
+- 2022-09-20 13:22:57 - i purchased the ticket and prepared the expense report .xls devoxx sent me and included it and supportinf docs in an email to kristien. hopefully she doesn't want me to physically mail things to her?
+- 2022-09-20 13:43:10 - im attempting to book a hotel through the company
+- 2022-09-20 13:49:43 - i finished booking hotel stay on company concur: this is at the raddison blu astrid across from the train station

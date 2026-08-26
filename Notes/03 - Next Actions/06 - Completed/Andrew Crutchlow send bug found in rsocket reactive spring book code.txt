@@ -1,0 +1,7 @@
+# 2022-03-04 | Andrew Crutchlow sent bug found in rsocket reactive spring book code?
+
+Find the email and fix the bug 
+
+## Changelog
+- 2022-03-01 21:43:46 - I got his email 
+- 2022-03-04 3:30:1 - I responded to him and added it as a `todo` in my chapters directory

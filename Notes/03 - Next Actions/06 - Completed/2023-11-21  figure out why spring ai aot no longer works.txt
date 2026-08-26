@@ -1,0 +1,5 @@
+# 2023-11-28 | figure out why spring ai aot no longer works
+
+## Changelog
+- 2023-11-21 17:37:39 - 
+- 2023-11-28 13:21:1 - i sent a PR which has since been merged.

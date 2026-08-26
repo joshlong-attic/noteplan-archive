@@ -1,0 +1,21 @@
+# 2023-10-26 | Craig Walls on a Bootiful Podcast
+
+- Hi, Spring fans! Welcome to another installment of a Bootiful Podcast!  
+- im in Portugal for the porto tech hub show 
+- ive had a wonderful time exploring Lisbon and Porto 
+- ive also been busy, as usual. Did you know im working on a new book on spring authorization server? 
+- I spent some time last week and this week playing with the fantastic Flowable BPMN project which I love. With Joram Barrez' help, I got it working in a native context. Hopefully that support lands in the project itself at some point soon. 
+- ive also been busy trying out the new Spring Modulith project, which is a fantastic piece of software 
+- this is my last trip for the next month at least and thats a good thing. I can not wait to get home and start producing videos for my YouTube channel - youtube.com/@cofeesoftware - from my new home studio. I expect to product a lot more content on a regular basis covering all the amazing new and novel from the Spring  , java, kotlin, micro services, cloud native , Kubernetes community 
+- and this week, my friends, im joined by a very special guest indeed: mr. Spring in Action himself, Craig Walls 
+
+## snippet 
+
+Hi, Spring fans! This week, I'm joined by one of my longtime heroes and fellow Disney fans, [Craig Walls]). He wrote the most popular book on Spring, _Spring in Action_, while helping the world stay connected with efforts like Spring Social.
+
+
+
+<iframe title="Mr. ”Spring in Action” himself Craig Walls" allowtransparency="true" height="150" width="100%" style="border: none; min-width: min(100%, 430px);height:150px;" scrolling="no" data-name="pb-iframe-player" src="https://www.podbean.com/player-v2/?i=ssexx-14dfd20-pb&from=pb6admin&share=1&download=1&rtl=0&fonts=Arial&skin=1&font-color=&logo_link=episode_page&btn-skin=7" loading="lazy"></iframe>
+
+## Changelog
+- 2023-10-26 12:6:1 - Craig Walls 

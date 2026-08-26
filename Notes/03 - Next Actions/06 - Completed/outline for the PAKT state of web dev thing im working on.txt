@@ -1,0 +1,400 @@
+# 2025-02-17 | outline for the PAKT state of web dev thing im working on
+
+
+
+---
+I just did the tutorial video, and I think I could use a lot of that in my new demo for this writeup. Here's my proposal: 
+
+## config
+- spring cloud config server  
+
+## service 
+- spring mvc for rest 
+- spring HATEOAS
+- spring graphql 
+- spring grpc 
+- ai mcp service
+- oauth resource server
+
+## auth 
+- spring authorization server 
+
+## client 
+- oauth client , mvc gateway
+- oauth client
+- function `RouterFunction` styles
+- Restclient and `@RegisteredOAuth2AutorizedClient OAuth2AuthorizedClient`? 
+- spring cloud gateway route to the api under `/api/*` with `TokenRelayFunction`
+- thymeleaf and JS
+- thymeleaf and htmx
+
+---
+New strategy: 
+(Doesn't need to be 20 pages; can include some code)
+- review the existing portfolio as I suggest in the outline below
+- but hey, spring mvc is dope and stuff, but that's hardly new 
+- what's all tat got to do with the new and novel? 
+- AI, that's what. You might've heard about it. And MCP in particular.
+- review spring ai and the core practices there. 
+	- AI
+	- models *
+	- Spring AI 
+	- MCP
+	- agentic 
+- so whats MCP exactly? 
+	- HTTP and STDIO
+	- SOA without the icky feeling 
+
+We can figure out - Aaron and I - how to discuss this stuff in terms of the business us4e case _after_. We can cram it in together. But he s ok with me doing the 80% on this other stuff. Navigating the throughline. 
+
+---
+
+
+Supposed to be 20 pages. Huh.
+
+- the future is networked! 
+	- everything from AI to React depends on you understanding and integrating HTTP into your applications. 
+- some basics about spring 
+- spring boot: start.spring.io 
+- clients
+	- the humble `RestClient` 
+	- declarative interface clients
+- virtual threads: Go and Node-like scalability, without Go and Node-like complexity
+- Spring MVC - your one-stop shop for building http based services 
+- REST(-ish)
+- Hypermedia, or why what you're calling "REST" isn't
+- Rsocket
+- GraphQL
+- Spring gRPC
+- building smarter UIs
+	- HTMX
+	- vaadin 
+- security 
+	- OAuth clients
+	- Spring Cloud Gateway: an easy HTTP middleware proxy
+	- OAuth resource servers
+	- introducing Spring Cloud Gateway
+	- rolling your own OAuth authorization server with the Spring Authorization Server 
+- conclusion
+
+---
+
+Hi Josh,
+
+
+Thanks, I'm feeling much better now.
+
+
+When I say theme, I mean a broad web development trend that you see growing over the next few years. A theme/trend, for example, could be that 'building Intelligent Web Applications is the way to go for the foreseeable future'. Another could be that 'WASM and Blockchain become mainstream' or Accessibility grabs the center stage with advancements in voice search, etc'. In the initial section on this theme, you can cover the key challenges faced, who does this impact and why does this matter for them going forward. For e.g. back-end developers and why should they care about building intelligent apps or accessibility. Then you can cover what significant developments have occurred within Spring pertaining to this theme in past 12-18 months. If we consider the above example trend of building Intelligent Web Apps, you could maybe talk about how Spring AI addresses this problem and how the Spring toolkit has evolved to cater to growing needs?
+
+
+Then in section 2, you can talk about the impact from a technical and business perspective in more detail, where you can cover - performance, scalability, security, etc. Here we can get into a real-world example, where we can bring in some code as well. The example could be about how an organisation A's goal was to increase it's customer retention, and they chose the Spring Toolkit to build intelligent applications that took advantage of AI to 'understand' their customers better so that they could provide a focused website experience.
+
+
+In section 3, you can talk about your views of how you expect the trend/theme to evolve both in the short-term and long-term. As in the case of Intelligent Web Apps, accessibility will grow and will become a skill all developers need to learn about. Similarly, apps within the IoT will grow and interact with each other seamlessly.
+
+
+And then finally we can close with section 4 where you provide valuable recommendations and guidance to developers on how they can stay ahead of the curve. You can talk about what skills they would need to learn, what they need to be watchful about in terms of evolving trends, etc.
+
+
+What you've mentioned below about the integration between Anthropic and Claude is pretty huge, and I think that makes even more sense for you to talk about how this integration is going to give birth to new development capabilities and a new generation of applications - my point on IoT above.
+
+
+I hope this makes sense, Josh. Let me know if you'd want to have a quick 15-minute catch up to clarify any doubts, between 6PM to 8PM San Francisco (PST) on the 20th of Feb. Let me know an alternate time in case that doesn't work.
+
+
+Best,
+Aaron
+
+---
+
+Got an email from 
+---
+aaronlazar@packt.com
+AARON LAZAR Head of Publishing Platforms Packt Shared Services
+---
+
+They want me to **write a 20 page report** on the **state of backend web development** !
+---
+Thanks for your response, Josh.
+I'm glad to know that you're happy to contribute.
+Here are some themes we had in mind:
+**The Evolution of Front-end Frameworks:**
+This section will explore how frontend frameworks - React, Angular, Vue are evolving, including innovations in performance, DX (developer experience), and new paradigms. It will also examine how AI-powered tools are changing frontend development workflows and whether AI-assisted coding is influencing framework adoption.
+
+
+**The Future of Web UX:**
+This section will dive into the evolving role of UX in web development, and how AI is having an impact on UX designers and developers in nxt 3-5 years
+Some ideas:
+a. AI-driven UX design: How AI is generating UI components, automating user research, and personalizing user journeys.
+b. The future of accessibility and inclusivity: How new technologies (like AI-powered real-time translations, voice interfaces, and haptic feedback) are making web experiences more inclusive.
+c. Neurodesign and emotion-driven UX: The rise of interfaces that adapt based on user emotions, behaviors, and preferences.
+d. Immersive and multimodal experiences: How AR, VR, and AI-generated interactive experiences are redefining engagement on the web.
+e. The role of developers vs. designers: With AI automating UX-related tasks, what does this mean for the collaboration between designers and developers? Will AI blur the lines between these roles?
+
+
+**The Future of Back-end Development:**
+Distributed Architectures, API-First Design, and AI in Backend
+Backend development is undergoing a fundamental transformation, driven by new frameworks, emerging paradigms, and AI-powered automation. This theme will explore examine how backend frameworks are evolving, paradigms such as serverless, distributed systems, and API-first architectures are reshaping backend engineering. Additionally, it will discuss the impact of AI, and whether AI-assisted backend development is leading to simpler, more scalable, or more complex architectures.
+
+
+**The Future of Web Performance: Rendering, Graphics, and Optimized User Experiences**
+Performance optimization has moved beyond traditional speed improvements—it now involves rendering efficiency, AI-driven optimizations, and next-gen graphics processing. This section will explore how advancements in rendering (progressive hydration, streaming SSR, resumability), GPU acceleration (WebGPU, WebGL), and predictive performance tuning are redefining modern web applications. It will also examine how AI-powered asset optimization, automated caching strategies, and real-time performance monitoring tools are shaping the next phase of high-performance web development.
+
+
+**Enterprise Web Development in next 3-5 years: The New Challenges and Trends**
+Enterprise web development has different demands—scalability, maintainability, security, and long-term sustainability. This section will explore how enterprises are modernizing their web platforms.
+This theme will explore how enterprises are adopting micro frontends, embracing modular architectures, and implementing AI-driven DevOps workflows to future-proof their platforms. It will also discuss the shift toward zero-trust security, automation in infrastructure management, and the increasing role of AI in enterprise-scale decision-making
+
+
+**Web Development Careers in 3-5 years: The Skills and Roles That Will Matter Most**
+As the industry shifts, what skills will be most valuable for web developers in the coming years? This section will analyze trends in hiring, the demand for AI-assisted development skills, the rise of specialized full-stack developers, and the impact of no-code/low-code platforms on traditional development roles.
+This theme will zoom out and focus on the broader AI shift in web development roles, processes, and career trajectories, making it more industry-focused rather than tool/technology-specific.
+
+
+
+
+You can choose to write a 20-page report on the theme of your choice. I'm thinking you might be interested in The Future of Back-end or Enterprise Web Development? I've attached a high-level outline that we think will help channelize your thoughts.
+
+We're looking to have the report ready by the end of March/beginning of April. You will have complete editorial support from our team, as you write up the report.
+
+
+Please let me know what you think, Josh.
+
+
+Best,
+Aaron
+
+---
+Here's the outline they think might help me write the 20 page report 
+
+---
+
+### **1. Theme Overview**
+
+
+
+Paint a clear picture of where this technology/trend
+stands today in web development:
+
+
+
+·      
+What problem does it solve?
+
+
+
+·      
+Why has it gained attention?
+
+
+
+·      
+What key challenges do
+developers/organizations face?
+
+
+
+·      
+What significant developments occurred in
+past 12-18 months?
+
+
+
+·      
+Who does this impact and why does this matter
+for them going forward? For e.g. front end developers?
+
+
+
+
+### **2. Impact**
+
+
+
+
+#### **Technical Perspective**
+
+
+
+Focus on changes to developer workflows:
+
+
+
+·      
+New tools, processes, or approaches needed
+
+
+
+·      
+Architectural considerations and system
+changes
+
+
+
+·      
+Performance implications and potential
+bottlenecks
+
+
+
+·      
+Security challenges and solutions
+
+
+
+
+#### **Business Perspective**
+
+
+
+Examine practical implementation aspects:
+
+
+
+·      
+Required investments (tools, training,
+infrastructure)
+
+
+
+·      
+Expected ROI
+
+
+
+·      
+Team structure and skill requirements
+
+
+
+·      
+Organizational challenges and change
+management
+
+
+
+
+#### **Real-World Example**
+
+
+
+Share a concrete implementation story:
+
+
+
+·      
+Specific problem being solved
+
+
+
+·      
+Approach and tools used
+
+
+
+·      
+Challenges faced and solutions
+
+
+
+·      
+Measurable outcomes
+
+
+
+·      
+Key lessons learned
+
+
+
+
+### **3. Future Outlook**
+
+
+
+Near-term horizon (12-18 months):
+
+
+
+·      
+Expected developments
+
+
+
+·      
+Maturing capabilities
+
+
+
+·      
+Emerging challenges
+
+
+
+Long-term view (2-3 years):
+
+
+
+·      
+Evolution of the trend
+
+
+
+·      
+Impact on web development landscape
+
+
+
+·      
+New opportunities
+
+
+
+·      
+Critical skills needed
+
+
+
+·      
+Integration with other technologies
+
+
+
+
+### **4. Recommendations**
+
+
+
+Provide actionable guidance:
+
+
+
+·      
+Specific skills developers should build
+
+
+
+·      
+Tools to learn
+
+
+
+·      
+Strategic decisions for technical leaders
+
+
+
+·      
+Team preparation strategies
+
+
+
+·      
+Practical next steps for implementation
+
+---
+
+## Changelog
+- 2025-02-14 3:46:7 - the editor wanted it this week 
+- 2025-02-17 2:3:39 - I sent him something yesterday afternoon so technically it was 'this week' (sunday, heh.)

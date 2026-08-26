@@ -1,0 +1,197 @@
+# 2025-04-12 | improve ultra-key-ready blue screen in the studio 
+
+I need to pull down both blinds all the time. 
+
+I reoriented the office and now the blue screen is much closer to me.  You can see the results here: 
+
+`/Users/jlong/Drive/coffee-software/0-COMMON/2025-04-12-lighting-tests` 
+
+Now I need to buy flood lighting 
+
+---
+### Here's chatgpt: 
+
+Yeah, totally get what you’re dealing with — tight space + blue screen = lighting headaches. What you want is something that spreads light *softly and evenly*, ideally from below or the sides, and doesn’t add bulk.
+
+Here are a few solid options and strategies:
+
+### **🔦 Ideal Light Types for Your Setup**
+
+#### **1.** **LED Panel Lights (Edge-lit, Thin, Dimmable)**
+
+
+
+- 
+**Examples:******
+
+
+- 
+Aputure Amaran F21c or F22c (flexible, can be mounted flush)
+
+
+- 
+Elgato Key Light (or Key Light Air)
+
+
+- 
+Neewer RGB660 or Neewer Panel Lights
+
+
+
+
+
+- 
+**Why:******
+
+
+- 
+They’re ultra-thin, can be wall-mounted or put on compact stands.
+
+
+- 
+Can be aimed *upward or downward*.
+
+
+- 
+Super adjustable color temp and brightness.
+
+
+
+
+
+
+
+
+
+
+
+#### **2.** 
+#### **Uplighting with Barn Doors or Softboxes (to Control Spill)**
+
+
+
+- 
+**Examples:******
+
+
+- 
+GVM 800D with barn doors
+
+
+- 
+Godox LEDP260C (ultra-thin, and you can tilt it up or sideways)
+
+
+
+
+
+- 
+**Trick:******
+
+Place one or two flat panels at the *base of the blue screen*, tilted upward to *fill in the shadows from below*. This can cancel out top-down shadows from your main lights.
+
+
+
+
+
+
+
+
+#### **3.** 
+#### **Tube Lights (Slim, Wall-Mountable)**
+
+
+
+- 
+**Examples:******
+
+
+- 
+Nanlite PavoTube
+
+
+- 
+Amaran T2c or T4c (bicolor/RGB tubes)
+
+
+
+
+
+- 
+**Why:******
+
+
+- 
+You can stick them on the floor or wall behind you and *bounce off the ceiling* or blue screen.
+
+
+- 
+Very soft fill and minimal heat.
+
+
+- 
+You can go vertical or horizontal to fill the space evenly.
+
+
+
+
+
+
+
+
+
+
+
+### **🧠 Setup Tips for Tight Depth Spaces**
+
+
+
+- 
+**Bounce light**: Instead of direct lighting, bounce light off the ceiling or floor to reduce shadows.
+
+
+- 
+**Backlight the screen**: Place small uplights behind the bottom of the blue screen to softly illuminate it, reducing cast shadows.
+
+
+- 
+**Feather the key light**: Angle your front lights *just off your face*, not directly at the screen.
+
+
+
+
+
+
+
+
+### **💡 Bonus: Budget Hack**
+
+
+
+
+
+If you want a cheap DIY fix:
+
+
+- 
+Get LED strip lights (bicolor) with a diffuser.
+
+
+- 
+Mount them *horizontally along the floor or top edge* of the blue screen.
+
+
+- 
+Angle them just slightly toward the screen. Boom — soft, even backlight.
+
+
+
+
+
+
+
+If you tell me your lighting brand (or camera + software setup), I can also give even more tailored help — for example, if you’re using OBS or Zoom with virtual backgrounds, I can suggest software tricks too.
+---
+
+## Changelog
+- 2025-04-12 1:25:34 - 

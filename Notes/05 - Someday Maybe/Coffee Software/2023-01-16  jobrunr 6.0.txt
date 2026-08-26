@@ -1,0 +1,7 @@
+# 2023-01-16 | CS | jobrunr 6.0 
+[Release v6.0.0-M0 · jobrunr/jobrunr · GitHub](https://github.com/jobrunr/jobrunr/releases/tag/v6.0.0-M0) 
+
+Now has Spring authorization server support and spring boot 3 aot support 
+
+## Changelog
+- 2023-01-16 10:34:47 - looks cool af. Can I get Ronald Dehuysser to help me setup a Spring authorization server demo?

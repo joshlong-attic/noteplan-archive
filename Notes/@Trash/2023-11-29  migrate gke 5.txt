@@ -1,0 +1,29 @@
+# 2023-11-29 | migrate gke
+
+
+---
+For now the priorit7 has to be to get the podcast and the joshlong stuff up and running 
+
+But, couldn't I consolidate these things? Perhaps in the next version I just go the full monty and pull 'em all together? 
+---
+
+Ive got 
+- `developer-advocacy` 
+- `spring-tips`
+- `this-week-in-spring`
+- `bootiful-podcast`
+
+I need to get away from these repositories. 
+
+I need to shutdown the projects 
+
+![image](2023-11-29%20%20migrate%20gke%205_attachments/overview-top.png)
+![image](2023-11-29%20%20migrate%20gke%205_attachments/overview-security.png)
+![image](2023-11-29%20%20migrate%20gke%205_attachments/overview-networking.png)
+![image](2023-11-29%20%20migrate%20gke%205_attachments/k8s-workloads.png)
+![image](2023-11-29%20%20migrate%20gke%205_attachments/ip-addresses.png)
+
+![file](2023-11-29%20%20migrate%20gke%205_attachments/GCP%20-%20Projects%20Mapping.xlsx) here's the mapping for the projects - apparently my org in gke cost $4k in the last five months! Yiiikes! I need to heavily consolidate my shit 
+
+## Changelog
+- 2023-11-29 0:38:14 - im being told that they want us to shutdown everything on gke 

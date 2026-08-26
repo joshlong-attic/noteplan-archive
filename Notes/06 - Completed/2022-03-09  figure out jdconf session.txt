@@ -1,0 +1,8 @@
+# 2022-03-10 | figure out jdconf session
+
+[Microsoft JDConf 2022: Call for Speakers/Papers @ Sessionize.com](https://sessionize.com/jdconf2022) 
+
+
+## Changelog
+- 2022-03-09 20:4:34 - Both scott and asir want me to submit 
+- 2022-03-10 13:3:45 - I submitted my cloud native java talk to the cfp

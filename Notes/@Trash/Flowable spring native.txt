@@ -1,0 +1,6 @@
+# Flowable spring native 
+
+I sent Jorram an email that contained most of what is in [this blog](https://joshlong.com/jl/blogPost/spring-native-extension-points.html)
+I need to try to get Spring Native hints working for Flowable [GitHub - spring-tips/flowable-processes: flowable-processes](https://github.com/spring-tips/flowable-processes) >today
+[Flowable + Spring Boot in a GraalVM Native Image](https://www.flowable.com/blog/flowable-spring-boot-in-a-graalvm-native-image)  <- they actually wrote some of this last year. But its in dire need of an update! 
+Got a call w them next week on Wednesday 

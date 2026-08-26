@@ -1,0 +1,20 @@
+# 2023-11-29 | laur spilca 
+
+I'm goin' to produce this episode early but I need to schedule its publication for thursday !
+
+They want me to shutdown everything on gke so im going to publish this week's episode and buy myself some time to get ready to do the thing
+
+But I need to get this episode out the door since I have a trip to Nashville on thursday 
+
+So im doing it now 
+
+
+## title 
+Spring Security legend Laura Spilca 
+
+## description 
+
+Hi, Spring fans! This week, my first as an employee of Broadcom, I am joined by Spring Security community legend Laura Spilca and we talk about all things security,  OAuth, and more. 
+
+## Changelog
+- 2023-11-29 1:4:53 - 

@@ -1,0 +1,8 @@
+# 2022-03-24 | Kirsten Siltz sent an email about the infoq graalvm article
+
+His email is mailto:karsten.silz@gmail.com 
+
+
+## Changelog
+- 2022-03-21 4:9:12 - Saw email. Dont have time to reply
+- 2022-03-24 20:17:0 - I put the article in his google doc format as he asked. that should be all, now. I think he wants me to remove some of the introductory content but who has time for that

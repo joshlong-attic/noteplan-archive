@@ -1,0 +1,15 @@
+# 2026-02-23 | do the sso migration training
+---
+![file](2026-02-19%20%20do%20the%20sso%20migration%20training_attachments/Broadcom%20SSO%20Go%20Live%20CheckList.pdf)![file](2026-02-19%20%20do%20the%20sso%20migration%20training_attachments/Install%20Symantec%20VIP%20Access%20on%20iOS%20devices%20QSG.pdf%20%7C%20Powered%20by%20Box.pdf)
+
+i've downloaded vip access on both my corporate iphone and corporate laptop let's see if it can be made to work.
+
+---
+
+![image](2026-02-19%20%20do%20the%20sso%20migration%20training_attachments/EBD60D03-A97A-4CAD-BD1E-6B7D6609D880.jpg)
+![file](2026-02-19%20%20do%20the%20sso%20migration%20training_attachments/SSO.pdf)
+
+## Changelog
+- 2026-02-19 18:46:11 - 
+- 2026-02-20 0:13:56 - i followed the training but i need to do the steps. not sure how. 
+- 2026-02-23 11:53:36 - the migration happens tomorrow

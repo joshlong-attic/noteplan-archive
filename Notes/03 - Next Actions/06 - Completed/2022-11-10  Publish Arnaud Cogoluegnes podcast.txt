@@ -1,0 +1,24 @@
+# 2022-11-10 | Publish Arnaud Cogoluegnes podcast
+
+
+## introduction 
+
+- hi spring fans
+- im in thailand 
+- off to Malaysia 
+- then returning home to San Francisco after a long wonderful experience in SE Asia 
+- spring framework 6 is due 
+- spring boot 3 is due 
+- lots of new work being done to make everything 'just work'  
+- new apache tomcat release, 
+- graalvm native image stuff including graphql, spring cloud gateway, declarative http clients, kotlin, generics-qualified injections, and more
+- Tammie and I have been sick too
+
+## title 
+RabbitMQ engineer Arnaud Cogoluègnes on the new and novel in RabbitMQ
+
+## description 
+Hi, Spring fans! In this episode, [Josh Long(@starbuxman)](h) talks to RabbitMQ engineer [Arnaud Cogoluègnes (@acogoluegnes)](https://mobile.twitter.com/acogoluegnes) on the new and novel in RabbitMQ
+## Changelog
+- 2022-11-10 4:5:29 - I recorded this episode [[2022-11-03 | Arnaud Cogolugnes on RabbitMQ on a Bootiful Podcast Recording]]
+- 2022-11-10 4:47:1 - published

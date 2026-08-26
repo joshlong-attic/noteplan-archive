@@ -1,0 +1,33 @@
+# 2025-04-27 | delete all 23andme data
+
+They're filing for bankruptcy. It's a good idea to download and delete everything. Who knows what they'll do with the data once it's sold at auction. 
+
+I've logged into [Link](https://you.23andme.com/user/edit/records/?internally-redirected-from=%2Fp%2F27bbf90d8627d619%2Fuser%2Fedit%2Frecords%2F#profile-data) and downloaded: 
+
+- `Reports Summary`
+- `Download Ancestry Composition Data`
+- `Download Family Tree Data`
+- `Imputed Genotype Data R6`
+
+
+I also clicked on the following but it'll take some time for them to fulfill this data requests (as long as 30 days!). I might have to just cancel if they don't let me download it soon. Don't want this dragging on. 
+- `Download Raw Data`
+- `Phased Genotype Data` 
+- `Profile Data`
+Go to the page above and scroll to the bottom; there's a `Permanently Delete Data` option. Don't click it until you're sure you've got everything, as it'll cancel all pending requests. 
+
+---
+Here's me requesting the deletion:
+![image](2025-03-26%20%20delete%20all%2023andme%20data_attachments/90675A4C-668E-4736-A9C9-D7C2ED215CE9.png)
+
+Here's me getting the confirmation once I clicked on the link in th email sent to starbuxman@coffeesoftware.com 
+
+![image](2025-03-26%20%20delete%20all%2023andme%20data_attachments/Screenshot%202025-04-27%20at%2016.41.52.png)
+---
+
+## Changelog
+- 2025-03-26 0:48:53 - 
+- 2025-03-26 0:52:32 - I downloaded to `~/Drive/23andme`
+- 2025-04-12 1:39:22 - its probably too late, and anyway they do useful things for me so im leaving it as-is for now. ive downloaded everyting to the `~Drive` and ill put it all under `personal`
+- 2025-04-27 16:43:54 - k, ive moved everything to `NAS/personal/23andme`. Ive also requested a deletion. See above for the two step confirmation 
+- 2025-04-27 16:45:32 - now that ive requested a deletion, there's no more logging in. no more discovering relatives. nothing. 

@@ -1,0 +1,22 @@
+# 2024-08-20 | weird script issue when using bitwarden and $() as opposed to ` ... ` and doing JSON parsing.
+see if theres not a way in shell script to get the JSON from Bitwarden store it and then run `jq ` against it for similar items. right now im re-querying Bitwarden multiple times for the same item. overall there are only four unique cals to Bitwaren because several env variables can be satisfied by fileds in the JSON of just one entry , but i make like 15 unique calls to Bitwarden. 
+
+I tried 
+
+X=$( bw ge item …)
+
+Y=$(echo $X | jq …) 
+
+but that doesnt work, where 
+
+
+Y=$( bw get item .. |. jq … )
+
+does work. so weird. 
+
+i managed to make this work when setting up the new GKE SQL DB by using `bw get item …` and not $( ) 
+
+
+
+## Changelog
+- 2024-08-20 11:21:16 - 

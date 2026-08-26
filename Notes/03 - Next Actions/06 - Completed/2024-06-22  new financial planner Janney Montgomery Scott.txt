@@ -1,0 +1,32 @@
+# 2024-06-22 | new financial planner: Janney Montgomery Scott
+
+dealing with Rob Gerstenberger at https://www.janney.com
+
+theyre ging to invest 25% of all funds under management in 3 categories of assets: large cap, mid cap, micro cap, and bonds 
+
+they take $1k (1%) of each $100k under management per quarter. so i fi have $100k under management, they'll make $4k a year.
+
+they're saying they can do 5.5%. they're saying that historically over the last 5 years they've done 8-11% annualized depending on the type of investment 
+
+Janne account number (still need to set it up online): 2426-0189
+
+retirement recommendations (though this is generic and subject to refinement after we've gotten to know each other)
+![image](2024-06-22%20%20new%20financial%20planner%20Janney%20Montgomery%20Scott_attachments/investment-recommendations%20-%2028.2680.png)
+
+retirement asset accumulation and depletion 
+![image](2024-06-22%20%20new%20financial%20planner%20Janney%20Montgomery%20Scott_attachments/retirement-asset-accumulation-and-depletion.png)
+projected cash outflows 
+![image](2024-06-22%20%20new%20financial%20planner%20Janney%20Montgomery%20Scott_attachments/projected-cash-outflows.png)
+net worth today:
+![image](2024-06-22%20%20new%20financial%20planner%20Janney%20Montgomery%20Scott_attachments/net-worth-today.png)
+large cap stock quant strategy
+![image](2024-06-22%20%20new%20financial%20planner%20Janney%20Montgomery%20Scott_attachments/bmwg-large-cap.png)
+
+net worth at plan end $2.4m
+![image](2024-06-22%20%20new%20financial%20planner%20Janney%20Montgomery%20Scott_attachments/net-worth-at-plan-end-and-retirement.png)
+
+
+## Changelog
+- 2024-06-22 10:17:53 - 
+- 2024-06-22 10:26:28 - we etablished i needed to also set aside at least another 15% of the stock dispursement value (market value at distribution, before tax and whatever else is withheld). so: `0.15 * Market Value At Distribution ` for all vesting events. i can get the Market Value at Distribution by looking at all the trade confirmations and finding that number and multiplying it.
+- 2024-06-22 10:48:22 - i sent him and bruce berman an email connecting them

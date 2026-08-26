@@ -1,0 +1,10 @@
+# 2025-04-08 | make spring ai m7 work with graalvm 
+
+Ive got a smoke tests project working [GitHub - joshlong/spring-aot-smoke-tests: Smoke tests for Spring's AOT and native support](https://github.com/joshlong/spring-aot-smoke-tests) 
+
+I need to build smoke tests for all the modules in Spring AI 
+
+
+
+## Changelog
+- 2025-04-08 0:8:40 - I sent a PR: [AOT refinements for M7 by joshlong · Pull Request #2664 · spring-projects/spring-ai · GitHub](https://github.com/spring-projects/spring-ai/pull/2664)

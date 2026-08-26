@@ -1,0 +1,8 @@
+# 2022-08-12 | look into https://marta.sh/
+
+https://marta.sh/ 
+
+
+## Changelog
+- 2022-08-11 13:18:55 - hadi from jetbrains tweeted about it and it looks interesting
+- 2022-08-12 14:28:50 - ill bet its useful and ive got it installed but no time to dig into it for now

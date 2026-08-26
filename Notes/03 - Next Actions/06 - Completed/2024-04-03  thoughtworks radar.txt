@@ -1,0 +1,6 @@
+# 2024-04-05 | thoughtworks radar
+https://www.thoughtworks.com/radar
+
+## Changelog
+- 2024-04-03 11:20:6 - 
+- 2024-04-05 15:32:59 - i just recorded a huge video on it

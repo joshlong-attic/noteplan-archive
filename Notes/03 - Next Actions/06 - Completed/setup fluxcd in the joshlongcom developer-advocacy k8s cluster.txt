@@ -1,0 +1,6 @@
+# 2022-07-30 | setup fluxcd in the joshlong.com developer-advocacy k8s cluster 
+
+- then I can use it to detect new docker images on gcr or something and pull the images down and then deploy them 
+- 
+## Changelog
+- 2022-07-30 19:54:15 - this is part of a larger sweep to centralize all things `developer-advocacy`

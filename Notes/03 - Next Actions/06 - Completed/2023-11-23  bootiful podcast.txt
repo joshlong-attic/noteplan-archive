@@ -1,0 +1,19 @@
+# 2023-11-23 | bootiful podcast for thanksgiving 2023 and boot 3.2
+
+- VMWare is now a part of Broadcom 
+- spring boot 3.2 
+- thanksgiving! Refuse to forget this episode this time 
+
+## intro 
+
+## description
+
+Hi, Spring fans! We're releasing Spring Boot 3.2 today! And it's Thanksgiving in the USA (Happy Thanksgiving!). So, we wanted to celebrate with an amazing episode, and so today's guest is opensource legend Bruno Lowagie. Enjoy! 
+
+
+## title 
+
+iText creator and opensurce legend Bruno Lowagie 
+
+## Changelog
+- 2023-11-23 1:53:40 - 

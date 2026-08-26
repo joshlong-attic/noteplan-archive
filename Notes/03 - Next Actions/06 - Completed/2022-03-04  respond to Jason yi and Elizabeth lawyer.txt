@@ -1,0 +1,27 @@
+# 2022-03-10 | respond to Jason yi and Elizabeth lawyer
+Elizabeth Lawler <elizabeth@app.land>
+to:	Josh Long <josh@joshlong.com>
+cc:	Jason Yee <jyee@gremlin.com>
+date:	
+Theyre building something called AppMap to visualize the flow of your app 
+
+https://www.loom.com/share/97344e658722461dad07b4189fe375b5 
+
+Jason – Thanks so much for this introduction, I really appreciate it!
+Josh: Can I get in on that bar trip too?!
+In the meantime, I'd love your thoughts on AppMap. In addition to cool visualizations of runtime, we're working on runtime analysis in the editor. 
+Here's a quick video to give you more context. 
+I'd love your feedback. Thanks in advance for your time!
+
+---
+Sorry for the delayed response. How about Wednesday evening? My booth shift ends at 16:00 on Wednesday.
+
+Also, I'd love to be on the podcast again. One thing to note, I'm with Gremlin the Chaos Engineering tool, not the GraphQL tool. But happy to chat about both! :)
+I know a few of our customers use Gremlin for infrastructure-level testing and the Chaos Monkey for Spring Boot tool for service-level testing, so we can definitely dive deeper into that.
+
+Also, I'm +1 303 523 5679 (so you'll recognize the caller ID)
+
+---
+## Changelog
+- 2022-03-04 2:53:43 - I sent an email saying id watch this. 
+- 2022-03-10 15:26:19 - got a reply from Jason 

@@ -1,0 +1,61 @@
+# 2023-02-11 | contentful integration for the various things I need to publish 
+
+Madhura was kind enough to put together an example of how to use the Continual api to publish a blog post. I reckon I could use this to my advantage to publish all sorts of blogs. 
+
+Imagine writing a gateway or a hub like the `twitter-gateway` that - given a blog post - can publish to any of a number of places. 
+
+- the spring blog would use contentful 
+- my personal blog would use the Jgit api to git clone and commit content to the repository. 
+
+
+```
+
+
+Madeira Bhave
+  12:55 PM
+Here’s what you’d have to do
+curl --include \
+     --request POST \
+     --header 'Authorization: Bearer <your personal access token>' \
+     --header 'Content-Type: application/vnd.contentful.management.v1+json' \
+     --header 'X-Contentful-Content-Type: blogPost' \
+     --data-binary '{
+       "fields": {
+         "title": {
+           "en-US": "Test Title"
+         },
+         "body": {
+           "en-US": "Your blog body"
+         },
+         "author": {
+           "en-US": {
+              "sys": {
+              "type": "Link",
+              "linkType": "Entry",
+              "id": "2y4VHqHzbIboIoraV4mh7g"
+            }
+          }
+         },
+         "slug": {
+           "en-US": "title that is hyphenated"
+         },
+         "category": {
+           "en-US": "Your category (either News/Engineering/Releases)"
+         }
+       }
+     }' \
+     https://api.contentful.com/spaces/mnrwi97vnhts/environments/testing/entries/
+12:59
+This creates a draft and should give you a 2xx response which contains the id of the draft blog post. You can then use that id to publish it
+curl --include \
+     --request PUT \
+     --header 'Authorization: Bearer <personal access token>' \
+     --header 'X-Contentful-Version: 1' \
+     https://api.contentful.com/spaces/mnrwi97vnhts/environments/testing/entries/{entry_id}/published
+12:59
+These commands work against the testing env. Once you’ve tried it out with testing , you can change it to master .
+
+```
+
+## Changelog
+- 2023-02-11 0:3:45 - 

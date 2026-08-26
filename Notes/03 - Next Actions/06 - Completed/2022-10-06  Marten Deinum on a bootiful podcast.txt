@@ -1,0 +1,29 @@
+# 2022-10-06 | Marten Deinum on a bootiful podcast
+
+## title 
+Spring and Java community legend Marten Deinum 
+
+## description 
+Hi, Spring fans! In this installment, Josh Long (@starbuxman) talks to longtime Spring community member and legend Marten Deinum (@mdeinum) about scuba diving, software, Spring, community and more 
+
+## introduction 
+
+- Hi, Spring fans
+- ive been busy this last week! I took a quick flight on monday to Austin Texas and presented at this week's Confluent Current show 
+	- I love the richness of Spring's Kafka integrations 
+- I was also very happy to connect w/ my teammates and inspirations Whitney Lee and Chris Bono  
+- theyre native to Austin and were kind enough to suffer me for a lot of the brief 19 or 20 hours in spent in Austin, tx. 
+- I also loved seeing friends and java community legends like victor gamov, Gunnar morning, etc 
+- I have been hard at work on some new Spring Tips videos, too. Stay tuned you patient people you. I appreciate your support and messages, by the way! 
+- I also finally got a moment to take a look at the issues some of my more recent podcasts have been having - namely, the introduction has a LOT of empty time at the end of it, unnecessarily resulting in a podcast that has my introduction then a pregnant pause for like 30 mins, then the interview proper. Its' BIZARRE. I have no idea what in my workflow caused the changed but I know what to look for and how to fix it, so hopefully this is the first episode to go out with the corrections in the first place. 
+- I cant wait to hit the stop recording button on this one and try it all out, honestly heh 
+- but not before we talk about todays guest:
+- I am super excited about todays guest, my friend Marten Deinum who has been in the spring community for as long as ic an remember and who has had the unfortunate burden of having to maintain the legendary Apress _Spring Recipes_ book I maintained before him 
+- hes an old friend and ive missed our occasional chats at shows that have disappeared in the era of the pandemic so this episode spoke to me, personally 
+- you wanna hear the episode, I wanna see it get published correctly. So without further ado: enjoy!
+- 
+
+## Changelog
+- 2022-10-06 11:51:36 - i am publishing this episode right now 
+- 2022-10-06 11:51:49 - there was an error with a pregant pauses and silence that I hopefully fixed in this episode
+- 2022-10-06 14:10:55 - published

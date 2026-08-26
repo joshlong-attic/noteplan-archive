@@ -1,0 +1,11 @@
+# 2023-04-27 | CS | do a focused video on Testcontainers 
+
+See the JUG performance 
+https://www.youtube.com/watch?v=tOYO0htZJlQ
+
+Also check out Dan Vega's video https://www.youtube.com/watch?v=lS1GwdIfk0c 
+
+
+
+## Changelog
+- 2023-04-27 10:43:11 - 

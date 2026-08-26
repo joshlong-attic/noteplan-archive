@@ -1,0 +1,119 @@
+# 2023-01-21 | CS: Esper CEP
+- https://github.com/espertechinc/esper
+- https://esper.espertech.com/release-8.8.0/reference-esper/html/gettingstarted.html#gettingstarted_compilersteps_1
+- https://www.youtube.com/watch?v=aT-WTmYqWG8&t=36s
+- the code https://github.com/coffee-software-show/complex-event-processsing-with-esper/tree/efbc0e955fda731bb1dc9800eecc5e22cb0c013b
+
+
+This is an old piece of tech that looks quite interesting today 
+
+I wonder if I could build something to tie its analysis into Spring Integration (and therefore Spring Cloud Data Flow?) 
+
+![image](2023-01-06%20%20Esper%20CEP_attachments/Screenshot%202023-01-07%20at%2011.00.39.png)![image](2023-01-06%20%20Esper%20CEP_attachments/Screenshot%202023-01-07%20at%2011.00.36.png)![image](2023-01-06%20%20Esper%20CEP_attachments/Screenshot%202023-01-07%20at%2010.58.34.png)
+
+## script 
+
+
+It's 17:00 (5pm) in Casablanca, Morocco, 
+::show a clip of the Moroccan flag waving:: 
+and I need some to buy some _thé à la menthe_ 
+::picture of the a la menthe:: 
+So I go to an ATM and withdraw $420 USD. (I meant to withdraw $4.20. There's a lesson here: pay attention to decimal places and currency conversions, people!). Then around three minutes later, in San Francisco, USA, where I own a condo and keep my family, I withdraw another $50 USD. 
+An alert pops up on my phone: **fraud alert**!
+My bank knew. Something was wrong. Of course it knew; its plain as day. That first clip was from Marrakesch, Morocco, not Casablanca, Morocco. This is Casablanca: 
+
+::show Humphrey Bogart's movie poster:: 
+
+No, wait, that movie was filmed in a soundstage in Burbank, CA. _this_ is Casablanca. 
+
+::show an aerial clip of the Hassan II Mosque and Casablanca:: 
+
+And also,  try though I might, it's not possible to be in two places at once. Something's wrong! This is exactly the sense my bank had of the situation, too. Its just not possible to be in two places so vastly far apart from each other withdrawing money In so close a timeframe! 
+
+::a clip of nerds nodding their head in agreement:: 
+
+Unless, that is, somebody's invented teleportation and didn't tell me about it. If you're watching this in the year 3,000, then I sincerely hope the 'dated' reference to a time before teleportation gives u a bit of a chuckle and that my Youtube channel blew up.  
+
+::some sort of clip indicating the far future. Maybe flying cars or something? :: 
+
+It wont blow up without you friends . Dont forget to like and subscribe. Spare a nod for the algorithm. They pay me in open source software and coffee. I need the ad revenue. 
+
+Anyway. in theory, there's nothing wrong with each transaction. Both transactions were properly authenticated - "I" 
+::show a person doing air quotes with the word "I" in quotes show on the screen :: 
+entered the same pin into both ATM machines on the first try. I was wearing a hoodie (it's basically required if you want to live in San Francisco) and a covid mask, and had the same color skin in both cases. 
+As far as the bank is concerned, both withdrawals in isolation pass the on-the-spot smell test. Taken together, however, it is clear that something more sinister is afoot. Somebody has stolen some money from my account!
+::show a shady hacker in front of a computer monitor::
+As it happens, I really *was* in Casablanca, Morocco, for a conference. I love that place! And my tummy loves Tagine. Very much. 
+::picture of tagine:: 
+So somebody was in San Francisco , where I live, trying to deprive me of my coffee and tea money! 
+::another video of a thief in the dead of knight:: 
+It was probably some exploitative venture capitalist - those people can be pretty shady sometimes! 
+::picture of a happy grinning person going into a room in an office tower, then another shot establishing them entering the room, but we see it's the thief in the dead of knight:: 
+We'll leave the question of whodunnit to Daniel Craig (show picture of the *Glass Onion: Knives Out*) and for another time. 
+::Daniel Craig in Knives Out::
+Imagine what this looked like to my bank. Two discrete transactions separated by vast distances in geography. Signal, or noise? 
+::a spinning world globe with green blips over SF and Morocco, one twenty seconds from the other (with some sort of rapidly advancing clock showing a few mins passing. As soon as the second green blip appears a split second passes and both two green blips turn into red blips and a square is drawn around them, implying a connection :: 
+The two events form a *complex event*. And detecting these complex events is critical to business in a modern world. Let's look at a tried and true technology to help us detect these events and work with them in our code: Esper, which supports Complex Event Processing (CEP). 
+::show the Esper website, maybe looking at the wayback machine:: 
+Esper is not a new technology - it's been around for decades! I remember watching interesting demos in 2008 about how people were using Esper to aid in intelligent decisioning for all sorts of things.
+::video of the esper website on the wayback machine::
+It's one of those things where, if you need it, you _need it_. Esper provides a full blown query language that - at first blush - looks like SQL. 
+::some sort of image suggesting that sql is the new interface for data access; show couchbase NIQL, Cassandra CQL, Greenplum, the apache calcite project, Spanner, etc.:: 
+It even supports the basics of a SQL `select` query. The difference is that Esper also makes it trivial to work in terms of windows - counts, timeframes, etc. We couldn't possibly begin to appreciate everything that's possible, but let's see how we might solve the problem of fraud detection in a trivial fashion with Esper's complex queries. 
+
+Esper works kinda like a database. You publish events, data, that Esper will persist and then evaluate. It's sort of like continuous queries in other technologies that have them like Coherence, MongoDB, PostgrSQL, etc.
+
+Simple enough on paper, sure, but then lots of things are simple enough on paper. Like writing Chinese characters. But as soon as you bring skywriting into the mix, things get nuts! 
+::A plane following the path of a chinese character against a Bly sky ::
+Or maybe
+::a person looking at the sky, then looking at a biplane parked outside, then looking at a piece of paper with some complex chinese characters on it, and then making a surprised face::
+There are a lot of moving parts to an Esper application, many of which are invariant from one use of the library to another. So, i extracted it all in an auto configuration and spring boot starter available at this coordinated on Maven central : `com.joshlong`:`esper-spring-boot-starter`:`0.0.1`  . 
+::show the mavencentral.com listing for the auto configuration:: 
+You're welcome! 
+
+::show the spring initializr, a new project, and then show adding that esper-spring-boot-starter dependency:: 
+
+It provides default implementations of all the various objects but you can override any of the bean definitions in typical Spring Boot style by defining a new bean of your own. 
+::picture of a a model wearing a leaf and boots walking down the runway::
+
+We care about two things: configuring the `Configuration ` object and creating / deploying queries and then adding listeners to those queries. To do that work you'll need a reference to the `Configuration`, `EPCompiler`, and `EPDeploymentService`.
+
+To start with well work with two events: the `WithdrawalEvent` and the `CustomerCreatedEvent`. 
+
+::show the events definitions:: 
+
+Well create a client to manipulate our bank accounts, and it in turn will publish these messages as appropriate. 
+
+::show the client::
+::show the use of the client:: 
+
+Let's bring Esper into the mix and have it evaluate queries and emit events. Well start with a very simple query that should seem familiar if you've ever used SQL. Were going to run through a few examples so I extracted out the setup into a separate method called `register` which in turn creates, compiles, and deploys an expression . Then it attaches listeners to that expression that'll be invoked when the query matches. 
+
+Heres the first one. It's just select * from customerCreatedEvent. In our client usage, we're creating X number of customers so we should expect to see X lines of output. 
+
+::show the first register::
+
+In the second example we're getting a smidge more sophisticated, adding a where clause. 
+
+In the third example, things are finally starting to get interesting. Here, were create a partition - which is basically a group by expression - that evaluates the query against records for a particular user. We can then ask Esper to look any two given expressions and see if they have the same user but different locations AND if the events took place within a certain window of time of each other, in this case 5 minutes 
+
+Run the code. In this case we're running the two events within immediate succession of each other, but realistically you'd probably want to space things out a little to simulate real world interactions. Either way, this query would work. 
+
+Weve attached a different listener to this expression. This time the listener sees the keys and values for both events and is able to turn them both back into WithdrawalEvents. At this point we can do any number of things, including publishing a Spring `ApplicationEvent` using the Spring `ApplicationEventPublisher`, or publishing the event as a message into a Spring Integraton flow over a `MessageChannel`. 
+
+Cuff him boys! 
+
+::show cops chasing a criminal in some cartoony black and white clip:: 
+
+Complex event processing has seemingly endless applications. The real world is full of discrete events that human intelligence can contextualize and categorize. and now, with the help of intelligent infrastructure, so can our services. 
+
+Do you want to become more intelligent, just like your software? Dont forget to like and subscribe to this video, friends. Spare a nod for the algorithm.  
+
+
+## Changelog
+- 2023-01-06 1:24:4 - complex event processing with Esper
+- 2023-01-12 14:33:42 - Could i build a Spring Integration Esper inbound adapter?
+- 2023-01-15 2:56:12 - I had to publish the library to Maven Central [[2023-01-15 | Publish esper Config as autoconfig to maven central? It would make the video easier]] - this is done now.
+- 2023-01-15 14:50:12 - added a blog https://joshlong.com/jl/blogPost/complex-event-processing-with-esper.html`
+- 2023-01-20 12:41:40 - I produced the video and its on YT staged, but it needs a thumbnail
+- 2023-01-21 17:43:18 - done

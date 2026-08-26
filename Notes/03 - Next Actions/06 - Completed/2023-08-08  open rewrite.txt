@@ -1,0 +1,7 @@
+# 2023-08-10 | open rewrite explorations 
+
+I wanna do a video! I wanna. I need to. I NEED to. 
+
+## Changelog
+- 2023-08-08 18:2:31 - here's a good walkthrough https://docs.openrewrite.org/concepts-explanations/recipes 
+- 2023-08-10 17:31:48 - I spent the afternoon hacking with Alex Boyko and we put togther the folowing recipe that does something kinda useful

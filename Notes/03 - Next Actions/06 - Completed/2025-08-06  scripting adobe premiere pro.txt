@@ -1,0 +1,51 @@
+# 2025-08-07 | scripting adobe premiere pro
+
+## goals
+i really want a tool that does everything i do for my videos and then lets me dive into the text editing: 
+
+- take the artifact (`screen.mov`) and lay it out below the movie (`movie.mov`)
+- resize the movie and then put a track matte filter on it for asset with a circle image in it 
+- then do color correction on both
+- do audio correction on both
+- nest the matte and the movie and scale it to 25% and put it on the same spot in the video (on the right, flush almot with the right edge of the video)
+- then do text editing deleting all the pauses and all the filler words
+
+
+
+
+---
+## how to script premiere pro 2025
+---
+add an effect 
+[Premiere UXP Add Effects](https://www.youtube.com/watch?v=4LPk6zcX5s0)
+---
+you can't. 
+
+but you _can_ script the premiere pro 2025 beta. I had to go to the `beta` tab in the `Creative Cloud Desktop` app and install the beta. 
+
+i also installed `Adobe UXP Developer Tools` and then from there i can point to a folder and open it. 
+
+## resources
+the hub for the UXP for PP [Link](https://developer.adobe.com/premiere-pro/uxp/)
+
+[Premiere Pro Scripting Guide](https://ppro-scripting.docsforadobe.dev)
+[GitHub - AdobeDocs/uxp-premiere-pro-samples](https://github.com/AdobeDocs/uxp-premiere-pro-samples/)
+[Latest Premiere Pro topics - Adobe Creative Cloud Developer Forums](https://forums.creativeclouddeveloper.com/c/uxp-for-premiere-pro/105)[Latest Premiere Pro topics - Adobe Creative Cloud Developer Forums](https://forums.creativeclouddeveloper.com/c/uxp-for-premiere-pro/105)
+
+## More resources
+![image](2025-08-06%20%20scripting%20adobe%20premiere%20pro_attachments/B8DC3149-A6DE-4DB7-8B34-25B9533F44B4.png)
+
+[Learn UXP For Premiere Pro](https://youtu.be/EbtndtElBUg?si=PSoyYoEjjWHyFxPd)
+
+here's a robst example demonstrating setting properties [uxp-premiere-pro-samples/sample-panels/3psample-panel/html/src/keyframe.ts at main · AdobeDocs/uxp-premiere-pro-samples · GitHub](https://github.com/AdobeDocs/uxp-premiere-pro-samples/blob/main/sample-panels/3psample-panel/html/src/keyframe.ts#L93)
+
+## type definitions! 
+i found some types for it here [Link](https://developer.adobe.com/premiere-pro/uxp/assets/28782e3c213f34773022232cc57071aa/types.d.ts)
+
+download this and then go to your Webstorem > JavaScript > Libraris> Frameworks and then Add a Framework, pointing it to this type defintion file. Now youll get useful type definitions when writing the code.
+
+at the bottom of this page, there's a nice link: Typescript Definition File - [Link](https://developer.adobe.com/premiere-pro/uxp/ppro_reference/) _WHY WOULD THEY BURY THE LEDE_ thiis is what i was looking for this entire damn time lol 
+
+## Changelog
+- 2025-08-06 19:25:54 - 
+- 2025-08-07 1:42:50 - i found a typescript definition! huzzah! 

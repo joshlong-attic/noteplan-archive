@@ -1,0 +1,62 @@
+# 2023-01-29 | springone essentials roundup post
+
+https://docs.google.com/document/d/1lhbtW1bpEUz_G87KTXEV0Q3Et4lj4mc9GZJb4A2hyC8/edit#heading=h.fwlzku5qp8vq
+
+Working with Jennifer Kraft and Rita Mariachi and Alisha 
+
+## goal 1 : write a post for Rita so it goes on the vmware blog and in a newsletter recapping S1E 
+
+Write This Month in Spring! I have an idea for this month's Spring NL. Since our virtual event takes place towards the end of the month, how about you write your intro as a recap of SpringOne then I can send out the NL on January 30th, thus being able to capture your post-event thoughts quicker than having readers wait for the February issue. If you are good with this idea, I will need your recap by Friday, January 27. I plan to send an email/reminder with this same information.
+
+Hi, Spring fans! Welcome to another installment of _This Month in Spring_! As I write this I'm in New York City at a watch party for the SpringOne Essentials. 
+
+- rage (eco) talks about the exciting opportunities implied by Spring
+- James Watters looks at how spring can help with cloud smart apps for k8s 
+- Juergen: aot, crac, leyden, Jakarta ee, java 17+, https://spring.academy/  
+- Thomas wuerthinger (graalvm founder) and Sebastien deleueze on AOT and GraalVM and more
+- Sandra Alghrimm and Deleuze look at Azure Spring Apps 
+- Ryan Morgan and Microsoft's Amanda Silver look at ASA Enterprise 
+
+
+//// 
+
+- ragu talks about the extended scope of springone essentials 
+- James Watters talks about the amazing opportunity of building cloud smart, multi cloud applications using spring and its ability to run anywhere 
+- Juergen: aot, crac, leyden, Jakarta ee, java 17+, https://spring.academy/  
+- Thomas wuerthinger (graalvm founder) and Sebastien deleueze on AOT and GraalVM and more
+- Sandra Alghrimm and Deleuze look at Azure Spring Apps 
+- Ryan Morgan and Microsoft's Amanda Silver look at ASA Enterprise 
+
+
+## Live from New York... it's SpringOne Essentials! 
+Hi, Spring fans! I'm in New York City as I write this. I came to see host a SpringOne Essentials watch party for folks who registered for that here in New York City. I joined a good crowd here at the VMware New York City office, did a presentation introducing some of my favorite features in the Spring ecosystem, and then we joined thousands and thousands from all around the world to watch the SpringOne Essentials livestream.  
+
+If you weren't there... you missed out! It was awesome, but have no fear: I took notes! There was a lot of really cool stuff, and I couldn't hope to cover it all; after all even the abbreviated _Essentials_ took nine hours to introduce! But I'll try. 
+
+## the Cloud Natives
+The opening day's keynotes were the tl;dr for the detailed sessions that would follow. In it, we were joined by Raghu Raghuram, who introduced the scope of SpringOne Essentials and connected the amazing opportunities awaiting application developers using Spring to the opportuiites 
+
+Then VMWare SVP James Watters took the stage to talk to the idea of building cloud smart software and systems, which are systems and software designed and able to run on multiple clouds, a requirement in the modern era of utility cloud computing infrastructure. 
+
+## Spring is coming
+Then, Spring cofounder and legend Jürgen Hoeller took the stage to talk about the exciting new opportunities implied by Spring Framework 6.0 and Spring Boot 3.0. He looked at the support lifetimes for Spring, release dates, support lifetimes, and how they coincide with Java release dates. Then he got right into the new baselines for Spring Framework 6.0, which requires Java 17+ and Jakarta EE 9+. He also spoke to some exciting implications for the new release, looking forward and contextualizing what is here today with how it'll apply to what will come tomorrow. He spoke about the new AOT engine in Spring Framework 6.0, which makes it trivial to generate GraalVM native image-ready applications that startup instantly and take vanishingly small amounts of RAM. While the AOT engine is here today, in Spring Framework 6.0, it'll surely play well with Project Leyden, which is an effort to offer a spectrum of opt-in optimizations for a JVM application, conceivably including AOT-like native images. Coordinated Restore at Checkpoint (CRaC) is an OpenJDK feature that provides a fast start and immediate performance for Java applications. It's not yet GA, but there are some interesting opportunities for Spring developers already. 
+
+## GraalVM and Spring Boot
+Next up, Thomas Wuerthinger (the GraalVM project founder) and Sebastien Deleueze took the stage to dive deep into what GraalVM is, and specifically what the `native-image` compiler offers Spring developers with the new AOT engine in Spring Framework 6.0. This was one of my favorite segments; Sebastien is one of the people who kickstarted the AOT work in Spring so many years ago, and Thomas cofounded GraalVM. You don't often get to hear from two people more steeped in a particular technology and discipline than these two! 
+
+## Azure Spring Apps 
+Next up, Microsoft's Sandra Ahlgrimm joined Sebastien to bring us up to date on the latest and greatest in Azure Spring Apps, the cloud platform jointly developed platform by the Spring team and Microsoft. Then, VMware VP Ryan Morgan and Microsoft CVP Amanda Silver took the stage to look at the new and novel Azure Spring Apps Enterprise, which bundles even more amazing features for Spring developers wanting to develop and deploy cloud native services on Azure Spring Apps. 
+
+
+
+
+
+
+
+## goal 2: do a TMonthIS that looks like at this month in Spring and links to the tanzu blog that Rita publishes on the vmware blog (not just josh's corner) 
+
+
+
+## Changelog
+- 2023-01-19 13:29:54 - 
+- 2023-01-29 13:20:11 - published

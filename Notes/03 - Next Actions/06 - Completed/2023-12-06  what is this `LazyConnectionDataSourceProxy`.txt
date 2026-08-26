@@ -1,0 +1,16 @@
+# 2023-12-06 | what is this `LazyConnectionDataSourceProxy`
+
+[Suggestion to support LazyConnectionDataSourceProxy · Issue #15480 · spring-projects/spring-boot · GitHub](https://github.com/spring-projects/spring-boot/issues/15480#issuecomment-1840367822)
+
+Maybe i could do a spring tips video on data sources in spring boot 
+
+- How to configure multiple of them 
+- How to configure connection pool properties 
+- embedded datasource builder 
+- AbstractRoutingDataSource
+- LazyConnectionDataSourceProxy
+- Getting them from JNDI 
+- 
+
+## Changelog
+- 2023-12-06 23:58:48 - I saw juergen talking about it on slack

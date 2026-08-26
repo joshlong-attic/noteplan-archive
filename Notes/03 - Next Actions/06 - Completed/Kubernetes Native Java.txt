@@ -1,0 +1,9 @@
+# 2022-10-10 | get exemption for Kubernetes Native Java from Pearson / livelessons
+ - legal: I got an amendment form Julie Pfifer about Pearson Livelessons 
+ - I want to organize work around this book using Get Things Done 
+
+* [x] I should publish a blog with the announcement of both the new Livelessons videos. Julie Sent me details >2022-01-29 
+
+## Changelog
+- 2022-03-01 21:41:21 - 
+- 2022-10-10 18:5:24 - I secured this from julie a long time ago

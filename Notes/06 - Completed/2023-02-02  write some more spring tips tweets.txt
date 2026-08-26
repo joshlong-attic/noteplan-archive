@@ -1,0 +1,7 @@
+# 2023-02-02 | write some more spring tips tweets 
+
+Potential topics for this time around: 
+ - using the actuator endpoint I built for dependencies 
+
+## Changelog
+- 2023-02-02 12:51:37 - I need to queue up like a dozen of them and then not worry about it for a while 

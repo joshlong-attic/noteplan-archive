@@ -1,0 +1,8 @@
+# 2023-10-13 | Bruno Lowagie on coffee software show
+
+It all came about because I want to contribute some graalvm native image support to itext users (see [[2023-10-12 | follow up with iText]])
+
+## Changelog
+- 2023-10-12 5:54:38 - ii want to get him, the iText pdf creator to come on my show. He's at a film festival this week tho so ive scheduled it for the 22nd of October 2023 
+- 2023-10-12 6:39:44 - this is his profile https://lowagie.com
+- 2023-10-13 13:54:26 - the two guys with whom I made contact are actually coming o SF this weekend so ill be able to meet them and show them around hopefully in person! 

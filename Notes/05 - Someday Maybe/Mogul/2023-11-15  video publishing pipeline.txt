@@ -1,0 +1,10 @@
+# 2023-11-16 | video publishing pipeline
+
+
+- here's our version of the code [GitHub - dashaun/youtube-analysis-assistant](https://github.com/dashaun/youtube-analysis-assistant) 
+- Here’s a good article about turning whisper into an API exposed via Flask from within a Docker image [OpenAI Whisper tutorial: Creating OpenAI Whisper API in a Docker Container tutorial](https://lablab.ai/t/whisper-api-flask-docker)
+
+## Changelog
+- 2023-11-15 23:25:28 - dashaun had a good idea lets use du'ans YouTube analysis assistant to automate some stuff for YouTube videos. I think it could be turned into a more production grade service 
+- 2023-11-15 23:26:46 - the trouble is that the original reads the YouTube video transcripts and then does analysis on them; but getting transcripts legally seems difficult. so how about we switch things up: given video file, we'll concurrently publish the video and submit the video to Amazon transcript, get the transcript that way, then publish the new image, tags, and description to the YouTube video. We could even use Spring batch to, given a directory of files with the pattern {videoId}.mov, download the video from our account as the creator, then retroactively run them through this process, updating the videos already published 
+- 2023-11-16 0:48:51 - Wha about using OpenAi whisper to do the text translation? Its easy enough to run it urself. We could deploy it as a standalone python based service on k8s. Same as i do with the audio muxing code right now [Introducing Whisper](https://openai.com/research/whisper)

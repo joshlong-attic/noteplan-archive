@@ -1,0 +1,3 @@
+# 2022-02-09  | update Synology
+
+https://www.synology.com/en-us/releaseNote/DSM?model=DS1621xs%2B#ver_42218-2 

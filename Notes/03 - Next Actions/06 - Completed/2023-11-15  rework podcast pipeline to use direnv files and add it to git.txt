@@ -1,0 +1,6 @@
+# 2023-11-15 | rework podcast pipeline to use direnv files and add it to git
+
+`export M_VAR=$(lpass show some-lastpass-key-name --password)`
+
+## Changelog
+- 2023-11-15 23:31:51 - 

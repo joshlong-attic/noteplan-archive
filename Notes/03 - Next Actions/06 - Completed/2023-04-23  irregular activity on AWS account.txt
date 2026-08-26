@@ -1,0 +1,100 @@
+# 2023-04-25 | irregular activity on AWS account
+
+Hello,
+
+Your AWS Account may be compromised! Please review the following notice and take immediate action to secure your account.
+
+We detected abnormal activity in your AWS account that matches the pattern of unauthorized access. This activity is related to your AWS Access Key AKIAJXEK337IHZIUZYRQ belonging to User root, which may indicate that this Access Key and the corresponding Secret Key are compromised.
+
+This poses a security risk to your account (including other account users), could lead to excessive charges from unauthorized activity, and violates the AWS Customer Agreement or other agreement with us governing your use of our service. To protect your account from excessive charges, we have temporarily limited your ability to use some AWS services. To remove the limits, please follow the instructions below. 
+
+If you do not stop the unauthorized usage and contact AWS within five (5) days, your account may be suspended in order to protect you from unauthorized usage and charges. To further protect your account from excessive charges, we may terminate any suspected unauthorized resources on your account. Please note that some resources may not be recoverable once terminated.
+
+FOLLOW THE INSTRUCTIONS BELOW TO SECURE AND RESTORE YOUR ACCOUNT.
+More detailed instructions for each item can be found in the “What do I do if I notice unauthorized activity in my AWS account?” guide in AWS public documentation: https://aws.amazon.com/premiumsupport/knowledge-center/potential-account-compromise/
+
+Step 1: Delete and rotate the exposed AWS Access Key AKIAJXEK337IHZIUZYRQ. To delete IAM User Keys go to your AWS Management Console here: https://console.aws.amazon.com/iam/home#users. To delete Root User Keys go here: https://console.aws.amazon.com/iam/home#security_credential.
+
+If your application uses the exposed Access Key, you need to replace the Key. To replace the Key, first create a second Key (at that point both Keys will be active) and then modify your application to use the new Key.
+
+Then disable (but do not delete) the exposed Key by clicking on the “Make inactive” option in the console. If there are any problems with your application, you can reactivate the exposed Key. When your application is fully functional using the new Key, please delete the exposed Key.
+
+NOTE: Only rotating and deleting the exposed key may not be sufficient to protect your account, see Step 2.
+
+We also recommend enabling multi-factor authentication (MFA) on your AWS account for increased security. You can find more information here: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_enable.html
+
+Step 2: Check your CloudTrail log for unsanctioned activity.
+Check your account for any unsanctioned activity such as creation of unauthorized IAM users and/or associated passwords (login profile), access keys, policies, roles or temporary security credentials by checking your CloudTrail log, and immediately delete them.
+
+NOTE: Deleting IAM users may impact production workloads and should be done carefully.
+
+Step 3: Review your AWS account for any unauthorized AWS usage.
+Check your account for any unauthorized usage such as EC2 instances, Lambda functions or EC2 Spot bids by logging into your AWS Management Console and reviewing each service page. You can also do this by checking the "Bills" page in the Billing console by going here: https://console.aws.amazon.com/billing/home#/bill
+
+Please keep in mind that unauthorized usage can occur in any region and that your console displays only one region at a time. To switch regions, use the drop-down menu in the top-right corner of the console.
+
+Step 4: [IMPORTANT] You must respond to the existing Support Case or create a new one to confirm completion of the steps above in order to restore access to your account, prevent suspension, and apply for a billing adjustment, if applicable.
+
+While logged in to your account, access the Support Center and reply to the existing Support Case to confirm completion of steps 1-3. If you cannot find an existing Support Case, please create a new one by going here: https://console.aws.amazon.com/support/home?#/
+
+If you need help completing the steps to secure your account, let us know through the Support Case. You can request a phone call or chat session for immediate assistance.
+
+If you believe that your account is secured and there is no unauthorized access or usage, please contact us immediately via the Support Case to confirm this in writing.
+
+Any billing adjustment related to unauthorized charges will be considered after the account is secured.
+
+Thank you for your immediate attention to this matter.
+
+Sincerely,
+Amazon Web Services
+
+Amazon Web Services, Inc. is a subsidiary of Amazon.com, Inc. Amazon.com is a registered trademark of Amazon.com, Inc. This message was produced and distributed by Amazon Web Services Inc., 410 Terry Ave. North, Seattle, WA 98109-5210
+
+
+Amazon Web Services <no-reply-aws@amazon.com>
+1:38 PM (3 hours ago)
+to me
+
+
+===============================================================
+To share your experience or contact us again about this case, please return to the AWS Support Center using the following URL: https://console.aws.amazon.com/support/home#/case/?displayId=12580149781&language=en
+
+Note, this e-mail was sent from an address that cannot accept incoming e-mails. To respond to this case, please follow the link above to respond from your AWS Support Center.
+
+===============================================================
+
+Don’t miss messages from AWS Support when you need help! Update your contact information:
+https://console.aws.amazon.com/billing/home#/account
+
+If you receive an error message when visiting the contact information page, visit:
+https://aws.amazon.com/premiumsupport/knowledge-center/iam-billing-access/
+
+AWS Support:
+https://aws.amazon.com/premiumsupport/knowledge-center/
+
+AWS Documentation:
+https://docs.aws.amazon.com/
+
+AWS Cost Management:
+https://aws.amazon.com/aws-cost-management/
+
+AWS Training:
+http://aws.amazon.com/training/
+
+AWS Managed Services:
+https://aws.amazon.com/managed-services/
+---
+
+Here are the old base64 encoded values from my k8s secret: 
+AWS_ACCESS_KEY :: QUtJQUpYRUszMzdJSFpJVVpZUlE= :: b'AKIAJXEK337IHZIUZYRQ'
+AWS_ACCESS_KEY_SECRET :: VzNINTZrMnFrYWRhYjRJN2R5VWNrLzYwSFZkbnFTV1pDcHBZZWtZcQ== :: b'W3H56k2qkadab4I7dyUck/60HVdnqSWZCppYekYq'
+AWS_REGION :: dXMtZWFzdC0x :: b'us-east-1'
+
+
+
+## Changelog
+- 2023-04-23 17:8:19 - deleting this key AKIAJXEK337IHZIUZYRQ ; I had to delete it because I can only have two access keys available at a given time anyway GCP_CREDENTIALS
+- 2023-04-23 17:9:10 - creating a new access key AKIA57KBGH77ODSRFNGG (check lastpass for the secret) 
+- 2023-04-23 17:18:30 - added the old values for posterity
+- 2023-04-23 17:27:28 - i need to figure out whether my synology has all the downlaods, too
+- 2023-04-25 11:41:49 - the services should be redeployed. I am going to call this good. fingers crossed that podcast goes out successfully this thursday :)

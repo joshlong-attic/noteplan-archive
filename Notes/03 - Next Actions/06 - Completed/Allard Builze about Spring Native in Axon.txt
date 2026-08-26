@@ -1,0 +1,6 @@
+### 2022-02-07 | ping Allard Builze about Spring Native in Axon
+
+Hes looking for a quick debrief on the latest and greatest Spring Native stuff
+I sent him an email inquiring if tonight woul work  
+
+* [x] Allard Builze about Spring Native in Axon meeting tonight at midnight >2022-02-04 @00:00 @done(2022-10-09 17:23)

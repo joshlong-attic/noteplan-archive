@@ -1,0 +1,9 @@
+# 2023-12-16 | help @langchain4j on Twitter with the langchain4j spring boot starters 
+
+[Extracted OpenAI Spring Boot starter into a separate module by langchain4j · Pull Request #361 · langchain4j/langchain4j · GitHub](https://github.com/langchain4j/langchain4j/pull/361/commits)
+
+
+They asked me to make sure they didn’t do anything 
+
+## Changelog
+- 2023-12-16 23:7:58 - 

@@ -1,0 +1,54 @@
+# 2025-10-05 |  cloudfoundry days  2025 in frankfurt, germany
+
+
+```
+
+Hello you have been on-boaded to Kuhn-Labs! This foundation is running on VCF stack with access to Nick's GPUs and is publicly accessible!
+
+You may view ops man at:
+https://ndc.kuhn-labs.com
+
+user: kl_viewer
+password: mooQuo9eev3aixaroohaeng4iu5baig4
+
+
+You access Apps Man at:
+https://login.sys.tas-ndc.kuhn-labs.com/
+
+
+user: josh
+password: higeRohZieth6ce2baexee3kee7Aengi
+
+cf cli login:
+cf login -a https://api.sys.tas-ndc.kuhn-labs.com -u josh -p higeRohZieth6ce2baexee3kee7Aengi
+
+
+Tanzu Hub URL: 
+https://tanzu-hub.kuhn-labs.com/
+
+Tanzu Hub Login: 
+tanzu_platform_admin
+Eo9kahHah8vo2Airiezi8eil3sheid1k
+
+Grafana URL:
+https://grafana.sys.tas-ndc.kuhn-labs.com/?orgId=1&refresh=1m
+
+Grafana Login:
+admin // Q5jLaJ-xLyePEzxuPx5uMNBeq4DMyAt7
+
+If you have any questions - feel free to reach out!
+models available:
+
+
+```
+
+
+
+[Displaying image.png](https://chat.google.com/u/0/api/get_attachment_url?url_type=FIFE_URL&content_type=image%2Fpng&attachment_token=AOo0EEUhqmpyiFSdEOWBLTYi37l%2FuOnYO8RWgcHg8BrOuL2Ek11OkqLx0xCvRgPl7T8cdrbcHew7%2F4MK03xml3oECiq61eNLXtN%2B5IEaM37RbZQXhlcqStJ8kYbnIeiTrESE2JHkneqHEkcfaWpu5GjVmJAEAc8zr9Djnu64LUvaA7X4BGDnA9PL9RFoD4Q3zqHwbCdYFyJUUD4H4Q4KpMuClvHi%2FDhqz94uuUmGmqn7PXZJ0pPXa%2FhFxV%2F70RLKLGuWBVSOkN%2F7ckZ6YI7vkbiTX%2FMCWRtYe7uFdbcQSYhmDlQ8iMR%2B160xJt8eqY7zCW87HGk6xaLf82Q4PmOYlz%2Bd%2BfPzVUUFm1Q05o7%2F1TF52%2BXE9vczP4Ni1E579UHpl1Y%2B0W0x0Mvn%2B44jJzPLNS%2BgW%2BvElWBBfSvsAGYz8yKp0Ii4Fpa89wv6WIa07zz1BbF0Be1uDlIC3WTEQTdVAZlRdJrupdMcFU0lxez%2Bznlrj7OUpqQsHCtuXONL5xT4ny1d0fE72QfHDPn3TVl5ds32iZ4%2Brl8YYPaZ%2FpOt9ExXZqV3JiTFa8mGctjGVc5dPCZg7iGzdWeZDxIfpBuJxKK%2B&allow_caching=true&sz=w3920-h2306)
+
+corby's app has good details on binding autowiring cf ai modesl 
+[GitHub - cpage-pivotal/cf-mcp-client: Tanzu Platform Chat](https://github.com/cpage-pivotal/cf-mcp-client)
+
+
+## Changelog
+- 2025-10-05 21:19:18 - 

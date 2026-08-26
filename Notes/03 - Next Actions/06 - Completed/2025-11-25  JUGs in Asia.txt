@@ -1,0 +1,102 @@
+# 2025-11-25 | JUGs in Asia
+---
+
+## Bangkok (Thailand)
+### 1. 
+### Thailand Java User Group (THJUG)
+Likely the main Java community you care about while in Bangkok.
+- **Name:** Thailand Java User Group (THJUG)
+- **Scope:** Java / JVM developers in Thailand, centered on Bangkok  
+- **Website:**[http://thjug.com](http://thjug.com)![image]()  
+- **Facebook Page:**[https://www.facebook.com/thjug/](https://www.facebook.com/thjug/)![image]()  
+How to contact:
+- Message the **THJUG** Facebook page.
+- Check the site / page for announcements of meetups, slides, and organizer names.
+---
+
+### 2. 
+### Java User Group Thailand (JUGTH) – Facebook Group
+Looks like a more generic “Java User Group Thailand” community.
+- **Name:** Java User Group Thailand (JUGTH)
+- **Platform:** Facebook group – [https://www.facebook.com/groups/jugth/](https://www.facebook.com/groups/jugth/)![image]()  
+How to contact:
+- Join the FB group and DM admins or post asking about upcoming Java/JVM meetups in Bangkok.
+---
+
+## Kuala Lumpur (Malaysia)
+### 3. 
+### JVM User Group Malaysia (JUG Malaysia)
+This is the official JUG for Malaysia, based in KL.
+- **Name:** JVM User Group Malaysia
+- **Scope:** JVM / Java community in Malaysia, based in **Kuala Lumpur**.
+	- Listed in the official Java User Groups directory as “JVM User Group Malaysia – Kuala Lumpur, Malaysia.”  
+- **Facebook Group:**[https://www.facebook.com/groups/jug.my/](https://www.facebook.com/groups/jug.my/)![image]()  
+Activity:
+- Recent posts about meetups in 2024 with local and international speakers, so it’s **active**.  
+How to contact:
+- Join the Facebook group and ping organizers via group posts or DMs.
+- Events are usually announced as FB events in that group.
+---
+
+## Ho Chi Minh City (Saigon, Vietnam)
+I can’t find a standing “Ho Chi Minh City Java User Group” that’s branded specifically as HCMC JUG in late 2025.
+What *does* exist is a national JUG plus other tech groups in Saigon.
+
+### 4. 
+### JavaVietnam.org – National JUG
+- **Name:** JavaVietnam.org – Vietnam Java User Group
+- **Scope:** National Java user group; historically involved with communities and events in Ho Chi Minh City and across Vietnam.  
+- **Website:**[https://javavietnam.org](https://javavietnam.org)![image]() (listed in their profile)  
+- **Twitter/X:**[@javavietnam](https://x.com/javavietnam)![image]() – bio: “The largest JUG in Vietnam”.  
+How to contact:
+- Use the contact info on **javavietnam.org** (forms / email) or DM them on X.
+- Ask specifically about **Saigon/HCMC-area meetups**; they may be running or know of Java-leaning subgroups under broader Saigon tech meetups.
+
+### 5. Other relevant Vietnam Java communities (not HCMC-specific)
+Not exactly what you asked for, but potentially useful context:
+- **Ha Noi Java Developers Meetup / Hanoi Java User Group** – active in Hanoi via Meetup; shows that organized Java communities in Vietnam tend to be national or Hanoi-centric rather than HCMC-centric.  
+
+### Reality check for HCMC
+Older commentary on “Java communities in Ho Chi Minh City and Vietnam” already noted that city-specific Java JUGs were hard to find, with more generic FOSS/tech communities instead.  
+So: for **Ho Chi Minh City**, your best Java-specific contact is:
+> **JavaVietnam.org / @javavietnam**, and then ask them what’s currently happening in Saigon.
+---
+
+## Hoi An (Vietnam)
+Hoi An is small and mostly tourism-focused; I can’t find any Java/JVM user group or JUG there at all.
+Closest useful things for Java:
+- **Da Nang Java-related events** – Da Nang (about ~45 minutes from Hoi An) has Java-developer-oriented **masterclasses and conferences** (e.g. “Clean Architecture Masterclass”, “Practical Microservices Masterclass” for Java developers).  
+But these are **events**, not a standing JUG with contact details.
+So for **Hoi An**, realistically:
+- Use **JavaVietnam.org** (above) as your JUG contact.
+- For in-person dev-ish stuff, look at Da Nang events and Da Nang tech meetups, which are the nearest real tech hub.
+---
+
+## Koh Samui (Thailand)
+Similarly, for **Koh Samui** I don’t see any Java or JVM user group at all.
+What you *do* have there:
+- Strong **digital nomad / remote worker communities** (e.g. “Digital Nomads Thailand” and similar FB groups) that sometimes have devs, but they’re not Java-specific.  
+So for Koh Samui:
+- For **Java community**, you’re effectively going to route through the **Bangkok JUGs**:
+	- *[facebook.com/thjug](https://www.facebook.com/thjug/)![image]()  
+	- **Java User Group Thailand (JUGTH)** – [facebook.com/groups/jugth](https://www.facebook.com/groups/jugth/)![image]()  
+- Locally on Samui, you’d plug into:
+	- Digital-nomad FB groups and co-working spaces; if you want to bootstrap an ad-hoc Java meetup, that’s probably your best channel.  
+---
+
+## Quick recap / TL;DR contacts
+**Bangkok**
+- *[facebook.com/thjug](https://www.facebook.com/thjug/)![image]()  
+- **Java User Group Thailand (JUGTH)** – [facebook.com/groups/jugth](https://www.facebook.com/groups/jugth/)![image]()  
+**Kuala Lumpur**
+- **JVM User Group Malaysia** (official JUG) – [facebook.com/groups/jug.my](https://www.facebook.com/groups/jug.my/)![image]()  
+**Vietnam (for HCMC + Hoi An)**
+- **JavaVietnam.org (Vietnam J[@javavietnam](https://x.com/javavietnam)![image]()  
+**No dedicated Java JUGs found** in:
+- **Ho Chi Minh City** (city-branded) – use JavaVietnam.org and local generic dev meetups.  
+- **Hoi An** – nearest tech scene is Da Nang events.  
+- **Koh Samui** – no Java JUG; use Bangkok JUGs + digital-nomad groups.  
+If you want, I can draft a short “hey, I’ll be in town, can we meet / can I speak?” intro message you can reuse for each group.
+
+## Changelog
+- 2025-11-25 2:19:38 - 

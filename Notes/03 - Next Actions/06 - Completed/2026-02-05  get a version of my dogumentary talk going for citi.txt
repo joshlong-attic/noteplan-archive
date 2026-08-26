@@ -1,0 +1,11 @@
+# 2026-02-05 | get a version of my dogumentary talk going for citi 
+
+purnima is goign to be there so i need to find ways to work **cloudfoundry** and our other core messaging into it 
+
+[SpringOne Tour - Citi](https://go-vmware.broadcom.com/LP=3130)
+
+i'm doing two things: my normal talk then an all-day workshop. need to prepare a little bit of both. 
+
+## Changelog
+- 2026-02-05 17:10:40 - the event is 18 february 
+- 

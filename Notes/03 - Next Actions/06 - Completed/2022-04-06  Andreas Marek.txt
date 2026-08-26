@@ -1,0 +1,23 @@
+# 2022-04-07 | Andreas Marek
+## Links 
+- https://github.com/atlassian-labs/nadel
+
+## Changelog
+- 2022-04-06 20:45:51 - started podcast
+- 2022-04-07 14:58:4 - published
+
+## Title 
+GraphQL Java founder Andi Marek
+## Description 
+Hi, Spring fans! In this installment of a Bootiful Podcast, Josh Long (@starbuxman) talks to the  GraphQL Java project founder and lead, Atlassian engineer, and Spring GraphQL cofounder Andi Marek (@andimarek). 
+
+
+## Intro 
+
+- Hi, Spring fans! 
+- i'm on standby for jury duty 
+- not so much going on this week. Indvertently ive taken two weeks of time off. Huh! I sure hope i'm not compelled to serve in jury duty :( I want so badly to be at devnexus next week. 
+- and of Course the springone tour! the first event - chicago - is nearly. Here! Im so looking forward to catching up with folks there! 
+- my colleague Tiffany is in town. She and I r copresenting in chicago and at spring io. Its going to be all about how to build awesome Kubernetes operators using spring and spring native. You all know how much I love me some spring native. That stuff is amazing. Ive been using it to build infrastructure and to scale out the little atoms of my systems. Amazing. 
+- todays guest is also an amazing guest im happy to have on the show. Today we welcome graphql java founder and lead Andreas Marek (or Andi Marek). The graphql java project is the engine that powers the spring graphql project which youll be able to use with spring framework 5 and spring boot 2.7. indeed, you can already try out the spring graphql spring boot starter on the spring initializer. Just choose spring boot 27. At the time of this recording were at spring boot 2.7 milestones, but that'll trend towards a ga release sooner rather than later, since all spring boot releases come out on a 6 month cadence. andreas and rossen stoyanchev, who's also been on this humble podcast two different times already, have worked together to provide a concise, elegant integration for graphql that works well, and consistently, with Spring. Andi works at Atlassian, who also use a considerable amount of Grapqhl. 
+- thank you andi for taking the time! And for the rest of u: I hope u get something from this episode. Remember, spring grapqhl support and spring boot 2.7 are both just around the corner so listen to episode, kick the tires and get the bits, and let us know how u like it! Enjoy! 

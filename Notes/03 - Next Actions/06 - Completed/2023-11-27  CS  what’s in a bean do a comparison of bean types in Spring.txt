@@ -1,0 +1,10 @@
+# 2023-11-27 | CS | what’s in a bean? do a comparison of bean types in Spring 
+
+- @Bean 
+- repository beans 
+- functional configuration 
+- how you can register your own beans with the lower level APIs like @ImportRegistrar 
+- AOT 
+
+## Changelog
+- 2023-11-27 0:15:20 - that imbecile dan Vega did a video of this sort and it got 21k view! Ive done this comparison a billion times! I could prolly just extract it from the Let’s Code series, or just do it again from memory it’d be trivial 

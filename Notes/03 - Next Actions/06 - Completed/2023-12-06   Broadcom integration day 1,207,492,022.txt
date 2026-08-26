@@ -1,0 +1,47 @@
+# 2023-12-06 |  Broadcom integration day 1,207,492,022
+
+## RSUs
+- different than other companies ; they grant equity to most employees 
+- grant RSUs to a vast majority of eligible employees 
+
+## hsa and fsa transition information 
+
+[Link](https://integrationinfo.broadcom.com/-/media/Mercer/Broadcom/Documents/HSA-and-FSA-Transition-Information.pdf?rev=ef04a80b45b94f97ab2d01532a7d0675&hash=223D99A12220D8C3EBC1D0C42111850D) 
+### HSA/FSA rollovers 
+Tl;DR: enroll in health care and choose HSA 
+---
+Broadcom and VMware use the same vendor to administer HSAs (HealthEquity). If you elect an HSA-eligible medical plan for 2024 and open a new HSA through the Broadcom plan, HealthEquity will recognize you as the owner of two HSAs and will automatically combine your two accounts effective January 1, 2024. If you do not elect an HSA-eligible plan with Broadcom, your VMware HealthEquity HSA will become a non-employer sponsored HSA, and effective January 1, 2024, you will be responsible for paying the monthly HSA administration fee. In either case, your VMware HSA account will remain active if there is a current balance. HealthEquity will not send a new HSA card. You can continue to use your existing debit card until it expires.
+**Flexible Spending Account (FSA)**
+If you are currently enrolled in a Healthcare FSA, Limited-Use FSA, and/or Dependent Care FSA, submit any remaining 2023 claims to TRI-AD, your VMware FSA administrator. You have until December 31,
+2023, to incur an eligible expense and until March 31, 2024, to submit expenses for reimbursement from your FSA. Any balance remaining in your VMware FSA after March 31, 2024, will be forfeited. Because the VMware plan is ending on December 31, 2023, there will be no rollover of any remaining FSA dollars. Be sure to use your remaining FSA account before the end of the year.
+---
+
+The Benefits Portal requires a unique username / password which im storing under the Bitwarden key `broadcom-benefits-portal` with a username and password
+
+---
+I enrolled in supplemental life insurance so the bears win $ when I die. i need to submit evidence of insurability, however. 
+
+*Required Forms*
+*Please complete your Evidence of Insurability form provided by New York Life*
+*New York Life will require that the participant complete an Evidence of Insurability (EOI) form, as your Voluntary Term Life Insurance election is above the Guaranteed Issue amount for the benefit. If your email address is on file, New York Life will send you an email with a link to the online EOI form; if your email address is not on file, New York Life will send you a paper EOI form, which should be completed and returned to New York Life via mail at New York Life Group Insurance, P.O. Box 20310, Lehigh Valley, PA 18003-9924, or via fax to 1-800-440-0856. If you have any questions, contact New York Life customer service directly at 1-800-732-1603.*
+
+Also I got this after completing enrollment. 
+**
+*Please complete your Evidence of Insurability form provided by New York Life.*
+*Complete the online or paper form provided directly to you by New York Life to allow them to approve any pending coverage. Your coverage will not take effect until New York Life approves your application. If you do not submit evidence of insurability within 60 days, your coverage increase will be declined. You may request an increase at a later date date, subject to evidence of insurability requirements. If you need an additional form or have any questions, contact New York Life customer service directly at 1-800-732-1603.*
+*Dependent Verification Requirements*
+*If you have enrolled a dependent in medical, dental, and/or vision coverage, you will be required to submit documentation, such as a birth certificate or federal tax return to verify your dependent's eligibility for coverage and continuing relationship. If you don't provide the required documentation, your dependent will be removed from coverage. You will receive a notification within a few weeks of enrollment with information on how and where to submit your documentation and the due date for doing so.*
+***How to Verify***
+
+The link goes to:
+
+[Link](https://broadcom.cba.alight.com/site/SSO?sso=d331c405-d0ff-4565-a95a-724b2203e455)
+
+## attachments 
+![file](New%20Note%20-%2011.0850_attachments/Your%20Benefits%20Summary.pdf)
+![file](New%20Note%20-%2011.0850_attachments/Enrollment_Page.pdf)
+![file](New%20Note%20-%2011.0850_attachments/Enrollment_Page-confirmation.pdf)
+![image](New%20Note%20-%2011.0850_attachments/Screenshot%202023-12-06%20at%2011.12.59%E2%80%AFAM.png)
+
+## Changelog
+- 2023-12-06 10:23:17 - 

@@ -1,0 +1,86 @@
+# 2026-04-07 | schengen visa in/out tracking
+
+
+---
+Here's what gemini says: 
+
+Exactly. You’ve hit on the most important day for your calculation: **the day you leave.**
+To make your trip (March 30 – April 30) work, the rule is that on **April 30**, when you look back at the previous 180 days, the total number of days spent in the Schengen Area must not exceed 90.
+However, there is one small but vital nuance to your "60 days" math:
+
+### The "Continuous Compliance" Rule
+The requirement isn't just that you are under the limit on your last day; you must be under the limit for **every single day**of your stay.
+
+- **On March 30 (Entry Day):** You look back 180 days. You must have at least one day available to legally enter.
+- **On April 15 (Middle of Trip):** You look back 180 days. You must still be at 90 days or fewer.
+- **On April 30 (Exit Day):** You look back 180 days. This is the "final check."
+
+### Why your "60 days" logic is the safest bet
+Since your planned trip from March 30 to April 30 is roughly **32 days** (counting both the entry and exit days), you are effectively "using up" 32 days of your 90-day allowance.
+If you have spent **60 days** in Schengen in the six months leading up to April 30, you would hit exactly **92 days** total ($60 + 32 = 92$), which would be an **overstay**.
+To be safe for a 32-day trip ending on April 30, you should have spent **no more than 58 days** in the Schengen Area in the 180 days prior to your exit.
+
+### Summary Checklist for your April 30 Exit:
+1. **Find the window:** April 30 back to roughly November 1 of the previous year.
+2. **Count the "Old" days:** How many days were you in Schengen during that window *before* this current trip?
+3. **Add the "New" days:** Add the 32 days for your March–April trip.
+4. **The Limit:** If the sum is **$\le 90$**, you are perfectly legal.
+	
+	
+**A quick tip:** If you have several short trips scattered across those six months, some of the "old" days from November might actually "drop out" of the 180-day window while you are sitting in Europe in April, actually giving you *more* time than you thought!
+
+---
+Here's what chatgpt says given the google doc shown below:
+
+You’re **half right**, but the **May 5 date is way off** — and this is exactly where people accidentally cut trips short.
+Let’s tighten it up.
+
+## What you got right ✅
+Yes:
+👉 As of **March 30, 2026**, this person
+**has NOT spent more than 90 days in the previous 180 days**
+We calculated:
+- Only **9 days used** (from October 2025)
+So they’re fully compliant on entry.
+
+
+## Where your conclusion goes wrong ❌
+> “could stay until May 5, 2026”
+That would mean only ~36 days of stay allowed — but they actually have **much more than that**.
+
+
+## The correct way to think about it
+On **March 30, 2026**:
+- Days used: **9**
+- Days available: **81**
+👉 So in theory, they can stay **up to ~81 days from March 30**
+
+
+## Realistic max stay
+- March 30 + 81 days ≈ **around June 18–19, 2026**
+👉 That’s the true upper limit (not May)
+
+## Important nuance (this is the part most people miss)
+Those **9 October days don’t disappear immediately** — they drop off one-by-one starting mid-April:
+- Around **April 14–24, 2026**, those days start falling out of the 180-day window
+- Each day that drops off gives you **+1 extra day of allowance**
+👉 So technically, you might even stretch **slightly beyond mid-June** if timed perfectly
+
+## Clean bottom line
+- ✔ Yes — under 90 days in the last 180 → **legal entry**
+- ✔ Yes — plenty of time left
+- ❌ No — **May 5 is far too early**
+- ✅ Real limit → **mid-June 2026 (approx.)**
+
+If you want to play this smart (and not guess), I can map:
+- Your **exact last legal exit date**
+- Or give you a simple tracker so you always know your remaining days without doing this math again
+Because this rule is unforgiving — but once you understand it, you can use it to your advantage.
+---
+
+
+
+
+## Changelog
+- 2026-04-07 13:3:10 - to know if I have enough valid time to stay in europe, I need to look at the last date of travel (exiting europe) in Europe, and confirm that I have not been in europe for more than 90 days in the last six months. So for the travel in the month of April, ending in early may, I need to be certain that ive not spent more than 90 days in europe since 180 days ago. if I left europe may 5 2026, I need to be sure to not have spent more than 90 days since nov 6 2025
+- 2026-04-07 13:7:10 - heres a worksheet I created looking at dates https://docs.google.com/spreadsheets/d/1dWICGO5maENema86z-mEweQcc78em4cYYvhc7QuMc5U/edit?usp=sharing (a hypothetical)

@@ -1,0 +1,97 @@
+# 2025-01-21 | bertazonni microwave damaged
+
+There's a weird behavior where when the thing is plugged into a circuit it constantly rotates and hums. If we disconnect the circuit or leave the door open it does the right thing. 
+
+The circuit is the fourth from the top on the right column of our circuit switch 
+
+We bought it from Millbrae appliance. Their information is here. It's a standard 2 year warranty. 
+
+![image](2025-01-21%20%20bertazonni%20microwave%20damaged_attachments/millbrae-appliance-receipt.png)
+
+
+
+Here's what chatgpt diagnosed the issue as: 
+---
+ The issue you’re describing with your Bertazzoni microwave sounds like a potential fault with the **door switch mechanism** or the **control board**. Here’s what might be causing it and steps to address it:
+**Possible Causes:******
+
+	1.	**Faulty Door Switch**:
+
+	•	Microwaves typically have multiple door switches that detect whether the door is open or closed. If one of these switches is stuck or malfunctioning, the microwave might think the door is closed even when it’s not, or vice versa.
+
+	2.	**Control Board Malfunction**:
+
+	•	If the control board is damaged, it may be sending incorrect signals to keep the light and motor running when they shouldn’t be.
+
+	3.	**Wiring Issue**:
+
+	•	Loose or frayed wiring within the microwave could cause abnormal behavior like the one you’re experiencing.
+
+**What to Do:******
+**1. Troubleshooting Steps (Basic)******
+
+	•	**Unplug the Microwave**: Since the issue persists when powered, disconnect it from the circuit for safety.
+
+	•	**Check the Door Latch and Switches**:
+
+	•	Open and close the door several times. Listen for a “click” sound each time the latch engages. If you don’t hear it, the door switch could be stuck.
+
+	•	**Inspect for Visible Damage**:
+
+	•	Look for visible damage to the door latch, seal, or hinge that might affect the switches.
+
+
+
+
+**2. Advanced Steps (If You’re Comfortable)******
+
+	•	If you’re comfortable working with appliances:
+
+	•	**Remove the Microwave Cover**: Locate the door switch assembly near the latch.
+
+	•	**Test the Switches**: Use a multimeter to check for continuity in the door switches. Replace any that fail the test.
+
+	•	**Inspect the Control Board**:
+
+	•	Look for burned components or damaged wiring. If you find issues, the control board may need replacing.
+
+
+**When to Call for Professional Help:******
+**Warranty Check:******
+
+
+
+
+Since you bought the microwave last year, check if it’s still under warranty. Most Bertazzoni products come with a **2-year warranty**. If it’s within the coverage period, repairs may be free or at a reduced cost.
+
+
+
+
+Let me know if you’d like help finding a repair service in your area!
+
+
+
+If the problem persists after basic checks or if you’re unsure about handling electrical components, **contact Bertazzoni support** or a qualified appliance repair technician. Explain the issue, and they may provide guidance or recommend service options. 
+---
+
+Here are some recommended folks who can fix it:
+
+![image](2025-01-21%20%20bertazonni%20microwave%20damaged_attachments/Screenshot%202025-01-19%20at%2022.04.13.png) 
+
+This seems most promising: 
+[Link](https://bertazzoniappliancerepairsf.com)
+
+We have 
+**Bertazzoni KOTR30X Over the Range Microwave Hood 30° in**
+**Stainless with 300 CFM**
+**Recirculating Blower**
+---
+If you’re looking for another Bertazzoni over-the-range microwave similar to the KOTR30X, here are some options to consider:
+**Bertazzoni KOTR30XV Over-the-Range Microwave******
+This 30-inch microwave offers a 1.9 cu. ft. capacity, 10 power levels, and sensor controls for reheat and defrost. It features a 300 CFM blower with 4-speed settings and includes a glass turntable and chromed wire shelf.  **Bertazzoni KOTR30MXE Over-the-Range Microwave******
+This 30-inch microwave has a 1.6 cu. ft. capacity and offers 10 power levels. It includes pre-set cooking modes, a timer, and sensor controls for reheat and defrost. The unit is equipped with a 300 CFM blower and features a glass turntable.  **Bertazzoni KOTR24XV Over-the-Range Microwave******
+This 24-inch microwave features a 1.4 cu. ft. capacity, 10 power levels, and sensor controls. It comes with a 300 CFM blower and offers both vented and recirculation installation options. The microwave includes a glass turntable and LED surface lights.  When selecting a model, consider the size that best fits your kitchen space and the features that align with your cooking needs.
+
+## Changelog
+- 2025-01-19 22:0:40 - 
+- 2025-01-21 10:26:9 - tammie said theyll replace it for free, but they dont have the original one that we bought

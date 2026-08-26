@@ -1,0 +1,4 @@
+# 2023-06-02 | tanzu dev center activity feed cronjob needs to be migrated
+
+## Changelog
+- 2023-06-02 17:39:59 - this is fixed. I had to update the code tho as it wasnt working before because the new blog on contenful renders a sightly different incompatible ATOM feed that broke the old processing code.

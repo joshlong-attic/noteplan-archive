@@ -1,0 +1,12 @@
+# 2023-02-06 | hack with java champion Ben Evans to help him setup his book publishing pipeline
+
+Hes written 7 books. This will be his 8th.
+
+_The Well Grounded Java Developer_ is his first book. Against Java 7 betas. 
+
+https://brickexperimentchannel.wordpress.com/2022/11/19/my-youtube-earnings/ 
+
+## Changelog
+- 2023-01-29 12:39:50 - were supposed to meet in 1h20 mins 
+- 2023-02-06 0:36:56 - talking now 
+- 2023-02-06 2:31:10 - we did it! he's got a working pipeline! 

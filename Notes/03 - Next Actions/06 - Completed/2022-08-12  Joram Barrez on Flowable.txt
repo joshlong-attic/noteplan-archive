@@ -1,0 +1,10 @@
+# 2022-08-12 | Joram Barrez on Flowable on a bootiful podcast 
+
+
+## Changelog
+- 2022-08-11 11:36:39 - started a 14m after the hour (fixed in audition file stored in folder)
+- 2022-08-11 11:36:51 - we had an issue and had to cut midstream. Edit it so that we cut out the question 'where did u meet tom?' In the first audio and then restart it in the second 
+- 2022-08-11 11:40:7 - restarted recording 
+- 2022-08-11 12:22:56 - recording failed again so there are at least 3 parts 
+- 2022-08-11 12:38:32 - restarted again
+- 2022-08-12 14:29:14 - ive got an adobe audition session with the episode there. Continue there, as ive made some of the edits already

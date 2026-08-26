@@ -1,0 +1,4 @@
+# 2022-02-05 |  figure out why I don't see updates to my blog on the front page but they get indexed
+
+
+Eg, I added [joshlong-site](https://joshlong.com/jl/blogpost/hammerspoon-shiftit-matt-raible-and-me.html) a .md to github and I can hit the blog itself but the front page doesn't reflect the new entry 

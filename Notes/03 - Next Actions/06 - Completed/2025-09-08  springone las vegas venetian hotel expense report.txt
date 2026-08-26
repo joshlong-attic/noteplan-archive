@@ -1,0 +1,38 @@
+# 2025-09-08 | springone 2025 las vegas venetian hotel expense report
+---
+i stayed in room **43 716** 
+
+venetianlasvegas.com/folio
+**reservation no.:** 458792955965 
+458792955969
+confirmation KLLMF
+---
+![file](2025-09-08%20%20springone%20las%20vegas%20venetian%20hotel%20expense%20report_attachments/chase-statement.pdf) 
+chase statement says they deducted $2.8k 
+
+my receipt 
+![image](2025-09-08%20%20springone%20las%20vegas%20venetian%20hotel%20expense%20report_attachments/IMG_6417.jpg)
+---
+**on sept 8 i got this response from broadcom auditors:**
+Send Back Reason: We have reviewed your expense report. Below is the finding, please assist to updates and resubmit your expense report.
+
+1.Hotel Stay (must itemize) USD 2,915.00
+-Departure date change to "Aug 29, 2025"
+- Please itemize as per below:-
+
+a) Room Rate: USD 525.00 ( USD 175 x 3 nights)
+b) Room Tax: USD 189.30 (USD 63.10 x 3 nights)
+c) Room Rate USD 425.20 (USD 85.04 x 5 nights)
+
+- Room upgrade. Hotel bill stated guest count is 2. Kindly advise the other guests is Broadcom employee or family members. If is for family members, this amount is not reimbursable. Please remove this amount.
+d) Meals USD 14.00 ( Select date Aug 23, 2025)
+e) Meals USD 12.00 ( Select date Aug 26, 2025)
+f)Meals USD 12.00 ( Select date Aug 27, 2025)
+
+** Given hotel bill, total charged only USD1,177.50 , kindly advise the remaining amount USD 1,737.50 should there be another hotel bill with the item charged or this amount is refunded to your credit card.
+-If refunded, please change the amount to actual spent amount only.
+-If not refunded, please provide the complete hotel bill to justify the claims.
+
+## Changelog
+- 2025-09-08 11:20:56 - 
+- 2025-09-08 11:21:20 - got the following reply: 

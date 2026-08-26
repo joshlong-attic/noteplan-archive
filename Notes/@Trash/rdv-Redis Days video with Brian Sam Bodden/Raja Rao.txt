@@ -1,0 +1,20 @@
+# 2022-03-03 | Raja Rao Redis Days video due by end of this month 
+
+Have a call w/ Raja 
+- @ Redis 
+- Head of growth marketing 
+- Redis Stack (repacking of the modules) 
+	- bloom filters
+	- graph 
+	- search 
+	- timeseries
+	- json
+	- key value 
+- the talk would be an unknown amount of time; maybe 45m or 20m? 
+- 1:1, 1:N, N:M relationships in Redis 
+- need to reach out to Brian sam bodden 
+
+So he wants a 45m talk for redis days and then one or more small videos showing modeling that hell then promote online with advertising budget (100k views!) 
+
+## Changelog
+- 2022-03-03 15:25:12 - brian's arriving the week of the 5th of march

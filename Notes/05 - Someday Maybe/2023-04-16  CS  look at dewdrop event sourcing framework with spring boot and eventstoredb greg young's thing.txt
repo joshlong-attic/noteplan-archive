@@ -1,0 +1,8 @@
+# 2023-04-16 | CS | look at dewdrop event sourcing framework with spring boot and eventstoredb (greg young's thing)
+
+I had to get a custom image for arm: https://hub.docker.com/r/eventstore/eventstore/tags not sure if itll work or not 
+
+Ive got my code here https://github.com/joshlong/dewdrop-cqrs
+
+## Changelog
+- 2023-04-16 23:47:9 - https://github.com/matsientst/dewdrop and https://www.eventstore.com/ and https://dewdrop.events/getting-started/

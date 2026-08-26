@@ -1,0 +1,10 @@
+# 2024-04-30 | tagir valeev on a bootiful podcast
+
+- background in Perl
+- findbugs static analysis 
+- findbugs has become spotbugs 
+- joined jetbrains in 2016
+
+
+## Changelog
+- 2024-04-30 0:24:12 - 

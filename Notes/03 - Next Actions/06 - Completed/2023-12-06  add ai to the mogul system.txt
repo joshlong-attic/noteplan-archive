@@ -1,0 +1,5 @@
+# 2023-12-07 | add ai to the mogul system
+
+## Changelog
+- 2023-12-06 9:34:10 - 
+- 2023-12-07 14:20:52 - done

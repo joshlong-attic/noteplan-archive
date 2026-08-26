@@ -1,0 +1,7 @@
+# 2023-01-02 | CS | togglz and feat4j for feature flags
+
+There are a few good options for feature flags in @SpringBoot: @FeatFlip4Java and Togglz. Feature flags help in a continuous delivery pipeline because they make it easy to conditionally disable parts of the codebase that you've committed to `main` but don't yet want the public using 
+
+
+## Changelog
+- 2023-01-02 21:45:12 - 

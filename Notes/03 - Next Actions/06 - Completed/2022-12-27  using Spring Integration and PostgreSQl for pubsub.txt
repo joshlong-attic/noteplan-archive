@@ -1,0 +1,209 @@
+# 2023-01-12 | CS: Spring Integration and PostgreSQl for pub/sub
+
+https://github.com/coffee-software-show/spring-integration-postgresql-pubsub the code works and it's pretty simple _and_ it works well as a Maven app! 
+
+## Thumbnail 
+Slack chat between an engineer and an operations person 
+- A: our service needs messaging, but it'll take a long time to deploy and operationalize 
+- B: what if I said we didn't have to? 
+
+Could the thumbnail of the second character be me? Like, my face and the spring logo in 8-bit ascii art style or something ? 
+
+Or maybe the second face is the guy who wrote the article and wrote the contribution to spring integration and im the first guy? Instead, my character is asking 'we should look into apache kafka for our new service.' And then he replies with 'what if i told you we didn't to?' 
+
+Could there be some way to connect this to the matrix? Red or blue pils? 
+
+
+## code
+### producer
+
+```properties
+server.port = 0 
+```
+make sure to include your own custom `schema.sql`
+
+ 
+```java
+package bootiful.postgres;
+
+import org.springframework.boot.ApplicationRunner;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.context.annotation.Bean;
+import org.springframework.integration.dsl.MessageChannels;
+import org.springframework.integration.jdbc.store.JdbcChannelMessageStore;
+import org.springframework.integration.jdbc.store.channel.PostgresChannelMessageStoreQueryProvider;
+import org.springframework.messaging.MessageChannel;
+import org.springframework.messaging.support.MessageBuilder;
+
+import javax.sql.DataSource;
+
+@SpringBootApplication
+public class ProducerApplication {
+
+    public static void main(String[] args) {
+        SpringApplication.run(ProducerApplication.class, args);
+    }
+
+    @Bean
+    JdbcChannelMessageStore messageStore(DataSource dataSource) {
+        var messageStore = new JdbcChannelMessageStore(dataSource);
+        messageStore.setChannelMessageStoreQueryProvider(new PostgresChannelMessageStoreQueryProvider());
+        return messageStore;
+    }
+
+    @Bean
+    MessageChannel out(JdbcChannelMessageStore messageStore) {
+        return MessageChannels.queue(messageStore, "bootiful-group").get();
+    }
+
+    @Bean
+    ApplicationRunner runner (MessageChannel out) {
+        return args -> out.send(MessageBuilder.withPayload("Hello, Postgres").build());
+    }
+
+}
+```
+
+### consumer 
+`server.port=0`
+
+
+
+```java
+package bootiful.postgres;
+
+import org.postgresql.jdbc.PgConnection;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.boot.autoconfigure.jdbc.DataSourceProperties;
+import org.springframework.context.annotation.Bean;
+import org.springframework.integration.annotation.ServiceActivator;
+import org.springframework.integration.jdbc.channel.PgConnectionSupplier;
+import org.springframework.integration.jdbc.channel.PostgresChannelMessageTableSubscriber;
+import org.springframework.integration.jdbc.channel.PostgresSubscribableChannel;
+import org.springframework.integration.jdbc.store.JdbcChannelMessageStore;
+import org.springframework.integration.jdbc.store.channel.PostgresChannelMessageStoreQueryProvider;
+import org.springframework.messaging.Message;
+import org.springframework.messaging.MessageChannel;
+
+import javax.sql.DataSource;
+import java.sql.DriverManager;
+
+@SpringBootApplication
+public class ConsumerApplication {
+
+    public static void main(String[] args) {
+        SpringApplication.run(ConsumerApplication.class, args);
+    }
+
+
+    @Bean
+    JdbcChannelMessageStore messageStore(DataSource dataSource) {
+        var messageStore = new JdbcChannelMessageStore(dataSource);
+        messageStore.setChannelMessageStoreQueryProvider(new PostgresChannelMessageStoreQueryProvider());
+        return messageStore;
+    }
+
+    @Bean
+    PostgresChannelMessageTableSubscriber subscriber(
+            DataSourceProperties dsp) {
+        var supplier = (PgConnectionSupplier) () -> DriverManager.getConnection(
+                        dsp.determineUrl(), dsp.determineUsername(), dsp.determinePassword())
+                .unwrap(PgConnection.class);
+        return new PostgresChannelMessageTableSubscriber(supplier);
+    }
+
+    @Bean
+    MessageChannel in(
+            PostgresChannelMessageTableSubscriber subscriber,
+            JdbcChannelMessageStore messageStore) {
+        return new PostgresSubscribableChannel(messageStore, "bootiful-group",
+                subscriber);
+    }
+
+    @ServiceActivator(inputChannel = "in")
+    public void handle(Message<String> message) {
+        System.out.println("got the message " + message.getPayload());
+    }
+
+}
+```
+
+
+## core outline 
+
+- everybody likes multifunctional things. 
+	- there are some great examples 
+	- Swiss Army knives 
+	- Transformers
+	- the McGriddle (it's got sweet and savory in one!)
+	- grandparents are just like parents but they give cool christmas gifts just like real people  
+	- this microwave with a toaster 
+	- Dzo which are hybrids between domestic cattle and yaks and - get this - are bigger and STRONGER than their parents.  https://www.wanderlust.co.uk/content/unique-hybrid-animals/ Level up! 
+	- https://www.godownsize.com/7-funny-multi-function-appliances-for-the-tiny-kitchen/ <- see this list for other hilarious entries like microwave toasters; toaster with radio; 
+	- so with all this love for mixing and matching its a little weird that the accepted wisdom is that you cant mix messaging infrastructure and databases. These days, however, lots of messaging systems are built on databases, and lots of databases can support messaging. 
+	- did you know PostgreSQL can be an amazing messaging system as well as an amazing database? 
+	- I didnt until I read this fantastic article by Rafael Winterhalter. He created byte buddy (also see episode of the podcast) and except for the fact that it really should be called byte code buddy I think hes a wonderful person.
+	- PostgreSQL is my all time doubt dutch favorite SQL databases. Its boss sauce software that does many things well.
+	- including messaging. 
+	- yah thats right - you can use some of the built in functions, including  `NOTIFY`, to send messages from one node to another 
+		- demo showing two screens one right next to another one side sends. Request and the other receives it 
+	- so its messaging, and what better way to think about messaging than Spring Integration, which is a pipes and filters enterprise integration framework. 
+	- the world of application integration is rife with asynchronicity and messaging, and spring integration models that perfectly.
+	- its my favorite framework for pulling together disparate pieces of tech is Spring iNtegration. The core is simple: you compose message processing pipelines by writing `IntegratonFlows`, which are composed of components that act on messages. The output of one message is the input to another. A true pipes and filters programming model.
+	- you can work with core concepts like message channels - which connect components - and messages (which are data payloads that pass through your components) and plugin implementations for these core abstraction as necessary.
+	- theres an implicit channel that connects components in Spring Integration. You can make that concept explicit by defining a `messagechannel` bean.  to use the PostgreSQL support, were going to use a MessageChannel that is capable of persisting the messages it sees to PostgresSQL. 
+	- show the integration flows - one to produce one to consume - on left and right sides again 
+
+Let's start with the basics. Ive got two tabs each logged into a PostgreSQL instance. 
+Im using a docker compose instance, btw. 
+Heres the definition. Its also in the source code for this project on github.com/coffee-software-show/.. 
+I use this Postgres configuration a _ton_ so it got to the point that I just put the connection information for my development machine in environment variables. So now both apps will see the same environment variables and apply them to configure the properties `spring.datasource.url`, `spring.datasource.username`, etc.
+Neat. 
+Lets see it in action 
+On the left tab I will listen to 'mq', which is an arbitrary name 
+On the right tab, I will notify 'mq' of an arbitrary payload 
+I return to the left tab and listen again and there is the message I sent 
+Oooh ahhh <crowds in hushed excitement>
+Let's head to the spring initializr my second favorite place on the internet. i hope you know what my first is. Its production. Obviously. But do you know what my third is? This channel. It should be yours, too. Like and subscribe, will ya? Spare a nod for the algorithm, won't ya?
+Anyway, lets call this producer
+Add a few dependencies 
+	- Postgres 
+	- Integration 
+	- Jdbc 
+Open in the IDE  
+Before we can get started we need to install some schema from Spring Integration. You can open the schema with cmd + shift + a or whatever the equivalent is in other operating systems 
+Copy and paste it. Make sure to UNCOMMENT the function at the bottom. 
+Then pipe that right into your database. dont ask questions. What could go wrong? 
+
+Well start at thee beginning,  just like F Scott Fitzgerald with 'the Great Gatsby' or Kurt Vonnegut in 'Slaughterhouse-Five' 
+And yes I used ChatGPT to come up with those literary references. Sue me! I cant do everything around here. 
+Well build a spring event listener that'll run when the app starts up and inject a MessageChannel to send out a message.
+We want the channel we use in this app to be durable, and to store its data in PostgreSQL so well create a `JdbcChannelMessageStore` and name it `jms`
+(Show the anime 'is this ...' Butterfly meme with 'is this Java Message Service?')
+Then finally well create the MessageChannel itself, and use the JdbcchannelMessageStore 
+Run the program and then login to the database to inspect the results. There it is, in black and white, or white and black, the serialized contents of our message in our database. 
+Does anybody else feel like theyre peeping at things they shouldn't when they gaze upon serialized data? 
+Yuck.
+Now back to the lab again 
+This time create a new module called consumer 
+Same as last time jdbc integration and psotgresql
+Create the same JdbcChannelmessageStore (the link between the two apps is the DB that these channels reference, so make sure that you've  
+
+ 
+
+
+	- in an era of rising austerity and inflation, consolidation is inevitable. this isn't always desirable but at least insofar as having distinct infrastructure for both messaging and databases is concerned, maybe less *is* more. 
+
+## edits 
+1:20 : show a ‘2023 new year’s resolutions picture and one bullet point: ‘use the word “rife”’ and then put a green checkmark next to it indicating its done 
+
+
+## Changelog
+- 2022-12-27 2:12:40 - lots of amazing opportunities here. 
+- 2023-01-02 1:57:32 - here's the article that inspired it https://www.javaadvent.com/2022/12/using-postgres-as-a-message-queue.html
+- 2023-01-09 10:6:57 - Coffee Software
+- 2023-01-12 12:59:40 - fixed some issues, scheduled for publication
+- 2023-01-12 12:59:51 - uploaded a thumbnail
+- 2023-01-12 12:59:56 - i dont know how but the original premiere edit of the video is lost to time, so i took the export, and put that on a new timeline and then layered new visuals on top of that :( 

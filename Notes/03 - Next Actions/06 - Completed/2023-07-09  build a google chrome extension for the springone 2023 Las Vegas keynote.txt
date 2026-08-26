@@ -1,0 +1,15 @@
+# 2023-07-09 | build a google chrome extension for the springone 2023 Las Vegas keynote
+
+I want something that, when you select java 8, castigates you for doing so. We could do this specifically int he context of the springone 2023 keynote. 
+
+Use chatgpt to write a browser plugin that talks shit to me when I select java 8 on the legacy Initializr for Dave and my keynote: “warning! Legacy alert! Play sirens and then prompt “Are you from the distant distant past? Why would you ever use a version of java that’s nearly 10 years old? Do you hate having money and security?” And when I select .war “make .jar not .war!” With a peace and a spring leaf logo” and auto select .jar again and then say “fixed it for you.”
+
+Maybe I could build something that does an internet-a-venti on style intervention? 
+
+you choose 8, and an alarms blare; and a door opens w me running into the room, deactivating the alarm, and looking at them, saying “what’s wrong with you?? Listen with your heart and your minds. Java 17 is the required baseline for boot 3”
+
+Maybe the extension could even be a real extension we market for SpringOne ?? :-) the Spring Intervention extension
+
+## Changelog
+- 2023-07-08 23:4:28 - 
+- 2023-07-09 12:1:40 - I got something working last night 

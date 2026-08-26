@@ -1,0 +1,8 @@
+# 2022-04-07 | Tanzu Community Edition (TCE) Exploration with Tiffany
+
+## Get Started
+
+- https://tanzucommunityedition.io/docs/v0.11/getting-started-unmanaged/
+
+## Changelog
+- 2022-04-07 21:47:55 - Tiffany helped me get it all installed; I deployed an app; there was much rejoicing

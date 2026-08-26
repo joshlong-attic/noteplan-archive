@@ -1,0 +1,17 @@
+# 2024-03-11 | ST | getting started with Spring Boot
+
+- start.spring.io (both curl and the site)
+	- `curl` 
+- spring boot cli 
+- jhipster
+- the IDEs (fyi: theyre also using start.spring.io!)
+	- jetbrains ultimate only
+	- eclipse spring tool suite
+	- vs code (which is in part based on sts)
+- spring cli 
+	- why? cuz it also supports ugprades! 
+- 
+
+
+## Changelog
+- 2024-03-11 15:16:26 - basically a quickl look at the myriad ways to incept a spring boot project 

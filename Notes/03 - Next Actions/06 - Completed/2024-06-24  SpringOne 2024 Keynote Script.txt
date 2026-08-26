@@ -1,0 +1,46 @@
+# 2024-06-24 | SpringOne 2024 Keynote Script 
+
+By Josh Long, Cora Iberkleid, and Dr. Mark Pollack 
+
+**22 mins**
+
+## Beats
+- We wanted a theme for our keynote but didnt want to rehash the tired old Spring Petclinic example. but we do like pets
+- Let’s build a pet adoption agency 
+- Who doesn’t like dogs? 
+- I love dogs. I have a dog. Hes terribad. Reminds me of Prancer. 
+- All dogs, even the bad ones, deserve a good home
+- start.spring.io GraalVM, Web, Data JDBC, PGVector, OpenAI, Modulith, AMQP, and OAuth Resource Server, etc. 
+- go to build and comment out the Resource Server dependency 
+- specify SQL DB connectivity credentials 
+- Add a package for adoptions 
+	- Build a controller that lets you post to update the `owner` field of the `Dog` to reflect the new owner 
+- We finished this but theres a lot of work involved in adopting a dog. We need to update other modules. 
+- Let’s build a  kennel service. 
+- demo `ApplicationModulelistener`
+- We can enable republished events and initialize the schema. Watch. Now we publish the event and then pull the plug on the machine and the event is republished 
+- Nice! We have a well structured system. 
+	- We can ensure it stays that way using ApplicationModules.verify()., Aldo get living documentation with` Documenter(ApplicationModules)`
+- We publish the message to another module in the same codebase. But what if the kennel service was actually a different microservices? It’s an older Spring Boot module using 2.7 and Spring Integration. 
+- Easy. Add `@Externalized` to the message ad then add the requisite `amqp` or `kafka` starter 
+	- Make sure `Externalized#target` points to the destination in the broker 
+	- Nice! The other service got the message. Although, looking at it, it’s using the creakingly ancient Java 17 and Spring Boot 2.7. Something will have to be done about that… 
+	- OH WELL. for another time, surely. 
+- Anyway! We were able to adopt prancer. But we knew his ID. It’s 45. How is someone else to find him? 
+- We need an assistant to help find him 
+- Spring AI to the rescue 
+- Dr. Pollack enters the chat and gives us a brief overview of the history of AI (and scares off a smelly Python developer or something lol)
+- Define the `ChatClient` 
+- Give it a user prompt. AI responds "im an AI, we dont have pets." 
+- Give it a system prompt about being an assistant at Springs Pet emporium . AI responds with a disappointed message, but at least it sounds like it should be able to do this job.
+- `VectorStore`s 
+- introduce the RAG pipeline (`QuestionAnswerAdvisor`) 
+- Nice! It found Prancer, but how is the rest of the program to work with this news? 
+- introduce output mapping and schema.  (`DogAdoptionSuggestion.class`)
+- I would also love it if the LLM could schedule a pick up time (the new function support gets used here) 
+- 
+
+![file](2024-06-24%20%20SpringOne%202024%20Keynote%20Script_attachments/output.mov)
+
+## Changelog
+- 2024-06-24 19:38:47 - 

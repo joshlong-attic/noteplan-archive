@@ -1,0 +1,9 @@
+# 2023-12-02 | review tagir valeev's new java book
+
+
+Here's the book [100 Java Mistakes and How to Avoid Them](https://www.manning.com/books/100-java-mistakes-and-how-to-avoid-them)
+
+He gave me a code I can use to get a free copy: `valeev-C825`
+## Changelog
+- 2023-12-02 0:24:42 - he wants copy for the back cover, which im more than happy to provide ! 
+- 2023-12-02 15:46:12 - done

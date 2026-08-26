@@ -1,0 +1,19 @@
+# 2023-11-08 | GitHub universe day 1
+
+ ## appwrite 
+
+![image](2023-11-08%20%20GitHub%20universe%20day%201_attachments/Screenshot%202023-11-08%20at%204.32.56%E2%80%AFPM.png)![image](2023-11-08%20%20GitHub%20universe%20day%201_attachments/Screenshot%202023-11-08%20at%204.30.09%E2%80%AFPM.png)
+It's all open source!! [Appwrite · GitHub](https://github.com/appwrite)
+
+Reach out to Vincent (Wen Yu) Ge at Vincent@appwrite.io for more dumb questions and hand holding 
+
+
+
+
+
+
+
+## Changelog
+- 2023-11-08 14:30:3 - https://docs.github.com/en/copilot/getting-started-with-github-copilot?tool=jetbrains#prerequisite
+- 2023-11-08 14:50:48 - docker scout is from the atomist integration! It supports security and supply chain scanning and more. $9 per repo / month beyond the initial 3 repositories
+- 2023-11-08 16:6:30 - appwrite.io interesting BAAS

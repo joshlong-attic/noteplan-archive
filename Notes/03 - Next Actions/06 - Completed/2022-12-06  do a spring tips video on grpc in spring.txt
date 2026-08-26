@@ -1,0 +1,11 @@
+# 2022-12-06 |  ST | grpc in spring
+
+- spring cloud function grpc 
+- spring cloud function graph cloud event 
+- spring cloud gateway grpc 
+- spring cloud contract grpc 
+-  https://github.com/yidongnan/grpc-spring-boot-starter 
+
+## Changelog
+- 2022-12-06 14:51:41 - does it work with native? AOT?
+- 2022-12-06 14:53:34 - https://github.com/yidongnan/grpc-spring-boot-starter 

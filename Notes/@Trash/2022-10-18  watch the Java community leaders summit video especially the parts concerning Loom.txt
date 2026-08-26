@@ -1,0 +1,6 @@
+# 2022-10-18 | watch the Java community leaders summit video (especially the parts concerning Loom)
+
+https://www.youtube.com/watch?v=lOhKrFaB5xY 
+
+## Changelog
+- 2022-10-18 12:16:30 - this was held yesterday

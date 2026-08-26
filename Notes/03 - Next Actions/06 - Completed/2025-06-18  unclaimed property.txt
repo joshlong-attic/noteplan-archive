@@ -1,0 +1,23 @@
+# 2025-06-18 | unclaimed property
+
+I got a letter from Assurant / Geico saying I had unclaimed property and if I didnt respond before June 1 (lol), it'd be sent to the california unclaimed property thing. 
+
+
+See the image below [1]
+![image](2025-06-18%20%20unclaimed%20property_attachments/my-letter.png)
+
+I sent them an email and they told me that it had been to sent to the state [2]
+![image](2025-06-18%20%20unclaimed%20property_attachments/Screenshot%202025-06-18%20at%2013.53.18.png)
+
+So then I went to the state controller office (SCO?) and created an account. It's in bitwarden at ucpi.sco.ca.gov with username `starbuxman`
+
+I then went to their site and did a search. Turns out I had some unclaimed money from back when I lived in Santa Clarita. Nice. Also, they have the unclaimed money (it's like $476!) but I can't _claim_ it yet. Sigh. So I'll have to check back in a month or whatever. 
+
+In the meantime, here's the confirmation that I 'checked out' with the money from santa clarita (like $38 lol). I moved from Santa Clarita in 2012, so that was 13 years ago, at least. I should get interest!
+![image](2025-06-18%20%20unclaimed%20property_attachments/Screenshot%202025-06-18%20at%2013.43.26%20-%2025.3480.png)
+
+June 1 came and went. But it's not fully migrated to the California thing. 
+
+## Changelog
+- 2025-06-18 13:43:53 - 
+- 2025-06-18 13:55:52 - 

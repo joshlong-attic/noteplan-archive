@@ -1,0 +1,20 @@
+# 2022-06-16 | Bootiful Podcast with Sebastien Deleuze
+
+## Title 
+Spring Framework contributor Sébastien Deleuze on GraalVM, AOT, project Leyden, and WebAssembly
+
+## Description 
+Hi, Spring fans! In this installment Josh Long (@starbuxman) talks to Spring Framework contributor Sébastien Deleuze (@sdeleuze) on GraalVM, AOT, project Leyden, and WebAssembly.
+
+## Introduction 
+
+- Hi, Spring fans! Welcome to another installment of a Bootiful Podcast! How are ya today? 
+- i've been on the road with my daugher Kimly. We visited Toronto, Canada and now were in Berlin, Germany. 
+- I love traveling because, wherever I go, I have friends I get to see for the first time since the pandemic made the world seem so vast. Yesterday, my daughter and I went to Hamburg, Germany - a quick two hour train ride away - to see my favorite Hamburger, Spring Tools lead Martin Lippert, who has been on this very show before. He showed my daughter and me SUCH a good time. We ate like royalty and saw the heights and spread of Hamburg, by foot, boat, train and car. It was amazing! Thank you, thank you, THANK YOU, so much Martin! I owe you. You have always taken such good care of me, but to go out of your way to find ways to make this experience pleasant for my little girl? You're a gentleman and a saint. 
+- I love the Spring team. I consider them close friends (which, in a lot of ways, can be stronger than family) and it warms my heart to see them. I went to the UK and spent some of the weekend with my friend Dr. Syer, who took the time to show me the beautiful city of Ramsgate. I spent one of the most memorable evenings with my friend Rossen, who helped me to see new aspects of London. Then I went to Spain with my partner and her mother and Spring IO founder Sergi Almar personally came out and showed us an amazing time in a beautiful city an hour away from Barcelona. Then, to come here to Germany and have Martin show us around? Yah. What a privilege. Im feeling particularly grateful as I record this. These people are my heroes and inspirations and I so appreciate their boundless kindness to not just me, but also, my family. Thank you.
+- Now, of course I didn't come to Berlin just to visit with colleagues and friends. 
+- I also just spoke at this absolutely massive conference called We Are Developers that had, I heard, as many as 8,000 people. It was a cross disciplinary conference, but still - I had the second largest room (after the main stage on which the keynote was held) and it could handle 450 people. But I also had people standing! It's all kinda surreal to me. I went from years of doing talks in my pajamas to doing presentations in Barcelona and Berlin in front of packed rooms with more than a thousand and more than 500 peoples respectively! I would be lying if I didn't say it felt good. I needed it. 
+
+## Changelog
+- 2022-06-16 11:48:56 - we recorded this episode this morning about half an hour ago
+- 2022-06-16 21:7:54 - published

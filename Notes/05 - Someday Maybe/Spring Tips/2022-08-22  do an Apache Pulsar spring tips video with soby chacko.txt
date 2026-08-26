@@ -1,0 +1,45 @@
+# 2022-08-22 |  Apache Pulsar spring tips video with soby chacko
+
+
+## script
+
+Suggestion from soby: Josh - in the tips video, it would be nice to demo various options for error handling in Pulsar consumer (available as Boot properties), our approach that overrides the native Pulsar error handling, and manual ack/nack options etc.
+I think we should also cover all the various subscription modalities 
+Batch listeners , too! 
+Hint at possibilities for integration, spring cloud stream, and aot 
+ 
+
+## notes 
+- Mary Grygleski is working on apache pulsar demos, too! See this talk she's doing at IntelliJ idea conf https://pages.jetbrains.com/intellij-idea-conf-2022/ *'Event Streaming and Processing Using Apache Pulsar, Mary Grygleski'*
+- apache pulsar 
+- we have a spring project https://github.com/spring-projects-experimental/spring-pulsar  
+- some of Tim's demos: 
+	- https://github.com/tspannhw/airquality-amqp-consumer 
+- https://github.com/spring-projects-experimental/spring-pulsar
+- https://github.com/spring-projects-experimental/spring-pulsar/tree/main/tools/pulsar/docker
+- sample app https://github.com/tspannhw/spring-pulsar-airquality
+- https://github.com/tspannhw/airquality-mqtt-consumer
+- https://github.com/tspannhw/airquality-amqp-consumer
+
+There's even an OSS manager (inside Apache!) for apache pulsar built w/ Spring Boot! https://github.com/apache/pulsar-manager 
+
+
+https://docs.spring.io/spring-pulsar/docs/current-SNAPSHOT/reference/html/#quick-tour
+
+### Notes
+-  default subscription type is exclusive, like rabbitmq. U can use it for work stealing by default 
+- you can't have more than subscription to the same topic. So if u start the app twice with the barcoded subscriptionName then itll fail 
+- subscriptionType = "exclusive|failover|shared"
+- *failover* is equivalent to consumer groups in Kafka; gives u message ordering per partition ; you can have multiple consumers. this requires partitions
+- *shared* you wont have message ordering; that's a proper work stealing queue tho. 
+- *key shared* is slightly dffferent b/c it treats the key (header) as the partition predicate, and messages are ordered when they consumed in terms of that predicate 
+	- `pulsarTemplate .newMessage("Hello Pulsar World!").withMessageCustomizer(messageBuilder -> messageBuilder.key("a").value("avalue"))` // key for key shared subscription
+- *exclusive* u can only have one consumer per subscription; you care about message ordering ; this is **default** if you don't specify a subscription type 
+- if I want to broadcast data, like a `topic` in JMS, then the subscription name should be different for each consumer (the subscription is the consumer group, and u can only have one consumer in a consumer group) 
+- 
+
+## Changelog
+- 2022-09-15 10:35:41 - starting the conversation with Chris Bono and Soby Chacko 
+- 
+## Changelog
+- 2022-08-22 0:11:14 - reached out to him yesterday re [the following blog ](https://spring.io/blog/2022/08/16/introducing-experimental-spring-support-for-apache-pulsar). Sony is down to help get me setup but wants to wait a couple of weeks to see a milestone released and then hell walk me through the basics 

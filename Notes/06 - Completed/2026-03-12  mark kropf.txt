@@ -1,0 +1,12 @@
+# 2026-03-12 | mark kropf
+
+100% public, it's all open source. Here's the repo:
+
+https://github.com/supaku/agentfactory
+
+The Spring AI integration is across four packages: agent provider, A2A protocol (client + server), MCP server exposure, and Spring AI Bench compatibility. Start with the provider if you want to get your hands dirty fastest.
+
+YouTube sounds great. I'm wide open the next few weeks but heads up I'll be in Japan April 1-13.
+
+## Changelog
+- 2026-03-12 11:6:45 - 

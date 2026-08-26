@@ -1,0 +1,18 @@
+# 2022-03-21 | Book flights to SpringOne tour chicago
+
+See schedule here and Tasha’s note in slack 
+https://tanzu.vmware.com/developer/springone-tour/ 
+I need to book tickets for :
+Chicago
+April 26–27, 2022
+Plus an extra day - the 28th - plating food at the food kitchen 
+Convene
+16 West Adams Street
+Chicago, IL
+
+[Google Sheets - create and edit spreadsheets online, for free.](https://docs.google.com/spreadsheets/d/17LxRtLa50gtCe8K5SEXCrpjwhe1cJ8c2n_hqNNLWWn8/edit#gid=1366596870)
+Were staying a day late for the charity work (its the thursday) 
+
+## Changelog
+- 2022-03-10 12:30:26 - Gotta login to vmw google drive 
+- 2022-03-21 14:49:18 - finished booking on tripit Trip Record Locator :    

@@ -1,0 +1,6 @@
+# 2023-09-19 | fix joshlong-appearances-feed
+
+-  java-21 git:(main) k logs pod/joshlong-appearances-feed-cronjob-28253040-msfj8
+
+## Changelog
+- 2023-09-19 21:4:49 - 

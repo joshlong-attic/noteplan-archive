@@ -1,0 +1,6 @@
+# 2023-02-05 |  CS | Jimmer a new ORM that supports spring GraphQL 
+
+ [Before entering | Jimmer](https://babyfish-ct.github.io/jimmer/docs/before/)
+
+## Changelog
+- 2023-02-05 19:32:58 - not sure if this is gonna be good 

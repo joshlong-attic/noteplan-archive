@@ -1,0 +1,7 @@
+# 2022-08-15 | add spring boot trampoline to spring tips
+
+I remembered it and recommends it to winch, great little tool to manage boot builds locally (along w testcontainers for infra)
+
+## Changelog
+- 2022-08-08 9:21:39 - this is dependent on [[2022-08-08 | move spring tips spreadsheet back to google docs]]
+- 2022-08-15 17:58:38 - done

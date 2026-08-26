@@ -1,0 +1,25 @@
+# 2023-01-15 | upgrade `hints` library
+- to use spring boot 3
+- add support for using the ROME RSS/ATOM library (see https://github.com/developer-advocacy/blog-promotion/blob/main/src/main/java/blogs/Main.java#L42)
+- make sure to publish a new version 
+- add hints for the Jetbrains Exposed library
+- add hints for Atmosphere websocket 
+
+
+
+## to update
+ * [x] hints (move to spring boot 3, java 17): new version is `com.joshlong:hints:0.0.3-SNAPSHOT` @done(2023-01-13 19:46)
+ * [x] liquibase sample @done(2023-01-13 14:51)
+ * [x] twitter4j sample (I hit an non-critical issue related to log4j: https://issues.apache.org/jira/browse/LOG4J2-2649). I filed an issue explaining what I'd discovered with the twitter4j project https://github.com/Twitter4J/Twitter4J/issues/401  @done(2023-01-13 18:28)
+ * [x] fabric8 kubernetes java client sample @done(2023-01-15 02:54)
+ * [x] liquibase sample @done(2023-01-13 17:48)
+ * [x] official kubernetes java client sample: NB the hints library is no longer required as I donated the hints to the official client library so this update will be about removing anything particular to hints @done(2023-01-13 13:46)
+ * [x] spring graphql sample @done(2023-01-13 14:21)
+ * [x] ROME (RSS/ATOM) @done(2023-01-13 19:46)
+ * [x] publish to Maven central @done(2023-01-15 02:54)
+
+## Changelog
+- 2022-12-29 5:40:23 - https://github.com/joshlong/jetbrains-exposed-orm-native-hints (it might've moved to `joshlong-scratch`)
+- 2023-01-13 13:42:23 - I've upgraded the library. 
+- 2023-01-13 14:23:19 - I've upgraded the spring graphql sample; it's no longer required to use the hints. I contributed the hints to the official Spring for Graphql project.
+- 2023-01-15 2:54:56 - we're done.

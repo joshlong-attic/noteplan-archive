@@ -1,0 +1,22 @@
+# 2022-05-19 | Mark Hazell on a Bootiful Podcast
+
+
+## Title 
+Devoxx UK organizer and VoxxedDays cofounder Mark Hazel on running great conferences 
+
+## Description 
+Hi, Spring fans! In this installment, Josh Long (@starbuxman) talks to Devoxx UK organizer and Voxxed Days cofounder Mark Hazell (@mrhazell)
+
+Hi, Spring fans! In this installment, [Josh Long (@starbuxman)](https://twitter.com/starbuxman) talks to Devoxx UK organizer and Voxxed Days cofounder [Mark Hazell (@mrhazell)](https://twitter.com/mrhazell).
+
+
+## Introduction 
+Hi, Spring fans! Welcome to another installment of a Bootiful Podcast! As I record this I'm in beautiful, bootiful, bella Barcelona, Spain! Barcelona is most famously knowing for the happy-making and horrid hangovers of the seemingly mostly sunny, Sangria-laden evenings spent in camaraderie and revelry. Its a place like no other. Its "un Paradiso." I love it so. 
+
+Life is already so good, so it would take a ton to improve on the situation ,bt as it happens, a ton of good stuff cam our way today, anyway:  Spring for GraphQL 1.0 has been released and Spring Boot 2.7 won't be too far behind it. Spring for GraphQL has been a long time in the wings, and Im so pleased to finally be able to see it go GA. Ive done Spring Tips videos on spring for geaphql and I show it in all my demos. Im also working on a multipart series introducing Spring for GraphQL in more depth. Be sure to stay tuned to the Spring Tips playlist on Spring.io/video for more details! That'll be coming, soon, and ideally before Spring IO next week! It'll feature special guests Andreas Marek, founder of the GraphQL Java engine, and Rossen Stoyanchev, who built the fabulous Spring for GraphQL integration. 
+
+Barcelona is also the stage for next week's Spring IO event, the defacto SpringOne Europe these days. A ton of folks from the Spring team will be here next week, and this is notable for a number of reasons including that this is the first in-person show where a lot of us will be since the pandemic thwarted our plans. The pandemic descended so quickly that, in 2020, I actually had Spring IO organizer Sergi Almaar on the show to talk about the then impending Spring IO 2020 event. We were so hopeful then. Then eveyrhtin went south and we all had to wait two long and dark years for our chances to return to Spain for Spring IO. But were here now. I'm wearing a full-body condom, a spacesuit, and a helmet, basically, trying to avoid any germs whatsoever, covid or otherwise. I'm so darned close to the show I can taste it and I refuse to let anything keep me from it! Returning to these shows has been a privilege I cherish more than ever. Its important to be careful out there. But, if the conference organizers are careful, and we're careful, I have to believe its possible for us to congregate again. There's a lot that goes into running a conference, even before the pandemic, but these days things are particularly difficult. So, I wanted to sit down and talk to Mark Hazel, organizer of Devoxx UK and cofounder of the VoxxedDays event series. Devoxx and now Voxxed Days are two of the biggest names int he Java conference space, and for good reason: they bring the best in the business, and me, to communities all around the world to share and consume the latest and greatest in enterprise Java. Mark is also a personal friend of mine, and a person who's gone out of his way over the many years we've known each other to look out for me when I maybe needed some care. Im a big Mark hazel fan and, personally and professionally, because he gives 110% to everything. Thats a bit vague, isn't it? I suppose the only way to clarify things is to just dive right into it. Lets go! 
+
+## Changelog
+- 2022-05-19 15:57:37 - just published it 
+- 2022-05-19 16:9:13 - published

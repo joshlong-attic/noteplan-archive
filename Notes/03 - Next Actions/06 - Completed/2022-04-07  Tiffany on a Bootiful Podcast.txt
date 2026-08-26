@@ -1,0 +1,31 @@
+# 2022-04-07 | Tiffany on a Bootiful Podcast
+
+## Possible Areas of Discussion 
+- introducing Tiffany
+- Tiffany's story 
+	- why Tanzu DA and not CEO of Google or Apple 
+	- generally expand on how you got into computers.
+- Tiffany works on TCE what exactly is a Tanzu TCE 
+- CKAD 
+- Kubernetes yes or no 
+
+## Introduction 
+- hi spring fans 
+- just flew home from devnexus 
+- first business conference since march 2020 
+- 650k a year to nothing a year 
+- the trip was insane. was in an uber to the airport at 3am on wednesday morning in California. Arrived in Atlanta around 15:00 / 3pm on wednesday, just in time to get to the hotel, clean up, and then head out for dinner where I met spring cloud cofounder and living teddy bear Spencer Gibb and we proceeded to dinner together. I choked up. Spencers one of the good ones, people! From there it was one familiar face and friend after another. Mark fisher. Oleg zhurakousky. Alberto rios. Joe grandma. Josh Cummings. Matt Raible. James Ward. And a million others from team tanzu and from the java community. I cant believe it actually happened. It was like a dream. I managed to get to bed by 2am EDT, which was 11am PDT. a very long day indeed. Then this morning I was up and at 'em by 8am EDT. Cleaned up, checkout out of hotel, went to the devnexus show. Saw a MILLION people. 
+- Gave two talks to amazing audiences (my first in-person talks since march of 2020! I had stagefright!) it was bizarre! Ive given talks to literally tens of thousands of people online since the pandemic descended. But this was an IN PERSOn show and I was on an actual stage again. I never had stage fright before that. Ive been doing this for 12 years! im usually pretty fearless in front of a large audience. But this was something else. it was humbling. thank you to everyone who turned up for my talks
+- then I made my way out of the conference to catch a 15:30 flight. This was no small task! It was like 2019 all over again. People coming to say hi. People wanting selfies. i dont know that I could've had a better and more beautiful way to end my trip. I left the venue with a dry mouth. Utterly shook. 
+- then I turned to the work of getting home. It was going to be a long damn journey. United has trimmed down a lot of their routes during the pandemic. Underastandanly. So there were no direct San Francisco to Atlanta flights that I could find. Everything routed through hubs like Denver or Houston. So I flew to denver en route to Atlanta and flew through Houston on the way home. The journey is like 4h on a bad day in a direct flight but this journey home took me 9.5h! Im so tired. Im so happy to have the opportunity to get this show out, but im tired. Im still overwhelmed with how amazing it was to see everyone ive so missed for so long. 
+- the pandemic separated people. It kept us apart. It will be hard to overstate how terrible this virus has been for our generation. During the pandemic my fearless leader tasha isenberg greatly expanded our team. She knows how to hire the best, and so she and former teammate Paul Czarkowski (who I miss) brought on Tiffany Jernigan who is a legend. She's one of the people u should be paying attention to. she joined during the pandemic tho, so I wasn't sure if we'd ever meet in the flesh. In 2021, she came to San Francisco and asked if Id be interested in meeting. I was! Shes awesome and taught me so much about, well, everything, and so I wanted to return the favor when she came to my town. We had a blast. shes even stayed at my place a handful of times in subsequent trips for work and fun. Shes a friend. My better half and partner tammie and my daughter Kimly love Tiffany and her partner Jake. Somehow, despite her better judgement im sure, shes become a friend and a teacher. So, u can imagine how excited I was to have her on todays show. We recorded this one in person in the same room, breathing the same oxygen. It was WILD. This episode was super special for all the above reasons, but also because it was really a good listen if u want to understand how tanzu, where two of the three cofounders of Kubernetes, views the ecosystem and technology. Tiffany has years of experience working on cloud infrastructure and teaching people at the highest echelons of technology. I learned a ton (even about my own company!) and I couldn't be more grateful for this episode. I hope u enjoy it as much as I 
+
+## Description 
+
+Cloud guru Tiffany Jernigan 
+
+Hi, Spring fans! In this installment, [Josh Long (@starbuxman)](https://twitter.com/starbuxman)  talk about his first in-person conference since the pandemic descended upon us -the fabulous Devnexus 2022 show - and talks to colleague, teacher, friend, and Kubernetes legend [Tiffany Jernigan (@tiffanyfayj)](https://twitter.com/tiffanyfayj).  
+## Changelog
+- 2022-04-07 21:26:14 - starting
+- 2022-04-07 22:46:2 - edit from 51:00 to 53:0 there were fire engine sirens
+- 

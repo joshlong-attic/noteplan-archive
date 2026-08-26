@@ -1,0 +1,52 @@
+# 2024-05-01 | travel for devoxx UK 2024
+
+
+
+Hi Josh
+
+Here are your hotel booking details: 
+
+Hilton London Angel Islington
+Address: 53 Upper St, London N1 0UY
+Check-in: 5/7/2024
+Check out: 5/12/2024
+Reservation Number: 3505362751
+
+If you have any questions please let us know.
+
+See you soon
+Kim & Mark
+
+// also there are apparently soem strikes and stuff  
+
+Hi Josh,
+
+Some important info here that could affect your travel to Devoxx UK.
+
+Staff at train companies in the UK have announced one-day strikes between 7 & 9 May. This means that drivers from several train companies will strike on different days. These are the lines affected:
+
+Tuesday 7 May
+c2c, Greater Anglia, Great Northern, Thameslink, Southeastern, Southern, Gatwick Express, South Western Railway main line and Island Line
+Wednesday 8 May
+Avanti West Coast, Chiltern Railways, CrossCountry, East Midlands Railway, Great Western Railway and West Midlands Trains
+Thursday 9 May
+LNER, Northern Trains and TransPennine Express
+
+If you are coming from overseas, please be aware that disruption may affect you on Tuesday 7th May if you are arriving into Gatwick, Luton or Stansted airports. All of these airports are serviced by National Express Coaches, with multiple services per hour between the airport and Central London. More info at https://www.nationalexpress.com/en
+
+For those of you based in the UK and travelling to London for the event, please could you let us know ASAP if this disruption affects your ability to attend during your scheduled talk times. 
+
+Many thanks,
+Kim & Mark
+
+I appreciate that your working pattern may be different from mine - please don't feel expected to respond to this email outside your working hours.
+
+Kim Fletcher (She/Her)
+Head of Event Operations 
+Kim@devoxx.co.uk | +44 (0) 7512660794 
+LinkedIn  
+www.devoxx.co.uk
+
+## Changelog
+- 2024-04-26 14:47:36 - 
+- 2024-05-01 13:54:25 - the hotel is basically as it should be now. so no need to change it.

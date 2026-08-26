@@ -1,0 +1,5 @@
+# 2022-03-02 | deploy template-spring-boot-starter to mvncentral
+ https://github.com/joshlong/template-spring-boot-starter/blob/master/pom.xml 
+
+## Changelog
+- 2022-03-02 1:29:15 - ive got this figured out for the Spring Native hints 

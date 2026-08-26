@@ -1,0 +1,8 @@
+# 2022-03-04 | repro the @ResourceHint issue with Spring Native 
+
+I put the code together in   https://github.com/joshlong/batch-native-hints and then I sent Stephane Nicole, Sebastien deleuze, minella and Mahmoud ben hassine a Slack message explaining the problem 
+
+Maybe they'll tell me to file an issue? Not sure. Let's see 
+
+## Changelog
+- 2022-03-04 4:9:18 - 

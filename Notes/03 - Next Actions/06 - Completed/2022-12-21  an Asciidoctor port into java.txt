@@ -1,0 +1,15 @@
+# 2022-12-22 | an Asciidoctor port into java
+
+I talked to dan Allen about this. Theres already an eclipse-managed project that could do this, but it's not nearly where it needs to be. Somebody will have to come along and do the conversion. Dan reckons that work will kick off in earnest on the new year. 
+
+See this thread for more details:
+https://asciidoctor.zulipchat.com/#narrow/stream/279644-users.2Fasciidoctorj/topic/Asciidoctor.20in.20a.20graalvm.20native.20image.20context/near/317062662.2E01
+
+Apparently it's possible to convert .rb applications into .class files with `jrubyc`. Theres a nifty tool under the jruby project called warbler which turns `.rb` apps into `.jar` or `.war` files, complete with compiled .class files instead of `.rb` code.
+
+From there, we could use a tool,  [FernFlower](https://github.com/JetBrains/intellij-community/tree/master/plugins/java-decompiler/engine), to turn the `.class` files into `.java` source code. 
+
+
+## Changelog
+- 2022-12-21 0:39:29 - 
+- 2022-12-22 23:26:22 - the eclipse project is the only way forward and i shall just leave it at that for now. the more important thing is to figure out how to get the pipeline moved to spring boot 3

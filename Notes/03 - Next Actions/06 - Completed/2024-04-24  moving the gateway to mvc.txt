@@ -1,0 +1,13 @@
+# 2024-05-01 | moving the gateway to mvc
+
+
+i started a new branch in the `mogul-gateway` module called `servlets`. im trying to make this work there and then i'll merge back. 
+
+i've got a new gateway based on the mvc model, not the old reactive model. i think it could really work in prod. it's _dev_ i'm more worried about, alas. 
+
+i'm getting _super_ weird errors. either the app crawls and refuses to cooperate (stuck on the redirect from auth server back to the gateway `/?continue`), _or_ the app fires off these weird websocket errors. i have _no_ eartly idea what's going on! (maybe try an OS restart?)
+
+## Changelog
+- 2024-04-24 1:51:31 - gotta figure this out
+- 
+- 2024-05-01 13:33:10 - this was a failure. no big deal. just rolled back to reactive. the problem seems to be that node.js `vite` dev server was sending websocket requests to my gateway and the mvc gateway does not support it. i threw in the towel.

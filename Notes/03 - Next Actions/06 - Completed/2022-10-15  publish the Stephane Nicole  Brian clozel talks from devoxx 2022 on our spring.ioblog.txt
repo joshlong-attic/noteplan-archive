@@ -1,0 +1,4 @@
+# 2022-10-15 | publish the Stephane Nicole / Brian clozel talks from devoxx 2022 on our spring.io/blog 
+
+## Changelog
+- 2022-10-15 14:21:5 - I just watched the two videos and theyre great and worth a share 

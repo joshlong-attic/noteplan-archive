@@ -1,0 +1,18 @@
+# 2022-12-22 | conflict of interest forms to better expand my online presence
+
+in the age of travel budget austerity and the pandemic, expanding my online reach ever more is valuable. To that end, i've submitted several conflict of interest forms asking for.
+
+## Not Yet Approved
+- ads in my podcast (2022/12/7-they made me change the submission to now put the podcast itself through the COI process... grr.)
+- updates to my reactive spring book (2022/12/7-looks like this is fine, but they asked about whether the license has been renewed so wait a second before doing anything) 
+- permission to start a Youtube channel (2022/12/7 - I got this approval; just have to be clear to not use pivotal/vmware logos and to make clear this is my own personal endeavor) 
+- permission to teach online courses - #00744 (2022/12/7 - it looks like I am going to have permission; they asked me to confirm I won't use vmware logos/names. I responded by asking if they would allow me to use it in titles, eg: "Learning Spring Boot and Kubernetes": APPROVED
+
+Here are the requests: 
+- 00746 (approved), 00745 (approved), 00744 (approved), 00743 (approved)
+
+## Changelog
+- 2022-11-27 14:19:42 - did this an hour ago
+- 2022-12-01 11:50:59 - I submitted them
+- 2022-12-13 9:10:39 - 00744 has been approved
+- 2022-12-22 23:32:24 - everything was approved!

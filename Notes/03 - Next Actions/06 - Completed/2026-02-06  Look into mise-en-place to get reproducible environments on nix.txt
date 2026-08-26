@@ -1,0 +1,10 @@
+# 2026-02-06 | Look into mise-en-place to get reproducible environments on *nix
+
+There’s a good video on DevOps Toolbox YT channel 
+
+Related to direnv
+
+
+
+## Changelog
+- 2026-02-06 14:43:5 - 

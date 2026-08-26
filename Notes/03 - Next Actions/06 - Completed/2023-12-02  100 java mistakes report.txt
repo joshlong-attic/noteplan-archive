@@ -1,0 +1,25 @@
+# 2023-12-02 | 100 java mistakes report
+
+## static analyzers 
+- IntelliJ idea
+- sonarlint
+- sonarqube 
+- error-prone 
+- pvs-studio analyzer 
+- PMD
+- spotbugs
+- covert
+
+## general 
+- many bugs can't be found with static analysis 
+- I love that he shows eclipse ! and vs code
+
+I love this book! It's a great chance to get  inside the mind of the man who, through his incredible work on IntelliJ IDEA, was helping me autocomplete my way to working code _long_ before any large language model arrived on the scene! This book is a _really_ good look at how to write good Java, and should be on your bookshelf right next to _Effective Java_ and _Thinking in Java_. Thanks, Tagir, for this amazing tome!
+ -Josh Long
+Spring Developer Advocate
+https://youtube.com/@coffeesoftware
+
+## Changelog
+- 2023-12-02 14:28:24 - notes on tagir valeev's amazing book
+- 2023-12-02 15:37:24 - see [[2023-12-02 | review tagir valeev's new java book]]
+- 2023-12-02 15:46:0 - I sent him a reivew

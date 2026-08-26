@@ -1,0 +1,17 @@
+# 2024-09-11 | add spring ai to the petclinic as an opportunity to show it off
+
+got this message from tasha:
+
+1. The Spring team is asking for help with getting a PR submitted for Spring AI and the pet clinic. This is this ask...
+
+I was chatting with Asir from Microsoft and he said that there are folks at Microsoft trying to add LangChain4J support to spring pet clinic he is requesting that we should add spring ai support to the pet clinic because lots of folks are picking up langchain4J.
+
+Adib Saikali, Yesterday 10:04 PM
+I think we can add a chat bot interface to the pet clinic and to show off what Spring AI can do.
+given the widespread usage of pet clinic I think it would be very helpful to have AI feature added into the pet clinc.
+
+Do you have time to do this? It can wait until you're back from APJ- or if your palte is too full, we can pass.
+ 
+## Changelog
+- 2024-09-04 12:18:8 - got this message from tasha earlier this morning.
+- 2024-09-11 17:17:18 - looks like Oded did this legwork already so i don't need to sweat

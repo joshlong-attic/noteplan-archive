@@ -1,0 +1,11 @@
+# 2026-06-20 | book vibeshack studio in sf for production 
+
+[Book a Studio | VibeShack SF](https://www.vibeshackstudios.com/book/)
+
+They have a $100 an hour floor to ceiling green screen studio 
+
+I can use this to produce the new 2026 tutorial 
+[[2026-06-18 | CS | 2026 spring boot tutorial]]
+
+## Changelog
+- 2026-06-20 15:43:9 - just found out about this. I need a solid three days in there *after* I’ve written the code.

@@ -1,0 +1,13 @@
+# 2024-04-26 | try Eleven labs for clean audio 
+
+[I've been generating my voice with AI](https://youtu.be/XgPHw-0CjuE?si=8UIjYwINJFZDXb_h)
+
+They take ur voice print, and then can synthesize voice audio in ur voice. So u give them the good audio and it figures it out. 
+
+Then, even better, u give them new audio u recorded thats bad and itll rerecord it for you and u can then overlay that audio in premiere pro and delete the bad audio track 
+
+[Voice Changer: Use AI To Change Your Voice For Free | ElevenLabs](https://elevenlabs.io/voice-changer)[Voice Changer: Use AI To Change Your Voice For Free | ElevenLabs](https://elevenlabs.io/voice-changer)
+
+
+## Changelog
+- 2024-04-26 4:44:26 - 

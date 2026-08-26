@@ -1,0 +1,16 @@
+# 2024-05-09 | getting started with Ollama 
+
+H/T: John Davies, the one and only! 
+
+- download https://ollama.com/download
+- run: `ollama pull mistral`, `ollama pull gemma`, `ollama pull phi3`, `ollama run llama3` 
+- run : `ollama llava-llama3` to get something to recognize images
+- run `ollama list` to see all the images.
+- go here to generate music! start with chatgpt and get it to write a song (say, two verses only), then hit http://udio.com with the song
+- 
+
+
+
+
+## Changelog
+- 2024-05-09 17:2:31 - 

@@ -1,0 +1,14 @@
+ # 2022-10-11  | How to flush Synology space
+
+- I ran `du -csh .??* *` in `~/Drive` and I got some interesting feedback about which files were taking up a ton of space. Obviously the podcast and YouTube videos were taking up a ton of space.  
+	- moved all old already-published `Bootiful Podcast` episodes to the NAS
+	- moved all old already-published `Spring Tips` videos to the NAS 
+	- Moved `development` (45 gb!) out of the root folder under spring-tips and onto the NAS 
+	- move `kafka` to published in 2022 folder on the NAS; it takes 200 GB! 
+- but that's not the main content; instead it's the `.SynologyWorkingDirectory` folder, which was taking `630G`! 
+- figured out that I needed to goto the Synology NAS consul, then `Control Panel` , then `Task Scheduler`, then `Create`, then `Scheduled Task`, then `Recycle Bin`. Click that and configure it to delete daily, but retain only, say, the last seven days' worth of data. 
+
+## Changelog
+- 2022-10-11 1:25:39 - it's those bloody `Recycle Bin`s! You gotta make Synology clean up after itself! I setup a scheduled task and it freed up 700 GBs! 
+- 2022-10-11 1:29:9 - it was taking up 650GB of space 
+- 2023-10-12 4:24:1 - How to flush the space in Synology

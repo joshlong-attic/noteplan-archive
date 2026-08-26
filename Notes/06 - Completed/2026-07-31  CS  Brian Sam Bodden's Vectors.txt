@@ -1,0 +1,6 @@
+# 2026-07-31 | CS | Brian Sam Bodden's Vectors 
+
+I need to do a video on his new in-memory vector store thing 
+
+## Changelog
+- 2026-07-31 17:55:16 - 

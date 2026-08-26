@@ -1,0 +1,5 @@
+# 2022-05-18 | fix this-week-in 
+
+
+## Changelog
+- 2022-05-18 1:30:25 - it stopped collecting news items, presumably becausse some of the feeds we were ingesting were no longer valid. however, when i tried to update the deployment (and thus redeploy the helm chart from 9+ months ago), it fdailed, complaining that the `cronjob` version was no longer valid. so that forced a k8s cluster update and countless yaks worth of shaving

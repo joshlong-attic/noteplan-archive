@@ -1,0 +1,57 @@
+# 2022-03-01 | work on spring native info article outline
+
+
+*****
+- I need to polish the first draft 
+- I need to cut out 1500 words per the below guidance 
+- add the article as a chapter to the book 
+
+Ah, one last thing: Every InfoQ article starts with 5 key takeaways that sum up the articles. They are currently missing. 
+
+Hi Josh,
+
+Thank you very much for your first draft! I really like that Long voice! And I think it’ll make for a well-rounded, self-contained chapter in your book.
+
+But your article is currently 5,454 words long. For the InfoQ article, we must get below 4,000 words. And 3,000-3,500 words would be better. So we need to cut 1,500-2,000 words.
+	•	The series will have an introductory GraalVM article. So you can remove most of the first two paragraphs and maybe the “Getting GraalVm” section. I expect a draft of the GraalVM article by the end of this week. So I’ll hopefully know then if you need to include installation instructions.
+	•	You have three code samples in the article. I think we need to cut at least one of them - maybe the middle one?
+	•	Another way to cut content is to only show interesting code. For instance, there’s no need to print the import statements.
+	•	You should probably have three Git repositories for the code samples and reference them. That will further reduce the need to include code in the article.
+
+One last question: Will you update the code samples for Spring Boot 3.0 M2 next month (e.g., switching from Spring Native to Spring Boot 3.0)?
+*****
+I have an idea: maybe I could just transcribe my own Spring Tips video? Try that! 
+Here's the one on spring native 0.11.x 
+https://www.youtube.com/watch?v=DVo5vmk5Cuw 
+Recap that, then stress that it'll be different slightly in spring framework 6 and spring boot 3 
+Then I could show people the now-public com.joshlong: hints dependency on maven central 
+Then show a few really quick samples: a k8s client, a reactive web app, a spring integration app, a spring batch app, etc. 
+Make it so that there so unbelievably short and quick people cant believe it 
+
+---
+## working outline  as of 2022-02-26 @ 12:00
+# GraalVM Native Images with Spring Boot 
+
+Hi, Spring fans! 
+
+- getting started: download and install 
+- intro to graalvm and the problems it's designed to solved 
+- why its hard for the average jVM developer to love it
+- the config files and switches u can use to extend it 
+theyre not great but they could work 
+- these sitches and config files could get very tedious 
+- the goal however is to either reduce as much as possible all the things that so annoy graalvm or at least account for them in configuration
+- spring native is how we do that for spring boot apps right now but soon itll be part of spring framework 6 and spring boot 3
+- a typical app works just fine (show a reactive spring webservice and a spring batch job and a spring integration messaging app)
+- what happens if u wanna do something yourself? use th eannotations 
+- what if u want to provide your own integrations for things that do some of the things graalvm hates? use the component model
+- nativeconfiguration, beanntiveconfigurationprocessor, beanfactorynativeconfigurationprocessor 
+- my adventures in sping native 
+- my custom hints library, flowable , mybatis, jobrunnr.io, jhipster, okta, k8s
+- lets look at a few trivial examples: k8s client, liquibase, mybatis, etc
+
+
+---
+
+## Changelog
+- 2022-03-01 21:32:10 - 

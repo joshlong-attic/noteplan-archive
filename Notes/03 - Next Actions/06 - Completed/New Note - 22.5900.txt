@@ -1,0 +1,24 @@
+# 2026-01-21 | rebuild the search infrastructure using Elasticsearch
+
+Todo: I should upgrade my app to spring boot 4, asap 
+
+## Elastic.co 
+has a full OTEL stack that can be used with the new spring boot 4 starter 
+I setup a new one up at josh@joshlong.com 
+Supports indexing and search 
+Supports observability 
+Supports vector storage 
+
+
+## spring data elasticsearch 
+Can be used with elastic.co 
+Works with GraalVM 
+Possible solution: 
+[Link](https://claude.ai/share/9ef62386-b58a-496a-a7f5-0b627bdf6d4c) here r the notes I took use Claude code 
+
+
+
+
+## Changelog
+- 2025-12-24 0:19:50 - 
+- 2026-01-21 14:48:6 - Done

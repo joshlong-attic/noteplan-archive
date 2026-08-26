@@ -1,0 +1,25 @@
+# 2026-01-28 | canada customers
+
+
+
+## Bootiful Spring Boot 4 
+ 
+* data jdbc
+* postgresql jdbc dialect and aot repositories
+* jspecify
+* create an endpoint to adopt a dog
+* api versioning for dogs 
+* cant be all about dogs, lets build a [www.catfacts.net/facts](https://www.catfacts.net/api/) client 
+* now we can return it from a controller 
+* what if things go down? we saw that even the most well-run datacenters can sometimes fail. this happened with cloudflare and aws us-east 1 recently. resilience 
+* lets focus on production 
+* security (OTT, Passkeys) + MFA
+* observability
+* efficiency
+* performance 
+* graalvm
+
+
+
+## Changelog
+- 2026-01-28 9:0:54 - 

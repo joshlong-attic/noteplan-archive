@@ -1,0 +1,6 @@
+# 2025-12-08 | have claude code generate some AOT hints for bedrock java sdk as used in Spring AI 
+
+i need to change this so that it uses the ClassPathComponentScanningCandidate whatever its called to find the types in a given package, so that the hints are more robust. also, maybe they'd let me send them a PR for a Spring Boot module? 
+
+## Changelog
+- 2025-12-08 11:58:56 - 

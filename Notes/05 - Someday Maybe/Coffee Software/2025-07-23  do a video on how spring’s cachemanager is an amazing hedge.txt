@@ -1,0 +1,29 @@
+# 2025-07-23 | CS | spring’s cachemanager is an amazing hedge
+
+I love graphql. I love modern SPAs. But theyre chatty. Lots of calls back and forth. Graphql has resolvers and theres even data loaders, but that doesnt help if other parts of the page have different graphql calls altogether. Sure, u COULD send one big graphql query, but u wouldnt enjoy the isolation and componentization and modularity that way. 
+
+So, lots of calls to and from my graphql layer. This things looking up this thing, that things looking up that thing. The same thing, sometimes, as part of a large enough graph. 
+
+This means u will see the same SQL queries streaming by on the console. Yuck.
+
+Sometimes it’s even the same query IN THE SAME thread, but the objects share no common context. 
+
+So we need to make a context: a cache 
+
+A very simple approach might be to use a ConcurrentHashMap. Remember, it needs to be concurrent. Spring components are singletons, shared across threads.
+
+But what about upper bounds? And time based expiration?
+
+I love Caffeeine. It’s an amazing collection library that has a Map that can be bounded AND has expiry. AND it’s blazing fast.
+
+Works a charm. And the existing code didnt need to change.
+
+Now suppose i want to move to Redis. Uh oh. Different interface.. 
+
+I should’ve used Springs CacheManager from the get-go. Theres even a Caffeine CacheManaher which lets me provide the same builder and configuration 
+
+Now if I decide to port to Redis, i just swap out the implementation, but the use is the same.
+
+
+## Changelog
+- 2025-07-23 4:57:58 - Tell my story 

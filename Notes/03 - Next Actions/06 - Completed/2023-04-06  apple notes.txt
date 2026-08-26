@@ -1,0 +1,9 @@
+# 2023-04-06 | apple notes
+
+
+- cloud native build packs without docker? We got them a good answer from Scott Frederick. Would be interesting to expand on the details 
+- aluminum is spring boot based; krypton based on that. aluminum is most widely used java framework at the company. They maintai that. Having a conference where we talked about boot 3, aot, openrewrite sounds powerful. They will go GA with their new framework built on boot 3 by end of summer. We could do workshops after that, but they want our help before that
+
+
+## Changelog
+- 2023-04-06 13:44:3 - had the meeting today, worked with vmware's Reisa Bonetti

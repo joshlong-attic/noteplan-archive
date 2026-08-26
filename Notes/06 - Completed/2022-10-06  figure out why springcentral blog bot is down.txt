@@ -1,0 +1,11 @@
+# 2022-10-09 | figure out why springcentral blog bot is down?
+
+## Things we need to do
+- Add parent guardian count 
+- Get letters of recommendation 
+- Get her statewide student ID
+- Talk to counselor about adjusted income of stepparent / custodial income [Financial and Parental Information - Liaison](https://help.liaisonedu.com/Cal_State_Apply_Applicant_Help_Center/Filling_Out_Your_Cal_State_Apply_Application/Cal_State_Apply_Personal_Information/7_Financial_and_Parental_Information)
+
+## Changelog
+- 2022-10-06 16:4:29 - I really need to invest in some observability for all this stuff 
+- 2022-10-09 17:28:35 - this is done

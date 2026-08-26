@@ -1,0 +1,12 @@
+# 2024-05-01 | spring tips to film this week 
+
+X passkeys!! 
+X virtual threads in action
+X vault password rotation 
+X vector databases
+- aws lambda and spring cloud function aot
+- the spring cli  
+
+
+## Changelog
+- 2024-05-01 13:43:1 - 

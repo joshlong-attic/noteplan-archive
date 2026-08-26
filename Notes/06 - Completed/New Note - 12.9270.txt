@@ -1,0 +1,13 @@
+# 2026-04-04 | do a video on the updated mcp security goodness 
+
+Show the situation with dynamic client registration 
+
+Show the situation with a working client
+
+See 
+
+[GitHub - joshlong-attic/2026-04-03-bootiful-mcp-security · GitHub](https://github.com/joshlong-attic/2026-04-03-bootiful-mcp-security)
+
+
+## Changelog
+- 2026-04-04 16:57:0 - included the code that I put together quickly with Daniel Garnier Moiroux 

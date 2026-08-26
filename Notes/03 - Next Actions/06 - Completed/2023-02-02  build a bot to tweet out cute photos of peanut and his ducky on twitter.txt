@@ -1,0 +1,6 @@
+# 2023-02-02 | build a bot to tweet out cute photos of peanut and his ducky on twitter 
+
+Could this use the same basic mechanism as my Spring Tips Live code tweets? maybe I could generalize it: get notified of changes in a git repository, schedule, tweet, etc ?
+
+## Changelog
+- 2023-02-02 20:4:38 - tammie has some great photos of peanut being cute. 

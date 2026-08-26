@@ -1,0 +1,166 @@
+# 2025-03-28 | Desjardins 80 minutes demo 
+
+**TODO**
+Create diagrams explaining where we are: line up slides and framework diagrams for each new complicated technology (integration, batch, OAuth, the overall picture, etc) 
+
+Use ai diagramming tools 
+—-
+
+ - greetings in French: 
+	 - **Salut tout le monde !** Je suis désolée de ne pas être là avec vous ! La perte, c’est la mienne. Mais c’est à votre avantage, car j’ai pu pratiquer et raffiner le contenu de cette vidéo pour l’enregistrer, et ainsi, j’ai pu vous faire le tour le plus concis et précis possible. 
+	 - Alors, mettez votre ceinture de sécurité, reposz-vous un peu, et commençons… en anglais, car le français, bien que je m’exprime assez bien, ce n’est pas ma langue maternelle, et je veux faire de mon mieux pour vous.
+
+ - peanut 
+ - spring pet clinic 
+	 - it's too much! And we only have 80 mins.
+	 - but they did an Elden Ring speedrun in just 85 mins! [I am the First to Beat Elden Ring + DLC in 85 Minutes without Glitches (INSANE WR)](https://www.youtube.com/watch?v=gkU2xFPtZbQ)
+	 - so I think well still be able to cover a lot. 
+	 - and well keep with the theme, too. Dogs. Everybody loves dogs.
+ - prancer 
+ - config server
+ - use datagrip to navigate the database tables 
+ - **batch app** to load the dogs into the sql db 
+
+	 - pgvector AND postgres
+	 - remove pgvector from pom.xml  
+	 - remove postgresql from compose.yml
+	 - move compose.yml up one directory 
+	 - modify the ports
+	 - init BOTH schema 
+	 - return the generic bound when returning the builders
+	 - column names: `id,name,description,dob,owner,gender,image`
+ - adoptions: start.spring.io (map client, grpc, grapqhl, integration, web, resource server, testcontainers, devtools, config client, open, pgvector, data jdbc,  )
+ - modularity 
+ - testcontainers
+ - Postgresql
+ - data JDBC
+ - http controller
+	 - `/dogs` (very important!)
+	 - `/{user}/inquire`
+ - while we're at it
+	 - GraphQL 
+	 - gRPC
+ - messaging
+ - outbox pattern
+ - spring integration 
+ - testing 
+ - assistant
+ - open ai 
+ - inquire controller
+ - memory advisor 
+ - system prompt 
+ - RAG advisor 
+ - tools 
+ - MCP to the rescue 
+ - MCP service
+ - so far we've done everything in the context of this one API. But what about security? 
+ - we need to use oauth to centralize our code and concepts 
+ - turn the API into  a resource server  (config + uncomment the jar)
+ - stand up auth server
+	 - username / password 
+ - **passkeys**  
+	 - make sure to add `webauthn` to `pom.xml`!
+	 - delete from `Apple Passwords` app 
+	  ```
+  .webAuthn(wa -> wa
+    .rpName("Bootiful Passkeys")
+    .rpId( "localhost")
+    .allowedOrigins("http://localhost:9090","http://127.0.0.1:9090" ,
+            "http://localhost:8081","http://127.0.0.1:8081")
+    )
+```
+		- to login, go to `127.0.0.1:8081`; login with username/pw ;
+		- it'll send u to `127.0.0.1:8081`; manually enter `localhost:9090/webauthn/register`
+		- to register, go to `localhost:9090/webauthn/register`
+		- now do the flow from `127.0.0.1:8081` again, this time using fingerprint 
+	- **OTT**
+		- use `rwinch`, then do the OTT flow. It'll authenticate and then fail to redirect. Manually bring up `127.0.0.1:8081` after u will see that we're logged in.
+ ```
+                            System.out.println("go to " + "http://localhost:9090/login/ott?token=" +
+                                    oneTimeToken.getTokenValue());
+                            response.setHeader(HttpHeaders.CONTENT_TYPE, MediaType.TEXT_PLAIN_VALUE);
+                            response.getWriter().print("you've got console mail!");
+
+
+```
+ - we've got a UI! It's in `/talk/ui`. Just call `serve.sh` in the same directory. It'll spin up on port `8020`
+ - client controller 
+	 - make sure to build `OAuth2ClientHttpRequestInterceptor` injecting the `OAuth2AuthorizedClientManager` in the `RestClient` bean and specify `setClientRegistrationIdResolver` as `request → "spring"`
+	 - here's the long form version of the code using `RestClient`
+
+
+```
+    private ServerResponse responseFrom(ResponseEntity<String> response) {
+        var headers = response.getHeaders();
+        var body = response.getBody();
+        return ServerResponse
+                .ok()
+                .headers(httpHeaders -> httpHeaders.setContentType(headers.getContentType()))
+                .body(body);
+    }
+
+    @Bean
+    RestClient notAuthenticatedRestClient(RestClient.Builder builder) {
+        return builder.build();
+    }
+
+    @Bean
+    RestClient authenticatedRestClient(RestClient.Builder builder,
+                                       OAuth2AuthorizedClientManager authorizedClientManager) {
+        var interceptor = new OAuth2ClientHttpRequestInterceptor(authorizedClientManager);
+        interceptor.setClientRegistrationIdResolver(request -> "spring");
+        return builder
+                .requestInterceptor(interceptor)
+                .build();
+    }
+
+    @Bean
+    RouterFunction<ServerResponse> responseRouterFunction(
+            RestClient authenticatedRestClient,
+            RestClient notAuthenticatedRestClient
+    ) {
+        return route()
+                .GET("/api/**", request -> {
+                    var reply = authenticatedRestClient
+                            .get()
+                            .uri("http://localhost:8080" + request.path().split("/api")[1])
+                            .retrieve()
+                            .toEntity(String.class);
+                    return responseFrom(reply);
+                })
+                .GET("/**", request -> {
+                    var reply = notAuthenticatedRestClient
+                            .get()
+                            .uri("http://localhost:8020" + request.path())
+                            .retrieve()
+                            .toEntity(String.class);
+                    return responseFrom(reply);
+                })
+
+                .build();
+    }
+```
+
+ - gateway
+	 - using spring cloud gateway's mvc integration is much nicer
+```
+    @Bean
+    RouterFunction<ServerResponse> responseRouterFunction() {
+        return route()
+                .before(BeforeFilterFunctions.rewritePath("/api", "/"))
+                .filter(TokenRelayFilterFunctions.tokenRelay())
+                .GET("/api/**", http("http://localhost:8080"))
+                .GET("/**", http("http://localhost:8020"))
+                .build();
+    }
+
+```
+
+ And I can delete everything else. 
+
+ - production worthiness:
+	 - graalvm 
+	 - virtual threads 
+
+## Changelog
+- 2025-03-28 17:16:0 - 

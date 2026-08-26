@@ -1,0 +1,16 @@
+# 2024-10-12 | Vaadin create tickets I need to book
+
+Hello Josh,
+I'm Anna Männikkö, HR assistant at Vaadin. I heard you will be a guest speaker at Vaadin Create :)
+I'll help with booking your flights and hotel. You can check for suitable flights and hotels nearby, and I'll handle the purchases.
+
+Let me know if you need a checked bag. I will most likely only need your email address and phone number for booking flights.
+
+Thank you in advance, and I look forward to hearing from you.
+Have a nice day!
+
+Br, Anna
+
+## Changelog
+- 2024-09-12 19:15:14 - 
+- 2024-10-12 20:51:12 - done

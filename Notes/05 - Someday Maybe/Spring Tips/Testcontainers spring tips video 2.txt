@@ -1,0 +1,7 @@
+# 2022-03-01 | ST | Testcontainers spring tips video
+
+
+Could I do one on service connections for both testcontainers and docker compose ? Show how to implement a custom service connection? 
+
+## Changelog
+- 2022-03-01 21:44:42 - had the idea 

@@ -1,0 +1,288 @@
+# 2024-07-31 | SpringOne 2024
+
+- sign up for the livestream https://springone.io
+- https://springone.[io/schedule](https://springone.io/schedule)
+- join us [in person](https://event.vmware.com/flow/vmware/explore2024lv/reg/form/contactInfo?int_cid=vmwx_springone)
+
+## schedule 
+- **Spring Spotlight** with me, cora, dan vega, purnima, sebastien, mark, asi, paul, and dashaun 
+- **What is Spring** - Spencer Gibb, and RYan Baxter
+- **Spring tools live - all the great new things** - brian benz 
+- **spring mvc as AWS Lambda** - oleg z, matthew meckes 
+- **Devling into Spring Boot Netflix: Netlfix's Applicatino Framework** - Asi Bross 
+- **Does your api need a rest? Check out GraphQL!** Dan Vega
+- **Let's explore spring security 6.4** - rob winch 
+- **Buildung and monetizing generative ai plugins with spring ai** - denis magda 
+- **build graphql services with spring boot like netflix** - paul bakker 
+- **efficient containers with spring boot 3 java 21 and cds** - sebastien deleuze 
+- **Bootiful Spring Boot**  - moi! 
+- **let's generate art with kubernetes and spring** - tiffany jernigan 
+- **scaling apis with spring cloud** - luke shannon, spencer gibb
+- **bootiful artificial intelligence** - josh long, mark pollack, rod johnson. don't miss this one! 
+- **Learnings from Netflix to Effective Testing with Spring Boot** - Paul Bakker
+- **Spring Modulith and I: an apprentenciship in team building** - tim sparg 
+- **micrometer mastery: unleash advanced obserability in your jvm apps** - jonatan ivanov 
+
+## core themes 
+- core spring and spring boot 
+- spring ai 
+- spring modulith and architecture 
+- production learnings 
+
+## my take 
+- there are several core themes 
+- theyre related! and more than just the obvious ways, too.
+- obviously theyre all based on spring 
+
+## draft 1 from chatgpt  …
+
+Certainly! Here’s a draft that weaves a common theme through the conference talks, highlighting innovation, community, and the future of Spring and Java technologies:
+
+---
+
+**Unleashing the Future of Java Development: A Journey with Spring**
+
+Are you ready to dive deep into the world of Spring and explore the cutting-edge innovations that are shaping the future of Java development? Join us at our upcoming conference, where a diverse lineup of expert speakers will guide you through a series of engaging and informative sessions. From the foundational concepts of Spring to the latest advancements in AI and cloud computing, this event promises to be a thrilling exploration of the Spring ecosystem.
+
+### A Unified Theme: Innovation and Community in the Spring Ecosystem
+
+At the heart of this conference lies a unified theme: **Innovation and Community**. Spring has always been about empowering developers to build robust, scalable, and high-performing applications. This event will highlight how the Spring community continues to push the boundaries of what's possible, fostering a collaborative environment where new ideas flourish.
+
+### Session Highlights
+
+#### **Spring Spotlight**
+Kick off the conference with "Spring Spotlight," featuring an all-star panel including Cora, Dan Vega, Purnima, Sebastien, Mark, Asi, Paul, and Dashaun. This session will set the stage, providing an overview of the latest trends and developments in the Spring ecosystem. Whether you're a seasoned Spring developer or just starting out, this is a must-attend session to get a comprehensive update on what's new and noteworthy.
+
+#### **What is Spring?**
+For those new to the Spring framework, Spencer Gibb and Ryan Baxter will demystify its core concepts in "What is Spring?". This session is perfect for understanding the foundation upon which all Spring applications are built, ensuring you have a solid grasp of the basics before diving into more advanced topics.
+
+#### **Spring Tools Live**
+Join Brian Benz for "Spring Tools Live," where he'll showcase the newest features and tools that make Spring development more efficient and enjoyable. Discover the powerful capabilities of the latest Spring tools and how they can streamline your workflow.
+
+#### **Spring MVC as AWS Lambda**
+Oleg Zhurakousky and Matthew Meckes will explore the integration of Spring MVC with AWS Lambda in their session. Learn how to leverage the power of serverless architecture to build scalable and cost-effective applications using Spring.
+
+#### **Delving into Spring Boot Netflix**
+Asi Bross will take you on a deep dive into Netflix's application framework in "Delving into Spring Boot Netflix." Gain insights into how one of the world's leading streaming services uses Spring Boot to build and maintain its highly reliable and performant systems.
+
+#### **GraphQL vs. REST APIs**
+In "Does Your API Need a REST? Check Out GraphQL!", Dan Vega will compare REST APIs with GraphQL, highlighting the advantages and use cases of each. This session is essential for anyone looking to modernize their API strategy.
+
+#### **Exploring Spring Security 6.4**
+Security is paramount in today's digital landscape. Rob Winch's session on "Spring Security 6.4" will provide an in-depth look at the latest security features and best practices for securing your Spring applications.
+
+#### **Generative AI Plugins with Spring AI**
+Denis Magda will demonstrate how to build and monetize generative AI plugins using Spring AI. Discover the potential of AI-driven applications and how to integrate them seamlessly into your Spring projects.
+
+#### **Building GraphQL Services with Spring Boot**
+Paul Bakker returns with a session on "Building GraphQL Services with Spring Boot Like Netflix." Learn from Netflix's success and apply their strategies to your own projects.
+
+#### **Efficient Containers with Spring Boot 3, Java 21, and CDS**
+Sebastien Deleuze will show you how to create efficient containers using the latest versions of Spring Boot and Java. Optimize your applications for performance and resource utilization.
+
+#### **Bootiful Spring Boot**
+In "Bootiful Spring Boot," I'll share my passion for Spring Boot, demonstrating how it can simplify and enhance your development experience. From best practices to advanced techniques, this session will leave you inspired and equipped to build amazing applications.
+
+#### **Kubernetes and Spring**
+Tiffany Jernigan will guide you through generating efficient and scalable applications with Kubernetes and Spring. Learn how to harness the power of container orchestration for your Spring projects.
+
+#### **Scaling APIs with Spring Cloud**
+Luke Shannon and Spencer Gibb will delve into the intricacies of scaling APIs using Spring Cloud. Discover strategies for building resilient, distributed systems that can handle the demands of modern applications.
+
+#### **Bootiful Artificial Intelligence**
+Don't miss the highlight session, "Bootiful Artificial Intelligence," with Josh Long, Mark Pollack, and Rod Johnson. Explore the intersection of AI and Spring, and learn how to create intelligent, data-driven applications.
+
+#### **Effective Testing with Spring Boot**
+Paul Bakker will share lessons from Netflix in "Effective Testing with Spring Boot." Understand the importance of robust testing practices and how to implement them in your Spring projects.
+
+#### **Spring Modulith and Team Building**
+Tim Sparg's session on "Spring Modulith and I: An Apprenticeship in Team Building" will focus on the modular architecture and its impact on team collaboration and productivity.
+
+#### **Micrometer Mastery**
+Finally, Jonathan Ivanov will teach you how to unleash advanced observability in your JVM applications with "Micrometer Mastery." Gain the skills to monitor and optimize your applications effectively.
+
+### Join the Spring Community
+
+This conference is more than just a series of talks; it's an opportunity to connect with like-minded developers, share your experiences, and learn from the best in the industry. Whether you're looking to enhance your skills, discover new technologies, or simply be inspired, this event has something for everyone.
+
+Don't miss out on this chance to be part of the vibrant Spring community and explore the future of Java development. Register now and join us for an unforgettable experience!
+
+
+
+
+
+
+
+![file](New%20Note%20-%2028.2680_attachments/springone-schedule.pdf)
+ 
+
+## draft 2 
+- wanna see a cool trick? 
+- go to start.spring.io, add `OpenAI`, click `Generate`.
+- specify `spring.ai.openai.api-key=...` (replacing `...` with an actual API token) in your `application.properties`
+```
+package com.example.demo;
+
+import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.boot.ApplicationRunner;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.context.annotation.Bean;
+
+@SpringBootApplication
+public class DemoApplication {
+
+    public static void main(String[] args) {
+        SpringApplication.run(DemoApplication.class, args);
+    }
+
+    @Bean
+    ChatClient chatClient(ChatClient.Builder builder) {
+        return builder.build();
+    }
+
+    @Bean
+    ApplicationRunner applicationRunner(ChatClient chatClient) {
+        return args -> {
+            var content = chatClient
+                    .prompt()
+                    .user("help me write a compelling intro to SpringOne 2024")
+                    .call()
+                    .content();
+            System.out.println("content: " + content);
+        };
+    }
+}
+
+```
+- and _that_ would've been that! I'd have this very text before you, or something approaching it, and i'd be well on my way, not just home for the day, but to the tropical islands of Hawaii! i need a vacation! having small computers do big things for me all the time can be _exhausting_! ..even if they are doing more and more with fewer and fewer prompts.. 
+- you have *no idea* hwo hard it was to avoid getting AI to write this for me! 
+- it would've been easy, too! but i dont know if it would've been as perfectly flawed as something I would write, though. i doubt it. it certaintly would'v ebeen easy, though. 
+- i suppose thats the rub, isnt it? 
+- we have available to us incredible tools, but they require direction, purpose. 
+- this is our opportunity, my friends. its our chance. i know this is sort of obvious, but the totality of things for which "write some software" is a useful answer to the question "how do i do this?" has _never_ been bigger! there has _never_ been a better time ot be a software developer. 
+- the possibilities are endless and endlessly exciting! 
+- im wheezing just thinking about them. i bet AI doesn't wheeze, does it?
+- it's all upside and everything is awesome. until scale and production get involved, of course. then it gets real. and probably real complicated.
+- and that, my friends, is why im excited about springone 2024, in the las vegas desert, august 26th, 2024. its a celeberation of the awesome power of spring in simplifying your production experience. 
+- looking at the schedule, several themes em, _spri_ .. _leap_! - to mind, and i'd them describe as follows:
+	- core frameworks: spring, and spring boot 
+	- taking artifical intelligence and spring ai 
+	- operations and production 
+	- architecting for scale
+- first up, the opening keynote. yah. don't miss this one. seriosuly. u want the biggest bang for the buck and only have 90mins to spare? Watch [the opening keynote]([Spring Spotlight: Sustainable Evolution with Spring](https://springone.io/sessions/spring-spotlight))! Ill be there (wait, wait! where are you going?) and, even better,  I'll be joined by my friends  Cora Iberkleid, Dan Vega, Purnima Padmanabhan, Sébastien Deleuze, Mark Pollack, Asi Bross, Paul Bakker, and DaShaun Carter (well, look who's come crawling back!). Can that many amazing people tell an amazing story in so little time? if anybody could, it's them! 
+- Also, to sweeten the pot, we'll be handing out free and open source copies of Spring. Just go to github.com/spring-projects and, em, I guess that's it. do that. You're welcome.
+- underpinning all the excitement in the opening keynote, and in verything else we look at at springone are, of course, foundational technologies like Spring Framework, Spring Boot, Spring GraphQL, and Spring Security. these technologies are not new, but they keep innovating and improving in hitherto unthinkable ways. netflix's Paul Bakker and Dan Vega each have a talk on GraphQL that are not to be missed. Microsoft's Brian Benz has a tak on tooling for Spring that I am particularly interested in.. I wonder if he'll recommend Visual Studio Code? I wouldn't blame him! And of course, I've got a talk on the latest-and-greatest in Spring called "Bootiful Spring Boot." You could watch that, you know, if you're not doing anything else... Spring Secueity lead Rob Winch will be there with his talk looking at the latest-and-greatest in Spring Security 6.4, too! What a legend. you should check out Spencer Gibb and Ryna Baxter's talk introducing Spring. I know, I know. You're at SpringOne. Understanding Spring is table stakes to even bet here. why woul dyou need a primer on Spring itself? Becaue you don't know what you don't know, and I'll bet youre going to learn something from these two very experienced engineers. I always do! 
+- I'll also be doing another talk, bugt this one you should _not_ miss! I'll be copresenting with Dr. Rod Johnson, the founder of Spring itself more than 20 years ago, and Dr. Mark Pollack, founder and lead of Spring AI, and we'll be introduccing the state of the art in Spring AI. Do not miss this! the talk will be amazing, but even if it's not, you can stick around and get photos with the good doctors! I get goosebumps just thinking about it... AI  permeates everything these days, of course, but this talk will be a focused look at it. Related: Denis Magda will also have a talk on plugins for Spring AI, which I can't wait to see! 
+-  You're going to have so many great ideas you won't want to wait before shipping it, but that means production, and that could be painful. Not worry, we've got you covered! We'll help. To start with, check out  Sebastien Deleuze's talk on (heavily) optimizing container workloads with Spring Boot, AppCDS, and GraalVM. Observability is how monitor your applications health, and Micrometer core team member Jonatan Ivanov has you coered in a deep dive  that is not to be missed! Kubernetes ecosystem legend Tiffany Jernigan will be there presenting on the opportunity for Spring and Kubernetes, working together. I can't wait, personally. Is production an AWS lambda for you? then you won't want to miss Oleg Zhurakousky and matthew meckes's talk looking at the new capabilities in Spring Cloud Function, too!   What's Spring Cloud, you ask? Well, you won't want to miss Luke Shannon and Spencer Gibb's talk introducing Spring Cloud, too! Spring Cloud is a key part of Netlfix's stack. To learn more about that, you only need check out  Asi Bross's talk looking at Netlfix's use of the Spring Cloud Netflix stack. And, in that same vein, be sure to check out Paull Bakker's talk on testing at scale at Netflix, too! And while Spring Boot offers a good many knobs and levers for improving production runtime scalability, you should not discount how valuable it can be inm scaling out development teams during development, too! Do not miss Tim Sparg's talk looking at how Spring Modulith helped his team deploy better, faster. 
+- im a huge fan of Spring AI and Spring Modulith. I can't think of two projects that done so much to  dramatically spark and enable my imagination since, gosh, Spring Boot and Spring Cloud, at least! If you know what Im talking about, the spread the word. SpringOne.io. And if you don't, then what're u waiting for? get to registering! SpringOne.io. there's no time like the present. 
+
+
+## draft 3
+
+# Unleashing the Power of Spring and AI at SpringOne 2024
+
+Wanna see a cool trick? Go to [start.spring.io](https://start.spring.io), add `OpenAI`, and click `Generate`. Then, specify `spring.ai.openai.api-key=...` (replacing `...` with an actual [API token](https://platform.openai.com/api-keys)) in `application.properties`. Paste the following code into the generated `DemoApplication.java`, replacing everything that's there: 
+
+```java
+package com.example.demo;
+
+import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.boot.ApplicationRunner;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.context.annotation.Bean;
+
+@SpringBootApplication
+public class DemoApplication {
+
+    public static void main(String[] args) {
+        SpringApplication.run(DemoApplication.class, args);
+    }
+
+    @Bean
+    ChatClient chatClient(ChatClient.Builder builder) {
+        return builder.build();
+    }
+
+    @Bean
+    ApplicationRunner applicationRunner(ChatClient chatClient) {
+        return args -> {
+            var content = chatClient
+                    .prompt()
+                    .user("help me write a compelling intro to SpringOne 2024")
+                    .call()
+                    .content();
+            System.out.println("content: " + content);
+        };
+    }
+}
+```
+
+Run it. Voilà! Instant blog!
+
+All of which is to say... you have no idea how hard it was to resist the temptation to have AI write this blog for me! It would have been *easy*, and I would've gotten away with it, but it wouldn't have captured the editorial _essence_ of my voice, with all its unique quirks and flaws. 
+
+That's sort of the rub, isn't it? These incredible tools are at our fingertips but require direction, refinement, and dare I say, purpose. 
+
+That's the opportunity, too. The possibilities are endlessly exciting! The totality of problems that might be solved or at least alleviated by writing some software has never been greater because the things we could write software to affect have never been greater. 
+There has never been a better time to be a software developer!
+
+## Embracing the Future at SpringOne 2024
+
+I am almost problematically excited about [SpringOne 2024](https://springone.io), happening in the Las Vegas desert from August 26th, 2024. That's right! We're bringing the cool of Spring to one of the hottest places on earth! It's a celebration of Spring's power in simplifying your production experience. Looking at the schedule, several themes spr... leap - to mind:
+
+- **Core Frameworks:** Spring. You know. The reason for the season. The good stuff. It's in the name. This includes Spring Frameowork, Spring Security, Spring for GraphQL, Spring Boot, etc.
+- **Artificial Intelligence:** Integrating AI with Spring. Remember: Spring and the Java ecosystem is second to none when it comes to integration. And AI is all about integration.
+- **Operations and Production:** Streamlining processes and building for production 
+- **Architecting for Scale:** Building scalable code bases, services, and systems.
+
+The opening keynote is a must-see. If you want the biggest bang for your buck and only have 90 minutes to spare, watch [the opening keynote](https://springone.io/sessions/spring-spotlight)! I’ll be there alongside my friends Cora Iberkleid, Dan Vega, Purnima Padmanabhan, Sébastien Deleuze, Mark Pollack, Asi Bross, Paul Bakker, and DaShaun Carter. 
+
+## Exploring Foundational Technologies
+
+Underpinning all the excitement at SpringOne are foundational technologies like Spring Framework, Spring Boot, Spring GraphQL, and Spring Security. These technologies continue to innovate in unthinkable ways. Highlights include:
+
+- **Spring Basics:** Spencer Gibb and Ryan Baxter's introduction to Spring is essential. Sometimes you don't know what you don't know. Start here. 
+- **GraphQL Talks:** Don't miss the individual sessions of Netflix's Paul Bakker and our very own Dan Vega.
+- **Tooling for Spring:** Microsoft's Brian Benz will discuss IDE tooling in the Spring ecosystem. Personally, I'm hoping he mentions Visual Studio code.
+- **Spring Boot Innovations:** I’ll present "Bootiful Spring Boot," a roving tour of some things Spring in 2024.
+- **Spring Security 6.4:** Spring Security lead Rob Winch’s talk is a must-watch update on the latest-and-greatest in this beloved framework. Security is hard, thankless work that people only notice when something isn't secure. So, if you learn something from his talk (and you will), please be sure to thank him. :-) 
+
+## A Spotlight on Spring AI
+
+One talk you absolutely should not miss is the Spring AI introduction with Dr. Rod Johnson, the founder of Spring, and Dr. Mark Pollack, lead of Spring AI, and yours truly. We'll introduce the state of the art in Spring AI. Denis Magda's talk on plugins for Spring AI is another highlight I'm eagerly anticipating.
+
+## Navigating Production Challenges
+
+Production can be challenging, but we're here to help. Key talks include:
+
+- **Optimizing Container Workloads:** Sébastien Deleuze’s session will introduce AppCDS, GraalVM, and how to build efficient containers from your Spring Boot workloads.
+- **Observability:** A deep dive with Micrometer team member Jonatan Ivanov.
+- **Spring and Kubernetes:** Presented by Kubernetes legend Tiffany Jernigan.
+- **Spring Cloud Introduction:** Luke Shannon and Spencer Gibb, lead of Spring Cloud, introduce the wide and wonderful world of Spring Cloud.
+- **Netflix’s Spring Cloud Stack:** Asi Bross's look at Netflix's use of Spring Cloud should be very illuminating.
+- **AWS Lambda and Spring Cloud Function:**   Oleg Zhurakousky and Matthew Meckes look at how to use Spring Cloud Function's MVC component model. 
+- **Testing at Scale:** Netflix's Paul Bakker looks at strategies for testing at scale.
+- **Spring Modulith:** Tim Sparg's talk on Spring Modulith and how it makes it easier to scale a team is going to be amazing.
+
+## Join the SpringOne Celebration
+
+I can't wait! If you share my enthusiasm, spread the word about SpringOne! If you're not yet on board, what are you waiting for? Register now at [SpringOne.io](https://springone.io). I'll wait. 
+
+Let's make SpringOne 2024 an unforgettable experience, celebrating the endless possibilities of software development and the incredible tools at our disposal. See you in Las Vegas!
+
+Josh Long
+Spring Developer Advocate
+
+PS: "Delve."
+
+## final draft
+I've attached the final draft here: 
+![file](2024-07-29%20%20SpringOne%202024_attachments/blog.md)
+
+
+## Changelog
+- 2024-07-29 16:32:36 - 
+- 2024-07-31 20:44:28 - got it below 800 words
+- 2024-07-31 20:59:21 - i sent it to Tasha via google docs. the link is here: https://docs.google.com/document/d/1HREVMsutv0eKsjwyPpOuywPRAHrXnaxI5wN0rfW1jh0/edit#heading=h.ki098dgyyi2a

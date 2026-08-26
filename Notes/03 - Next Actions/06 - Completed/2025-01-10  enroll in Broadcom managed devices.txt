@@ -1,0 +1,13 @@
+# 2025-01-10 | enroll in Broadcom managed devices
+
+Enroll huiren's phone in broadcom's thing (see email [ACTION REQUIRED]: Enroll in 1.Secure (Workspace ONE) by January 24)
+
+Here's the contents of the email as a `.pdf`: 
+---
+![file](2025-01-10%20%20enroll%20in%20Broadcom%20managed%20devices_attachments/action-required.pdf)
+---
+Here's the iOS link: [iOS device](https://www.google.com/url?q=https://broadcom-enterprise.us.newsweaver.com/broadcom-gto.10szxre27h/1wiudf8s7p11cz3f48mjal/external?email%3Dtrue%26a%3D5%26p%3D3900451%26t%3D1754799&source=gmail-imap&ust=1737154411000000&usg=AOvVaw0qzejQjTZQamQeKDXuqh8K)
+Here's the Android link: [Android device](https://www.google.com/url?q=https://broadcom-enterprise.us.newsweaver.com/broadcom-gto.10szxre27h/1gpsnovrpk31cz3f48mjal/external?email%3Dtrue%26a%3D5%26p%3D3900451%26t%3D1754799&source=gmail-imap&ust=1737154411000000&usg=AOvVaw2Fw03OjeQJlz1rMICntLZp)
+---
+## Changelog
+- 2025-01-10 22:48:53 - enroll in broadcom's managed device thing on the 20th (deadline is the 24th!)

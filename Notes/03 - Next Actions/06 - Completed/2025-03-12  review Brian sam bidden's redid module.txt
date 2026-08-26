@@ -1,0 +1,9 @@
+# 2025-03-13 | review Brian sam bidden's redid module
+
+[feat(redis): Add Redis-based semantic caching and chat memory implementations by bsbodden · Pull Request #2295 · spring-projects/spring-ai · GitHub](https://github.com/spring-projects/spring-ai/pull/2295)
+
+
+
+## Changelog
+- 2025-03-12 0:13:45 - 
+- 2025-03-13 17:0:8 - I did a review, shot him over some suggestions via SMS. hell call me tomorrow. tl;dr: boot starters, autoconfig, config props.

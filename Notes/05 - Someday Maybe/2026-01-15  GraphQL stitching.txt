@@ -1,0 +1,13 @@
+# 2026-01-15 | GraphQL stitching 
+
+I should do a video showing DGS and these other things w spring Graphql 
+
+---
+Hi Brian,
+We actually started down the path quite a long time ago before much of this matured, and haven't found a business justification to move away from what's working for us... 
+We're heavily using DGS for our graphql runtime, since this was before spring-graphql existed, although of course we've upgraded to the newer version that sits on top of / alongside spring-graphql, we're using DGS-isms.
+With respect to federation gateway, we're primarily using a customized solution using graphql-stitching under the hood, with a bunch of customization to offer per-tenant custom schemas driven by flagging, and a (richer) internal API schema, and integrating things like request cost calculations, rate limiting, API documentation augmentations etc in there, so it'd be quite expensive to move to something else... were I to do it again I would probably choose graphql hive for this layer.
+We are actually using graphql hive under the hood in some places, combined with graphql mesh, to auto-map some underlying swagger / openapi endpoints from cloud foundry up into graphql where they are then stitched in with some other native graphql components. We have a hard rule that all our UI must be built on top of the graphql APIs, since we have lower-level data model etc. build on the technology.
+Stitching has been working very well for us, at the time it was perceived by some as "leap-frogging" federation. Not having to have a schema server (at the time there wasn't an open-source option) was a win, and our ability to customize which schemas were served etc. was also a valuable part of the choice.
+## Changelog
+- 2026-01-15 20:24:51 - 

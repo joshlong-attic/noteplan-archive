@@ -1,0 +1,16 @@
+# 2024-04-10 | A Bootiful Podcast 
+
+## outline 
+
+- hi spring fans!
+- i just finished keynoting for Google Cloud Next '24
+	- i just finished JDConf 24, too 
+- devnexus 
+- marit van dijyk on reading code and stuff 
+
+## Marit van Dijk, Jetbrains Developer Advocate
+
+Jetbrains Developer Advocate Marit van Dijk on reading code, IntelliJ IDEA, and more. 
+
+## Changelog
+- 2024-04-10 23:35:26 - hi spring fans! Welcome to another installment of _A Bootiful Podcast_

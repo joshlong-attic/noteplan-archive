@@ -1,0 +1,7 @@
+# 2026-01-30 | CS |  MCP security 
+
+[GitHub - spring-ai-community/mcp-security: Spring Security Configuration for MCP](https://github.com/spring-ai-community/mcp-security)
+
+
+## Changelog
+- 2026-01-30 8:44:23 - 

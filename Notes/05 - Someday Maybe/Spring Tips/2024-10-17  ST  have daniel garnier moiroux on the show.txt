@@ -1,0 +1,30 @@
+# 2024-10-17 | ST | have daniel garnier moiroux on the show
+
+- buildpacks java api
+- testcontainers in a graalvm native image
+- buildpacks + native + arm + boot 3.4
+
+
+---
+inally Testcontainers support in Boot 3.3+ is fixed for Native Image (you reported the issue in May: [https://github.com/oracle/graalvm-reachability-metadata/issues/492](https://github.com/oracle/graalvm-reachability-metadata/issues/492))
+
+The fix was just released in the latest version of the reachability metadata repo. Unfortunately it's not merged into the Native Build Tools plugin just yet, so you need to update your pom.xml:
+```
+<metadataRepository>
+<enabled>true</enabled>
+<version>0.3.10</version>
+</metadataRepository>
+```
+your build.gradle:
+```
+graalvmNative {
+    metadataRepository {
+        version = "0.3.10"
+    }
+}
+
+
+```
+
+## Changelog
+- 2024-10-17 16:38:21 - 

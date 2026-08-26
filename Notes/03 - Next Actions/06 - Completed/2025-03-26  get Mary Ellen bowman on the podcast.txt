@@ -1,0 +1,17 @@
+# 2025-03-27 | get Mary Ellen bowman on the podcast
+
+She did some cool LinkedIn Learning tutorials on Spring Data and Microservices 
+
+---
+Here's her LinkedIn account [Mary Ellen (McCaver) Bowman](https://www.linkedin.com/in/mebowman/overlay/about-this-profile/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base%3BKv37BTOjSxmTpY9aqKj4zg%3D%3D)
+Hi Josh, 
+Nice to just meet you. 
+Here's my recently release Spring Data 3 course on LinkedIn Learning
+[https://www.linkedin.com/learning-login/share?forceAccount=false&redirect=https%3A%2F%2Fwww.linkedin.com%2Flearning%2Fspring-data-3%3Ftrk%3Dshare_ent_url%26shareId%3DJ4qrdfs5QZKz5u3kB1TquA%253D%253D](https://www.linkedin.com/learning-login/share?forceAccount=false&redirect=https%3A%2F%2Fwww.linkedin.com%2Flearning%2Fspring-data-3%3Ftrk%3Dshare_ent_url%26shareId%3DJ4qrdfs5QZKz5u3kB1TquA%253D%253D).
+
+Also Creating Spring Boot Microservices
+[https://www.linkedin.com/learning-login/share?forceAccount=false&redirect=https%3A%2F%2Fwww.linkedin.com%2Flearning%2Fcreating-spring-boot-microservices%3Ftrk%3Dshare_ent_url%26shareId%3D2CGKTcvGTyukfckc72AeMg%253D%253D](https://www.linkedin.com/learning-login/share?forceAccount=false&redirect=https%3A%2F%2Fwww.linkedin.com%2Flearning%2Fcreating-spring-boot-microservices%3Ftrk%3Dshare_ent_url%26shareId%3D2CGKTcvGTyukfckc72AeMg%253D%253D)
+
+## Changelog
+- 2025-03-26 10:27:59 - 
+- 2025-03-27 13:51:46 - I proposed friday afternoon 

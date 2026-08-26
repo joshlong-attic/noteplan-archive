@@ -1,0 +1,249 @@
+# 2026-08-10 | arconia tenant per db video
+
+* why tenancy? patterns like tenant per db, schema, and row
+* users + groups + organizations for collaboration
+	* deployment resources 
+	* security + privacy 
+	* billing
+	* availability zones
+
+* start.spring.io
+	* postgresql, jdbc, postgres, flyway, web, graalvm, actuator, grafana, docker compose
+* arconia 
+* introduce  TenantContext
+* show applicationrunner using tenantcontext.where (...) to show ScopedValues 
+* properties to setup HTTP filter
+```
+arconia.multitenancy.resolution.http.resolution-mode=header 
+arconia.multitenancy.resolution.http.header.header-name=X-Tenant-Id
+```
+* show the tenant in the controllers with no TenantDetailsService 
+* where do tenants come from ? can u send arbitrary tenant names?
+* JDBC backed TDS
+```
+
+@Component
+class JdbcTenantDetailsService implements TenantDetailsService {
+
+    private static final String SELECT = """
+            select td.identifier, td.enabled, tda.attribute_name, tda.attribute_value
+            from tenant_details td left join tenant_details_attributes tda on td.id = tda.tenant_id
+            """;
+
+    private static final ResultSetExtractor<List<Tenant>> TENANTS = rs -> {
+        var tenants = new LinkedHashMap<String, Tenant.Builder>();
+        while (rs.next()) {
+            var tenant = tenants //
+                    .computeIfAbsent(rs.getString("identifier"), id -> Tenant.builder().identifier(id)) //
+                    .enabled(rs.getBoolean("enabled"));
+            var attributeName = rs.getString("attribute_name");
+            if (StringUtils.hasText(attributeName))
+                tenant.addAttribute(attributeName, rs.getString("attribute_value"));
+        }
+        return tenants.values().stream().map(Tenant.Builder::build).toList();
+    };
+
+    private final JdbcClient db;
+
+    JdbcTenantDetailsService(JdbcClient db) {
+        this.db = db;
+    }
+
+    @Override
+    public List<Tenant> loadAllTenants() {
+        return this.query(SELECT);
+    }
+
+    @Override
+    public @Nullable TenantDetails loadTenantByIdentifier(String identifier) {
+        return this.query(SELECT + " where td.identifier = ?", identifier)
+                .stream().findFirst().orElse(null);
+    }
+
+    private List<Tenant> query(String sql, Object... params) {
+        return this.db.sql(sql).params(params).query(TENANTS);
+    }
+
+}
+```
+
+This will require some SQL schema, too. flyway migration V0:
+```
+create table if not exists tenant_details
+(
+    id         serial primary key,
+    identifier text      not null unique default pg_catalog.gen_random_uuid(),
+    enabled    boolean   default true,
+    created_at timestamp default now()
+);
+
+create table if not exists tenant_details_attributes
+(
+    tenant_id       integer      not null references tenant_details (id),
+    attribute_name  text not null,
+    attribute_value text not null,
+    primary key (tenant_id, attribute_name)
+);
+
+-- tenant a
+insert into tenant_details (identifier, enabled) values ('0', true)
+on conflict (identifier) do update set enabled = excluded.enabled ;
+
+insert into tenant_details_attributes (tenant_id, attribute_name, attribute_value)
+select id, 'tier', 'xl' from tenant_details where identifier = '0'
+on conflict (tenant_id, attribute_name) do update set attribute_value = excluded.attribute_value;
+
+insert into tenant_details_attributes (tenant_id, attribute_name, attribute_value)
+select id, 'region', 'us-east-1' from tenant_details where identifier = '0'
+on conflict (tenant_id, attribute_name) do update set attribute_value = excluded.attribute_value;
+
+-- tenant b
+insert into tenant_details (identifier, enabled) values ('1', true)
+on conflict (identifier) do update set enabled = excluded.enabled ;
+
+insert into tenant_details_attributes (tenant_id, attribute_name, attribute_value)
+select id, 'tier', 's' from tenant_details where identifier = '1'
+on conflict (tenant_id, attribute_name) do update set attribute_value = excluded.attribute_value;
+
+insert into tenant_details_attributes (tenant_id, attribute_name, attribute_value)
+select id, 'region', 'apj-west-2' from tenant_details where identifier = '1'
+on conflict (tenant_id, attribute_name) do update set attribute_value = excluded.attribute_value;
+```
+* send a request and you'll see that it protests if u send a tenant header that doesnt correspond to a header in the TenantDetailsService 
+* let's inject the `TenantDetailsService` and print out all the tenants.
+* ok so we've got a well known cast of tenants. Let's do something with them. Where do tenants fit in? Usually they're important before we've even gotten to the spring security filter. They let us route requests. We could even forward to different single sign on (SSO) options based on which tenant is setup! That SSO would then be a concern of the tenant-local security configuration 
+* one of the things we might want to distinguish based on tenant is backing infrastructure. A common example is our Servlet container is the choice of SQL database. Or message queue.
+* lets create a DataSource that intelligently routes to a tenant-specific DataSource
+* heres the docker compose file. Theres a chicken and egg problem here. Where does the DataSource come from? Presumably there's some sort of provisioning step associated with the creation and registration of tenants in ur system. 
+* something needs to re-ify the state of the system to match our tenants, after all. Here, if ur using the amazing tanzu cloud platform based on cloud foundry, u could easily use open service brokers or on Kubernetes u could use a custom CRD 
+	* naturally, I'm leaving this as an exercise for you, the reader. 
+	* u _could_ even get a simpler version of this by creating logical databases on a single PostgreSQL. Say, ur master datasource. Just do `create database blah owner foo;` you'd also have to create the roles and all that. 
+	* no matter where u end up, ull get into the business of keeping track of datasources and relating them to ur tenants. This is a very natural use of a relational database! But, again, thats homework.
+```
+services:
+
+  admin:
+    image: 'postgres:latest'
+    environment:
+      - 'POSTGRES_DB=mydatabase'
+      - 'POSTGRES_PASSWORD=secret'
+      - 'POSTGRES_USER=myuser'
+    ports:
+      - '5432:5432'
+
+  t0:
+    image: 'postgres:latest'
+    environment:
+      - 'POSTGRES_DB=mydatabase'
+      - 'POSTGRES_PASSWORD=secret'
+      - 'POSTGRES_USER=myuser'
+    ports:
+      - '4000:5432'
+
+  t1:
+    image: 'postgres:latest'
+    environment:
+      - 'POSTGRES_DB=mydatabase'
+      - 'POSTGRES_PASSWORD=secret'
+      - 'POSTGRES_USER=myuser'
+    ports:
+      - '4001:5432'
+
+  grafana-lgtm:
+    image: 'grafana/otel-lgtm:latest'
+    ports:
+      - '3000:3000'
+      - '4317'
+      - '4318'
+```
+
+* now that we have the (admittedly static) infrastructure, we need a `TenantDataSource` 
+
+```
+
+class TenantDataSource extends DelegatingDataSource {
+
+    TenantDataSource(DataSource primary, Function<String, DataSource> tenantDataSourceSupplier) {
+        var db = this.create(primary, tenantDataSourceSupplier);
+        this.setTargetDataSource(db);
+    }
+
+    private DataSource create(DataSource primaryDataSource,
+                              Function<String, DataSource> tenantDataSourceSupplier) {
+        Assert.notNull(primaryDataSource, "the management dataSource must not be null");
+        var cached = new ConcurrentHashMap<String, DataSource>();
+        var pfb = new ProxyFactoryBean();
+        for (var interfaceType : new Class<?>[]{DataSource.class, XADataSource.class})
+            pfb.addInterface(interfaceType);
+        pfb.addAdvice((MethodInterceptor) (invocation) -> {
+            var tenant = TenantContext.getTenantIdentifier();
+            var currentDataSource = StringUtils.hasText(tenant)
+                    ? cached.computeIfAbsent(tenant, tenantDataSourceSupplier) : primaryDataSource;
+            return invocation.getMethod().invoke(currentDataSource, invocation.getArguments());
+        });
+        return (DataSource) Objects.requireNonNull(pfb.getObject());
+    }
+
+}
+
+```
+
+
+This will route to the right DataSource, but the DataSource is a growing and dynamic list. we need to create them on the fly. Thats what the function is: a supplier given a tenant id.
+
+Let's pull it all together so that, when somebody makes a request, we can create or obtain a pointer to a DataSource pointing to the tenant-specific DataSource.
+
+```
+
+@Configuration
+class DataSourceConfiguration {
+
+    private final Map<String, DataSource> dataSources = new ConcurrentHashMap<>();
+
+    DataSourceConfiguration() {
+        for (var i = 0; i < 2; i++) {
+            this.dataSources.computeIfAbsent(Integer.toString(i), (s) -> {
+                var port = Integer.parseInt(s) + 4000;
+                var tenantDataSource = this.createDataSource("jdbc:postgresql://localhost:" + port +
+                        "/mydatabase", "myuser", "secret");
+
+                Flyway.configure(getClass().getClassLoader())
+                        .locations("classpath:db/tenants/migration")
+                        .dataSource(tenantDataSource)
+                        .load()
+                        .migrate();
+
+                return tenantDataSource;
+            });
+        }
+    }
+
+    @Bean
+    @FlywayDataSource
+    DataSource adminDataSource(DataSourceProperties properties) {
+        return this.createDataSource(properties.getUrl(), properties.getUsername(),
+                properties.getPassword());
+    }
+
+    @Primary
+    @Bean
+    TenantDataSource tenantDataSource(DataSource adminDataSource) {
+        return new TenantDataSource(adminDataSource,  
+         dataSources::get);
+    }
+
+    private HikariDataSource createDataSource(
+           String url, String username, String password) {
+        var builder = DataSourceBuilder.create(getClass().getClassLoader()).type(HikariDataSource.class);
+        return builder.url(url) //
+                .username(username) //
+                .password(password) //
+                .build();
+    }
+}
+```
+
+
+
+## Changelog
+- 2026-08-10 12:50:21 - 

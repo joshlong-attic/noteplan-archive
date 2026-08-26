@@ -1,0 +1,5 @@
+# 2022-10-29 | send PR for Gateway AOT hints
+
+
+## Changelog
+- 2022-10-29 11:35:42 - I talked ot Spencer and he's down in theory to accept a PR w/ Reflections API 

@@ -1,0 +1,172 @@
+# 2026-04-02 | intelligent kotlin talk 
+
+El rapid o code like joys long 
+
+Vim motions 
+I wanna be like doc
+
+[El Rapido! Coding like Josh Long | Spring I/O 2025 - The Spring Developer Conference](https://2025.springio.net/sessions/el-rapido-coding-like-josh-long/)
+---
+```
+implementation("org.jetbrains.kotlinx:kotlinx-html-jvm:0.8.0")
+implementation("gg.jte:jte-kotlin:3.2.3") 
+implementation("org.jetbrains.kotlinx:kotlinx-coroutines-reactor")
+```
+---
+
+- were in an amazing place to build ai systems and services
+- https://www.tmdevlab.com/mcp-server-performance-benchmark.html
+- elegance of Kotlin
+  - expressiveness, named handleris, DSLs
+- production Kotlin (coroutines vs VT)
+- Kotlin in Spring 
+	- start.spring.io 
+	- all open plugin
+- latest version of Java is nice, but not required. Kotlin gives you Java's tomorrow, yesterday
+- hello world GET
+```
+@Controller 
+class SampleController {
+
+    @GetMapping("/hw")
+    fun hw(mav: ModelAndView): Map<String, String> {
+        println(mav.status!!.isError)
+        return mapOf("message" to "hello world")
+    }
+}
+```
+- `ModelAndView` status is `@Nullable` and Kotlin respects and so does IntelliJ IDEA
+- spring data JDBC (mention others like exoquery, exposed, mybatis, and jooq). 
+	- works well with data classes! (Look mom, no Lombok!)
+
+```
+
+data class Dog(val name: String, @Id val id: Int, val description: String)
+
+
+interface DogsRepository : ListCrudRepository<Dog, Int>
+
+```
+
+- simple rest 
+```
+	// let sleeping dogs... rest
+    @GetMapping("/rest")
+    @ResponseBody
+    fun rest(): List<Dog> = dogsRepository.findAll()
+
+```
+
+- and we can easily relate to what dr Subramaniam was talking about and see the benefits of coroutines. Lets create a simple SSE example
+
+```
+    @GetMapping("/sse", produces = [MediaType.TEXT_EVENT_STREAM_VALUE])
+    suspend fun sse(): Flow<String> {
+        return flow {
+            for (dog in dogsRepository.findAll()) {
+                emit("${dog.name} - ${dog.id} ${Thread.currentThread()}")
+                delay(2.seconds)
+            }
+        }
+    }
+```
+
+- JTE/KTE
+```
+
+    @GetMapping("/jte.html")
+    fun index(model: Model): String {
+        model.addAttribute("dogs", dogsRepository.findAll())
+        return "index"
+    }
+```
+
+Add`index.kte` into  `src/main/jte`:
+```
+
+@import com.example.dogs.Dog
+@param dogs : List<Dog>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Hello World</title>
+</head>
+<body>
+<h1> dogs </h1>
+<ol>
+    @for (dog in dogs)
+        <li>${dog.name}</li>
+    @endfor
+</ol>
+</body>
+</html>
+```
+
+Add 
+````
+gg.jte.usePrecompiledTemplates=true
+````
+
+- Kotlin.html
+```
+
+    @ResponseBody
+    @GetMapping("/kotlinx", produces = [MediaType.TEXT_HTML_VALUE])
+    fun kotlinx(): String {
+        val dogs = dogsRepository.findAll()
+        val doc = createHTMLDocument().html {
+            head {
+                title { +"kotlinx.html + htmx demo" }
+            }
+            body {
+                dogs.forEach {
+                    div {
+                        id = it.id.toString()
+                        b { +it.name }
+                        +it.description
+                    }
+                }
+            }
+        }
+        return doc.serialize()
+
+    }
+
+```
+- BeanRegistrar
+```
+class DogRunner(val name: String = "World") : ApplicationRunner {
+
+    override fun run(args: ApplicationArguments) {
+        println("Hello ${this.name}")
+    }
+
+}
+
+
+
+class DogsBeanRegistrar : BeanRegistrarDsl({
+    registerBean<DogRunner>()
+    for (i in 1..10) {
+        registerBean<DogRunner>(supplier = { DogRunner("Voxxed Days Amsterdam, ${i}!") })
+    }
+    registerBean<RouterFunction<ServerResponse>> {
+        router {
+            GET("/beans") {
+                ServerResponse.ok().body(mapOf("message" to "Hello Beans"))
+            }
+        }
+    }
+})
+```
+
+And of course make sure to import that class!
+
+- router DSL
+
+
+check out this amazing [repository for more]( https://github.com/sdeleuze/spring-petklinik)
+
+## Changelog
+- 2026-04-02 10:37:53 - 

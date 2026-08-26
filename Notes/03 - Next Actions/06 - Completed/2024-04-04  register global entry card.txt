@@ -1,0 +1,6 @@
+# 2024-04-04 | register global entry card
+
+
+## Changelog
+- 2024-04-04 22:24:44 - 
+- 2024-04-04 22:27:39 - done; i had to enter thhe number on the back of the card that starts with SC<NNN> where <NNN> is the number.

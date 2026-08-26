@@ -1,0 +1,45 @@
+# 2025-03-27 | corporate laptop and phone
+- 2025-01-21 23:8:36 - the devices should be here by the 23rd
+
+Got an email saying access would be disabled for non managed devices by 17 January and then 24 January. My phone is delayed and I sent my laptop back. 
+
+3425 Hillview Ave, Palo Alto, California, United States of America - 94304
+
+--- 
+Personally, ive ordered another, new phone pro max 16, and paid off my iPhone 15 pro max specifically so that I may enroll it as a corporate device. 
+Ill get the new phone, format the old one, and then enroll it for Broadcom.
+
+---
+Enroll huiren's phone in broadcom's thing (see email [ACTION REQUIRED]: Enroll in 1.Secure (Workspace ONE) by January 24)
+
+Here's the contents of the email as a `.pdf`: 
+---
+![file](2025-01-13%20%20I%20need%20to%20get%20a%20corporate%20laptop_attachments/action-required.pdf)
+---
+Here's the iOS link: [iOS device](https://www.google.com/url?q=https://broadcom-enterprise.us.newsweaver.com/broadcom-gto.10szxre27h/1wiudf8s7p11cz3f48mjal/external?email%3Dtrue%26a%3D5%26p%3D3900451%26t%3D1754799&source=gmail-imap&ust=1737154411000000&usg=AOvVaw0qzejQjTZQamQeKDXuqh8K)
+Here's the Android link: [Android device](https://www.google.com/url?q=https://broadcom-enterprise.us.newsweaver.com/broadcom-gto.10szxre27h/1gpsnovrpk31cz3f48mjal/external?email%3Dtrue%26a%3D5%26p%3D3900451%26t%3D1754799&source=gmail-imap&ust=1737154411000000&usg=AOvVaw2Fw03OjeQJlz1rMICntLZp)
+---
+
+Mobility services told me to file a ticket. Told me to include the following information
+
+hi I have a new corporate phone. thank you. but it has no phone number. I pinged mobility services via email ( mobility.services@broadcom.com  ) and they told me to file an issue, mentioning the following: IMEI, IMEI2, and EID 
+so: 
+here's the EID: 89049032007408885200206166068247
+the IMEI: 35 506754 2355011
+and here's the IMEI2: 35 506754 2311717
+
+
+---
+
+## Changelog
+- 2025-01-13 10:36:41 - starting this process... 
+- 2025-01-21 10:32:34 - its coming along swimmingly. today they asked me for my phone number. 
+- 2025-01-21 23:7:23 - this laptop has been ordered by corporate, and is en route. I got a 1.support ticket confirming as much a half hour ago.
+- 2025-01-26 10:41:46 - got a new iPhone 16, so now I gotta figure out how to enroll the old 15 in the corporate spyware program. Do I need to setup a new iCloud account? No idea.
+- 2025-02-05 0:56:17 - I need to collect it from Palo Alto next monday. its ready
+- 2025-02-12 12:48:35 - they sent me a thing saying id be soon prompted to confirm and buy the new iphone
+- 2025-02-20 2:43:0 - the verizon phone has been mailed. 
+- 2025-02-20 2:43:56 - ive got a corporate laptop and phone coming. I can sell my old iPhone and old laptop now.
+- 2025-03-25 15:11:4 - I filed a ticket 
+- 2025-03-27 20:31:21 - need to enroll corporate phone here: https://myportal.broadcom.com/web/gto/1secure-mobile-ios_enrollment
+- 2025-03-27 21:9:13 - the phone is *finally* enrolled!

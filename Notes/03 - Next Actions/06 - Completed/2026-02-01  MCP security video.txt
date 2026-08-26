@@ -1,0 +1,9 @@
+# 2026-02-11 | MCP security video
+
+This code works! Each module requires a starter on the classpath for the `pom.xml`, and requires one or more beans configured in the context. 
+
+[GitHub - joshlong-attic/2026-01-31-bootiful-mcp-security: hi Spring fans! in this installment we look at the amazing MCP security effort](https://github.com/joshlong-attic/2026-01-31-bootiful-mcp-security)
+
+## Changelog
+- 2026-02-01 19:3:41 - i need to do a video on MCP security with spring security Oauth and Spring AI Community module 
+- 2026-02-11 14:23:21 - done

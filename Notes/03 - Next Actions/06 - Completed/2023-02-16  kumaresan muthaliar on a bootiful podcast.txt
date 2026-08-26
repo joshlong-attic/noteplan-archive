@@ -1,0 +1,18 @@
+# 2023-02-16 | kumaresan muthaliar on a bootiful podcast
+
+## introduction 
+
+
+
+## description 
+Hi, Spring fans! In this installment Josh Long (@starbuxman) talks to Kumaresan Muthaliar (https://www.linkedin.com/in/kumaresan-muthaliar), senior technical lead, about GraphQL in the heavily regulated, data intensive domain of tax
+
+
+## title 
+
+Avalara's Kumaresan Muthaliar on GraphQL in the heavily regulated, data intensive domain of tax
+
+
+
+## Changelog
+- 2023-02-16 9:46:25 - gonna put this episode out today

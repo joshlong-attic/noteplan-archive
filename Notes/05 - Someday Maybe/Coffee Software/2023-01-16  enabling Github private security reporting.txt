@@ -1,0 +1,21 @@
+# 2023-01-16 |  CS | enabling Github private security reporting 
+Hey @Brad Baker, I just saw this notification in github and as an OSS maintainer, this is a bit scary. https://github.com/graphql-java/graphql-java/pull/3069
+Is reporting CVEs in the open common for graphql-java contributors? This can lead to 0days and quite a lot of headaches for you. I guess graphql-java is not bound to Atlassian's CNA for declaring CVEs?
+Have you considered enabling "Private vulnerability reporting" in GitHub and setting up a security policy?
+
+I don't want to bother you with this if it's not a problem on your side. Just want to let you know that we can help, as we've had our fair share of security issues and have some experience in the matter.
+
+It's good to have a private route for people to report security issues and have that  advertised in your GH issue template or in the choices when opening an issue.
+
+Normally, if someone opens an issue like that that is a vulnerability, we delete it as soon as we can and email the person to contact us through the preferred channel.
+
+Things like this can really blow out of hand very quickly and cause a lot of headaches.
+
+I've looked at the first one. Here are "funny" bits of information that can help you understand the level of craziness in this space:
+
+- this CVE was assigned by MITRE directly, but other CNAs can do so as well. For example, lately security researchers have been fuzzing projects like snakeyaml and they report CVEs directly through a Google project. It's hard for the project maintainer to dispute those and he's under a lot of stress because of this.
+- this CVE has been scored by NVD, which is a totally independant US entity. NVD and MITRE don't really like each other. NVD usually scores CVEs just by looking at the MITRE entry. They don't know anything about what's been privately reported. They usually overscore.
+- companies use security tools that conflate the CVE entry and the NVD score. Even if the CVE is bogus or "informational", people will keep blaming you if the NVD score is above a certain level that makes alerts go off in their org.
+
+## Changelog
+- 2023-01-16 9:58:50 - saw an interesting thread on GraphQL-Java channel about how to be better at security in OSS. Maybe I could do this as a quick short? 

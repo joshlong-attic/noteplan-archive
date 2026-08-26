@@ -1,0 +1,9 @@
+# 2023-02-03 | figure out why the blog-promotion bot is no longer working
+turns out they broke both sides of the engine's ability o match authors for the spring blog: 
+
+ - the team page html markup was totally broken. Had to rewrite it 
+ - the RSS/ATOM feed containing the blog entries no longer returned the same `<author>` elements for ROME to parse.
+
+## Changelog
+- 2023-02-03 18:39:34 - turns out the way RSS feeds were being parsed no longer worked in lieu of the `Contentful` RSS blog update
+- 2023-02-03 21:30:4 - fixed and deployed.

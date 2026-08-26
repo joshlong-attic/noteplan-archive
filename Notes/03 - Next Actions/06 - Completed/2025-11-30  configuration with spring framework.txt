@@ -1,0 +1,334 @@
+# 2025-11-30 | configuration with spring framework 
+
+```
+package com.example.configuration;
+
+import org.springframework.boot.jdbc.init.DataSourceScriptDatabaseInitializer;
+import org.springframework.boot.sql.init.DatabaseInitializationMode;
+import org.springframework.boot.sql.init.DatabaseInitializationSettings;
+import org.springframework.core.io.ClassRelativeResourceLoader;
+import org.springframework.jdbc.datasource.DriverManagerDataSource;
+import org.springframework.util.Assert;
+
+import javax.sql.DataSource;
+import java.sql.PreparedStatement;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.List;
+
+public class ConfigurationApplication {
+
+    public static void main(String[] args) throws Exception {
+
+        var ds = new DriverManagerDataSource("jdbc:postgresql://localhost/mydatabase");
+        ds.setDriverClassName("org.postgresql.Driver");
+        ds.setUsername("myuser");
+        ds.setPassword("secret");
+
+        var settings = new DatabaseInitializationSettings();
+        settings.setSchemaLocations(List.of("/schema.sql"));
+        settings.setMode(DatabaseInitializationMode.ALWAYS);
+
+        var initializer = new DataSourceScriptDatabaseInitializer(ds, settings);
+        initializer.setResourceLoader(new ClassRelativeResourceLoader(ConfigurationApplication.class));
+
+        Assert.state(initializer.initializeDatabase(), "could not initialize database");
+
+        var cs = new JdbcCustomerService(ds);
+
+        var runner = new CustomerServiceRunner(cs);
+        runner.run(args);
+
+
+    }
+
+}
+
+class CustomerServiceRunner {
+
+    private final CustomerService customerService;
+
+    CustomerServiceRunner(CustomerService customerService) {
+        this.customerService = customerService;
+    }
+
+    void run(String... args) throws Exception {
+        var all = this.customerService.findAll();
+        if (all.isEmpty()) {
+            var saved = customerService
+                    .saveAll(new Customer(null, "A"), new Customer(null, "B"));
+            for (var save : saved) {
+                IO.println(save);
+            }
+        }
+    }
+}
+
+class JdbcCustomerService implements CustomerService {
+
+    private final DataSource dataSource;
+
+    JdbcCustomerService(DataSource dataSource) {
+        this.dataSource = dataSource;
+    }
+
+
+    @Override
+    public Collection<Customer> findAll() {
+        try (var conn = this.dataSource.getConnection()) {
+            var ps = conn.prepareStatement("SELECT * FROM CUSTOMERS");
+            var rs = ps.executeQuery();
+            var list = new ArrayList<Customer>();
+            while (rs.next()) {
+                list.add(new Customer(rs.getInt("id"), rs.getString("name")));
+            }
+            return list;
+        } //
+        catch (Exception e) {
+            throw new RuntimeException("oops!", e);
+        }
+    }
+
+    @Override
+    public Collection<Customer> saveAll(Customer... customer) {
+        var ids = new ArrayList<Integer>();
+        try (var connection = this.dataSource.getConnection()) {
+            for (var c : customer) {
+                var ps = connection.prepareStatement("INSERT INTO CUSTOMERS (NAME) VALUES ( ?)",
+                    PreparedStatement.RETURN_GENERATED_KEYS);
+                ps.setString(1, c.name());
+                ps.executeUpdate();
+                var generatedKeys = ps.getGeneratedKeys();
+                while (generatedKeys.next()) {
+                    ids.add(generatedKeys.getInt(1));
+                }
+            }
+        }//
+        catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+        IO.println(ids);
+        return this.findByIds(ids.toArray(new Integer[0]));
+    }
+
+    @Override
+    public Collection<Customer> findByIds(Integer... ids) {
+        var sql = "select * from CUSTOMERS where id = any (? )";
+        try (var connection = this.dataSource.getConnection()) {
+            var ps = connection.prepareStatement(sql);
+            var array = connection.createArrayOf("int4", ids);
+            ps.setArray(1, array);
+            var rs = ps.executeQuery();
+            var list = new ArrayList<Customer>();
+            while (rs.next()) {
+                list.add(new Customer(rs.getInt("id"), rs.getString("name")));
+            }
+            return list;
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+}
+
+record Customer(Integer id, String name) {
+}
+
+interface CustomerService {
+
+    Collection<Customer> findAll();
+
+    Collection<Customer> saveAll(Customer... customer);
+
+    Collection<Customer> findByIds(Integer... ids);
+}
+```
+
+turns into 
+
+```
+java
+package com.example.configuration;
+
+import org.springframework.core.io.ClassPathResource;
+import org.springframework.jdbc.core.RowMapper;
+import org.springframework.jdbc.core.simple.JdbcClient;
+import org.springframework.jdbc.datasource.DriverManagerDataSource;
+import org.springframework.jdbc.datasource.init.DataSourceInitializer;
+import org.springframework.jdbc.datasource.init.ResourceDatabasePopulator;
+import org.springframework.jdbc.support.GeneratedKeyHolder;
+import org.springframework.jdbc.support.SqlArrayValue;
+import org.springframework.util.Assert;
+
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.List;
+
+public class ConfigurationApplication {
+
+    public static void main(String[] args) throws Exception {
+
+        var driverManagerDataSource = new DriverManagerDataSource(
+                "jdbc:postgresql://localhost:5432/mydatabase", "myuser", "secret");
+
+        var sqlResource = new ClassPathResource("/schema.sql");
+        var resourceDatabasePopulator = new ResourceDatabasePopulator(sqlResource);
+
+        var dataSourceInit = new DataSourceInitializer();
+        dataSourceInit.setDataSource(driverManagerDataSource);
+        dataSourceInit.setEnabled(true);
+        dataSourceInit.setDatabasePopulator(resourceDatabasePopulator);
+        dataSourceInit.afterPropertiesSet();
+
+        var jdbc = JdbcClient.create(driverManagerDataSource);
+
+        var jdbcCustomerService = new JdbcCustomerService(jdbc);
+
+        var runner = new CustomerServiceRunner(jdbcCustomerService);
+        runner.run(args);
+
+    }
+
+}
+
+// 1. dependency injection
+// 2. portable service abstractions
+// 3. aspect oriented programming
+
+class CustomerServiceRunner {
+
+    private final CustomerService customerService;
+
+    CustomerServiceRunner(CustomerService customerService) {
+        this.customerService = customerService;
+    }
+
+    void run(String[] args) throws Exception {
+        if (!this.customerService.findAll().isEmpty())
+            return;
+
+        IO.println("going to initialize the SQL database");
+        var saved = this.customerService.saveAll(
+                new Customer(null, "Jane"), new Customer(null, "John"));
+        IO.println(saved);
+        Assert.state(saved.size() == 2, "there should be two records in the SQL database");
+
+    }
+}
+
+class JdbcCustomerService implements CustomerService {
+
+    private final JdbcClient jdbc;
+
+    private final RowMapper<Customer> customerRowMapper = (rs, _) ->
+            new Customer(rs.getInt("id"), rs.getString("name"));
+
+    JdbcCustomerService(JdbcClient jdbc) {
+        this.jdbc = jdbc;
+    }
+
+    @Override
+    public Collection<Customer> findAll() {
+        return this.jdbc
+                .sql("select * from customers")
+                .query(this.customerRowMapper)
+                .list();
+    }
+
+    @Override
+    public Collection<Customer> findById(Integer... ids) {
+        if (ids.length == 0)
+            return List.of();
+        return this.jdbc
+                .sql("select * from customers where id = any(?)")
+                .params(new SqlArrayValue("int4", ids))
+                .query(this.customerRowMapper)
+                .list();
+    }
+
+    @Override
+    public Collection<Customer> saveAll(Customer... customers) {
+        var ids = new ArrayList<Integer>();
+        for (var customer : customers) {
+            var kh = new GeneratedKeyHolder();
+            this.jdbc
+                    .sql("insert into customers (name) values (?)")
+                    .params(customer.name())
+                    .update(kh);
+            var returnedKeys = kh.getKeyList().getFirst();
+            if (returnedKeys.get("id") instanceof Number number)
+                ids.add(number.intValue());
+        }
+        return findById(ids.toArray(new Integer[0]));
+    }
+}
+
+interface CustomerService {
+
+    Collection<Customer> findAll();
+
+    Collection<Customer> findById(Integer... ids);
+
+    Collection<Customer> saveAll(Customer... customers);
+
+}
+
+record Customer(Integer id, String name) {
+}
+```
+
+I need to do the same content I did for the QCon SF workshop, where i built up a Spring Boot app, demonstrating the power of the Spring Framework triangle (DI, AOP, Portable Service Abstractions). I need to evoke some of the commentary from Arjan Codes' video on dependency injection, AND that famous one that Primeagen likes so much. 
+- I need to show how OOP is powerful and a natural way to build systems _but_ it's not a great way to introduce cross-cutting kinds of concerns. 
+- well start with the spring iniitalize to generate a main method and project 
+- a simple service that talks to a database. data jdbc. right now tho lets gut the project and introduce a regular app witjh straight objects. 
+- implement a customerservice using straight DataSource. yuck.
+- well hae a program that starts up when the app starts up and uses the CsutomerService and that ill in turn use the DataSource.
+- we can write the code in such a way that it doesnt care which DataSource we use. thats OOP. DI. just use java.xql.DataSOurce. 
+- it works but its low level. use Spring's Posrtable Service Abstractions. lets rework the code using Springs `JdbcClient`. 
+- MUCH better! 
+- now things are working but how would we introduce, say, transaction demarcation. u can imagine hwo we might do this. we could use Springs other PSA, the `PlatformTransactionManager`. Let's decorate the two methods in our CustomerService. This is ugly! and tedious. Lots of trying, rolling back, exception handling, etc., so we can use Spring's `TransactionTemplate`, to move a layer higher. nice. But still, redundant work. how could we extract this concern into a reusable way and apply it to all the methods and all methods on all objects? single reposnsibility principle says we should do these things only once. unfortunately, thats hard with OOP.
+- how do we sove this with OOP? we'd *compose* the existing implementation and then create a new one that wraps it, handling the transactional setup before/after. 
+- But of course, the new one would need to have the same shape as the old one. we could see how this works in raw code. 
+- wed create a new type that implements the saem interface as the existing one. what if it doesnt have an interface? 
+- wed need to extend it and no-op all the super methods. So we'd extend the class just to assume its shape and then delegate to the actual implementation AFTER we've done the cross-cutting concern. 
+- it works, and its OOP. but its _manual_. 
+- so what if we can programatically subclass the concrete class, or implement the interface? Use proxyfactorybean. 
+- This is the power of polymorphism and OOP, and this is the power of a good framework; you can centralize the configuration. 
+- you have a single place to wire up the objects in ur system. And, as we see, there are ways to address cross-cutting concerns using meta-programming magic like proxies.
+- but it's manual and ugly and still has to be done on a one-on-one basis. 
+- lets introduce spring and rework our configuration. we have several ways to do this wiring. java config, beanregistrar, and component scanning 
+- Java config is explicit. Every little thing has to be specified explicitly. u define a bean and a consumer of that bean. One thing gets injected into the other. 
+- but this result in the config being central and separate from the classes. What if u could annotate the classes, and Spring can just find them? This would be implicit configuration. we could resolve the beans in the constructor by implicit convention.
+- A nice new option is the BeanRegistrar, which gives u the best of both worlds: implicit and explicit
+	- and u might even get to avoid some reflection
+- all spring beans have lifecycle: `InitializingBean` / `@PostConstruct`, `DisposableBean` / `@PreDestory` / `scope`
+- in all the cases - component scanning, java config, beanregistrars, there is some magic convention involved. u can control the resolution of beans in the cases wehre tehre is ambiguity 
+	- Map<String,Bean>,  `@Qualifier`,  `@Autowired`, etc.
+- Anyway, all of these objects all end up in the same place, the BeanFactory. a BeanFactory is just a container for objects and a manager of their lifecycles. But the lifecycles of the objects are not defined in a vacuum. They need to exist in some larger context specific to how u intend to deploy the program. This concern is considered an `ApplicationContext`. we used it above when we defined an `AnontationConfigApplicationContext`.
+- once all the objects are ingested, they result in `BeanDefinition`.
+- This results in `BeanDefinitions`, they are normalized. At this point, u can inspect the classes and the metamodel of the beans, if not the beans themselves. 
+- u can centrally visit all these BeanDefinitions when the framework starts up in a BeanFactoryPostProcessor. we have other interesting interfaces like `BeanRegistry*`. you can change the beans in the context, replace them, add them, etc.
+- once the `BeanFactory` has solidified and validated, Spring will create all the objects. Now u have actual objects with memory and all that. 
+- but there's a moment before the objects are created and when they're used that u can visit all the objects, too. 
+- This is the `BeanpostProcessor`. Here, u can replace an instance of a bean. Here, we could implement logic that detects the presence of a signal, such as an interface or an annotation, and creates those proxies for us in a single place. 
+- lets introduce our proxy logic here and nw we have a single class that implements the concern - declarative transaction demarcation, which is in turn applied uniformly across all our objects. 
+- this is a very clean way to build systems and services. we produce a Foo, we consume a Foo., but what we actually get is a Foo++, with extra super powers. inject the Foo. 
+- The three pillars  (DI, AOP, PSB) have helped. The code is cleaner and easier to scale. But we have other `environment` and application concerns. 
+	- configuration: `Environment`
+	- event dispatch:  `ApplicationEventPublisher`
+- things are cleaner now that weve taken advantage of these new mechanisms but theres still a lot of code that surely would be basically the same from one app to another. and for that matter, weve not even done anything real yet. this is JUST the servie and a thing that runs on the command line. yet theres sop much code that isnt ours. what about when we want to build an HTTP service? or use a full featured ORM? or integrate security? or do messaging with Kafka or RabbitMQ or SQS or whatever? 
+- were gonna be overrun! 
+- we need some way to automatically configure most of this stuff based on higher order signals. 
+- enter spring boot.
+- it provides a 4th pillar: autoconfiguration. 
+	- conditionals 
+- now spring can automatically set things up for us, but we don't have to abandon the configurability we want because things can 'back off' when necessary. this isnt like Ruby on Rails. u can unwind the choices if necessary. its not code generation. its just objects. 
+- Remember: Spring is a framework. u don't need to change the framework to change the way spring behaves. u just swap out parts of the machine. u _coudl_ change spring. But u don't need to.
+- spring boot responds to a bunch of other signals thanks to the `@Conditional` subsystem. we can look at configuration, look at the classpath, look at the presence of other objects in the context, etc.
+- The presence of types on the classpath is a huge one.  we can activate whole subsystems bu simply adding types to the classpath. spring boot provides `-starter` dependencies to help here. when u go to the spring initializr, that's what youre setting up. starters. 
+- now we can refactor our code. remove a bunch of stuff. Restore Spring Boot. 
+- look how nice that is! 
+- now obviously, u will want to understand how things are wired togehter. check out the `Actuator`
+
+## Changelog
+- 2025-11-30 20:8:35 - 

@@ -1,0 +1,4 @@
+# 2022-03-01 | Look at existing entries in the resource-config.json for the cup-notifier 
+
+## Changelog
+- 2022-03-01 21:41:40 - 

@@ -1,0 +1,29 @@
+# 2023-06-02 | fix bootifulpodcast.fm
+
+WHY AM I ABLE TO ACESS THE CONFIG SERVER LIKE THIS?? http://35.237.15.190/deployment/default
+
+## configuration server 
+I had to update the deployment to use the newer k8s manifests and update the organizational secrets to reflect the new keys and such. Ok the config
+
+## processor 
+This is finished
+
+## main site 
+The main site is up and running 
+
+## api 
+It's working 
+
+## studio site 
+Working on this now 
+
+## Changelog
+- 2023-06-01 9:21:23 - I cant publish an episode if its all down
+- 2023-06-01 9:26:44 - gcp shutdown
+- 2023-06-01 14:49:50 - configuration-server is up and running. ive had to update it to use gobs of ram and stuff. but its up.
+- 2023-06-01 18:2:58 - the processor is now live and working as expected in the new deployment
+- 2023-06-01 20:20:39 - processor is working
+- 2023-06-01 20:20:44 - main site is working 
+- 2023-06-01 20:20:48 - api is working
+- 2023-06-01 20:20:52 - struggling to get dns to play nicely with the studio, which is of course the last mile, and arguably more important than the site, in that, without it, I can't publish an episode tonight.
+- 2023-06-02 8:49:43 - fixed

@@ -1,0 +1,37 @@
+# 2022-09-27 | Spring Academy meeting with Product Management 
+
+reply to the email and perform what’s asked in the spring academy email from joe Fitzgerald 
+
+Product Management = Lauren Manuel, Carolyn Haines 
+
+Felipe Gutierrez
+  10:36 AM
+yes, excellent!! thanks Josh
+ 
+https://VMware.zoom.us/my/felipegc?pwd=enZyT1ZGRkJNVlg4Z0RZUU9FbU9lUT09
+https://github.com/vmware-tanzu-learning/core-spring-certification/tree/main/code 
+https://github.com/vmware-tanzu-learning/rest-api-with-spring-boot 
+https://github.com/vmware-tanzu-learning/rest-api-with-spring-boot-code
+https://github.com/vmware-tanzu-learning/rest-api-with-spring-boot
+
+See jolong@vmware.com https://docs.google.com/document/d/1D4BohDbaaMQ1Qy0RTHpLtDfUeiGNFyJXiT9lXnfBrBQ/edit
+
+
+- Tasha Isenberg
+- Joe Fitzgerald 
+- John Funk 
+
+## Ask 
+
+They want me to:
+a) work on and review their proposed material for a course on Spring Boot 
+b) be the voice in video for a few hours of course. 
+
+
+Maybe we could schedule some time in a proper recording studio in denver or sf? Sf is easier but denver's cheaper and I could hang out with Raible 
+
+
+## Changelog
+- 2022-09-01 11:6:47 - on a call right now  
+- 2022-09-17 18:23:38 - Got an email 
+- 2022-09-27 13:8:28 - talking to product managers Lauren Manuel and bill kable 

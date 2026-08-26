@@ -1,0 +1,22 @@
+# 2022-03-04 | respond to Shara Chander's email private/confidential
+
+--- 
+Here's what I proposed 
+
+1. Josh Long
+2. josh@joshlong.com
+3. Spring Developer Advocate
+4. Tanzu, a division of VMWare
+5. Java Champion (and Sun Certified Java Programmer 20 years ago :))
+6. @starbuxman
+7. San Francisco, CA, 94105 - USA
+8. Kubernetes Native Java
+9. Spring is all about helping developers get to production quickly and safely. These days, "production" is all but guaranteed to mean Kubernetes, and Spring has you covered. Join me, Spring Developer Advocate Josh Long (@starbuxman), and we'll look at how Spring Boot makes writing blisteringly fast, cloud-native, and scalable services more effortless than ever. 
+10. Server-Side Java, Java and the Cloud 
+
+thank you! 
+
+
+## Changelog
+- 2022-03-03 17:15:31 - sharat emailed and asked we reply with details about our paritcipation in his confrence no later than march 25th 2022
+- 2022-03-04 3:16:4 - I responded to his email with "Kubernetes Native Java"

@@ -1,0 +1,35 @@
+# 2022-07-18 | write letters to all the people who endorsed me thanking them
+
+
+
+
+To: 
+
+### group 1
+Layla Porter 
+Mario Gray
+
+### group 2 
+lilesb@vmware.com 
+
+### group 3
+Andy Wilkinson 
+Phil Webb
+Spencer Gibb 
+David Syer
+Juergen Hoeller 
+
+
+## Template for the letter 
+
+Hi <NAME> 
+
+Late last year my manager and fearless leader, Tasha Isenberg, an endlessly patient and kind person, reached out to some of my heroes and inspirations and asked them if they'd be willing to endorse me for the honor of being promoted to P7/Staff Technologist 2 here at VMware. I'm sure a good many said something like "absolutely not!" and "don't ever darken my doorstep again!" and "have you met the man? That's gonna be a pass from me!" But you? You silly few.. well, you took the bait. And today, the 18th of July, 2022, I'm astonished to report that I was promoted to a P7 / Staff Technologist 2. Against all odds. 
+
+We'll never know under what deceitful premises Tasha persuaded you to endorse me (were you thinking of some other "Josh Long", perhaps?), but I'll never forget that you did. Thank you so, so very much.  
+
+I know how lucky I am to work with you all, and I appreciate your seemingly inexhaustible generosity with your time, energy, and kindness. 
+
+## Changelog
+- 2022-07-18 16:7:7 - 
+- 2022-07-18 17:1:9 - I sent out three emails just now

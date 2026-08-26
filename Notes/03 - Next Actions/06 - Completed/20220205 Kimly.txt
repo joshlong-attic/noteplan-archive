@@ -1,0 +1,5 @@
+# 2022-02-09 |  download video of kimly rowing  
+Download video of kimly rowing [20220205 Kimly](https://youtu.be/Q_eL6AvEmXM) 
+
+I just found the most useful way to download video from YouTube if it's not copyrighted. Open VLC > File > Open Network > paste in the url of the YouTube video. Then hit cmd + I to get the General screen while the video is selected. Then copy the url at the bottom of the general thing paste that url in the browser. Then click 'save video as ' to download the video to your local disk 
+

@@ -1,0 +1,27 @@
+# Devnexus Spring AI talk 
+
+ 
+
+how goes the anthropic announcement? 
+
+do you have time next week to sit and hack on our devnexus talk with me? otherwise I can put together a straw man covering the following acts:
+
+1) basics (sort of like spring io 2024 talk) 
+2) MCP 
+
+
+my idea was to show the dog stuff to build an assistant first (with two capabilities: “do you have any neurotic dogs…” and “schedule a pickup for …” ). this would allow us to show RAG, and tool calling. 
+
+then we could show how to extricate the dog inventory analysis stuff into a separate HTTP MCP service and reuse that MCP service via ChatClient#tools from the Spring Boot app. 
+
+Once thats done, wed build a *new* app, a STDIO MCP client/service (with graalvm, of course) that we would point Claude to. 
+
+we’d end the demo with two clients: Claude Desktop and our Spring Boot app, both leveraging AI functionality in our MCP service. 
+
+Ive even workshopped some eye raising names for this pattern of reusing functionality in the context of an AI system 
+
+Service Oriented AI (SOAI, pronounced with an exclamation of relief "SOAaaaahhhh", since this is the SOA that doesn't hurt since the LLM can do most of the integration, composition, and routing for us! No ESB required!) 
+
+Agentic Microservices 
+
+i really also want to show agentic patterns, but I don think y’all published those pattern implementations anywhere as maven coordinates, did ya? I know of the GitHub repo, of course. the *routing workflow* pattern in particular seems useful. we could demonstrate that between acts 1 and 2, before we've plugged in MCP. our spring boot app has two capabilities that require different handling flows. one requires knowledge of tools (scheduling) and the other requires data from VectorStore (dogs). we could have one input endpoint /assistant, which uses the routing workflow to determine which sub flow to invoke. the routing workflow example in that GitHub repo wouldn't work here, tho, since we'd have to change the call to the ChatClient (loading it up with tools in one instance and with a QuestionAnswerAdvisor in the other). So, my thinking is it would be a 3 minute app to write using Spring Integration's _router_.

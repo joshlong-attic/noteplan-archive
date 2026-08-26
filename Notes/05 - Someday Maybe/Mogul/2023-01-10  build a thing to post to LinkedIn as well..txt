@@ -1,0 +1,4 @@
+# 2023-01-10 | build a thing to post to LinkedIn as well. 
+
+## Changelog
+- 2023-01-10 13:35:7 - I need to build the equivaent of the `twitter-service` i already built, but for LinkedIn instead.

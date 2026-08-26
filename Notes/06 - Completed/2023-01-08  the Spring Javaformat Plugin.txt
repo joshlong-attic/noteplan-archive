@@ -1,0 +1,24 @@
+# 2023-01-10 | CS short: the Spring Javaformat Plugin
+
+This would be an ideal use of a **Youtube Short** 
+We could do something like:
+
+"Has this ever happened to you?" 
+::Show a graphic of somebody sitting at a computer and then a close up of their horrified faces as they see the code splayed about the IDE like so much trash ::
+It's too early in the day for this grief! there's got to be a better way! And there is. Take a page from our friends in the Go and Python communities and relinquish the idea that your particular way with white space is valuable. Use the spring javaformat plugins. It's not quite the same as having your code Juergenized, but then what is? Yes, the Spring javaformat is a breeze to use. Just add it to your maven build like this 
+Or your gradle file like this i n
+Then you can format your code 
+Like this in apache maven 
+And like this in gradle 
+
+Stop team infighting flat! 
+Tabs? ::one person cheering that on::
+Spaces? ::another person cheering::
+Youre both wrong! 
+And then sleep easy knowing your build itself will break if your code isn't formatted _just so_. 
+::show a picture of a satisfied guy with arms folded, smiling:::: 
+
+
+## Changelog
+- 2023-01-08 0:11:57 - show how to set it up for apache maven or gradle 
+- 2023-01-10 13:29:52 - i need to come up with a thumbnail and descriptive text and a publish date

@@ -1,0 +1,35 @@
+# 2025-03-01 | Devnexus 2025 Spring Boot talk 
+
+I won’t be able to do the spring ai stuff so this year I’m gonna bring in a few other bits: 
+
+---
+
+I want to show 
+Modulith 
+gRPC
+Security
+HTMX
+Production focus
+
+
+---
+
+- Modulith 
+- Grpc 
+- GraphQL 
+- Spring Cloud Config 
+- OAuth + authorization server 
+- Production focus (buildpacks, efficiency, GraalVM, 1BRC)
+- HTMX?? (`Collection <ModelAndView>`?)
+
+We’ll make the service we build the resources server and then stand up an OAuth client that injects a customized RestClient and calls the downstream endpoint in the resource server. 
+
+Should work for both GraphQL, gRPC, etc 
+
+Maybe we go hog wild and build up a spring cloud gateway token relay and do a two route demo one going to api and the other proxying my HTMX page ? Not sure. Why would we need gateway if we had HTMX? 
+
+Maybe we could even make that the joke? Eg, u still want security happening before the user gets to our service… would be cool to show OAuth + magic links or oAuth + passkeys 
+
+
+## Changelog
+- 2025-03-01 23:8:55 - 

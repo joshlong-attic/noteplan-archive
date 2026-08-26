@@ -1,0 +1,23 @@
+# 2022-10-25 | spring tips video on problemdetails
+
+GREAT insight from Rossen! https://github.com/spring-projects/spring-framework/issues/29378
+---
+The fix is in the latest snapshot, I tested with it.
+Nice to see you're showing the RFC 7807 error responses. I notice that the HTTP status in the ProblemDetail (404) is different from the status on the ResponseEntity (400). Currently the one in the ResponseEntity wins for the actual HTTP response status, but the details in the body don't match that.
+
+Note there are preferred ways to do this:
+1. Return just ProblemDetail, without ResponseEntity, if you only need to set the status.
+2. If you need to set headers too, use ResponseEntity.of(problemDetail).header(..).build().
+
+We could reject a case where the status from ResponseEntity and ProblemDetail don't match each other, but then again it might be even more confusing in that case to end up with a 500 that obscures the original problem. From that perspective, the current behavior seems the less worse option. The one on ResponseEntity wins since it was added on top, and it's up to that code to update the ProblemDetail accordingly. A warning log message perhaps is the best middle ground, to make sure that gets taken care of. It will probably fill up logs but it is a programming error after all.
+A couple more ideas for things to show:
+- an application exception can implement ErrorResponse, or extend ErrorResponseException as a convenience base class, or raise ErrorResponseException and that works out of the box. No need for @ExceptionHandler.
+- use ProblemDetails.setProperty("foo", "bar") for custom fields beyond RFC 7807, and that will serialize as top-level properties in the response as long as you're using Jackson (we register a mixin)
+- use message.properties to https://docs.spring.io/spring-framework/docs/6.0.0-SNAPSHOT/reference/html/web.html#mvc-ann-rest-exceptions-i8n Spring MVC's own exception messages
+
+ResponseEntity has a dedicated method ResponseEntity.of(ProblemDetail), which uses the status property of ProblemDetail and returns a builder to add headers, or one can also return just ProblemDetail, if there is no need to add headers. However, if ResponseEntity wraps a ProblemDetail as any other body, i.e. not using the dedicated method, and the status from the ResponseEntity which actually sets the response, could be mismatched with the one listed in the body.
+One option would be to reject this, but than a 500 error would obscure the original problem, and would only be discovered at runtim. In that sense, it might be better for the client to get a response with the status from the ResponseEntity, even if the body details, which should be informational, don't agree.
+Perhaps the best middle ground would be to log a warning to ensure this is noticed proactively, while the client still has a better chance of handling the response than they would with a 500.
+
+## Changelog
+- 2022-10-25 20:46:22 - 

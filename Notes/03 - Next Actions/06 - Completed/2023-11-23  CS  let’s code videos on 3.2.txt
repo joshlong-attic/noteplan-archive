@@ -1,0 +1,14 @@
+# 2023-11-23 | CS | let’s code videos on 3.2
+
+Do a lets code for spring  boot 3.2 
+
+- Crac 
+- Loom 
+- Reactive cache abstraction 
+- Observability 
+- SSL
+- Data oriented programming 
+
+
+## Changelog
+- 2023-11-23 4:30:12 - 

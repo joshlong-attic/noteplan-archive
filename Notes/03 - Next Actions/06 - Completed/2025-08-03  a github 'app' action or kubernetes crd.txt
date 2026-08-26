@@ -1,0 +1,21 @@
+# 2025-08-13 | a github 'app' action or kubernetes crd?
+
+I can't believe I am thinking about doing this, but what I want is a single stanza of YAML I can put in a single place and then see my application blessed with a URL and a runtime. 
+
+Maybe this is a GitHub action that applies a K8s CRD? Who knows. 
+
+i imagine a GitHub action that:
+
+- takes a Google Cloud service acount (SA) environment variable
+- takes a list of env variables that we want automatically mapped to the app
+- that says whether the app is `public` or not (eg, has a static IP or not)
+- that specifies a particular Docker image
+- that specifies an instance count.
+
+And that's all I should be required to specify. Just that. Nothing more.
+
+
+
+## Changelog
+- 2025-08-03 17:37:50 - 
+- 2025-08-13 17:29:27 - this works https://github.com/joshlong/basic-app-github-action

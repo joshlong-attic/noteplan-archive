@@ -1,0 +1,11 @@
+# 2024-10-12 | spring integration and spring modulith
+
+- rework the modultih externalization stuff to support `Messagechannel`
+- provide a Spring integration distributed lock integration to handle publishing incomplete events safely. 
+- provide another spring integration disgributwed lock with spring cloud discovery client or something? 
+
+## Changelog
+- 2024-10-11 19:34:59 - 
+- 2024-10-12 3:0:42 - i sent a PR - - for the events integration. now im turning my eye towards making a distributed lock incomplete publisher thing work
+- 2024-10-12 19:24:40 - i sent two PRs for the incomplete events and the messaging events support. Ollie thinks there's room for the Spring Messaging one sooner rather than later. Will defer the incomplete stuff until Marcin gets a chance to work on it in a few weeks. He'll be on the team for a few weeks. Hopefully we could land this in 1.4 due in *check's notes* _EIGHT MONTHS_! sigh. will be a while.
+- Here's PR # 1 [add support for Spring Framework's core Message and MessageChannel abstraction for event publication.](https://github.com/spring-projects/spring-modulith/pull/869) and #2 [Exclusive incomplete events republication](https://github.com/spring-projects/spring-modulith/pull/871)

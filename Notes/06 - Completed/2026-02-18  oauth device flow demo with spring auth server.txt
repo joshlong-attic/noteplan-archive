@@ -1,0 +1,15 @@
+# 2026-03-07 | oauth device flow demo with spring auth server
+
+adib put together a demo i can pick apart for some examples. 
+
+
+[GitHub - asaikali/money-mate at codex/security](https://github.com/asaikali/money-mate/tree/codex/security)
+
+More info from Daniel garnier 
+
+Unfortunately we don't have device_code support on the client-side in Spring Security , but it's not a huge thing to add. Check out this repo [https://github.com/Kehrlann/spring-security-samples](https://github.com/Kehrlann/spring-security-samples), in the oauth2 folder - start the auth server and cli application, and then do device code and you'll see the grant in action. The client side implementation is not polished but it shows what's required ([DeviceCodeGranter](https://github.com/Kehrlann/spring-security-samples/blob/main/oauth2/cli/src/main/java/wf/garnier/spring/security/samples/cli/DeviceCodeGranter.java)).
+If your auth server does not support device_code grants, but supports wildcard redirect URIs on localhost, you can also do local authorization_code, as long as your ok launching a web server in your CLI.
+
+## Changelog
+- 2026-02-18 16:12:6 - 
+- 2026-03-07 1:22:16 - done https://github.com/joshlong-attic/2026-03-05-devnexus-bootiful-spring-security

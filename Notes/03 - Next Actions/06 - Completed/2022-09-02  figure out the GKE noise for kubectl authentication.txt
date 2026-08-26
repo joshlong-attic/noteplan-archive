@@ -1,0 +1,70 @@
+# 2022-09-02 | figure out the GKE noise for `kubectl` authentication 
+
+See  https://cloud.google.com/blog/products/containers-kubernetes/kubectl-auth-changes-in-gke
+
+
+---
+## got the following email from them 
+
+
+ 
+Review the instructions to install Gke-Gcloud-Auth-Plugin binary on systems where Kubectl or custom clients are used before updating to clients built with Kubernetes v1.25.
+Hello Josh,
+
+We’re writing to remind you that, starting with Kubernetes v1.25, you must install a new binary called gke-gcloud-auth-plugin along with Kubectl (and custom Kubernetes clients) for continued access to GKE Clusters. You may do this any time, starting now, and we advise you to do this before you start using clients built with v1.25 or greater, which is expected to be released in Q3 2022.
+
+What do I need to know?
+Existing versions of kubectl and custom Kubernetes clients contain provider-specific code to manage authentication between the client and Google Kubernetes Engine. Starting with v1.25, this code will no longer be included as part of the OSS kubectl. GKE users will need to download and use a separate authentication plugin to generate GKE-specific tokens. This new binary, gke-gcloud-auth-plugin, uses the Kubernetes Client-go Credential Plugin mechanism to extend kubectl’s authentication to support GKE. Because plugins are already supported by kubectl, you can switch to the new mechanism now, before v1.25 becomes available.
+
+What do I need to do?
+Install Gke-Gcloud-Auth-Plugin binary on systems where kubectl or K8s Custom Clients are used before updating to Kubernetes v1.25. This binary can be installed in the following ways, as required:
+
+Install using "gcloud components install"
+
+gcloud components install gke-gcloud-auth-plugin
+Install using "apt-get install" for DEB based systems
+
+apt-get install google-cloud-sdk-gke-gcloud-auth-plugin
+Note: Customers using debian install may need to set the cloud-sdk repository deb source, if not already set for other CLOUD-SDK component installs.
+
+Install using "yum install" for RPM based systems
+
+yum install google-cloud-sdk-gke-gcloud-auth-plugin
+Note: Customers using rpm install may need to set the cloud-sdk repository rpm source, if not already set for other CLOUD-SDK component installs.
+
+To run kubectl with the new plugin prior to the release of v1.25
+
+To have kubectl use the new binary plugin for authentication instead of using the default provider-specific code, use the following steps.
+
+Set export USE_GKE_GCLOUD_AUTH_PLUGIN=True in ~/.bashrc (or in Environment variables for Windows).
+Run the following command:
+source ~/.bashrc
+For Windows environments, start a new terminal.
+Update gcloud to the latest version.
+gcloud components update
+Run the following command:
+gcloud container clusters get-credentials CLUSTER_NAME
+Replace the CLUSTER_NAME with the name of your cluster. This will force the config for this cluster to be updated to the Client-go Credential Plugin configuration.
+gcloud container clusters get-credentials CLUSTER_NAME
+
+Replace the CLUSTER_NAME with the name of your cluster. This will force the config for this cluster to be updated to the Client-go Credential Plugin configuration.
+
+Full and latest instructions are available at the Kubectl auth changes in GKE v1.25 blogpost. Installation instructions above, are copied for convenience.
+
+We’re here to help
+As a troubleshooting note, there have been a couple of reports of issues with the plug-in related to some older code in the OSS Kubectl. These will be fixed in an upcoming OSS release. If you experience issues with the plug-in, you can revert to the provider-specific code using the following steps, but make sure to file a support case so we are informed of your issue:
+
+Set export USE_GKE_GCLOUD_AUTH_PLUGIN=False in ~/.bashrc (or in Environment variables for Windows).
+Run the following command:
+source ~/.bashrc
+For Windows environments, start a new terminal.
+Run the following command:
+gcloud container clusters get-credentials CLUSTER_NAME
+If you have any questions or require assistance, please reply to this email to contact Google Cloud Support.
+
+Thanks for choosing Kubernetes Engine
+
+---
+
+## Changelog
+- 2022-09-02 17:5:29 - they seem to be getting more and more aggressive about these warnings. Sigh. 

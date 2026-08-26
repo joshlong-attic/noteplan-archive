@@ -1,0 +1,32 @@
+# 2022-11-17 | publish Trisha gee episode
+
+## title 
+Java Champion, legendary engineer, and teacher Trisha Gee 
+
+## description 
+
+Hi, Spring fans! In this installment, Josh Long talks to Java Champion, legendary engineer, and teacher Trisha Gee about her extraordinary career working at organizations like LMAX, MongoDB, Jetbrains, and her new books, "Heads First Java," and "Getting to Know IntelliJ IDEA." 
+
+## introduction 
+- Hi, spring fans!
+- just got back from SE Asia 
+- got pretty sick, but mercifully im doing better now 
+- a lot has happened in the last few weeks: 
+	- we changed springone to a virtual event 
+	- we just released spring framework 6 which has a ton of new features including:
+		- crac 
+		- loom 
+		- java 17 
+		- jakarta ee 
+		- a graalvm aot engine 
+		- declarative clients 
+		- roc 7807 
+		- micrometer integration 
+	- get the bits! And just you wait, next thursday ( on thanksgiving no less! But u can always check calendar.spring.io) we release Spring boot 3!  
+- todays guest is Trisha gee 
+- 
+
+
+## Changelog
+- 2022-11-17 11:8:54 - publish this episode [[2022-11-15 |  trisha gee on a bootiful podcast]]
+- 2022-11-17 14:13:57 - published

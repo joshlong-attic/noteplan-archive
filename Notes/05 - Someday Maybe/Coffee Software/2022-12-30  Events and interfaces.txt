@@ -1,0 +1,9 @@
+# 2022-12-30 | CS | Events and interfaces
+
+This basically sums up how i write programs. It’s basically the same as CQrS. Its just very specific. And spring makes it possible to do both with minimal issues. Use `ApplicationEventPublisjer` or export a package private implementation for a public interface 
+
+- Events allow components to talk to each other. No need for public interfaces 
+- Interfaces allow components to see each other, albeit indirectly 
+
+## Changelog
+- 2022-12-30 3:6:35 - 

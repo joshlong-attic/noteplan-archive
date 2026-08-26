@@ -1,0 +1,106 @@
+# 2023-11-23 | spring boot 3.2 extended talk script
+
+
+The ai client doesnt work! For graalvm gotta figure 
+# major points 
+* start.spring.io
+* web, ai, jdbc, data oriented programming, postgres, testcontainers, docker compose, actuator, zipkin,  crac, graalvm , aop
+* build a jdbcclient app using postgresql
+* build a cataract client using the RestClient and
+* how to upgrade
+
+
+## Before everything:
+- Java 21 
+- Maven
+- Boot 3.2
+- Change the Docker Ports in the Docker Compose file to expose them 
+- Make sure you reuse the right shell in ~/Downloads and have already done the bitwarden thing 
+
+## AI 
+
+Make sure to copy the `.envrc` from your `$HOME/Desktop/talk` folder into the project folder BEFORE opening it! 
+```
+<repository>
+	<id>snapshot</id>
+	<url>https://repo.spring.io/snapshot</url>
+</repository>
+<dependency>
+    <groupId>org.springframework.experimental.ai</groupId>
+    <artifactId>spring-ai-openai-spring-boot-starter</artifactId>
+    <version>0.7.1-SNAPSHOT</version>
+</dependency>
+
+
+```
+
+## clients
+Make sure t use the new JdkRequestFactory for the `Restclient` 
+
+Here's the API: https://catfact.ninja/fact 
+
+Returns 
+```
+{ 
+  "fact": "...",
+  "length": 33
+}
+```
+
+
+## observability 
+```
+management.tracing.sampling.probability=1.0
+management.observations.key-values.region=us-east-1
+management.observations.key-values.machine-user=${USER}
+management.endpoints.web.exposure.include=*
+management.endpoint.health.show-details=always
+management.server.port=${server.port}
+
+```
+
+
+## Security and SSL 
+```
+spring.ssl.bundle.pem.bootiful.reload-on-update=true
+spring.ssl.bundle.pem.bootiful.keystore.certificate=${HOME}/Desktop/certs/bootiful.crt
+spring.ssl.bundle.pem.bootiful.keystore.private-key=${HOME}/Desktop/certs/bootiful.key
+server.port=8443
+server.ssl.bundle=bootiful
+
+spring.security.user.password=password
+spring.security.user.name=jlong	
+```
+
+Here's how to generate / reload them: 
+
+```
+
+#!/usr/bin/env bash
+mkdir -p $HOME/Desktop/certs && cd $HOME/Desktop/certs
+openssl req -x509 -subj "/CN=bootiful-${RANDOM}" -keyout bootiful.key -out bootiful.crt -sha256 -days 365 -nodes -newkey ed25519
+```
+
+## CRaC
+ * build the `.jar`: `./mvnw -DskipTests clean package`
+ * build the `Dockerfile`: `docker build . -t crac:latest`
+ * run the new image: `docker run -it --privileged --rm -p 8080:8080 --name crac crac`. This should dump you  into the Docker image with a shell. 
+ * run the JVM application ready to capture a checkpoint. `java -XX:CRaCCheckpointTo=/opt/crac-files -jar /opt/app/crac-0.0.1-SNAPSHOT.jar  `. Note the PID of the process.
+ * run another shell: `docker exec -it -u root crac /bin/bash`. 
+ * in that second shell, capture the checkpoint itself with: `jcmd $PID JDK.checkpoint`. Your Java process in the first shell should have exited. 
+ * exit the second shell.
+ * check for the checkpointed data: `ls -la /opt/crac-files`
+ * run the program without the checkpoint: `java -jar /opt/app/crac-0.0.1-SNAPSHOT.jar`. hit the endpoint 
+ * run the program with the checkpoint: `java -XX:CRaCRestoreFrom=/opt/crac-files `
+
+You're going to need to provide connectivity environment variables for Zipkin and Postgres. They'll need to resolve to `host.docker.internal` 
+
+Don't bother with this on this go. Too many unknowns 
+
+---
+thumbnail: 
+![image](2023-11-21%20%20spring%20boot%203.2%20extended%20talk%20script_attachments/notable.png)
+---
+## Changelog
+- 2023-11-21 5:56:43 - 
+- 2023-11-23 0:24:49 - this is going to be published in ~30m - hurray!  I got a really cool thumbnail by using chatgpt. It's going to be hard to go back 

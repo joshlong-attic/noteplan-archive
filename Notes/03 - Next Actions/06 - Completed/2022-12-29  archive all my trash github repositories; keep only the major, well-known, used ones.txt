@@ -1,0 +1,6 @@
+# 2023-01-01 | archive all my trash github repositories; keep only the major, well-known, used ones
+
+## Changelog
+- 2022-12-29 4:33:53 - should I archive them or move them to another org? I created `joshlong-attic`
+- 2022-12-29 18:29:58 - This is done
+- 2023-01-01 22:58:10 - finished 

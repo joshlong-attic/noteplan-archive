@@ -1,0 +1,7 @@
+# 2022-07-30 | figure out why the profile page isn't updating on the TDC
+
+https://tanzu.vmware.com/developer/blog/ 
+
+## Changelog
+- 2022-07-20 16:3:35 - while im at it I should add the latest spring tips video to the spreadsheet https://tanzu.vmware.com/developer/blog/
+- 2022-07-30 19:57:15 - I fixed this 

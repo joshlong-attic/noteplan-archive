@@ -1,0 +1,6 @@
+# 2026-03-09 | schedule conflict with JAX second day and devoxx UK 2026
+
+see [[2026-03-09 | figure out travel]] also for the details on the conflicting schedule.
+
+## Changelog
+- 2026-03-09 3:24:30 - i need to get everything working agian. i reached out to sebastien meyen titled 'my talks at jax 2026'

@@ -1,0 +1,38 @@
+# 2024-04-04 | rod and juergen on spring framework's 20th anniversary 
+
+Questions
+- origin of Spring 
+- why rod created it
+- why did juergen get involved
+- timelines 
+- which one of u is Paul, and which is John?\
+
+Interviewing Rod Johnson and Juergen Hoeller for the 20th anniversary of Spring Framework's first release offers a fantastic opportunity to delve into the framework's history, its impact, and the personal journeys of its founders. Here are a variety of questions that could make for an engaging and insightful interview:
+
+**Professional and Technical Questions**
+Looking Back and Forward: When you first launched Spring Framework, what were your main objectives? How do you feel the framework has evolved in comparison to your initial vision?
+Challenges and Triumphs: What were some of the biggest technical and community-building challenges you faced in the early days of Spring, and how did you overcome them?
+Influential Technologies: Are there any new programming languages or technologies today that excite you or that you believe could have a significant impact on the future of enterprise application development?
+Advice for Developers: What advice would you give to developers who are just starting with Spring Framework today, especially considering the vast ecosystem it has become?
+The Evolution of Java: How do you think Spring Framework has influenced the evolution of Java itself, especially in terms of cloud computing and microservices architectures?
+**Whimsical and Creative Questions**
+If Spring Were a Person: If the Spring Framework were a person, how would you describe its personality, and what kind of friend would it be?
+Time Capsule Message: Imagine you’re sending a message to developers 20 years from now about Spring Framework. What would you say?
+Alternate Universe: If you hadn't created Spring Framework, what do you think you’d be doing right now? Is there another project or field that might have captured your imagination?
+**Personal and Reflective Questions**
+Journeys and Transformations: How has your personal journey and life been influenced by your work on Spring Framework?
+Learning and Growth: Looking back over the past 20 years, what’s the most unexpected thing you’ve learned, either about technology, community building, or yourselves?
+Legacy and Impact: Beyond the technical achievements, what do you hope will be the lasting impact of Spring Framework on the developer community and the tech industry at large?
+**Future-Oriented Questions**
+The Next Big Thing: What upcoming features or project initiatives within the Spring ecosystem are you most excited about?
+Vision for the Future: As we look towards the next 20 years, what are your hopes and dreams for the future of Spring Framework? How do you see it evolving to meet the challenges of new technology trends?
+These questions aim to cover a wide range of topics, from the technical to the personal, offering insights into both the professional aspects of their work and their personal reflections. Feel free to adapt or expand upon these questions to suit the flow of your interview and the interests of your audience.
+
+
+## new ones
+
+- could any part of spring be done better? 
+- role of java in the evolution of Spring 
+
+## Changelog
+- 2024-04-04 10:26:10 - 

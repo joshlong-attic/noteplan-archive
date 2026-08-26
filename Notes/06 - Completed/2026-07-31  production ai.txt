@@ -1,0 +1,13 @@
+# 2026-07-31 | production ai 
+
+- Observabilitu 
+- Mcp 
+- Auth 
+- Chat memory + JDBC
+- GraalVM 
+- Virtual threads
+- Skills
+- CF?
+
+## Changelog
+- 2026-07-31 17:55:37 - this was for a customer. It's long since done. Moving this to the bin.

@@ -1,0 +1,7 @@
+# 2022-12-19 | finish turning my Spring AOT video into an article
+
+
+## Changelog
+- 2022-11-27 12:45:24 - I produced a video, and am halfway through turning it into an article. https://github.com/spring-tips/spring-boot-3-aot  (it's the `README.adoc`)
+- 2022-12-05 14:30:9 - the script for this was in  [[2022-09-28 | Spring Boot 3 AOT Spring Tips Script]]
+- 2022-12-19 16:25:52 - it's in a good enough place atm; will leave it until after the new year

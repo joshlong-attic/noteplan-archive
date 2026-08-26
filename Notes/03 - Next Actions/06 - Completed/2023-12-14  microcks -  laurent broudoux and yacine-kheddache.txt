@@ -1,0 +1,14 @@
+# 2023-12-14 | microcks -  laurent broudoux and yacine-kheddache
+- 2023-12-14 15:54:40 - published
+
+hi, spring fans! in this installment we talk to laurent broudoux and yacine kheddache, two folks who work on the microck project, which provides a way to test microservices 
+
+also: its the 14th of december, and you know what that means? were super close to 2024? what r yer plans for the year? 
+
+---
+Microcks.io contributors Laurent Broudoux and Yacine-Kheddache
+---
+Hi, Spring fans! In this installment, I talk about the wide world of AI and then discuss microservice testing with Microcks.io contributors and founders Laurent Broudoux and Yacine-Kheddache. This was recorded live from Devoxx BE 2023!---
+
+## Changelog
+- 2023-12-14 13:38:54 - 

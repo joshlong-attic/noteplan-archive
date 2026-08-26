@@ -1,0 +1,18 @@
+# 2022-03-01 | followup with Atlassian regarding a tech talk
+
+I sent them an email at 22:18 2022-02-16 let's see what reply I get if any 
+
+
+---
+Andreas Marek  10:08 PM
+hey josh … feel free to reach out to Oliver Burn: oburn@atlassian.com regarding an Atlassian gig
+10:09
+he would be interested in a talk/meetup whatever
+10:10
+he takes care of the Atlassian java tech stack which includes Spring boot etc. He is good first contact. Feel free to add me as cc (amarek@atlassian.com) if you like.
+
+Joshua Long  10:10 PM
+wow! thank you! that’s very very kind of you
+
+## Changelog
+- 2022-03-01 21:40:55 - 

@@ -1,0 +1,11 @@
+# 2023-05-03 | make finding my YouTube videos easier
+
+
+- rework the developer-advocacy/YouTube-ingest to be an http service with info on all my YouTube channel feeds (use graphql) and then expose it for CORS 
+	- also rework it to run the jobs for alllll the channels, not just springsourcedev 
+- then update spring-tips/site-generator to draw from the feed
+- update joshlong-api and joshlong-site to pull both spring tips and coffee site
+## Changelog
+- 2023-05-03 3:38:10 - right now the spring tips videos on joshlong.com are out of date 
+- 2023-05-03 3:38:20 - the feed of videos on coffeesoftware.com is also out of data 
+- 2023-05-03 3:38:36 - there was something wrong with the YouTube ingest processor on `developer-advocacy`. Could I make that into a service that has feeds I can consume from other places like joshlong.com and coffeesoftware.com ? 

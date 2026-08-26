@@ -1,0 +1,19 @@
+# 2025-11-26 | Spring WS security 
+
+Basically both token based and username/password based could be done w a common abstract validator that 
+- extracts from the `Credential` the token and builds up an Authentication 
+- requires an `Authentication` and an `AuthenticationProvider`
+
+Assuming the authentication gets authenticated, store it in the `SecurityContext`.  
+
+When I demo this I would only need to build up the abstract validator once then reconfigure the app to use OAuth (JwtAuthenticationProvider) or UserDetailsService (DaoAuthenticationProvider)
+
+Easy flow. I’ll bet I could code it live in 10 mins 
+---
+## to do 
+- listen to the video 
+- revise 
+- add the bit at the beginning with the photoshopped YT comments
+
+## Changelog
+- 2025-11-26 12:43:11 - There’s a common thread here 

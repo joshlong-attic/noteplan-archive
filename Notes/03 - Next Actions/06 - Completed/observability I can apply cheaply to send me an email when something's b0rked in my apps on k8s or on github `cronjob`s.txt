@@ -1,0 +1,29 @@
+# 2022-08-16 | observability I can apply cheaply
+
+Here's an example [of something broken](https://github.com/developer-advocacy/calendar-processor/runs/7739142420?check_suite_focus=true#step:5:54) that I had no idea was broken: 
+
+
+I think apache skywalking could help here to send me an email when something's b0rked in my apps on k8s or on github `cronjob`s. It supports tracing (sleuth), metrics (micrometer) 
+
+
+
+## Requirements 
+
+### languages 
+- python 
+- java 
+### types of apps
+- online webapps 
+- offline 
+- command line 
+- batch
+
+
+## Options 
+
+- Sentry? 
+- Pageduty 
+
+## Changelog
+- 2022-08-09 20:18:13 - 
+- 2022-08-16 3:41:46 - One solution would be to use apache skywalking. This deserves some consideration. Im gonna deploy it for the `developer-advocacy` services [[2022-08-17 | Apache Skywalking for observability developer advocacy]]

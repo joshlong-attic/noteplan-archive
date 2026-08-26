@@ -1,0 +1,78 @@
+# 2025-03-28 | pay off 2025 debt
+
+
+```
+
+#!/usr/bin/env python3
+import os,sys,time,re
+
+unk=1000
+
+# assets
+fidelity=196 * (1060 + 70 + 210 + 150 ) 
+etrade=30 * unk
+
+# debts
+mom = 15 * unk
+credit_card = 30 * unk
+irs_prepay= 25 * unk 
+irs_pay = 150 * unk
+
+assets_all = (fidelity + etrade) * 0.5
+debts_all = mom + credit_card + irs_prepay + irs_pay 
+print (assets_all - debts_all)
+```
+
+The above script calculates roughly how much I have in fidelity and in e-trade, summed together and then divided in half (to account for how much I owe the tax man). Then I take the amount I owe mom, and to pay off my credit card, and to pay off IRS prepayment, and to pay off the IRS + CA for TY 2024, and all in, ill still _owe_ ~$59k, which Ill have to draw from Janney. The crazy thing is, im basically just paying taxes with this distribution. even if I didnt have a credit card and owe mom anything, I'd still be in the *red*. insanity. 
+
+$-58,980.0
+
+---
+Just talked to Bruce here's all the money I should pay RIGHT NOW to avoid pain 
+
+prepayment 2025:
+* [x] IRS: 25,000  
+* CA: 7,000
+
+post payment 2024:
+* [x] IRS: 109302 
+* [x] CA: 21510 
+
+---
+### IRS tax year 2025 prepayment 
+![image](2025-03-17%20%20pay%20off%20debt_attachments/Screenshot%202025-04-04%20at%2009.22.14.png)
+![image](2025-03-17%20%20pay%20off%20debt_attachments/Screenshot%202025-04-04%20at%2009.22.10.png)
+---
+### CA tax year 2024 payment 
+$21,510
+**paid**
+![file](2025-03-17%20%20pay%20off%20debt_attachments/ca-California%20Franchise%20Tax%20Board.pdf)
+![image](2025-03-17%20%20pay%20off%20debt_attachments/Screenshot%202025-03-26%20at%2010.55.23.png)
+
+### IRS tax year 2024 payment 
+**paid** 
+$109,302 
+
+![image](2025-03-17%20%20pay%20off%20debt_attachments/irs-ty24-payment.png)![file](2025-03-17%20%20pay%20off%20debt_attachments/irs-2024-Payment%20Confirmation.pdf)
+
+
+---
+**Kimly:** if she made more than 14k, needs to file. If she made less than 14k, no need to file _but_ Bruce can get the withholding from whoever paid her back as a refund. If she does file, it's important that Bruce file since I was head of household and she needs to reflect that in her taxes.
+
+---
+**Tammie** did she file?
+
+
+---
+
+just sold the $31k in e-trade stocks
+
+![image](2025-03-17%20%20pay%20off%20debt_attachments/Screenshot%202025-03-17%20at%2014.55.40.png)
+
+---
+
+## Changelog
+- 2025-03-17 12:30:45 - just computed this right now. Sadnesses. 
+- 03-17 14:57:13 - just sold $31k in e-trade. should land in 3 business days
+- 2025-03-27 19:24:34 - ive gotten confirmation of the payments to IRS and CA for TY 2024. sent mom and gordon $20 of $25k. Need to pay off $45k credit card. And I need to send prepayments discussed above.
+- 2025-03-28 18:43:6 - just paid mom the last of the $25k (so she's done) and I just paid the credit card company $45k (so it's zero) I now have $41k and need to still do _prepayment_ to California and IRS for $25k + $7k; that means I should have $41=33=$9k LEFT after everything is paid off 

@@ -1,0 +1,24 @@
+# 2025-03-13 | watch this lightning demo from Sebastien Deleuze 
+
+Here's his message to `tanzu-lightning-demos` in Broadcom chat 
+---
+Hey, after several months of collaboration between the Spring OSS and the Tanzu Buildpacks teams, [@Anthony Dahanne]() , [@David O'Sullivan]() , [@Stephane Nicoll]() and myself are pleased to share a lightning demo of the new automatic AOT optimizations for Spring application that have been released recently with the goal to make Tanzu Platform the best place to run Spring workloads.
+
+Those commercial features based on Tanzu Buildpacks and Spring Kit allow to optimize the memory consumption (20% reduction) and startup time (2x faster) of Spring applications **just by enabling a flag**, with little to no side effects.
+
+And more is coming via our collaboration with the Java Platform team on Project Leyden AOT cache (up to 4x faster startup time, pre-warmed JVM offering peak performance almost immediately after startup) if we manage to work on those next steps.
+
+Feel free to share your feedback or ask any question you may have!
+
+Recording
+[https://broadcom.zoom.us/rec/share/Ov1pdpdxQ4mUPBnpOnIcH6W_7WJ8oT4OZXDsUIGMSTQ33tqOUBZvjnnN8lzNGPjs.B7MdDfoi7kcfYrEz?startTime=1741880165000](https://broadcom.zoom.us/rec/share/Ov1pdpdxQ4mUPBnpOnIcH6W_7WJ8oT4OZXDsUIGMSTQ33tqOUBZvjnnN8lzNGPjs.B7MdDfoi7kcfYrEz?startTime=1741880165000)
+Passcode: 8J#vUH3n
+
+Slides
+[https://docs.google.com/presentation/d/1aR3UmfrcrL37aXnAs8VLQOAhgtymUMV4_mA-EebPWpM/edit?usp=sharing](https://docs.google.com/presentation/d/1aR3UmfrcrL37aXnAs8VLQOAhgtymUMV4_mA-EebPWpM/edit?usp=sharing)
+
+Related blog post you can share with your customers
+[https://blogs.vmware.com/tanzu/supercharge-spring-apps-with-zero-effort-automatic-aot-optimizations-in-tanzu-platform/](https://blogs.vmware.com/tanzu/supercharge-spring-apps-with-zero-effort-automatic-aot-optimizations-in-tanzu-platform/)
+
+## Changelog
+- 2025-03-13 11:53:36 - 

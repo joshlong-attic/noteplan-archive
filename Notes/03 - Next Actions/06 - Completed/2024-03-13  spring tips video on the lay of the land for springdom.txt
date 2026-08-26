@@ -1,0 +1,210 @@
+# 2024-04-04 | a lay of the land for springdom
+
+Got a comment asking for it on my batch partition video 
+
+I should show the comment and then be like, you asked for it, you got it
+
+
+were going to look at things that we consistently devote time to, including `spring-projects`, and `spring-cloud`, and spring adjacent projects like the following
+
+
+### adjacent 
+micrometer
+reactor
+apache tomcat
+redis/lettuce
+rsocket
+jakarta specs
+r2dbc
+
+### meta  
+
+security-advisories
+sagan 
+github.com/spring-attic
+spring-io/initializr
+spring-io/spring-javaformat
+spring-io/start.spring.io 
+spring-io/spring-github-workflows
+spring-io/antora-ui-spring
+spring-io/spring-calendar
+spring-io/dataflow.spring.io
+### projects
+spring framework 
+	- mvc
+	- jdbc
+	- orm
+	- tx
+	- expression
+	- jcl
+	- jms
+	- messaging
+	- oxm
+	- r2dbc
+	- webflux
+	- websocket
+	- instrument
+	- aop
+	- beans
+	- aspects
+Spring amqp
+spring batch
+	- jdbc
+	- file (csv, txt, etc)
+	- functions
+	- kafka
+	- ldif
+	- mail
+	- redis
+	- xml
+spring vault
+spring security 
+	- oauth 
+	- core
+	- method invoking
+	- kerberos
+spring retry
+spring guice!!
+spring flo 
+spring WS
+spring hateoas
+spring.net (.net support for spring)
+spring cli 
+spring credhub
+spring cloud
+	- spring integration aws
+spring ai 
+	- qdrant
+	- openai 
+	- azure openai
+	- vertex AI Palm2 
+	- vertex ai gemini 
+	- milvus vectordb
+	- postgresql vectordb
+	- neo4j vectordb
+	- chroma vectordb
+	- stability ai 
+	- pinecone
+	- postgresml
+	- redis
+	- open neural network exchange (ONNX) format
+	- 
+spring session
+	- mongodb
+	- jdbc
+	- geode
+	- redis
+	- hazelcast
+spring integration
+	- graphql
+	- http
+	- ip
+	- jdbc
+	- jms
+	- jpa
+	- kafka
+	- mongodb
+	- mqtt
+	- r2dbc
+	- redis
+	- rsocket
+	- debezium
+	- feed
+	- file
+	- ftp
+	- groovy
+	- hazelcast
+	- jms
+	- jmx
+	- mail
+	- mongodb
+	- feed
+	- syslog
+	- stream
+	- sftp
+	- smb
+	- websocket
+	- webflux
+	- stomp
+	- zeromq
+	- xmpp
+	- zookeeper
+	- amqp
+	- zip
+	- xml
+	- ws
+spring for apache pulsar
+spring petclinic
+spring data
+	- spring data couchbase
+	- spring data mongodb 
+	- spring data redis
+	- spring data jpa
+	- spring data neo4j
+	- spring data elasticsearch
+	- spring data cassandra
+	- spring data ldap
+	- spring data for apache geode / gemfire
+	- spring data envers 
+	- spring data rest
+Spring cloud deployer 
+spring restdocs
+Spring state machine 
+Spring modulith 
+Spring plugins (also by ollie )
+spring tool suite 4 (`sts4`)
+spring webflow
+Spring shell 
+Spring security LDAP 
+Spring session 
+Spring Roo
+spring ldap  
+Spring CLI 
+spring shell
+Spring analyzer 
+Spring authorization server 
+spring cloud
+	- commons
+	- netflix
+	- kubernetes
+	- open service broker
+	- openfeign
+	- gateway
+	- dataflow 
+	- config
+	- function
+	- task
+	- bus
+	- zookeeper
+	- circuitbreaker
+	- contract
+	- stream
+		- kafka
+		- amqp
+		- redis
+		- google cloud pubsubhub
+		- 
+	- vault
+	- sleuth
+	- cloudfoundry
+	- cli
+	- schema registry
+	- deployer
+		- cloud foundry
+		- kubernetes
+		- local
+	- skipper
+	- connectors
+
+NB: we're only covering the GitHub org `spring-projects` and `spring-cloud`; what about Spring cloud Alibaba? AWS?  K8s? GKE?  ive done spring tips videos on azure, alibaba, and gke, however! etc.? Those could be whole videos of themselves! 'Till next time!
+
+
+
+Make some joke about spring data JPA (disgusting!)
+
+Also say that there is a ton of unique functionality in Boot; for example the aot engine and the logging and the actuators 
+
+
+## Changelog
+- 2024-03-13 11:33:50 - 
+- 2024-04-04 19:8:53 - 

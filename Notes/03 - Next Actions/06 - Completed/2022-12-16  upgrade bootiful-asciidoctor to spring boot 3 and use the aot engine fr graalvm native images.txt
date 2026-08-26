@@ -1,0 +1,7 @@
+# 2022-12-29 | upgrade bootiful-asciidoctor to spring boot 3 and use the AOT engine for graalvm native images
+
+## Changelog
+- 2022-12-16 0:27:8 - I think this would be a fun project over the xmas holiday
+- 2022-12-16 0:36:28 - I want ot turn the deliverable into a docker image that contains a native image. so you just pass the inputs using a docker image. But that means I need to look into turning this into a docker image with a graalvm native image inside. I can use buildpacks on intel linux. There's a way to do cross compilation with graalvm on GitHub actions. Maybe I could use this + JReleaser to publish a containers for the batch job. https://github.com/aalmiray/helloworld-csharp 
+- 2022-12-24 15:58:32 - im cutting scope to just moving it up to spring boot 3. asciidoctor's hard jruby dependency makes using graalvm out of the question for the moment. ill just have to wait for the new Eclipse founation project ot come to life before I can use it
+- 2022-12-29 2:50:22 - it's upgraded to boot 3, but aot will have to wait a while until the code's been ported to java

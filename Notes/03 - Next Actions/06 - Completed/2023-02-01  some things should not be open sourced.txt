@@ -1,0 +1,7 @@
+# 2023-02-01 | CS short Some things should not be open sourced! 
+
+Ive always said that. Stuff you want to farm out to the open source community to get them to do maintenance on work you started.  Anything written in PHP. And covid19. oh god, Ive got covid 19! again! ugh... fork me! 
+
+## Changelog
+- 2023-02-01 2:41:44 - I tested positive for covid yesterday 
+- 2023-02-01 12:51:1 - published

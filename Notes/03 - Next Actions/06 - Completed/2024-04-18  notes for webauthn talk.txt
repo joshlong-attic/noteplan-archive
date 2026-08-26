@@ -1,0 +1,14 @@
+# 2024-04-18 | notes for webauthn talk 
+
+
+### i tend to be suspicious of W3C specs
+XMLHttpRequest Level 2 (XHR2):
+P3P (Platform for Privacy Preferences Project):
+XHTML 2.0
+WebSQL
+
+### writing code 
+its important to do the right thing here. use real password encoders. if u don't, then some thing rather magic and horrible will happen. far, far away, in kansas, in the united states, for reasons he can never understand, and for reasons he never should understand, rob winch will be come sad. this effect - where bad security happening in paris can dramatically ruin rob winch's day is called  **Cryptonic Despair**. which is linked to quantum entanglement, but just sadder. 
+
+## Changelog
+- 2024-04-18 14:57:27 - 

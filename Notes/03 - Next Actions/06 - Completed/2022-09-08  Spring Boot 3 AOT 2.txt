@@ -1,0 +1,47 @@
+# 2022-09-12 | Spring Boot 3 AOT
+
+I want to do a spring tips video on this topic.  
+
+## Idea for a Demo showing source code generation 
+
+- capture information about the COMPILE TIME environment and bake it into an Actuator endpoint 
+- this would require that I then code generate a new beanDefinition for a class whose values are compiled in at compile time thanks to some JavaPoet 
+
+
+## Oddities 
+You need to _opt-out_ of inclusion if your component implements both `BeanPostProcessor` and `BeanRegistrationAotProcessor` otherwise it's expected that the functionality in `BeanRegistrationAotProcessor` effectively _replaces_ the functionality in the `BeanPostProcessor` 
+
+The ability to opt out isn't yet in the sister bean factory hierarchy of `BeanFactoryInitializationAotProcesor` and `BeanFactoryPostProcessor`.  
+
+You can run the program and get it to tell you what things were reflected on by running the app on th
+e jam with `-Dagent=true` when running the app with maven (try `spring-boot:run`) https://graalvm.github.io/native-build-tools/latest/maven-plugin.html#agent-support this will dump out config files in the `target/native/agent-output` directory 
+
+You can run the program like this w the java agent `-Dspring.aot.enabled=true`. If you’re using the spring boot maven plug-in, then do `./mvnw spring-boot:run -Dspring-boot.run.jvmArguments="-Dspring.aot.enabled=true"`
+
+### Glib 
+https://gist.github.com/joshlong/150acb8241518da0229336d8d4e9157e 
+Theres a nice thread with Juergen answering questions 
+https://vmware.slack.com/archives/C03HU2UHNKV/p1663262096913359?thread_ts=1663255639.455099&cid=C03HU2UHNKV
+
+## To Do 
+- I need to figure out some good use case for generating my own code with a `AotContribution`. What could I generate at compile time to replace as a dynamic effect at runtime? 
+- learn how to demo and [use the reachability index ](https://github.com/oracle/graalvm-reachability-metadata/releases/tag/0.1.2) and https://graalvm.github.io/native-build-tools/latest/maven-plugin.html#metadata-support ; it's enabled in the maven plugin for new spring boot apps by default in the `native` profile in maven. You shouldn't need to do anything 
+- I need to reach out to Raible, Ronald Dehuysser, Allard Buillze, MyBatis, and more to help them move their stuff to the reachability index and to help them build spring boot 3 hints 
+- submit reachability metadata for the various things cared for in my `hints` jar to the `graalvm-reachability-metadata` repository 
+
+
+## interesting code 
+- I've got some code here: https://github.com/spring-tips/spring-boot-3-aot
+- persistence https://github.com/spring-projects/spring-framework/issues/29096 
+- general AOT smoke tests https://github.com/spring-projects/spring-aot-smoke-tests/blob/main/webclient/src/main/java/com/example/webclient/CLR.java 
+- spring security hints https://github.com/spring-projects/spring-security/blob/main/core/src/main/java/org/springframework/security/aot/hint/CoreSecurityRuntimeHints.java 
+
+## issues of note 
+- CGLIB proxies are not used at runtime on @Configuration classes in AOT mode https://github.com/spring-projects/spring-framework/issues/29107
+- Infer AOT proxies created by ProxyFactoryBean #29097 https://github.com/spring-projects/spring-framework/issues/29097
+- reflection hints https://github.com/spring-projects/spring-framework/issues/29096
+- AOP aspect oriented programming support https://github.com/spring-projects/spring-framework/issues/28711
+
+## Changelog
+- 2022-09-08 22:19:57 - I want to put together a spring tips video 
+- 2022-09-12 13:5:3 - ive got enough here to fill out an hour 

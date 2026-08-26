@@ -1,0 +1,14 @@
+# 2024-02-05 | notes on TAP 1.7
+
+- Have to create a new app with tap directly using their accelerators, more awkward if i start with exiting git repo and then add workloads to it. I wanna start with start.spring.io 
+- Would be great to just generate the YAML and add it to my project. Can’t tho. I have to use the tanzu app configured accelerator to generate a whole new project and git repo and then copy the workloads file to my central tap gitops repo. But now i have an extra git repo with config and stuff i dont even need and wil never use. Most devs wont have access to the shared single gitops repo that controls everything. So this is NOT self-service. 
+- TAP takes care of running the CI/CD pipeline. Except it doesn’t understand java 21. Doesn’t run the tests by default. Doesnt even understand to run gradle tests without yet even more annotations in the workload YAML. 
+- I did this one but one and usddentl the actual tap workloads screen itself died. Cant even see the status of my app. And of course i dont have access to kubecytl yet. Surprised i even have access to the git repo at this point. 
+- Dead in the water.
+- Also: why did it deploy y code? No idea. It doesnt have actuator. No health endpoints. I purposefully made / return a 404. Why does TAp think this is healthy? 
+- Im scared to even think about what doing a graalvm native image looks like 
+- runtime resources ui broke, too. ‘Error communicating with tap gui backend. Contact your administrator’
+- Clicked on security analysis, got error 500: ‘looks like someone dropped the mic!’ 
+
+## Changelog
+- 2024-02-05 12:9:33 - 

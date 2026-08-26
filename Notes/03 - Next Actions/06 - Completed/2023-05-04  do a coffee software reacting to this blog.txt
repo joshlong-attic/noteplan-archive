@@ -1,0 +1,8 @@
+# 2023-05-04 | do a coffee software reacting to this blog
+
+DHH reveling in the Amazon Prime blog saying they moved to a monolith and i hate DHH cuz he’s a chore 
+
+https://world.hey.com/dhh/even-amazon-can-t-make-sense-of-serverless-or-microservices-59625580
+
+## Changelog
+- 2023-05-04 19:11:34 - 

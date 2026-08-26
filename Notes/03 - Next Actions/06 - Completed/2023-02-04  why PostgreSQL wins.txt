@@ -1,0 +1,9 @@
+# 2023-02-05 | CS  why PostgreSQL wins
+
+Per the recent stack overflow 2022 survey results, the majority of self-identified professional developers choose PostgreSQL. let's take a look at some of the reasons I think this is. 
+
+
+
+## Changelog
+- 2023-02-04 17:2:40 - ![file](2023-02-04%20%20why%20PostgreSQL%20wins_attachments/output.docx)![file](2023-02-04%20%20why%20PostgreSQL%20wins_attachments/psql.md)
+- 2023-02-05 0:14:12 - published, tho I need a thumbnail

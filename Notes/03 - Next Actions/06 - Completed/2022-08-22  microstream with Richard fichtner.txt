@@ -1,0 +1,15 @@
+# 2022-08-25 | microstream with Richard fichtner
+
+It's a serialization library that also has a datastore. You can create an `EmbeddedStoreManager` and then set and/or get access to the `root` object.. the `root` can be anything you want, specific to your own vm 
+- not easy to distribute across vms. This is a per-vm situation 
+- the objects in the `root` are _live_, shared. _not_ copies. So if you worry about race conditions, then take appropriate precautions. 
+- I suggested: 
+	- a `spring-boot-starter-actuator` integration (custom http endpoint) showing the health of the store 
+	- a `PlatformTransactionManager` for the `EmbeddedStoreManager#commit()`
+	- nifty qualifier annotations like `@Root` to let you get a version of the root object injected in a typesafe fashion wherever you want it and  `@Storage` to inject either the single global `EmbeddedStorageManager` or differently-named instances 
+	- `@ConfigurationProperties` integrations to support configuring the path of the embedded store via auto configuration 
+	
+
+## Changelog
+- 2022-08-22 0:5:15 - ive got a conversation on twitter dms with him. we've agreed a time this week (the 25th)
+- 2022-08-25 00:00:00 - we had a nice conversation this morning at midnight

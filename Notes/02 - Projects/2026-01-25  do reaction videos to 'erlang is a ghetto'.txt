@@ -1,0 +1,13 @@
+# 2026-01-25 | CS | reaction videos to 'erlang is a ghetto'
+
+
+## Next steps 
+
+[[2026-02-18 | record Erlang is a ghetto on Friday]]
+
+in the blog there are two links to two talks by azul's cliff click in which he talks about concurrency and shared state and so on. it would be great to do reaction videos to those, too 
+
+
+[Link](http://www.unlimitednovelty.com/2011/07/trouble-with-erlang-or-erlang-is-ghetto.html)
+## Changelog
+- 2026-01-25 23:20:25 - 

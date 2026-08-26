@@ -1,0 +1,7 @@
+# Kimly's JavaScript 
+
+- https://edabit.com/challenge/ARr5tA458o2tC9FTN
+- https://www.w3schools.com/js/js_arrays.asp
+- http://127.0.0.1:5500/index.html
+- https://github.com/kimlykoh/javascript-practice
+- 

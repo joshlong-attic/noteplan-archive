@@ -1,0 +1,6 @@
+# 2023-01-26 | build a stagger into the twitter bot 
+
+if I have like a bunch of tweets from the same account, make sure that their times get updated to be at least half an hour between each tweet 
+
+## Changelog
+- 2023-01-26 14:4:0 - 

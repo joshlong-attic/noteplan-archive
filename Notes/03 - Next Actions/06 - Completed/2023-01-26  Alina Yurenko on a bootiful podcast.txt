@@ -1,0 +1,15 @@
+# 2023-01-26 | Alina Yurenko on a bootiful podcast
+
+## title 
+GraalVM advocate Alina Yurenko on a Bootiful Podcast
+
+## description 
+Liiiive from New York, it's a Bootiful Podcast! This week I talk to Developer Advocate for GraalVM at Oracle Labs Alina Yurenko 
+
+
+I'm in New York City where I joined a springone essentials watch party, one of many all around the planet, where I gave a little presentation before we kicked off the SpringOne Essentials livestream. It was a ton of fun and im grateful for all the cool people with whom I got to hang out, speak, etc. 
+
+Ive got to get back into the fray, however, so let's not tarry not one second longer; let's get right into his week's guest: graalvm advocate Alina Yurenko, who is amazing. 
+
+## Changelog
+- 2023-01-26 13:33:45 - gonna release this episode today 

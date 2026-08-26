@@ -1,0 +1,7 @@
+# 2022-07-30 | docker image video follow up w/ Francesco giullia 
+
+action: send twitter dm 
+outcome: he produces a video
+
+## Changelog
+- 2022-07-30 19:50:32 - this won't ever get done

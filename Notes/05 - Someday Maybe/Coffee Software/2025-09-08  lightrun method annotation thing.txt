@@ -1,0 +1,6 @@
+# 2025-09-08 | CS | lightrun method annotation thing
+
+
+  [Debugging Spring Method Annotations Using Lightrun | Baeldung](https://www.baeldung.com/lightrun-debug-spring-method-annotations)
+## Changelog
+- 2025-09-08 22:5:51 - 

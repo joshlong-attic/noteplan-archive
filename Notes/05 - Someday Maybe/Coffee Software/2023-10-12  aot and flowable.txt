@@ -1,0 +1,9 @@
+# 2023-11-06 | CS | flowable and aot
+
+* ![📅](2023-10-30 07:30:::EE38A800-2C89-415A-B45F-B07A1C0B74B1:::NA:::I need to ping Jorram :::#9FC6E7)
+
+## Changelog
+- 2023-10-12 4:39:13 - I reached out to Jorram and I have a prototype where I got a lot of the way down the road here https://github.com/spring-tips/flowable-processes
+- 2023-10-25 12:47:30 - Jorram sent a PR that basically makes it work. Need to try it out. I already merged it; need to do git pull. Also, does MyBatis work w native? Didn’t Stephane Nicoll and I do a lot here to make it work? Is it just in a different .jar? Also: the `ResourceResolver` bits aren’t great 
+- 2023-10-26 15:19:59 - we've gotten it working. It would be good to get this stuff merged into the framework proper. 
+- 2023-11-06 11:51:30 - we're going to hack on the 14th

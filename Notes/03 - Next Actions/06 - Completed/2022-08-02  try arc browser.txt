@@ -1,0 +1,9 @@
+# 2022-08-12 | try arc browser
+
+[I’m using Arc from now on (bye bye, Safari, Chrome, Edge…)](https://youtu.be/fRiXbwYt4k0)
+
+One thing that looks interesting is the insanely powerful concept of 'spaces' or 'profiles'. It looks versatile enough to replace google chrome's browser profiles. The question is of course should and could I trust it? Does it work on other platforms like iOS and Android? I want continuity across my browsing devices without having to trust iCloud. 
+
+## Changelog
+- 2022-08-02 1:42:38 - saw this today
+- 2022-08-12 14:28:31 - i don't wanna.

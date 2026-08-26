@@ -1,0 +1,14 @@
+# 2024-07-20 | pay the san francisco residential rent stabilization and arbitration board
+
+i need to pay them every year in January. It's a msall fine, like $59.00 or something if you include late fees.
+
+the APN/BLOCK/LOT/Parcel Number is 3765-475 
+the Portal PIN is: 7257689
+
+login to https://sf.gov/rentboard
+
+![image](New%20Note%20-%2058.8920_attachments/Screenshot%202024-07-20%20at%2008.53.55.png)
+
+## Changelog
+- 2024-07-20 8:59:33 - 
+- 2024-07-20 8:59:47 - i paid them

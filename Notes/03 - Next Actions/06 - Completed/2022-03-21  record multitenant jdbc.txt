@@ -1,0 +1,206 @@
+# 2022-03-23 | record multitenant jdbc
+
+## Changelog
+- 2022-03-21 13:32:50 - I have the code on github.com/spring-tips/multitenant-jdbc
+
+---
+- 2022-03-23 13:38:22 - it aired
+## code
+
+### prerequisites 
+- introduce the docker setup to start different database instances 
+
+```shell 
+#!/usr/bin/env bash
+NAME=${1:-default}-postgres
+PORT=${2:-5432}
+docker ps -aq -f "name=${NAME}" | while read  l; do docker rm -f $l ; echo "stopping $l"; done 
+docker run --name  $NAME  \
+	-p ${PORT}:5432 \
+	-e POSTGRES_USER=user \
+	-e PGUSER=user \
+	-e POSTGRES_PASSWORD=pw \
+	postgres:latest
+
+```
+
+- then kick off two instances lke this `postgres.sh ds1 5431 ` and `postgres.sh ds2 5432` 
+- show how to connect to each instances `PGPASSWORD=pw sql -U user -h localhost -p 5431 user `,  etc.
+
+### actual code 
+0. Setup a new project  with spring boot `2.7.0-M2`, called `multitenant-jdbc` and then add the following dependencies : `jdbc`, `postgres`, and `web` to the build  
+
+1. Introduce Customer.java 
+```java
+
+record Customer(Integer id, String name) {
+}
+
+```
+
+2. Introduce our HTTP endpoint, the finish line 
+```java
+
+    @Bean
+    RouterFunction<ServerResponse> routes(JdbcTemplate template) {
+        return route()
+                .GET("/customers", request -> {
+                    var results = template
+          .query("select * from customer", (rs, i) -> new Customer(rs.getInt("id"), rs.getString("name")));
+                    return ServerResponse.ok().body(results);
+                })
+                .build();
+    }
+```
+
+3. Introduce `AbstractRoutingDataSource` 
+```java
+
+  private static class MultitenantDataSource extends AbstractRoutingDataSource {
+
+        private final AtomicBoolean initialized = new AtomicBoolean();
+
+        @Override
+        protected DataSource determineTargetDataSource() {
+            if (this.initialized.compareAndSet(false, true))
+                this.afterPropertiesSet();
+            return super.determineTargetDataSource();
+        }
+
+        @Override
+        protected Object determineCurrentLookupKey() {
+            var auth = SecurityContextHolder.getContext().getAuthentication();
+            
+				// todo how will we discern one request from another? we need spring security! well come back tot hat momentarily 
+            return null;
+        }
+    }
+
+
+```
+4. Then show how to configure that `MultitenantDataSource` 
+```java
+    @Bean
+    @Primary
+    MultitenantDataSource multitenantDataSource(Map<String, DataSource> dataSources) {
+        var prefix = "ds";
+        var map = dataSources
+                .entrySet()
+                .stream()
+                .filter(e -> e.getKey().startsWith(prefix))
+                .collect(Collectors.toMap(e -> (Object) Integer.parseInt(e.getKey().substring(prefix.length())), e -> (Object) e.getValue()));
+        map.forEach((tenantId, ds) -> {
+            var initializer = new ResourceDatabasePopulator(
+                    new ClassPathResource("schema.sql"),
+                    new ClassPathResource(prefix + tenantId + "-data.sql"));
+            initializer.execute((DataSource) ds);
+            log.info("initialized dataSource for tenant # {}", tenantId);
+        });
+        var mds = new MultitenantDataSource();
+        mds.setTargetDataSources(map);
+        return mds;
+    }
+
+```
+
+
+5. then configure the other subordinate `DataSource`s : 
+
+```java
+
+ @Bean
+    DataSource ds1() {
+        return createNewDataSourceForPort(5431);
+    }
+
+    @Bean
+    DataSource ds2() {
+        return createNewDataSourceForPort(5432);
+    }
+
+    private static DataSource createNewDataSourceForPort(int port) {
+        var dsp = new DataSourceProperties();
+        dsp.setUsername("user");
+        dsp.setPassword("pw");
+        dsp.setUrl("jdbc:postgresql://localhost:" + port + "/user");
+        return dsp
+                .initializeDataSourceBuilder()//
+                .type(HikariDataSource.class)//
+                .build();
+    }
+
+
+```
+
+- 5.1 remember each of these DataSource instances will be empty so u gotta initialize them with `ds1-data.sql` and `schema.sql` etc 
+
+```sql 
+create table customer(
+   id serial primary key , name varchar(255) not null
+) ;
+```
+and 
+```sql 
+insert into customer(name) values('Josh'); 
+```
+
+7. then introduce security and look at configuring the application ot use thtp basic and the rest: 
+```java
+
+    @Bean
+    SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+        http
+                .httpBasic(withDefaults())
+                .authorizeHttpRequests(auth -> auth.anyRequest().authenticated())
+                .csrf(AbstractHttpConfigurer::disable);
+        return http.build();
+    }
+
+
+```
+
+8. Then look at how we can expand the spring security system to know about tenancy.  The `MultitenantUser` extends `User` and overrides the ctor with no `GrantedAuthority` types, but it has an extra field and a getter called `tenantId`. make sure to update the `AbstractRoutingDataSource` to check this. 
+```    @Bean
+    UserDetailsService userDetailsService() {
+        var rob = this.createUser("rwinch", 1);
+        var josh = this.createUser("jlong", 2);
+        var users = Stream.of(josh, rob)
+                .collect(Collectors.toMap(User::getUsername, user -> user));
+        return username -> {
+            var user = users.getOrDefault(username, null);
+            if (user == null) throw new UsernameNotFoundException("couldn't find the user '" + username + "'");
+            return user;
+        };
+    }
+
+    private User createUser(String user, Integer tenantId) {
+        return new MultitenantUser(user, "pw", true, true, true, true, List.of(new SimpleGrantedAuthority("USER")), tenantId);
+    }
+
+    static class MultitenantUser extends User {
+
+        private final Integer tenantId;
+
+        public Integer getTenantId() {
+            return tenantId;
+        }
+
+        public MultitenantUser(String username, String password, boolean enabled, boolean accountNonExpired,
+                               boolean credentialsNonExpired, boolean accountNonLocked,
+                               Collection<? extends GrantedAuthority> authorities, Integer tenantId) {
+            super(username, PasswordEncoderFactories.createDelegatingPasswordEncoder().encode(password), enabled, accountNonExpired, credentialsNonExpired, accountNonLocked, authorities);
+            this.tenantId = tenantId;
+        }
+    }
+``` 
+
+9. alright, now that we have spring security and everything all wired up, lets return to our `AbstractRoutingDataSource`
+```java
+
+if (auth != null && auth.getPrincipal() instanceof SecurityConfiguration.MultitenantUser user) {
+                var tenantId = user.getTenantId();
+                System.out.println("  " + user.getUsername() + " / " + tenantId);
+                return tenantId;
+            }
+```
+

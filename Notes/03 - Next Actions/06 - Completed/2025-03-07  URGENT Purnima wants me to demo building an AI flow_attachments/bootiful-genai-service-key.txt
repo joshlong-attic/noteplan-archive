@@ -1,0 +1,24 @@
+<!-- chat ->
+{
+  "api_base": "https://genai-proxy.sys.tas.vmtanzu.com/ec84b3b0-d3d4-4ebb-b2fa-844b935f9276/openai",
+  "api_key": "eyJhbGciOiJIUzI1NiJ9.eyJjbGllbnRfaWQiOiIwYTdkMTViNC0xNzU4LTRkYzMtOTIyYi0xNTRjMjVhYjI4Y2MiLCJrZXlfaWQiOiJhNDY5NWM4OC0yZjJjLTQzYWQtYmZiNi02M2I5YTI4Zjk1NWEiLCJlbmRwb2ludCI6ImVjODRiM2IwLWQzZDQtNGViYi1iMmZhLTg0NGI5MzVmOTI3NiIsInN1YiI6ImMwZmJmNzNjLTdlNDUtNDJjYy05YzNkLTlkNjdmYmIwZDI3MCIsImlhdCI6MTc0MTM4NDUxMX0.85EFgxcmQ6fM3oKWlRm2flfdfDhRJNKqnV1BqRO7bm8",
+  "model_aliases": null,
+  "model_capabilities": [
+    "chat",
+    "vision"
+  ],
+  "model_name": "gpt-4o",
+  "wire_format": "openai"
+}
+
+<!-- embeddings -->
+{
+  "api_base": "https://genai-proxy.sys.tas.vmtanzu.com/3c27fa87-55c9-4a91-873c-98d1ce19d6a1/openai",
+  "api_key": "eyJhbGciOiJIUzI1NiJ9.eyJjbGllbnRfaWQiOiI3ZDgxNmJhMi1lYTI1LTQxNjQtOTNmOC1hNmZjMDZjOWQwODciLCJrZXlfaWQiOiIzYzcwYWNmYi0zYWIxLTRhNGMtOTEyOS1iOTM0MTVmZDVkYWMiLCJlbmRwb2ludCI6IjNjMjdmYTg3LTU1YzktNGE5MS04NzNjLTk4ZDFjZTE5ZDZhMSIsInN1YiI6IjZmMDY2NDkyLTEwYjAtNDMxZC05ZDdkLTViZTMxNTQ0ODM0NiIsImlhdCI6MTc0MTM4NTEwOH0.D8LwlSAfH64rfC1X2CV64zEJRMKwDhwqnZN9dJcmTfE",
+  "model_aliases": null,
+  "model_capabilities": [
+    "embedding"
+  ],
+  "model_name": "text-embedding-3-small",
+  "wire_format": "openai"
+}

@@ -1,0 +1,6 @@
+# 2025-01-20 | get tax documents for q4 vesting for bruce 
+
+fidelity.com -> accounts and trade -> tax forms -> view your YTD tax activity 
+
+## Changelog
+- 2025-01-20 16:27:38 - 

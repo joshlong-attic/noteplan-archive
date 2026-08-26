@@ -1,0 +1,32 @@
+# 2022-08-13 | deploy the Twitter-Service
+
+The [[2022-08-16 | Tweeting-as-a-Service]] is done, but needs to be deployed to k8s.
+
+## testing 
+Bpmpass / mBP79U19UMln
+
+https://twitter.developeradvocacy.services/
+
+
+Client ID: bEZkSWV1OTQzZE8wT2pRazBOMGk6MTpjaQ 
+
+Client Secret: IKgpZr0UpLDDDq-Leoedy8MAhb_6B1A6igHavTonWPg32pQlqY
+ 
+
+postgres://rnszlrre:cVrAaDdklOXL79Wrfg02ngqaQbSguiQG@queenie.db.elephantsql.com/rnszlrre
+
+
+## todo 
+
+
+* [x] Make if a public github repo after deleting the repository and `git init` it  @done(2022-08-13 18:59)
+* [x] Deploy to k8s: need `Service`, `ConfigMaps`, DNS, RabbitMQ, and PostgresQL @done(2022-08-13 18:59)
+* [x] I’m paying for rmq and pg elsewhere. Can I just share those pieces of infra? @done(2022-08-13 18:59)
+* [x] I bought `developeradvocacy.services` domain for this and other similar services lets set it up @done(2022-08-13 18:59)
+
+## Changelog
+- 2022-08-08 9:27:19 - It’s code complete but needs to be deployed, no small task given all the moving parts. 
+- 2022-08-12 19:27:21 - this is now live twitter.developeradvocacy.com/register - lots of nonsense, living at the intersection between DNS, HTTPS, security, and k8s 
+- 2022-08-12 19:28:5 - still need to setup the time scheduled tweets functionality. it shouldnt send a message on receipt of message, but rather write it to the `scheduled_tweets` table
+- 2022-08-12 21:0:38 - the security issue I was seeing earlier might be related to x-headers and such. I need to figure out how, if at all, those interplay. See conversation with Rob Winch
+- 2022-08-13 18:58:33 - this is all deployed and working correctly.

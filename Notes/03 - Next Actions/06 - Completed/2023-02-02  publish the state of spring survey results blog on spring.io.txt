@@ -1,0 +1,129 @@
+# 2023-02-02 | publish the state of spring survey results blog on spring.io 
+
+https://tanzu.vmware.com/content/ebooks/the-state-of-spring-2022
+
+
+## draft 
+
+Hi, Spring fans! Youre awesome! I know you're awesome. You know you're awesome. And, at the end of the day, the Spring team works for you. We like working for you, because you dream awesome dreams and build awesome things. And we cant work effectively with and for you, if we dont know where everyone stands. 
+
+Every year we put out the [*State of Spring*](https://tanzu.vmware.com/content/ebooks/the-state-of-spring-2022) survey, with respondents hailing from all around the world and from organizations of every size and stripe. This year's results are even more interesting and exciting than the last! (You might even say, they're _awesome_.) 
+
+The report has four sections:  
+- modern architectures in full flower 
+- new tech gaining ground 
+- upgrade and flourish 
+- and "spring"-ing up to speed
+
+The report breaks down so many interesting questions, like:
+- what architectures are people using Spring with 
+- are people happy with Spring? And why or why not? (The answer surprised us! We were hoping for a warmer recept... - hah! I'm just kidding, of course people love Spring! - but do read on for the details..) 
+- what style of APIs are people building?
+- what are the most popular Spring modules? 
+- what is the community sense of white-hot popular, new opportunities like Project Loom, GraalVM, and Kotlin? 
+- how do people learn Spring?  
+
+There are countless other interesting questions addressed, and I won't spoil it for you. Well, I will spoil one thing. You see, there are a lot of well-known ways to learn Spring, but one of the most promising new approaches is the [new Spring Academy](https://spring.academy/), which I hope you'll check out.
+
+## notes 
+- the report has four sections : modern architectures in full flower, new tech gaining ground, upgrade and flourish, and spring up to sped 
+- interesting look at demographics 
+	- respondents from all around the world and from organizations of every conceivable size 
+	- modern architectures of many shapes and sizes: 
+		- microservcies 
+		- modular monoliths 
+		- reactive 
+		- serverless 
+	- apis are everywhere, to internal consumers, to external consumers, to business apps 
+	- their stye has changed in time, with openapi and graphql gaining ground ceded by http/rest etc  
+- people seem happy with spring and the number of people who are using spring and plan to use even more of it - expanding the scope of its use - grew a lot, from 39 to 47% 
+- spring security, spring data, and spring mvc are all the top individual spring modules in use 
+- people are really digging Project Loom , GraalVM, and Kotlin
+	- Kotlin checks out too. It was also just recently named one of the languages people are most interested in learning about in the jet brains state of the developer survey
+- performance is key, and people are pleased with Spring's improved startup time and memory usage 
+- and what does all of this love for the new and novel imply? It implies that people are eager to upgrade to the latest and greatest in the wide and wonderful world of spring! 70% plan on upgrading to the next gen of spring within the next 12 months. Thats an even higher rate than in previous years. And especially appreciable since the next gen does imply some new baselines like Jakarta ee and java 17 
+- there are some headwinds, of course, that frustrate progress. its working fine, no need to change; unable to prioritize; technical issues; didnt even realize it was out of support etc
+- the good news is, as always, that there are a LOT of places where people learn about spring, including Sprin.io , Stackoverflow, Balding, and of course our reference docs 
+- one amazing and novel new option for folks I she spring academy 
+- 
+
+
+![file](2023-02-02%20%20publish%20the%20state%20of%20spring%20survey%20results%20blog%20on%20spring.io_attachments/stateofspring2022.pdf)
+
+---
+ publish the survey after I publish the podcast so that the survey is top of the feed for as long as possible
+
+10:38
+So I can get it all done today
+10:39
+Is there a particular time we need for it to go out?
+
+
+Michael Minella
+  10:39 AM
+The survey is already public. We announced it at S1 Essentials. We just haven’t promoted it at all on spring.io yet
+
+
+Joshua Long
+  10:39 AM
+So by EOD today ok?
+
+
+Michael Minella
+  10:39 AM
+Perfect!
+
+
+Joshua Long
+  10:40 AM
+Thank you
+10:40
+Can u link me to the survey itself or the landing page or whatever ,
+10:40
+?
+
+
+Michael Minella
+  10:40 AM
+Working on it…
+
+
+Joshua Long
+  10:40 AM
+Also I’ll link to the spring team reactions to it on Tanzu
+
+
+Michael Minella
+  10:40 AM
+https://tanzu.vmware.com/content/ebooks/the-state-of-spring-2022
+State of Spring 2022State of Spring 2022
+State of Spring 2022
+Download the State of Spring 2022 report to learn what matters most to the Spring community and to get a peek at how Spring continues to evolve. (14 kB)
+https://tanzu.vmware.com/content/ebooks/the-state-of-spring-2022
+
+
+
+Joshua Long
+  10:40 AM
+I even tweeted that one from springcentral
+
+
+Michael Minella
+  10:40 AM
+Rita did a blog post about the team’s takes on the survey.
+10:40
+Exactly
+
+
+Joshua Long
+  10:41 AM
+This is so cool. I love these surveys.
+10:41
+All that quarkus doom and gloom
+10:41
+Evaporates in the face of 
+
+---
+
+## Changelog
+- 2023-02-02 12:50:41 - talked to Michael Minella and he wants this done today 

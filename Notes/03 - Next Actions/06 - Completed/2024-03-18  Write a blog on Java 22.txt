@@ -1,0 +1,45 @@
+# 2024-04-02 | Java 22 blog and spring tips video
+
+Hi Spring fans!
+
+Java 22 big features include:
+
+- gatherers 
+- panama  
+
+## installation 
+
+I installed a pre-release which i downloaded [from here](https://github.com/graalvm/oracle-graalvm-ea-builds/releases/tag/jdk-22.0.0-ea.07), unzipped it, and then installed it like this:
+`sdk install java 22.07-graalce $HOME/bin/graalvm-jdk-22+36.1/Contents/Home`
+
+then i did:
+`sdk default java 22.07-graalce`
+
+
+## new project on start.spring.io
+
+- new 3.3.0-snapshot version of Spring Boot
+- set `native-maven-plugin` version to `0.10.1`
+- set `java.version` to `22`
+
+## scoped values 
+
+## unnamed variables and patterns
+
+
+## Gatherers 
+https://www.morling.dev/blog/zipping-gatherer/ 
+https://cr.openjdk.org/~vklang/Gatherers.html
+ https://docs.oracle.com/en/java/javase/22/docs/api/java.base/java/util/stream/Gatherer.html
+
+## Project Panama: 
+https://github.com/oracle/graal/blob/master/docs/reference-manual/native-image/ForeignInterface.md
+https://www.baeldung.com/java-project-panama
+
+## Resources 
+- https://www.infoworld.com/article/3708329/jdk-22-the-new-features-in-java-22.html
+- https://denismakogon.github.io/openjdk/panama/2022/05/31/introduction-to-project-panama-part-1.html
+
+## Changelog
+- 2024-03-18 16:0:26 - 
+- 2024-04-02 14:29:7 - i'm recording but the camera just died cuz it's too hot. taking a break...

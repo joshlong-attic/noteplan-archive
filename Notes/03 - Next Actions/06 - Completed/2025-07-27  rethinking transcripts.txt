@@ -1,0 +1,87 @@
+# 2025-07-27 | transcripts
+
+---
+## first round of thinking
+I want to effectively emulate the publication/publishable approach
+
+- A repository to load specific implementations of the generic Publishable (Blog, Podcast, etc)
+- Interfaces implemented by individual entities 
+- Services that work in terms of the generic 
+- A separate table loaded not by foreign key but by a unique key - {class + id}
+- AOT hints for everything 
+- When the transcript is done, asynchronously, an event will be published and dispatched to the right thing through the resolver. Maybe the resolver will give us the generic type (segment, post, etc) and then we can publish a TranscriptUofatedEvent<Post>() ? Generically bound? So that only the BlogService gets that event, and the PodcastService gets the TranscriptUodatedEvent<Segment>, using natural spring event dispatch. Todo: make sure this wo is in GraalVM  too
+
+Can I genericize this? Like, a generic type, a repository type for that type, and AOT hints for that type - those r the parameters. Why not ?
+
+```
+interface Transcribable {
+
+  Long transcriptionKey() ;
+
+  Resource audio();
+}
+
+
+class Segment implements Transcribable {
+  // ..
+}
+```
+
+when the Segment is created, we'll insert a row into the `transcript` table, just like we do for compositions. that row will have the payload (the ID), the payload_class (com.joshlong.mogul.api.podcasts.Episode, etc.), an id, and a transcript (text) field.
+
+then when a ManagedFile for a segment gets updated, or _something_ happens, such that the transcript is no longer valid, each thing that cares about transcripts will isten for the respective events then publish a `TranscriptInvalidatedEvent(Transcribable)`.
+
+we'll need to do the same thing for transcription and graalvm as we did in publishables: `PublishableBeanFactoryInitializationAotProcessor `
+
+---
+## second round of thinking
+Right now, in the publication subsystem, we have a mechanism that is able to resolve instances of a given type of Publishable given an id, a class, etc. there are different PublishableRepositories that know how resolve a Publishable for a specific subclass. this means there are implementations for blog posts, podcast episodes, etc.
+
+imagine we did the same for all the things that supported transcription.
+
+interface TranscribableRepository<T extends Transacribable>  {
+
+  boolean supports (Class<?> clazz);
+
+  T find(Serializable serializable);
+}
+
+class SegmentTranscribableRepository implements TranscribableRepository<Segment> {
+
+ private final PodcastService ps;
+
+ @Override
+ public boolean supports (Class<?> clzz) {
+  return Segment.class.isAssignableFrom(clzz) ;
+ }
+
+ @Override
+ public Segment find (Serializable serializable) {
+  return this.ps.getPodcastEpisodeSegmentById( (Long) serializable) ;
+ }
+}
+
+
+
+<!--
+then a central transcription service will attempt, in a serial fashion using Spring Integration, to transcribe each segment, publishing the results as another event called a `TranscriptUpdatedEvent(Transcribable)`.
+
+the question that remains is: how do we correllate with the last event to which entity the update belongs. this scheme would work in a world where we've only got `Segment` with ID #123, but what about when there's `Video` with ID #123?
+
+Maybe we expand `Transcribable`? How about:
+
+interface Transcribable {
+
+  default Serializable key()  {
+   return sourceId() + getClass().getName() ;
+  }
+
+  Long sourceId () ;
+
+  Resource sourceAudio();
+}
+
+then, when the  -->
+
+## Changelog
+- 2025-07-27 3:47:41 - 

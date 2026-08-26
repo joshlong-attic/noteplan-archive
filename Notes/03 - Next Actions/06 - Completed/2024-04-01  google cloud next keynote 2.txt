@@ -1,0 +1,21 @@
+# 2024-04-01 | google cloud next keynote
+ Jason Davenport:	Password is admin 	See your email I just sent you the connection info. 	You don’t need a proxy with auth networks	Also here’s the demo user API Key for Gemini: AIzaSyBZxxNVyZOsSFVqIz4Th9DSVe689dGSLic
+
+
+ this is a good guide, since you should be able to connect:
+https://dzone.com/articles/spring-ai-with-postgresql-pgvector
+
+If you go to this tab:
+Performing Vector Similarity Search With Spring AI
+
+You should be able to modify the SQL query to something like this:
+
+SELECT name, description 
+FROM catalog_items 
+ORDER BY product_embedding <=> embedding('textembedding-gecko@003', 'The living room in the image features furniture with clean lines and a neutral color palette, which are hallmarks of modern style. The couch has a low profile and squared-off arms, and the coffee table has a simple, rectangular shape. These elements contribute to an overall uncluttered and sophisticated look.')::vector 
+LIMIT 3;
+￼
+
+
+## Changelog
+- 2024-04-01 15:6:25 - 

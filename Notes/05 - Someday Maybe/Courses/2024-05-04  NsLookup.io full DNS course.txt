@@ -1,0 +1,137 @@
+# 2024-05-04 | NsLookup.io full DNS course
+
+
+## Module 1.0
+- Looking at the glossary there are a ton of useful terms : [Link](https://my.dnsfordevelopers.com/courses/2274372/lectures/49798120)
+- You can use `dig Wikipedia.org ` to query the DNS database 
+- DNS has four design goals: 
+	- multi tenant 
+	- Fault tolerant 
+	- Scalable 
+	- Performant 
+- they got this by applying design patterns: 
+	- **Federation:** to be multi tenant 
+	- **Replication** to be fault tolerant 
+	- **Distribution** to be scalable 
+	- **Caching** to be performant 
+- this is what makes it so good to scale but also difficult to debug: it’s a massively distributed system 
+- If we look at it from afar, it’s a system that stores key-value data, where the keys are the domain names and the values are IP addresses. A database is a good mental model to start with 
+- The DNS is organized as a tree 
+- A federated database that consists of smaller databases that are merged to form a larger database. If u consider the DNS a federated database, the first question is: how is it split into smaller sub-databases ?
+- That’s done by storing the domain name space - that is: the collection of all domain names - in a tree like structure, where sub-trees can be database of their own. This is best demonstrated using a diagram.
+
+![image](2024-05-04%20%20NsLookup.io%20full%20DNS%20course_attachments/72F97DBA-2364-48ED-896F-1358F8F3E13A.png)
+
+So, this is a subset of all the domain names on the internet. So, en.wikipedia.org, for example, starts at the DNS root, goes to `org`, `wikipedia`, and `en` to form the domain name `en.wikipedia.org`
+This is true for all these domain names. They all start at the root. IN fact, not only the bottom row, but also all the other nodes are valid domain names, even `org` and the root zone.
+Even `ai` itself is a valid domain name and even hosts webservers. (Try loading up `ai/`)
+So, in theory, `http://com/` could work 
+Every node in a tree is called a label 
+An interesting example: uk; it has two subdomains `co.uk, and gov.uk , where some are hosted in the same zone and others have a zone of their own
+This delegation is a recursive process. So from the root to the uk zone, from the uk zone to the bbc.co.uk zone. It could go on forever. Save some practical limitations, of course. 
+The root label is "". Labels are separated by a dot. So `en[.]wikipedia[.]org[.]empty string`
+Ordered from most to least specific 
+The last dot (introducing the root node) is usually omitted: so, en.wikipedia.org, not `en.wikipedia.org.`
+(Also: isoflow.io can be used to create nice diagrams, apparently)
+Not everyone is allowed to Chang the IP address for any domain name. That is why the domain name space is sliced up into zones. Only a single entity is given the authority to update the DNS records for each zone. Your only allowed to update the records the domain name you own.
+The root zone delegates the `org` domain to the Public Interest Registry. The Public Interest Registry, in turn, delegates Wikipedia.org to the Wikimedia Foundation. Each of these organizations manages the DNS records for their zone. 
+Each has to have their own DNS server.
+DNS records for the root zone r served by 13 DNS servers. The org zone has six DNS servers, and Wikipedia.org has three.
+But how do we now which DNS servers to contact for th DNS records of Wikipedia.org? We need a way to get the name server from a domain name. And this is also managed by the DNS. 
+DNS has a mapping of zones to DNS servers. 
+Theyre stored as NS records. NS is short for ‘name ever’ 
+The IPv4 addresses we’ve even earlier are stored as a A records, short for addresses. And IPv6 addresses are stored as quad A records (AAAA).
+Each DNS server maintains the name server records of zones that they delegate. 
+Every query starts at the root zone. If you would like to know th4 DNS servers for bb.co.uk, wed first ask the root zone: "do you know the DNS service for bbc.co.uk?" And they would say, "no, because ive delegated that to the uk zone, and here are their DNS servers." So then we would ask one of those 7 DNS servers: "do you know the DNS servers of bbc.co.uk?" And they would say, "yes, ive delegated that to those eight DNS servers." And then we could ask any of those DNS servers for any records of bbc.co.uk
+And we can see thi sin action using `dig`: `dig` has an option to treacle the DNS servers for a domain name
+So te first thing it does is get all the DNS servers for the root zone. It then picks one o them, in this case, server C, and queries igt for bb.co.uk. It doesnt know because it’s delegated to the uk zone. So then it picks one of those name servers and does the same thing until, in the end, it does get the domain name servers for the bbc.co.uk zone.
+Who owns the root zone? They must have a lot of power! And indeed, if the root zone stopped delegating .com, then most of the internet would stop working. 
+The answer is that the root zone is managed by the internet cooperation for assigned names and numbers (ICANN).
+Even tho it’s managed by a single organization, the DNS servers are hosted by 12 different organizations. The list of these organizations is published by IANA, a subsidiary of ICANN. Let’s see:
+![image](2024-05-04%20%20NsLookup.io%20full%20DNS%20course_attachments/77DEAAB3-7BA3-44C7-AF1D-D679F5E4572A.png)
+So why 13 root DNS servers? Theres a practical reason. It’s because adding a 14th server simply wouldn’t fit in a single DNS UDP packet. These organizations include a for-profit, a non-profit, educational, and governmental orgs. Verisign manages two DNS servers. 
+this is a well known list of DNS servers. It’s built into DNS resolvers and operating systems. 
+We’ve seen that the DNS root zone is managed differently than most zones. But it is not special from a technical perspective. It’s also just a set of DNS NS records. The ICANN publishes the list.
+Zones files are the files that describe zones, and that DNS software can interpret.  
+DNS is built in such a way that if one server doesnt respond, another will try. In theory, 12 of these root servers could go down and the internet would still work.  
+Isn’t just 13 DNS servers fragile? No, because each of these 13 IP addreses runs an Anycast network. This allows many servers to listen to the same IP address. Requests will be routed to the closest server, and service can be taken out of rotation by removing them from the Anycast network. 
+So, in actuality, there are more than 1700 DNS servers for the root zone. Good thing, too. The root zone gets more than 1,000,000 DNS queries per second to the root zone alone. 
+Every DNS zone must Hae 2 name servers that serve its DNS records 
+There are usually between 2 and 4 servers for a zone. 
+These are ‘authoratiative name servers’ because they are the authority on DNS records for the domain names in that zone. Only these servers will be trusted to reply with the correct DNS records
+The locations for these servers are announced through NS records . These NS records are stored at the name server of the parent zone, so the zone delegates to the child zone, but they should also be stored at the name servers of the child zone. 
+So, for example, the name server of the uk zone should be stored both at the name service of the root zone and at the name servers of the uk zone.
+The dns was designed with a leader/follower architecture. So one primary dns server and one or more secondary dns servers. 
+All servers should have the same DNS data. The synchronization of thee servers is a process called ‘zone transfer’. It is not to be confused with domain transfer, which well cover later in this course.
+During zone transfer, secondary DNS servers request a copy of all DNS data from the primary DNS server.
+Zone transfer is done with the DNS protocol itself. DNS has a couple of record types specifically for zone transfer. It works like this: a secondary name server requests the ‘start of authority’ (SOA) record for a zone it is configured to follow. 
+This tells secondary servers, in essence, everything they need to know about the primary DNS server including the email of the admin o the DNS zone, the serial number (version of the record), the refresh time (how often a secondary server is expected to initiate a transfer), the retry time (specifies how often secondary servers should retry zone transfer if it fails), and expire time.
+If the secondary server has a lower serial number than the master, it’ll request all the DNS records for that zone. It does so with a DNS query of the type AXFR. The primary server replies all the DNS data for that zone.
+DNS is done over TCP, because DNS requires reliable transfer protocol for zone transfer.
+One issue before was that zone transfers sometimes didnt happen for 48h after something changed int he leader server. So they added a new mechanism, DNS notify queries, which notify followers of updates.
+Another issue is that there might be a LOT of data, but here incremental zone transfer can help. This allows followers to request changes since a certain serial number. So, instead of an AXFR, we do an IXFR query, and we specify the serial number. Basically, this transmits a delta. 
+Many popular DNS cloud providers do not really use zone transfer at all. Instead they use a proprietary database replication mechanism, which is generally superior to zone transfer. However, it’s still useful to know this mechanism exists. It can be handy for debugging DNS issues. 
+Also, a full of domain names and IP addys can be useful information for hackers. Thats why AXFR and IXFR requests should only be accepted if they originate from a trusted IP. Or disabled altogether if ur server has another mechanism for replicating zone data. 
+
+## Module 2.0
+There are two types of top level domains: generic, and country code (gTLD and ccTLD ). Derived from ISO 3166, a standardization of country codes 
+There are some exceptions: Great Britain is .uk, not ‘.gb’
+There are 1250 generic TLDs. 
+.com, .info, .org 
+Others are specific and have criteria attached 
+Others are brand tlds, like .google, and .alibaba 
+Theres an infrastructure TLD : .arpa 
+CcTLDs are always exactly 2 characters long. GTLDs are always longer. 
+Need a country of ur own that is recognized by the UN if u want ur own CC TLD. 
+The most recent iCAN grant for generic TLDs was in 2012. ICAN is preparing for the next round. The application fee for the last round was $185,000 USD. So bring ur credit card. 
+If neither a generic top level domain or a country code top level domain sound appealing, u can register a second level domain 
+Second and third-level domains should be pretty intuitive. 2nd level are right below top level. And 3rd are right below 2nd level domain. 
+And now we get into the territory where u can order ur own. Most folks will get a 2nd level domain (Eg, under ‘.com’), but sometimes u must get a third level, Eg, under `.co.uk` 
+Public suffix names are .org and .co.uk, are top level domains under which anybody can register a subdomain 
+Registries, registrars, and registrants. Confusing! 
+A **registry** owns and operates a top level domain. A **registrar** sells domains names. A **registrants** or buys or registers a domain. If u own a domain name, ur a registrant. 
+What’s interesting is that registries dont sell domain names themselves, they delegate to registrars like godaddy.com and Gandhi.net 
+If registries dont sell domains, what do they do? 
+They maintain the database of all the domain names for their TLD. They store the registrar as well as the name server for that domain.
+The registry also operates a set of nameservers.
+U cant update the domain in the registry. U do it in the registrar. 
+U can find a list of accredited registrars. There are thousands - like 2.5k of them. Or are there ? No , not really. Some registrars want to be notified when  a domain becomes available. .dropcatch.com LLC sets up hundreds of companies and applies to be an accredited registrar for hundreds of domains. They can grab a domain when it expires. They can make an API call to the registry.
+ICANNs oversight. What is the role of ICANN in DNS? Their mission is to enable a stable, secure , and unified global internet. They manage the root zone. They can decide who can create a TLD.
+ICANN has contracts with all registrars. Registrar accreditation agreements. If a registrar breaches the contract, ICANN move all the domain names to another registrar. 
+Thus, ICANN:
+- They assign TLDs
+- They accredit registrars
+- Contract registries and registrars 
+
+
+## Changelog
+- 2024-05-04 17:29:29 - i just paid $120 to access to the DNS fundamentals course on NSLOOKUP.IO - i need to know more about DNS. It’s time to know more. Let’s gooooo [Link](https://my.dnsfordevelopers.com/courses/enrolled/2274372?)
+- 2024-05-04 21:45:20 - Made it to ‘top level domains’. This 2.1. The problem is that there doesnt appear to be text for this lesson, so i had to watch the video. Annoying. 
+WHOIS & RDAP. When u register a domain name ur contact details are stored in a db, the TLD registry. Called a ‘thick registry’. For .com and .net, it’s stored at the registrar. But u can almost always query it using the WHOIS protocol. This allows us to to get the contact details of the domains owner
+Whois works similarly to DNS. 
+It’s split into multiple authoritative servers. It queries the root WHOIS server. It sends us info to .org TLD. Then queries that WHOIS server. And so on.
+U can capture the network traffic of WHOIS using wireshark. 
+The contact data is all removed. It shows that it’s registered by Wikipedia foundation. Most Whois responses no longer contact details. Down to 1k requests a day for some registries. 
+But what if u want to get into contact the domain name order? 
+It’ll tell u to please query the RDDS server. **Registration Data Directory Service**
+Go to “mark monitor Whois” in google. U can then enter a site nad u will get a link to email. 
+WHOIS had limitations. 
+- Plain text 
+- No support for authentication 
+- No support for IDNs - international domain names 
+ICANN pushing for a transition from WHOIS to RDAP, which solves the issues. Structured APIs, has auth, and can do UNICODE. 
+https://www.RDAP.net  
+So, u might try: RDAP.net/domain/wikipedia.org 
+International domain names: DNS was designed with ASCII. Domain names only support Latin characters. In fact, it only allows numbers, letters, and hyphens. A lot of TLDs support IDNs. 
+求人ボックス.com == xn--pckua2a7gp15o89zb.com
+All web browsers now support those procedures. 
+High level overview: 
+- Every label is processed individually 
+- Www, Japanese characters, and com
+- ASCII labels stay the same 
+- Non-ASCII labels go through "punycode"
+- Punycode labels start with an "xn—"
+- "www", "xn--pckua2a7gp15o89zb", and "com"
+Keep in mind not all TLDs support all languages. U can find online which support what. 
+Punycoder.com lets u convert back and forth between Unicode and ASCII before u register a domain name.
+* 

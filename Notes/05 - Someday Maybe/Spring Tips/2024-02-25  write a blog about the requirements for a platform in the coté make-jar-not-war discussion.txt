@@ -1,0 +1,48 @@
+# 2024-02-25 |  ST | requirements for a platform in the coté make-jar-not-war discussion 
+
+
+## the prompt 
+
+Spring friends: I'm giving a 15 minute opening talk for a Spring tour-ish day this coming Tuesday for Air France/KLM. I think what I'd like to cover is going what a platform/platform engineering is, but specifically what it'd mean for a Java/Spring developers. For example, integrating stuff like SHA into the build process (does that even make sense? The account team mentioned this as a desire several time). What are some things I could go over when it comes to tool and platform that Spring developers would be interested in? The goal is to get those developers to ask for more things (that we care about!) from their "developer journey" (the tools/platform engineering group supporting the developers). I'm kind of thinking something like the platform talk that I've seen @Cora Iberkleid give at SpringOne Tour? Air France/KLM is a longtime PCF/TKGi customer, though they've been trying to move off it (and it's taking 2+ years longer than they planned). They use Azure and GitHub Actions.
+
+## my contribution
+You, Wed 1:52 AM
+Hmm. Not sure, exactly. Do u mean the sorta stuff spring devs might need their platform to have to deploy easily and often  ?
+
+You, Wed 1:53 AM, Edited
+If so, infrastructure like databases and message queues. The spring cloud eureka service registry. The spring cloud config server. The spring cloud gateway. A federated authorization server - supporting single sign on and oauth -  like spring authorization server.
+
+These days u might argue that access to an LLM is also a key bit of supporting infrastructure that should be trusted, secured, and easily integrated. If they’re on azure then Spring AI can integrate w/ the azure OpenAI support on that platform
+Awareness in the platform of things like spring boot actuators, distrusted tracing headers propagated by micrometer and open telemetry
+Awareness in the platform of how to containerize and run spring boot GraalVM native images (not just JRE .jars)
+Awareness in the platform of innovations like Java 21 and its virtual threads
+The spring health assessment is an example of a tool that can show how healthy (officially and/or commercially supported), vulnerable,  etc., a given codebase is
+Tanzu.vmware.com/spring-health-assessment
+Ideally the tooling would incorporate the hat and promote continuously upgrading
+github actions is glorious. No notes.
+
+You, Wed 1:58 AM, Edited
+Also: if they’re building SRE stuff - Kubernetes operators, controllers; etc.1for kubernetes, they could be using spring boot and GraalVM native images instead of Go  :-)
+
+You, Wed 2:00 AM
+Monitoring infrastructure should be consistent and easy to plugin using one of the gazillion micrometer modules
+
+You, Wed 2:03 AM
+We do a pretty good job of most of these things in TAS (cloudfoundry) and azure spring apps enterprise
+TAP is a thing u can use to build a platform that does many of those things, with considerable patience
+
+
+
+## DaShaun's contribution 
+s want to know "whats on the menu" and platforms should have a way of delivering a  catalog of things that are supported from dev to prod.
+A nice IDP checks that box.
+Easy access to status, metrics, logs, tracing.
+Confidence that applications are secure.
+The developer journey starts with onboarding.  Application accelerators and tools like Spring CLI really improve that part of the journey.
+I've seen what the future looks like, and I want my platform to create PRs for me, when updates are released.  For example, when Spring Boot 3.2.3 comes out tomorrow, I want all of my applications that are (of course) running Spring Boot 3.2.2, to have a PR, waiting for me to merge, to get them up to 3.2.3.
+BTW, thats what Spring Application Advisor (currently in beta) does.
+
+
+
+## Changelog
+- 2024-02-25 13:34:11 - 

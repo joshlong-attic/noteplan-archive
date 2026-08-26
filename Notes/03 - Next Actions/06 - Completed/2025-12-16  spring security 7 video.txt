@@ -1,0 +1,17 @@
+# 2025-12-16 | spring security 7 video
+
+the cdoe is here [GitHub - coffee-software-show/2025-12-16-spring-security-7: hi Spring fans! in this installment we look at the amazing Spring Security 7 project!](https://github.com/coffee-software-show/2025-12-16-spring-security-7)
+
+* release notes: kerberos _and_ oauth in the same release 
+* in memory users with password encoders 
+* passsword4j
+* jdbc users 
+* password migration
+* ott 
+* webauthn 
+* mfa
+* `AuthorizationManagerFactories.multiFactor()`
+* oAuth 
+
+## Changelog
+- 2025-12-16 19:45:38 - 

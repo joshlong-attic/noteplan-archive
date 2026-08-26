@@ -1,0 +1,14 @@
+# 2024-04-12 | kotlin 2 language features for GDEs
+
+https://drive.google.com/file/d/19v22-Vji2MJQwQp9T3ri5Ow3K2N3sU0n/view?resourcekey=0-XS6lKApaSHHUOvBHS7I5cw
+
+Michail Zarencenskij 11 april 2024
+
+- WATCH THE KOTLIN LANGUAGE FEATURES GDE video!  https://drive.google.com/file/d/19v22-Vji2MJQwQp9T3ri5Ow3K2N3sU0n/view?resourcekey=0-XS6lKApaSHHUOvBHS7I5cw
+
+maybe do a coffee + software video? 
+
+
+## Changelog
+- 2024-04-12 1:7:28 - 
+- 2024-04-12 17:19:31 - going to start listening meow  

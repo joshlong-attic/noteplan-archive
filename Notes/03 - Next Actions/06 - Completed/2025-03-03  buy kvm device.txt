@@ -1,0 +1,6 @@
+# 2025-03-03 | buy kvm device
+
+I need to make it easier to switch to whatever device I want. 
+
+## Changelog
+- 2025-03-03 15:8:10 - ive got too many damned computers - three MacBook pros and the rog ally.

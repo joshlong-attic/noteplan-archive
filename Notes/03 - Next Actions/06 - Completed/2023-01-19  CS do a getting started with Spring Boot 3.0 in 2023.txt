@@ -1,0 +1,21 @@
+# 2023-01-19 | CS do a getting started with Spring Boot 3.0 in 2023
+
+Tutorial 
+
+
+* liquibase
+* r2dbc
+* reactive web
+* 
+* web view
+* http rest endpoint
+* graphql
+* actuator 
+	* prometheus and grafana 
+* security
+* graalvm native image
+
+This would be one video; another video would be to do an introduction to bean injection 
+
+## Changelog
+- 2023-01-19 21:20:31 - this would blow up big; but to make it more awesome see if I could make it fit under 10 mins 

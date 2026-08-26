@@ -1,0 +1,23 @@
+# 2023-04-06 | José Paumard on a Bootiful Podcast
+
+## introduction 
+Recorded already, albeit very quickly, since i'm in Atlanta, GA, at the ATL airport, preparing to leave for SFO, and it's super noisy here. 
+
+## description 
+Hi, Spring fans! Welcome to another installment of _A Bootiful Podcast_. In this installment I'll talk to legendary Oracle Java Champion (alumnus), Java advocate, professor emeritus, and all around amiable fellow José Paumard, recorded at the amazing Devnexus 2023 event! 
+
+- José's English-language Youtube channel https://www.youtube.com/user/jpaumard
+- José's French-language Youtube channel https://www.youtube.com/@coursenlignejava
+- José's twitter account https://twitter.com/josePaumard
+- I wrote an e-book on AOT and GraalVM support in Spring Boot 3 https://bit.ly/springboot3-graalvm-ebook
+-  did u see that Spring Tips video I did last week on Vaadin? https://www.youtube.com/watch?v=nyR-qzj7O3w&list=PLgGXSWYM2FpPw8rV0tZoMiJYSCiLhPnOc&index=1
+- Check out this roving 1 hour tour of Spring Boot 3 over on the Jetbrains channel https://www.youtube.com/watch?v=Y2gZz8-yK7Y
+- I did a 6m video looking at Spring Boot for the impatient on my channel https://www.youtube.com/watch?v=WJutdzX9hl0
+
+
+## title 
+José Paumard, Java Champion alumnus and Java legend, on Project Loom, Valhalla, and more, from Devnexus 2023!
+
+
+## Changelog
+- 2023-04-06 18:14:4 - going to release this now 

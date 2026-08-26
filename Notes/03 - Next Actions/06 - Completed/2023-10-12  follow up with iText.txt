@@ -1,0 +1,31 @@
+# 2023-10-12 | follow up with iText
+
+I pinged brunolowagie on twitter directly. 
+---
+Can you contact me after https://filmfestival.be on this address: bruno@lowagie.com
+
+Regarding iText: I left the company many years ago, but you should probably reach out to Michael Demey or Raf Hens.
+
+Their emails used to be michael.demey@itextpdf.com and raf.hens@itextpdf.com but I don't know if that changed after iText changed into Apryse.
+---
+The reply: 
+
+
+Hi Josh,
+ 
+We recently switched to @apryse.com email address, I’ve updated the addresses in the recipient and cc list 😉
+We still receive the @itextpdf.com e-mails, but it’s cleaner this way.
+ 
+Looking at the e-mail, it might be something that we’d investigate. I’ll pass this along to someone on my team to take a closer look.
+If we do want to integrate this then indeed a cla might be needed to be signed, but that’s something we’ll take care of when we get closer to that point.
+ 
+I noticed that you’re based in SF. Coincidentally, Raf and myself will be in SF next week, so if you’re available and our agendas allow it, we could talk over a coffee or a drink? It’s always faster and easier to talk in person.
+ 
+Kind regards,
+---
+
+## Changelog
+- 2023-10-12 4:40:59 - I want them to support AOT in Spring Boot; I sent them a PR in an email to 'graalvm native image support' and the email is community@itextpdf.com
+- 2023-10-12 5:6:39 - maybe i can ping brunolowagie? 
+- 2023-10-12 5:53:59 - it worked! I pinged him and hes at a film festival but he said to reach out to h9im later on the 22nd. So iu scheduled an email so that I can invite him to the YouTube channel 
+- 2023-10-12 7:7:22 - got a repl

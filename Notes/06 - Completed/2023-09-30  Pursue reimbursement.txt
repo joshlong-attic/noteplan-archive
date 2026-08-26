@@ -1,0 +1,13 @@
+# 2023-10-03 | Pursue reimbursement
+
+
+- Devoxx flight from singapore to ams (Devoxx be)
+- train from ams to Antwerp (Devoxx be) 
+- Ams to Zurich flight (vmware)
+- Train from Antwerp to Amsterdam (vmware) 
+- Flight from Zurich to sfo (vmware)
+
+
+## Changelog
+- 2023-09-30 22:52:54 - 
+- 2023-10-03 10:16:38 - Ive submitted all these expenses to vmw already; I still have to work on javazone 

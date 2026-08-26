@@ -1,0 +1,68 @@
+# 2025-07-31 | keynote beats
+
+@Service
+class DogAdoptionScheduler {
+
+
+    private final DateTimeFormatter iso2 = DateTimeFormatter
+            .ofPattern("yyyy-MM-dd'T'HH:mm:ss")
+            .withZone(ZoneOffset.UTC);
+
+
+    @Tool(description = "provide the next available time when someone might pick up or adopt a dog from a Pooch Palace location")
+    String schedule(@ToolParam(description = "the name of the dog") String dogName,
+                    @ToolParam(description = "the id of the dog") int dogId) {
+        var i = Instant
+                .now()
+                .plus(3, ChronoUnit.DAYS);
+        System.out.println("scheduling " + dogName + '/' + dogId + " for " + i);
+        return this.iso2.format(i);
+    }
+}
+
+    @Bean
+    McpSyncClient mcpSyncClient() {
+        var transport = new StdioClientTransport(ServerParameters
+                .builder("npx")
+                .args("@cocal/google-calendar-mcp")
+                .addEnvVar("GOOGLE_OAUTH_CREDENTIALS", "/Users/jlong/Downloads/gcp-oauth.keys.json")
+                .build());
+        var mcp = McpClient
+                .sync(transport)
+                .build();
+        mcp.initialize();
+        return mcp;
+    }
+
+    @Bean
+    McpSyncClient mcpSyncClient () {
+        var mcp = McpClient.sync(HttpClientSseClientTransport.builder("http://localhost:8081").build())
+                .build();
+        mcp.initialize();
+        return mcp;
+    }
+
+
+
+                Use ISO 8601 format when referring to dates.
+                
+                If somebody asks for an appointment, ask for their email and send them a calendar invite. 
+
+
+                .defaultToolCallbacks(new SyncMcpToolCallbackProvider(mcpClients))
+
+
+                .advisors(p -> p.param(ChatMemory.CONVERSATION_ID, user))
+
+
+```
+```
+
+
+
+```
+```
+```
+
+## Changelog
+- 2025-07-31 9:42:37 - 

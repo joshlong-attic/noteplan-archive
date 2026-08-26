@@ -1,0 +1,6 @@
+# 2024-04-23 | make sure the event is deleted from LinkedIn
+https://www.linkedin.com/help/linkedin/cases/57317606
+
+## Changelog
+- 2024-04-22 11:53:54 - 
+- 2024-04-23 21:50:34 - done

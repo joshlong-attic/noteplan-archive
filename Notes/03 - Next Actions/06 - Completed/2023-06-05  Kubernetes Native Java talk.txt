@@ -1,0 +1,18 @@
+# 2023-06-05 | Kubernetes Native Java talk 
+
+- start.spring.io 
+- java 
+- testcontainers 
+- postgres
+- 3.1 
+- data jdbc 
+- web
+- error handling + problemdetails
+- configmaps (show setting problemdetails from a configmap): `configmaps:${HOME}/Desktop/config/`
+- Graceful shutdown 
+- actuator + git commit id 
+- show Jonatan's prometheus setup  
+- 
+
+## Changelog
+- 2023-06-05 6:49:53 - 

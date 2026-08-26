@@ -1,0 +1,11 @@
+# 2022-10-11 | This Week in Spring
+
+Make sure to include the following in the blog:
+
+---
+Want to learn more about event driven architectures, AOT and GraalVM, Apache Kafka, and Spring Boot? [SpringOne 2022](https://springone.io/) is almost here! If you want a chance to learn from the source, then I hope you’ll join us 6-8 December 2022, right here in my hometown of San Francisco, my favorite west coast city in the USA. (Psst.: If you register now, there’s a $200 discount from the pass price with this code `S1VM22_Advocate_200`.)
+---
+
+## Changelog
+- 2022-10-11 0:17:29 - time to publish a new installment 
+- 2022-10-11 0:31:15 - published

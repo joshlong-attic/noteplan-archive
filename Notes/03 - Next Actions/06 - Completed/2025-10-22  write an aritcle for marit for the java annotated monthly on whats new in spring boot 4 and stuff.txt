@@ -1,0 +1,5 @@
+# 2025-11-02 | marit java annotated monthly on whats new in spring boot 4 and stuff
+
+## Changelog
+- 2025-10-22 18:47:52 - 
+- 2025-11-02 1:59:38 - its done! https://github.com/joshlong-attic/2025-11-02-jetbrains-jam-article-on-spring-boot-4

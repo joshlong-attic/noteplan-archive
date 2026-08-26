@@ -1,0 +1,10 @@
+# 2023-02-13 | CS the basics of java configuration 
+
+- configuration classes 
+- parameter injection vs method injection 
+- how it honors scopes with cglib 
+- the idea that I can call a method and pass in null if the method im calling uses parameter injection 
+- scopes 
+- 
+## Changelog
+- 2023-02-13 2:42:50 - this video could be a 5 minute long thing and be useful

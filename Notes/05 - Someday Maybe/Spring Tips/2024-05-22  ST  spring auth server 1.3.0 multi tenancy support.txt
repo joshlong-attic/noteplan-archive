@@ -1,0 +1,6 @@
+# 2024-05-22 | ST | spring auth server 1.3.0 multi tenancy support 
+
+[How-to: Implement Multitenancy :: Spring Authorization Server](https://docs.spring.io/spring-authorization-server/reference/guides/how-to-multitenancy.html)
+
+## Changelog
+- 2024-05-22 19:52:12 - 

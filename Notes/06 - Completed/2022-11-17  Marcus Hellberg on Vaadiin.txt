@@ -1,0 +1,5 @@
+# 2022-11-17 | Marcus Hellberg on Vaadiin
+
+## Changelog
+- 2022-11-17 15:52:42 - starting in ten minutes 
+- 2022-11-17 16:44:58 - we had a brief outage (look for quiet in the timeline)

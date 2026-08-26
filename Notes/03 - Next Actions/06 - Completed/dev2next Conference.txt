@@ -1,0 +1,7 @@
+# 2023-12-07 | submit to Venkat Subramaniam's show dev2next 
+Vents show is back 
+ [dev2next Conference](https://www.dev2next.com)
+## Changelog
+- 2023-12-06 21:9:39 - 
+- 2023-12-07 14:8:15 - 
+- 2023-12-07 14:19:29 - done

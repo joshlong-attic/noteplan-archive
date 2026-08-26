@@ -1,0 +1,29 @@
+# 2026-08-23 | taiwan JCCC conference talk
+
+
+I need to record a 45 mins spring ai 2.0 talk for them 
+
+[JCConf Taiwan 2026](https://jcconf.tw/2026/)
+
+- speak slowly!
+- my name is josh long 
+- mit: amazing opportunity 
+- [start.spring.io](http://start.spring.io) 
+- jdbc + pgvector + devtools + graalvm + opentelemetry + web + actuator + ollama + 
+- why ollama or anything else
+- require config in properties 
+- chat client 
+- generic. We want it to have information that we give it 
+- skills
+- [skillsjars.com](http://skillsjars.com) 
+- token economy 
+- observability + token count
+- do u have neurotic dogs?
+- system prompt
+- RAG
+- scheduling with tools
+- MCP
+- MCP authentication
+
+## Changelog
+- 2026-08-23 16:25:28 - 

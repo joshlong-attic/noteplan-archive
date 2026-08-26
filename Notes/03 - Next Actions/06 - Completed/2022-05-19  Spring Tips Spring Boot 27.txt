@@ -1,0 +1,22 @@
+# 2022-05-19 | Spring Tips: Spring Boot 2.7 
+
+Check out the following release notes and the release blog announcing the highlights 
+
+- https://spring.io/blog/2022/05/19/spring-boot-2-7-0-available-now
+- https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-2.7-Release-Notes
+
+
+### Autoconfiguration 
+The location of auto configuration has changed! It’s no longer in the normal META-INF/spring.factories location! Make sure to talk about this
+
+### GraphQL 
+Auto configuration for the new Spring for GraphQL 
+
+### Testing support with @DataCouchbaseTest and @DataElasticsearchTest
+
+
+
+
+## Changelog
+
+- 2022-05-19 15:56:58 - this was released today like 10 minute ago. I should do the Spring Tips video stat

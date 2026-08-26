@@ -1,0 +1,33 @@
+# 2022-11-02 | figure out what hints work to make the `WebClient` work on graalvm and regular JRE on MacOS M1 devices
+
+
+So far ive got the following hints working but it failed with an obtuse error
+
+```java
+
+    static void macOS(RuntimeHints runtimeHints) {
+        Set.of(MacOSDnsServerAddressStreamProvider.class, DnsServerAddressStreamProviders.class)//
+                .forEach(dnsProvider -> runtimeHints.reflection().registerType(dnsProvider, MemberCategory.values()));
+        runtimeHints.jni().registerType(MacOSDnsServerAddressStreamProvider.class);
+        runtimeHints.resources().registerType(MacOSDnsServerAddressStreamProvider.class);
+        runtimeHints.resources().registerResource(new ClassPathResource("/META-INF/native/libnetty_resolver_dns_native_macos_aarch_64.jnilib"));
+    }
+
+```
+
+Here's the error:
+```
+ 120 common frames omitted
+        Suppressed: java.lang.UnsatisfiedLinkError: could not load a native library: netty_resolver_dns_native_macos
+                at io.netty.util.internal.NativeLibraryLoader.load(NativeLibraryLoader.java:239) ~[na:na]
+                at io.netty.resolver.dns.macos.MacOSDnsServerAddressStreamProvider.loadNativeLibrary(MacOSDnsServerAddressStreamProvider.java:95) ~[netty:4.1.84.Final]
+                ... 118 common frames omitted
+        Caused by: java.io.FileNotFoundException: META-INF/native/libnetty_resolver_dns_native_macos.jnilib
+                at io.netty.util.internal.NativeLibraryLoader.load(NativeLibraryLoader.java:181)
+                ... 119 common frames omitted
+                Suppressed: java.lang.UnsatisfiedLinkError: Unsupported JNI version 0xffffffff, required by netty_resolver_dns_native_macos
+```
+
+## Changelog
+- 2022-11-01 1:23:14 - 
+- 2022-11-02 23:39:14 - I worked with violetta and sebastien. Sebastien and Violetta arrived at hints that'll make this work in the aot case. They didnt have this because those hints were derived in the first place by testing and running on linux, which missed this macOS specific issue. Violetta also got a fix into Netty itself that turns the error down to just a logging thing. After all it works well-enough for most people, and its only for macOS - where people develop, but dont deploy 

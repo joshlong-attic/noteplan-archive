@@ -1,0 +1,25 @@
+# 2024-07-11 | Arjen Poutsma's last messages to the Spring team when he said goodbye
+
+As you might have heard, today is my last day at VMware/Broadcom. I am grateful for having been able to work on Spring for 19 years, as part of a team that has changed the landscape of Java Enterprise development forever. From @Controller to HandlerFunction, from Servlet to WebFlux (and back again), from RestTemplate to RestClient, it has been an honor to bring that to the world.
+
+When Mark Fisher said his goodbyes, he referred to the so-called Poutsma Principles, and you might have wondered what that was all about. During one of our engineering meetings in 2008, Mark did a presentation on the API of Spring Integration. I do not remember the exact details, but there were some parts that I did not understand. And if someone who worked on Spring did not understand it, how could our users? So when Mark finished, I blurted out: "I don't understand it, and that probably means it is wrong." This show of Dutch bluntness raised a laugh, but Mark took it well. A couple of weeks later, I traveled to the US and we worked on Spring Integration together. In the next engineering meeting, Mark presented the changes we worked on, summarizing these as "Spring Integration now conforms to the Poutsma Principle." And so the name was born, which even made it https://essentials.xebia.com/poutsma-principle/.
+
+This being my last opportunity, it seems fitting that I will leave you with all of the Poutsma Principles, a list of propositions that formed the foundation of my work on Spring.
+
+1. If you don't understand it, it must be wrong.
+2. If it doesn't work for everybody, don't do it (yet).
+3. Writing a framework is not a popularity contest.
+4. It's always more difficult than you think. Even when considering principle #4.
+5. There's always somebody who has thought more about the problem than you have.
+6. Don't do clever.
+7. First you make it do the right thing, then you make it do that faster.
+8. It's hard to abstract away the unknown.
+9. Give people what they need, not what they ask for.
+10. Just say no.
+
+May these guide you well, but also feel free to ignore them. After all, being pragmatic is what Spring is all about!
+
+I will miss you all, so please keep in touch. Either via email mailto:poutsma@mac.com, or https://www.linkedin.com/in/arjen-poutsma-288ba6/.
+
+## Changelog
+- 2024-07-11 11:39:4 - 

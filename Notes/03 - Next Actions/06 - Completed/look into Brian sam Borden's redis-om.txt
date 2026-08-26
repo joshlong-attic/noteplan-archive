@@ -1,0 +1,13 @@
+# 2022-03-01 | look into Brian sam Borden's redis-om 
+
+https://github.com/redis/redis-om-spring  
+
+Make Sure to run the docker compose file 
+ https://github.com/redis/redis-om-spring/blob/main/docker-compose.yml 
+
+That'll get replaced w/ the Redis Stack image 
+
+He said hell have a release this friday >2022-02-18
+
+## Changelog
+- 2022-03-01 21:41:51 - 

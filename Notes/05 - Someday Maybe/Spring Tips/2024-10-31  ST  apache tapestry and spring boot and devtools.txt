@@ -1,0 +1,10 @@
+# 2024-10-31 | ST | apache tapestry and spring boot and devtools
+
+
+apparently theyre still releasing apache tapestry! holy crap! maybe i could write a tapestry starter? 
+
+https://blog.markshead.com/900/tapestry-5-10-minute-demo/
+
+## Changelog
+- 2024-10-31 13:16:44 - 
+- 2024-10-31 14:29:23 - did a POC and they're using Java EE / `javax.servlet.*`, not the `jakarta.servlet.*` new stuff. Hmm.

@@ -1,0 +1,7 @@
+# 2023-03-22 | submit to springone cfp
+
+I did with josh@joshlong.com bootiful spring boot 3 talk
+
+## Changelog
+- 2023-03-21 11:34:24 - 
+- 2023-03-22 12:33:21 - I submitted bootiful spring boot 3

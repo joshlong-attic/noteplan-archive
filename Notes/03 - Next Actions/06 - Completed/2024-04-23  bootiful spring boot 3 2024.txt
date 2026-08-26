@@ -1,0 +1,149 @@
+# 2024-04-23 | bootiful spring boot 3 (2024)
+
+- start.spring.io 
+- superior 
+- java 21
+	- Data oriented programming
+- web, data jdbc, postgresql, graalvm, 
+- web
+- docker compose 
+- AI
+- sad rob winch
+- auth server
+```
+
+package com.example.authservice;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.context.annotation.Bean;
+import org.springframework.security.core.userdetails.User;
+import org.springframework.security.crypto.factory.PasswordEncoderFactories;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.oauth2.server.authorization.client.InMemoryRegisteredClientRepository;
+import org.springframework.security.oauth2.server.authorization.client.RegisteredClient;
+import org.springframework.security.oauth2.server.authorization.client.RegisteredClientRepository;
+import org.springframework.security.oauth2.server.authorization.settings.ClientSettings;
+import org.springframework.security.provisioning.InMemoryUserDetailsManager;
+
+import java.util.Set;
+
+import static org.springframework.security.oauth2.core.AuthorizationGrantType.AUTHORIZATION_CODE;
+import static org.springframework.security.oauth2.core.AuthorizationGrantType.REFRESH_TOKEN;
+
+@SpringBootApplication
+public class AuthServiceApplication {
+
+	public static void main(String[] args) {
+		SpringApplication.run(AuthServiceApplication.class, args);
+	}
+
+	@Bean
+	PasswordEncoder passwordEncoder (){
+		return PasswordEncoderFactories.createDelegatingPasswordEncoder() ;
+	}
+
+	@Bean
+	RegisteredClientRepository clients(PasswordEncoder passwordEncoder) {
+		var rc = RegisteredClient
+				.withId("crm")
+				.scopes(s -> s.add("openid"))
+				.clientSecret(passwordEncoder.encode("crm"))
+				.redirectUri("http://127.0.0.1:1010/login/oauth2/code/spring")
+				.clientId("crm")
+				.clientSettings(ClientSettings.builder().requireAuthorizationConsent(true).build())
+				.authorizationGrantTypes(s -> s.addAll(Set.of(AUTHORIZATION_CODE, REFRESH_TOKEN)))
+				.build();
+		return new InMemoryRegisteredClientRepository(rc);
+	}
+
+	@Bean
+	InMemoryUserDetailsManager users(PasswordEncoder encoder) {
+		var jlong = User
+				.withUsername("jlong")
+				.password(encoder.encode("pw"))
+				.roles("USER")
+				.build();
+		var ciberkleid = User
+				.withUsername("rwinch")
+				.password(encoder.encode("pw"))
+				.roles("USER")
+				.build();
+		return new InMemoryUserDetailsManager(ciberkleid, jlong);
+	}
+}
+
+```
+
+- gateway 
+
+```
+package com.example.gateway;
+
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.cloud.gateway.mvc.ProxyExchange;
+import org.springframework.context.annotation.Bean;
+import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.servlet.function.RouterFunction;
+import org.springframework.web.servlet.function.ServerResponse;
+
+import java.net.URI;
+
+import static org.springframework.cloud.gateway.server.mvc.filter.BeforeFilterFunctions.rewritePath;
+import static org.springframework.cloud.gateway.server.mvc.filter.TokenRelayFilterFunctions.tokenRelay;
+import static org.springframework.cloud.gateway.server.mvc.handler.GatewayRouterFunctions.route;
+import static org.springframework.cloud.gateway.server.mvc.handler.HandlerFunctions.http;
+
+@Controller
+@ResponseBody
+@SpringBootApplication
+public class GatewayApplication {
+
+    public static void main(String[] args) {
+        SpringApplication.run(GatewayApplication.class, args);
+    }
+
+    private static final String WILDCARD = "**";
+
+    private static final String API_PREFIX = "/api/";
+
+    private static final String UI_PREFIX = "/";
+
+    @Bean
+    RouterFunction<ServerResponse> apiRoute () {
+        return route("api")
+                .GET(API_PREFIX + WILDCARD, http("http://localhost:8080"))
+                .filter(tokenRelay())
+                .before(rewritePath(API_PREFIX + "(?<segment>.*)", "/${segment}"))
+                .build();
+    }
+
+    @RequestMapping(UI_PREFIX + WILDCARD)
+    ResponseEntity<?> uiRoute(ProxyExchange<byte[]> proxy) {
+        var path = proxy.path();
+        return proxy
+                .uri(URI.create("http://localhost:9000/" + path))
+                .get();
+    }
+
+
+}
+```
+
+
+- add resource server support to `service`
+```
+spring.security.oauth2.resourceserver.jwt.issuer-uri=http://localhost:9090
+
+```
+
+
+
+
+## Changelog
+- 2024-04-23 8:25:45 - 

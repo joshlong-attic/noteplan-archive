@@ -1,0 +1,4 @@
+# 2024-02-25 | put the spring authorization server book on leanpub and opensource it 
+
+## Changelog
+- 2024-02-25 13:35:58 - 

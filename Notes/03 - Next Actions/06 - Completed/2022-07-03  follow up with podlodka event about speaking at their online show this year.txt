@@ -1,0 +1,44 @@
+# 2022-07-03 | follow up with podlodka event about speaking at their online show this year 
+---
+Got the following email, but I need to figure out if they’re a Russian show and if it’s ok to do those. What’s the country code +44 associated with? 
+
+Hi - I’d be honored to present again. 
+
+Thank you for the opportunity. Would u mind using the abstract on joshlong.com/abstracts.html called “Kubernetes Native Java”? I’m on vacation with limited Wi-Fi 
+
+
+
+On Sun, Jul 3, 2022 at 10:43 Aleksandr Barmin <barmin.alexander@gmail.com> wrote:
+Hello Josh, 
+
+I wrote to you a few days ago on Twitter and you suggested that I write to you directly by email. Hope you got my previous email and still have opportunity to proceed. 
+
+Can you also please provide some details regarding the talk you'd like to perform? I think your talk at last JPoint "Reactive Spring" suits the agenda of the event very well. Please let me know if you'd like to conduct a talk on another topic. 
+
+Because we're currently building the agenda, almost all the slots are free so, please choose on what day it would be better to set the talk. The following slots are available - 10am GTM+3 and 6pm GMT+3 on any day from July 18th to July 22nd. As soon as you confirm, I'll send an invitation to the Zoom session. 
+
+Best regards, Aleksandr Barmin
+
+---
+Phone: +44 7949 146298
+Email: barmin.alexander@gmail.com
+Telegram: @ABarmin
+
+
+On Wed, 29 Jun 2022 at 16:11, Aleksandr Barmin <barmin.alexander@gmail.com> wrote:
+Hello Josh, 
+
+It's Aleks from the program committee of the Podlodka Backend Crew (https://podlodka.io/becrew). Last year Josh gracefully helped us by conducting a talk about running Java apps in Kubernetes - it was one of the most popular talks of our conference. 
+
+On behalf of the committee board I would like to invite Josh to participate in the conference again. The conference is online and will be conducted via Zoom. It starts on July 18th and ends on 22nd - one week of sessions. There will be two sessions per day conducted - 10am GMT+3 and 6pm GMT+3. 
+
+Main topic of the conference is performance and everything around it - concurrency, multithreading, reactive programming, performance optimization, etc. so any talk around these topics is relevant. 
+
+Josh, please let me know if you're interested in participation this year. 
+
+Don't hesitate to contact me if you have any questions or concerns. 
+-- 
+Отправлено с iPhone
+
+## Changelog
+- 2022-07-03 18:8:2 - Got tbis rmail a few days ago

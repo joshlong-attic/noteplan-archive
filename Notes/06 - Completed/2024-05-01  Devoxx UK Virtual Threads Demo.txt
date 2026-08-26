@@ -1,0 +1,120 @@
+# 2024-05-01 | Devoxx UK Virtual Threads Demo
+
+i think i finally got a compelling demo thanks to cora: https://github.com/joshlong-attic/virtual-threads-demonstration/tree/2b6937f1e99e1200fdb9245f4a9ed8db983f3d46 
+
+i sent the following to venkat, explaining the benefits
+
+----
+Hi doc 
+
+I spent a lot of time on this. I dont think making -n 1000 is the right endgoal. There is an http cli called `oha` and its default is 50 for concurrency. It’s more about being able to compare the same app with and without the flag on. I went down the path and built a whole thing in our github repo. Even ended up deploying the thing to kubernetes, as well as the injector that was sending traffic, so I could rule out the effects of macOS vs linux, which is more finely tuned. I wanted to run out my own nework effects. All that. So if u look at our demo u can see it’s gotten considerably more complicated and not fun as a dem and honestly the results weren’t persuasive, either. Theyre too ‘real world’, so there are some wins to be had but not huge, and too much work to isolate and explain.
+
+then I remembered my friend Cora’s keynote from last year, which was simple enough that -if I upgraded it - I think would be a nice demo. That test code is here. 
+
+it runs a spring app twice - with and without the flag. The spring app in turn launches a Docker container that has endpoints that are designed to block, to wait. So, it shows network IO (by calling predictably super long http endpoints). It also forces - via properties for boot and the idk - the number of threads down to a small enough level to force the system to need to share. 
+
+the result? since the virtual threads version isn’t sitting around waiting, and still has capacity, it can handle more threads. In the example, the service using virtual threads finishes all its work in 9.0932 seconds, where the one without virtual threads is a full 3 seconds slower, clocking in at 12.0753 secs, or > 25% faster. The one with virtual threads has 31 live threads after it’s finished. The other 52. The one with virtual threads handles 6.5 requests per second, the one without 4.9. so its both faster across the finish line AND less expensive in terms of threads used. 
+
+And, assuming u have the `oha` cli on ur system and docker desktop, this demo has the benefit of being something anybody can run and verify. 
+ 
+---
+Joshua Long
+  3 hours ago
+if i do ab -c 100 -n 100 http://localhost:8080/hello where /hello returns Map.of("message","Hello, world") then the result is no different enough to be appreciable (obviously, no IO). so then i try just using JdbcClientto issue a select * from a single table with a row in it going to postgresql and its also not better, and more to the point, seems to bottle neck at the same numbers. this makes me wonder if its a macos or tomcat thing long before it ever gets a chance to be a spring and postgresql problem
+
+
+
+
+7 replies
+
+
+Sebastien Deleuze
+  2 hours ago
+Tomcat on MacOS is known to be slow (not sure why), so using a Docker container is recommended. And I would advise to not use ab which is outdated (does that thing still use HTTP 1.0 ?), hey, wrk or oha are likely better alternatives.
+
+
+Sebastien Deleuze
+  2 hours ago
+There can be pinning thread issues on pool side, or just your DB is the bottleneck so speed up the web threading side of things will not show improvements.
+
+
+Sebastien Deleuze
+  2 hours ago
+The result with no DB should be faster, that the case in all my tests. But on Linux.
+
+
+Sebastien Deleuze
+  2 hours ago
+Also make sure to warm your JVM enough before recording data points.
+
+
+Joshua Long
+  2 hours ago
+Do u have a test I can steal, please ?
+
+
+Joshua Long
+  2 hours ago
+Thanks for the good advice
+
+AFK but there is a VT sample in https://github.com/spring-projects-experimental/spring-benchmarks and I also do benchmarks with https://github.com/sdeleuze/petclinic-efficient-container with a cached page (the one listing vets maybe).
+Also the less cpu/memory you have, the higher the improvement with VT is.
+
+
+i need something that scales well and does so obvcioulsy after setting that variable. 
+
+right now its not looking good : 
+
+```
+ab -n 2000 http://127.0.0.1:8080/customers
+
+```
+
+
+i put toether a trivial `customers` ap with tomcat and jdbc and my sql db and tomcat and its connection resetting after 150 or so concurrent requests.. not good. seems to fail with both IO centric and static in memory responses, making me think it has to do with tomcat, or something, long before spring mvc even gets a chance to produce a response.
+
+## abstract
+
+With Java 21 supporting Virtual Threads as part of the Project Loom initiative, developers can see a direct impact on scaling their servers with little effort. What better way to realize this than seeing the power of virtual threads in action in one of the most popular and highly used frameworks? In this talk, Dr. Venkat Subramaniam and Josh Long will discuss the power of virtual threads and illustrate how your services implemented on top of Spring Boot will directly reap the benefits.
+
+## venkat shows virtual threads
+
+
+
+
+## Stupid jokes
+
+### Intro 
+
+“I am so glad to do this talk with you, doc. I think Project Loom is very tantalizing and this talk well worth doing!”
+“Me too. But it wasn’t easy, was it? It took a lot of extra effort that neither of us anticipated…”
+“That’s right. But it wasn’t the technology itself. Instead, it was our preparation that was difficult, since we both travel and had to work remotely..”
+“Over Zoom.”
+“Yah, over Zoom.” 
+“So it was a Loom Zoom.”
+“Right.” 
+“Well, what was the problem?”
+“I couldn’t find a room for our  first meeti…” 
+“You couldn’t find a Loom Zoom room??” 
+“No. I was working out of a working space and couldn’t find a Loom Zoom room…” 
+“Why not?”
+“The janitorial staff were busy cleaning.. they were all tile floors and for some reason they weren’t using a mop, which would’ve been efficient. This took forever!”
+“What were they using?” 
+“A broom.”
+“A LOOM ZOOM ROOM BROOM?”
+
+
+:: the room groans in agony :: 
+
+“A joke is a joke, and we don’t judge the quality but it was definitely a…”
+“…long Josh Long joke?” 
+“Right.” 
+
+Then we could introduce ourselves, or u could introduce us while i drive the opening text file slide thingy 
+
+“That .WAR criminal is Josh Long, and I’m Dr. Venkat Subramaniam, or Dr. Subramaniam to my friends.”
+
+
+## Changelog
+- 2024-05-01 16:20:19 - 
+- 2024-05-01 16:20:47 - talked on #spring-performance and got some good answers from Sebastien Deleuze above

@@ -1,0 +1,49 @@
+# 2023-01-02 | update reactive-spring-book
+
+- go through and make sure each chapter uses java 17ism like `var`, 
+- add a chapter on AOT
+- add a chapter on GraphQL 
+- make sure everything works with AOT 
+- use `@Slf4j` and `records`, not `@Log4j2` and `@Data`
+
+## docker-compose.yml 
+Make sure to add a section to the pre-requisites chapter and to every chapter where I use a `docker-compose.yml` reminding people it's there and where they can find the code. 
+
+## code
+Should I update every chapter and tell people where they can find the code for the chapter they're looking at? I think I should have a preface or something 
+
+## code  upgraded already
+
+- bootstrap (code)
+- data (code)
+- http (code)
+- io (code)
+- java (code)
+- orchestration (code)
+- parent (code)
+- reactor (code)
+- rsocket (code)
+- testing (code)
+
+## things I changed in each chapter that need to be accounted for 
+
+### bootstrap 
+No changes needed for this chapter. All the code changes seem to be `var` and removing unused imports. 
+
+### data
+
+
+
+## to add 
+- native/aot 
+- graphql 
+- Kotlin coroutines / Loom
+
+## Changelog
+- 2022-12-20 0:22:42 - gonna start today
+- 2022-12-30 20:6:56 - I created a reusable github action flow that I can then invoke from the other github actions; this makes things faster and more DRY
+- 2022-12-30 20:7:26 - I wrote aobut it here https://joshlong.com/jl/blogPost/creating_reusable_github_actions.html
+- 2022-12-30 23:23:15 - I got the github actions simplified for all the chapters
+- 2022-12-30 23:23:39 - I also got the pipeline itself updated to use the new spring boot 3 powered pipeline I built over on bootiful-asciidoctor. that said, it only seems to publish artifacts to s3. im not seeing anything in github...I think the pipeline wont be able to publish to github since I deleted the code around SSH for the publisher in the pipeline, I think, I need to check, that’s for sure… 
+- 2022-12-30 23:36:37 - everything is working! I can get artifacts uploaded to both and to s3! huzzah!
+- 2023-01-02 18:26:5 - the code's all updated. i need to go through and re-read the chapters, making sure theyre all up to date an dworking

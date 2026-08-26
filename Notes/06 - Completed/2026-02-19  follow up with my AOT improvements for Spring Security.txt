@@ -1,0 +1,9 @@
+# 2026-02-21 | follow up with my AOT improvements for Spring Security
+
+[Add missing AOT Runtime Hints by joshlong · Pull Request #18767 · spring-projects/spring-security · GitHub](https://github.com/spring-projects/spring-security/pull/18767)
+
+i did end up following up 
+
+## Changelog
+- 2026-02-19 9:3:39 - 
+- 2026-02-21 23:42:39 - this got merged! huzzah

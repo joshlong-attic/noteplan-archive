@@ -1,0 +1,29 @@
+# 2023-06-02 | this week in spring needs to be migrated
+
+I need to publish the helm chart someplace new, first, and that in turn requires updating the container images for all the apps, which means every single piece of the system needs to both compile and deploy as containers in order for me to even begin working on the helm chart. 
+
+Upfront problems: I dont know how to publuis helm charts anymore. Apparently I didnt have this on some github action anywhere. Was it a manual process? Why didnt I put this in the `readme.md` or blog about it or something?? 
+
+## broad problems 
+- All things are using Java 11, and both kotlin and the artifactory maven plugin balk when I try to compile with java 17 so im forced to use java 11 for the moment 
+
+## modules to be looked at and 
+* [x] bookmark-api @done(2023-06-03 20:17)
+* [x] bookmark-ingest-job @done(2023-06-03 21:05)
+* [x] studio-site  @done(2023-06-04 02:58) I think this is working. It compiled, anyway... 
+* [x] feed-ingest-job @done(2023-06-04 23:40)
+* [x] twitter-ingest-job @done(2023-06-04 23:40)
+
+Ok, ive had to rebuild the studio and the bookmark-api. Their code is all in 
+
+https://github.com/this-week-in/oauth-rework-scratch
+
+Check out the readme.md therein for details 
+
+I need to deploy the authorization service in its own custom namespace, while preserving the integrity of the secrets for the client and the users!!! - then modify the helm chart to take an issuer URI or something to point to that authorization server. We dont wanna deploy a new auth service each time somebody deploys the twi- system, right? 
+
+Then modify the helm chart to ALSO correctly deploy the new edge service which needs to proxy both the Nginx vue.js code and the bookmark API. 
+
+
+## Changelog
+- 2023-06-02 16:41:49 - also maybe TTD? Do I care anymore? 

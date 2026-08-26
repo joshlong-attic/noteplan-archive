@@ -1,0 +1,3 @@
+# 2022-02-09  | Blog About Spring Native Extension Points
+
+[joshlong-site](https://joshlong.com/jl/blogPost/spring-native-extension-points.html)

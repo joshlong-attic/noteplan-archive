@@ -1,0 +1,5 @@
+# Tags Template
+---
+# {{title}}
+
+Created on {{date({locale: 'en-US', dateStyle: 'short'})}}

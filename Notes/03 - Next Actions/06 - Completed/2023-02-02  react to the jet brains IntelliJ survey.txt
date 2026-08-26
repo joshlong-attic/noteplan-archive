@@ -1,0 +1,20 @@
+# 2023-02-02 | react to the jet brains IntelliJ survey
+
+The Jetbrains 'The State of Developer Ecosystem 2022' blog is out 
+It's comprised of results from 29k+ respondents 
+The most favorite programming languages are kotlin, c#, python, rust, and java (yay! Java and kotlin ftw!)
+Key insights : Go, Rust and Kotlin Expect the Largest Increase in New Users in 2023; Considering how many developers are actually using a language, Kotlin, Rust and C# are the most popular, while PHP, R and C are the least popular.
+In the last 12 months, 65% used javascript, 54% html, 48% java, 49% sql, 53% python, and a staggering and disgusting 20% used Php. Seriously, stop it yall that language is gross. u cant hate java and love php. Stahp. 
+33% chose JS as their primary language; 32% chose Python; 31% chose Java 
+Most respondents are building websites. Of those building desktops, 86% targeted windows, linux and then Mac, in that order, when prioritizing their builds for native installs. 
+Jet brains respondents also said javascript is among their least favorite languages. let sanity prevail. 
+Java was neither anybody's favorite nor its most disliked in either SO or Jetbrains surveys 
+61% of respondents develop on windows, 46% on macOS, and 45% on linux and 1% on other. WHAT IS OTHER? Anybody using iPad to do dev? It seems possible with gitpod and codespaaces and vscode and the like. I sorta wonder how that game's going for folks these days.. 
+Gender distribution is definitely a bit of bummer, and could use improvement: the country with the MOST women developing software is S Korea, and it's still only showing 13% representation! What a sham! We gotta do better than that, people. 
+67% of respondents us English at work, but 20% use chinese! Nihau wo de pengyou! 
+TheNewStack compared this to the Stackovewrlfo survery and found that PHP was among the least liked languages in both SO and Jetbrains surveys 
+
+
+## Changelog
+- 2023-02-02 13:11:15 - heres the survey proper https://www.jetbrains.com/lp/devecosystem-2022/?utm_source=thenewstack&utm_medium=website&utm_content=inline-mention&utm_campaign=platform#Least-favorite-programming-language
+- 2023-02-02 13:52:11 - heres the react blog from TheNewStack itself https://thenewstack.io/developers-most-likely-to-learn-go-and-rust-in-2023-survey-says/

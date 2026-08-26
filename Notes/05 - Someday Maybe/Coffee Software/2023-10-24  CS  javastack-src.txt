@@ -1,0 +1,8 @@
+# 2023-10-24 | CS | javastack-src 
+
+
+* [GitHub - laech/java-stacksrc: Decorates stack traces with source code snippets.](https://github.com/laech/java-stacksrc)
+https://x.com/spinscale/status/1712456083770384699?s=46&t=n-UflcIbnx1lage-TBk0Cg
+
+## Changelog
+- 2023-10-24 23:19:3 - 

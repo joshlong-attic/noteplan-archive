@@ -1,0 +1,30 @@
+# 2023-08-23 | CS |  “Little Treasures” 
+
+This was Phil and Madhura's talk at SpringOne 2023 and it's awesome, perhaps I could use some of these as inspirations for small _Spring Tips_? 
+
+This was the talk that followed mine and it’s _awesome_ 
+
+## Phil and Madhura’s talk at SpringOne 2023 
+
+- TestPropertyValues (set and restore system properties for tests)
+- OutputCaptureExtension 
+- @ConfigurationProperties 
+- LinkedCaseInsensitiveMap
+- MultivalueMap
+- CollectionUtils
+- PropertyMapper 
+- StringUtils 
+- JacksonTester
+- ThrowingSupplier
+- ResourceUtils
+- Resource abstraction 
+- LogMessage.of(Supplier);
+- ThrowingConsumer, Supplier, Function, BiFunction
+- FileCopyUtils (closes the InputStream)
+- StreamUtils (but doesn’t close the InputStream)
+- ObjectUtils (or use JDK Objects)
+- ConcurrentReferenceHashMap 
+- 
+
+## Changelog
+- 2023-08-23 15:23:16 - 

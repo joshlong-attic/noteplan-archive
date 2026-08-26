@@ -1,0 +1,6 @@
+# 2024-03-05 | get media mogul deployed!! 
+
+git@github.com:bootiful-media-mogul/scratch.git
+
+## Changelog
+- 2024-03-05 13:37:14 - its time to move to a new SQL db anyway 

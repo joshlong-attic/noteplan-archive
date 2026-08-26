@@ -1,0 +1,20 @@
+# 2023-01-29 | this month in spring - springone essentials edition
+
+Write This Month in spring! I have an idea for this month's Spring NL. Since our virtual event takes place towards the end of the month, how about you write your intro as a recap of SpringOne then I can send out the NL on January 30th, thus being able to capture your post-event thoughts quicker than having readers wait for the February issue. If you are good with this idea, I will need your recap by Friday, January 27. I plan to send an email/reminder with this same information.
+
+
+## intro 
+
+Hi, Spring fans! Welcome to another installment of _This Month in Spring_! As I write this I'm in New York City at a watch party for the SpringOne Essentials. 
+
+
+- rage (eco) talks about the exciting opportunities implied by Spring
+- James Watters looks at how spring can help with cloud smart apps for k8s 
+- Juergen: aot, crac, leyden, Jakarta ee, java 17+, https://spring.academy/  
+- Thomas wuerthinger (graalvm founder) and Sebastien deleueze on AOT and GraalVM and more
+- Sandra Alghrimm and Deleuze look at Azure Spring Apps 
+- Ryan Morgan and Microsoft's Amanda Silver look at ASA Enterprise 
+
+## Changelog
+- 2023-01-22 18:31:21 - I need to get this done by January 27
+- 2023-01-29 13:19:49 - published

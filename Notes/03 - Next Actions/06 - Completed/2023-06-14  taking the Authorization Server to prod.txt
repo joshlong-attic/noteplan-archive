@@ -1,0 +1,20 @@
+# 2023-06-14 | taking the Authorization Server to prod
+
+Wait, is the gateway blowing up because it's proxying requests to /favicon.ico that aren't being resolved?? 
+
+I want to write a video/blog detailing all the things required to get this thing deployed in a prod environment 
+
+- GKE terminates HTTPs at the load balancer so u need to modify your gateway to trust inbound x-forward headers 
+- setup a FrontEndConfig to force SSL 
+- implement the various persistence strategies for your Auth Server infra including  a minimum `OAuth2AuthorizationService` and `OAuth2AuthorizationConsentService`.  [This guide shows JPA](https://docs.spring.io/spring-authorization-server/docs/current/reference/html/guides/how-to-jpa.html)
+- For the gateway, you would need only a `JdbcOAuth2AuthorizedClientService` as a @Bean.
+- use the gateway to proxy all the calls to the node.js app and incept the oidc flow if it isn't already happening 
+
+
+
+
+
+
+
+## Changelog
+- 2023-06-14 23:5:53 - 

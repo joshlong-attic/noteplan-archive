@@ -1,0 +1,220 @@
+# 2025-12-08 | CS | Spring for SaaS or spring for builders
+
+
+## Next steps 
+[[2026-02-18 | Do an e2e demo of spring for builders]]
+
+---
+- OAuth with okta 
+- Stripe 
+- Spring session 
+- Graphql or rest
+- Crunchydb for postgresql
+- Other OAuth like Wordpress 
+- Cloudfoundry for deployments and SSL 
+- Actuator otel dynatrace or something 
+- Elastic for search 
+- Devtools 
+- mcp + oauth (does okta support dynamic client registration?) [Dynamic Client Registration - Auth0 Docs](https://auth0.com/docs/get-started/applications/dynamic-client-registration)
+
+---
+
+
+
+Building applications intended to be used in a SaaS context requires a lot of integrations with stuff we don’t have. Things need to be mult-tenant, inherently. 
+
+## Everything is tied to security 
+The user is king. Show how to set it up using Spring Auth Server and how to secure everything. OAuth works fine when users incept the flow using a browser 
+
+What about if the users want to talk to SaaS via some automation theyre building? We need personal access tokens. I guess wed need a well-known/change password screen. [Link](https://w3c.github.io/webappsec-change-password-url/)
+
+Show how users could setup Passkeys and so on, too 
+
+Wed need to figure out how to skin the various pages that are white labeled for u by default in SS. 
+
+Show how to setup Spring Auth Server as a thing with reliable data in the database 
+
+
+
+## Notifications 
+
+Talk about Ableshare the thing i use for notifications from Java to the client 
+
+We dont have to endorse it, just demo it since its a useful use case and our services will be stateless and can handle load balancing 
+
+## Data 
+Spring Data supports using the Spring Security authentication within query expressions and vice versa so actually this should be very easy to carve up data by users 
+
+Database migrations with Flyway. Show how to roll forward.
+
+## Integration 
+We can propagate authentication in integration flows no problem show how to create a JWT interceptor like in the Processor example 
+
+## Billing 
+Stripe is by far the most widely used solution. 
+
+Use the hosted mode (where they host the form on their side) and u can avoid almost all legal requirements. If u avoid even storing an email, then u dont have any issues at all. Since im using Okta, and Okta handles the email, i can get the email from Okta and pass it on to Stripe. I just dont need to store it. 
+
+The best configuration is one where I ONLY have a stripe  `customer_id` mapped to an okta_id / username. 
+
+I dont want to store emails in my systems anywhere. Just a username. Get the email from the Access Token from Okta. I can show the same thing using Spring Auth Server. 
+
+The problem with using Spring Auth Server is that ur now hosting ur own OAuth IDP and in this case u need to take care with email handling. Theres a lot of law around disclosure should u ever become hacked. It might be sensible to encrypt the email with a salt and password thats known to the app and stored in vault or spring cloud config server or something.  
+
+No matter what tho, even if u just store usernames, you will have to configure an endpoint for account deletion and u will have to call Stripe’s `Customer#delete`. This is for GDPR’s "right to be forgotten." Stripe will delete all the data and anonymize everything else that it has to keep for financial records and accounting purposes. 
+
+Here’s MY working code thats trivial to follow: 
+
+[Link](https://youtu.be/tTm3hPzBRgg?si=ev6zZ41cqyyY-f7t)
+Here’s a blog with some interesting details, too 
+
+[Integrating Stripe Payments in Spring Boot: Step-by-Step Beginner’s Guide (2025) | Coding Shuttle](https://www.codingshuttle.com/blogs/integrating-stripe-payments-in-spring-boot-step-by-step-beginner-s-guide-2025/)  <- this is an excellent resource. 
+
+Also to be shown: ngrok. 
+
+[GitHub - peterbokern/stripe-full-integration-react-java-springboot: Learn how to fully integrate stripe into your full stack application using react, java springboot](https://github.com/peterbokern/stripe-full-integration-react-java-springboot)
+
+[A Guide To Stripe Integration in Spring Boot Application - Kinsta®](https://kinsta.com/blog/stripe-java-api/)[A Guide To Stripe Integration in Spring Boot Application - Kinsta®](https://kinsta.com/blog/stripe-java-api/)
+
+Stripe doesnt work with GraalVM out of the box. It uses GSON, however. There are some well known ‘model’ types that can be made to work with graalvm in a `BeanFactoryInitializationAotProcessor` . Im not sure what else. Would need to point Claude code at the codebase and have it do its thing. 
+
+If using Stripe hosted, then i could get away with a DB table with just the following information:
+
+```
+user_id (uuid)
+username
+okta_user_id (sub claim)
+stripe_customer_id (maybe)
+created_at
+```
+
+What about Square? It’s used for POS in physical stores.
+
+what about if i use hashing function for the email ?
+Heres ChatGPT :
+BUT encryption doesn’t legally erase the fact that you store personal data
+From GDPR/CCPA’s perspective:
+- If you can decrypt the data (which you can, via Vault + code),
+- Then the encrypted data is still considered personal data.
+This is because:
+> Encryption is considered pseudonymization, not anonymization.
+Meaning:
+- You must still provide deletion on request.
+- You must still describe storage in your privacy policy.
+- You must still handle breach notifications only if the vault key is compromised as well.
+However, regulators consider encrypted email far lower-risk than plaintext email.
+---
+☒ Add JNI and proxy hints if needed
+**i asked claude code to generate some hints, which it did in the following file:**
+![file](2025-12-03%20%20Spring%20for%20SaaS_attachments/StripeJavaRuntimeHints.java)
+i need to change this so that it uses the ClassPathComponentScanningCandidate whatever its called to find the types in a given package, so that the hints are more robust. also, maybe they'd let me send them a PR for a Spring Boot module? 
+
+---
+here's the output from Claude code on what it did 
+⏺ I've created a comprehensive Spring AOT RuntimeHints registrar for the Stripe Java SDK. Here's what the StripeJavaRuntimeHints.java file provides:
+  **Complete Coverage for GraalVM Native Image:**
+  **1. Reflection Hints (157 Model Classes)**
+  - All Stripe model classes that extend StripeObject/StripeActiveObject
+  - Full reflection access to declared fields, constructors, and methods
+  - Covers all packages: billing, treasury, issuing, terminal, climate, etc.
+  **2. Gson Serialization Support**
+  - Core Gson classes (Gson, GsonBuilder, JsonObject)
+  - All custom type adapters and serializers:
+    - InstantSerializer/InstantDeserializer
+    - ExpandableFieldSerializer/ExpandableFieldDeserializer
+    - Event deserializers and type adapter factories
+  - Dynamic class lookup maps (EventDataClassLookup)
+  **3. Resource Access**
+  - Maven metadata files for version detection
+  - POM properties and manifest files
+  **4. Utility Classes**
+  - Core API classes (ApiResource, HttpClient, Webhook)
+  - Collection and pagination support
+  - Event notification classes
+  - Threading utilities (ThreadLocalRandom)
+  **5. Serialization Registration**
+  - All model classes registered for native serialization
+  - Ensures proper JSON serialization/deserialization at runtime
+  **Usage:**
+  Add to your Spring Boot application:
+  @ImportRuntimeHints(StripeJavaRuntimeHints.class)
+  @SpringBootApplication
+  publicclass MyApplication {
+      publicstaticvoid main(String[] args) {
+          SpringApplication.run(MyApplication.class, args);
+      }
+  }
+  This comprehensive registrar addresses all the potential GraalVM native image failure points we identified:
+  - Dynamic reflection usage in StripeObject:76
+  - Event deserialization class lookups
+  - Gson type adapters and serializers
+  - Resource loading for version detection
+  - System property access for HTTP client headers
+  The hints ensure the Stripe Java SDK will work correctly in GraalVM native images with Spring AOT.
+╭───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ >                                                                                                                                                                                     │
+╰───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+  ⏵⏵ auto-accept edits on (shift+tab to cycle)
+
+
+## Modularity is the Secret Sauce 
+Show that amazing blog and introduce Spring Modulith. Maybe microservices later. Testing with modules, too. 
+
+## Gateway 
+Show how to use Spring Cloud Gateway to handle routing requests in a scalable way. Show how to use a cloud provider to route to the closest deployed version of a given service. I wonder if i could get AWS, Azure, GCP to help me set this up too.
+
+## Production 
+
+PaaS - Cloudfoundry (u could use Heroku). Show that if u ask AI whats the most frequently used PaaS for java developers, it’ll return Cloudfoundry 
+
+Get CrunchyDB to host ur DB. Or Neon. Or PlanetScale. U want the fastest damn thing u can afford. Theyre all good. Just get ‘er done. PostgreSQL is an amazing DB which is a sensible place to start. Once things get big, move to YugabyteDB., they scale out but retain most of PostgresSQL’s capabilities. Naturally. 
+
+Obviously builders wanna build so they need to be using a very productive PaaS like CF. 
+
+Obviously folks will use CF on top of an IaaS, so we can show to use Spring Cloud AWS and Spring Cloud GCP and what all to do interesting things with infrastructure on the server side.
+
+Kubernetes controllers? 
+
+AWS Lambda? 
+
+## Configuration with Vault and Spring Cloud Config Server
+Show how to integrate these into ur production deployment. How to set them up and then read values from them in ur various environments, including dev, production, and QA
+
+## Observability 
+There’s new OpenTelemetry support in Spring Boot 4 
+Sentry? 
+
+## Expose ur SaaS as an API 
+API version management  
+OpenAPI annotations
+Support GraphQL as well as gRPC and show OAuth working with both. 
+
+Nowadays it’s all the rage to use MCP, as well. Give people a PAT that they can use to integrate with your MCP service build with ease using Spring AI and the new 1.1 stuff.
+
+## Reliability 
+Spring Framework provides a ton of cool stuff like RetryTemplate 
+
+## Scale 
+Virtual threads 
+GraalVM or scale to zero with Lambda and Spring Cloud Function 
+ 
+## One time jobs (like CRON and so on)
+- Webhooks 
+- JobRunnr 
+
+## Audit ability 
+What builders care about
+- “Will we pass the SOC2 / ISO / GDPR sniff test?”
+- Audit trails: who did what, when, from where.
+- Secure defaults so that “oops, we forgot to disable X” doesn’t happen.
+What they want Spring Boot to fix
+- Opinionated security posture:
+	- Strict defaults; you have to opt out to make things less secure.
+- Audit primitives:
+	- Simple ways to log security-sensitive actions (logins, role changes, data exports).
+- Data protection patterns:
+	- Field-level encryption, secrets management integrations, and key rotation stories.
+
+## Changelog
+- 2025-12-03 15:8:40 - 
+- 2025-12-08 11:58:25 - i had claude code build some native image hints for stripe java sdk. lets try it out later

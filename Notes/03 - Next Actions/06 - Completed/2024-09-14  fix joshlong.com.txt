@@ -1,0 +1,9 @@
+# 2024-10-12 | fix joshlong.com
+
+not sure what's going on? where are the blogs and all the content? did the service die? 
+ 
+The database is down im refactoring the api and the client. I need to get them both back to work.
+
+## Changelog
+- 2024-09-14 18:58:54 - 
+- 2024-10-12 19:28:27 - things are fine again. 

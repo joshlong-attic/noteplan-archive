@@ -1,0 +1,18 @@
+# 2023-12-02 | produce an astrology-bot using chatgpt and dall-e to generate images
+
+we could send pictures w text composited on top of it for each sign (cancer, pisces, etc.) to tammie who will take care of doing this for me every week. We’d generate twelve pictures with a made up astrological forecast. We could then ask chatgpt to give us some tags. Then we’d have spring bundle the images in a zip and then send them to tammie as an email 
+
+I bet Tammie could get a lot of followers 
+
+This code lives on github.com/joshlong/astrology-bot  (it's a private repo so you need to be logged in)
+
+My plan is to deploy it to Tammie's MacBook Pro 2019 16" laptop as a sort of cron job or something. No need for me to worry about it, really. Maybe I could pull in JobRunr to give it proper state handling? 
+It looks like I can do 
+```
+docker run --restart unless-stopped <container-name>
+```
+
+[Start containers automatically | Docker Docs](https://docs.docker.com/config/containers/start-containers-automatically/)``
+## Changelog
+- 2023-11-30 0:25:7 - 
+- 2023-12-02 15:37:4 - ending up deploying to my gke cluster. Hurray. Its live in the gke namespace `astrology` as a solitary deployment called `astrology-bot`, scheduled to run either when the app is restarted or on Sunday every week

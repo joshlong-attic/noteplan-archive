@@ -1,0 +1,7 @@
+# 2026-08-23 | record JavaFX video for coffee software showing graalvm + PKCE security
+
+The code is here
+https://github.com/coffee-software-show/2026-08-18-bootiful-native-javafx
+
+## Changelog
+- 2026-08-23 16:43:22 - 

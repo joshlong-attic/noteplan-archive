@@ -1,0 +1,9 @@
+# 2026-04-04 | submit to Dev2Next
+
+This is going to be a good show 
+
+Venkat indicated eh would love to have James and I reprise our joint kotlin talk with Venkat at Dev2next that we presented at voxxed days Amsterdam 
+
+
+## Changelog
+- 2026-04-04 16:54:13 - 

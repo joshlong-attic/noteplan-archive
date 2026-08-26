@@ -1,0 +1,28 @@
+# 2023-07-13 | Stephane Nicoll on a Bootiful Podcast released 
+
+## Stéphane Nicoll on a Bootiful Podcast
+
+
+
+## title 
+
+Spring Framework and Spring Boot legend Stéphane Nicoll on a Bootiful Podcast
+
+## intro 
+
+- hi Spring fans! 
+- im in jolly Jakarta, Indonesia, a country in SE Asia after which the Java language ecosystem has drawn considerable inspiration. Im on the island of Java, in which you'll find the city of Jakarta. There's also the Java sea nearby. You can find the island of Lombok, too. It's amazing! 
+- another reason why I love indonesia? the food! my family and I love indonesian food and, sadly, not a lot of great options in california, where we live. in los angeles, there's an amazing restaurant in los angeles called simpang, and it's well worth a visit every time you visit LA. they used to have an indonesian market attached that they've since shuttered. I think the quality of the food has diminished a bit, too. Maybe new ownership? I don't know. Still well worth a visit. Then in San Francisco there are even fewer options. there was a great restaurant called Borobudur, which shut down after decades in business right before the pandemic. Not because of the pandemic. Not because of any ambient concern. the owners just wanted to retire. I think about that restaurant all the time. My tummy does too. 
+- ill be one of two speakers - me on Spring and John Goh on the amazing tanzu application platform - at the springone event here in jakarta today. It's sure to be a lot of fun. 
+- next week on the 20th of July
+
+## description 
+
+Hi, Spring fans! Welcome to another installment of _A Bootiful Podcast_! In this installment, [Josh Long](https://twitter.com/starbuxman) talk to Spring team legend [Stéphane Nicoll](https://twitter.com/snicoll) about Spring Boot, Apache Maven and Gradle, his journey to the Spring team, and so much more. This episode was recorded live from beautiful Barcelona, Spain, from the epic Spring I/O event in May of 2023!
+
+
+<iframe title="Spring Framework and Spring Boot legend Stéphane Nicoll on a Bootiful Podcast" allowtransparency="true" height="150" width="100%" style="border: none; min-width: min(100%, 430px);height:150px;" scrolling="no" data-name="pb-iframe-player" src="https://www.podbean.com/player-v2/?i=4cw8d-1455498-pb&from=pb6admin&share=1&download=1&rtl=0&fonts=Arial&skin=1&font-color=&logo_link=episode_page&btn-skin=7" loading="lazy"></iframe>
+
+
+## Changelog
+- 2023-07-13 8:12:50 - published 

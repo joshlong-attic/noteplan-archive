@@ -1,0 +1,19 @@
+# 2022-11-12 | those long graalvm compile times
+
+## Script 
+- Say ive been doing fancy videos since i had a bit more time and leveled up my video production-fu. Ive been using adobe premiere and after effects since 2011, but really got into it 3 years ago. Hopefully u can see the results reflected in the quality of the videos i produce
+- ::Show an ironic PLEASE LIKE AND SUBSCRIBE::
+- One of the things i learned how to do was reuse animations and visual effects to make production go quicker 
+- In m videos, a lot of times, i need to convey that time has passed but nothing interesting is happening. U know, when i open an ide, when i wait for maven or gradle builds to finish, when i git clone , when i do a mvn test, etc 
+- 
+- I use this a lot for graalvm native image compilations, too. Indeed, graalvm compilation is one of the man reasons i developed a reusable animation for time! Remember, i started doing fancy videos in early 2020, and thats also coincidentally when we started talking about Spring Native , the skunks works R&D project that was exploring opportunities for integration with GraalVM 
+- Ive had a need for this reusable segment a LOT
+- ::montage of all the Sring native and GraalVM related videos::
+- And sure, things have come a long way owing in no small part to the incredible leaps and bounds made by the graalvm team and to the advances weve made along the wya. In early 2020, my initial builds would take more than 10 minutes! 
+- Now theyre more typically about a minute or so. Sometimes, theyre a little longer, but thats just because im streaming or quick timing or zooming, and that saps CPU, noticeably slowing down graalvm compiles 
+-  But its stil a minute. Thats a long time!
+- U ever see that old XKCD ‘compiling’ cartoon? This cartoon originally referred to c and c++and iOS builds. Not java. Java’s pretty darned fast! 
+- I wanted elevator music… so i filed an issue 
+- 
+## Changelog
+- 2022-11-12 22:43:9 - I had this idea while flying back from Singapore

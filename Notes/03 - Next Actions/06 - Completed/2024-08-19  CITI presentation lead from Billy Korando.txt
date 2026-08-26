@@ -1,0 +1,18 @@
+# 2024-08-19 | CITI presentation lead from Billy Korando 
+
+For clarity, as it was the first question I got, the Citi portion refers to an internal presentation at Citi's offices to Citi's developers/IT team members. 
+
+Thanks,
+-Billly
+
+On Mon, Aug 19, 2024 at 2:48 PM Billy Korando <[wkorando@gmail.com](mailto:wkorando@gmail.com)> wrote:
+Hey all, 
+I recently gave a presentation to the developers at Citi Group in Tampa Florida. The director at Citi that organized the presentation asked me to reach out to speakers I know that might be interested in giving similar presentations to their developers (had about 50 during my presentation). Would anyone be interested in giving such a presentation? If so, I will connect you with the director at Citi, and from there you can arrange the details. 
+
+Additionally, more directed at the Java speakers in this email, there is also the Tampa JUG. Let me know if you'd be interested in speaking at Tampa JUG and I will connect you with the organizer as well (had about 20 attendees when I presented). 
+
+If you could let me know yes/no by Wednesday evening that would be appreciated. 
+
+Thanks,-Billy
+## Changelog
+- 2024-08-19 16:19:27 - 

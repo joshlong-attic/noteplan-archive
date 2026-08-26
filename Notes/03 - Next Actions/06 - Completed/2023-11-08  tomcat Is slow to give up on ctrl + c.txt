@@ -1,0 +1,13 @@
+# 2023-11-08 | tomcat Is slow to give up on ctrl + c
+
+got a new machine. yay.
+spring boot app with just s-b-starter-tomcat hangs when I hit ctrl c. takes about 10s to finally give up and die
+exclude s-b-s-web, add in jetty, works just fine. gives up instantly.
+any ideas what could trigger this sort of behavior and how I might resolve it? it certainly didnt happen on my old machine
+fails otherwise consistently on java 8 and 2.7, or 21 and 3.2rc2
+even more bizarre: it only happens when my Mac is connected to wifi
+if offline, no delay. tomcat shuts down immediately
+
+## Changelog
+- 2023-11-08 4:51:48 - created a simple spring boot 2.7x app with tomcat; it hangs. Excluded tomcat and added spring-boot-starter-jetty: it works! whyyyy
+- 2023-11-08 23:16:43 - still no idea what caused this. Just reset everything and it’s fine. Great!

@@ -1,0 +1,67 @@
+# 2023-09-06 | Bootiful Spring Boot 3.2
+
+- start.spring.io 
+- java 17 at least, tho im gonna switch to java 21 and you should too. It comes out later this month! 
+
+```
+java {
+    sourceCompatibility = '21'
+}
+
+graalvmNative {
+
+    binaries {
+        main {
+            buildArgs.add('--enable-preview')
+        }
+    }
+}
+
+java {
+    toolchain { languageVersion = JavaLanguageVersion.of(21) }
+}
+
+repositories {
+    mavenCentral()
+    maven { url 'https://repo.spring.io/snapshot' }
+    maven { url 'https://repo.spring.io/milestone' }
+}
+```
+
+
+- git clone run 
+- testcontainers 
+- PostgresQL 
+- schema
+- sql init 
+- spring data jdbc 
+- look ma no Lombok 
+- ok so weve got a nice data centric app. Hurrah. Obviously, this is pretty stock standard stuff. But it's been a while since we all talked. And things have not stood still at all. U might have heard about AI. 
+- well we have an API for AI called Spring AI. lets bring that in 
+```
+implementation 'org.springframework.experimental.ai:spring-ai-openai-spring-boot-starter:0.2.0-SNAPSHOT'
+```
+- AI is useful for all sorts of things, including jokes.
+- joke endpoint 
+- dr. Seuss endpoint for story about Spring Boot in Oslo, norway 
+- this takes a long time, obviously, and I want to make sure that were not unnecessarily blocking threads in the meantime. Let's enable Project Loom support. 
+- project Loom virtual threads 
+- alrighty! Well, are we done? Certainly not! We havent even begun to be production worthy. We need to consider important things. 
+- error handling
+- controller advice 
+- Jakarta ee 
+- we also want observability
+- micrometer 
+- now were ready to take this to production
+- we need to think about packaging 
+- buildpacks 
+- make the app ready for production 
+- javas already really good
+- two reasons 
+- garbage collector
+	- not the original garbage collector 
+- JIT 
+- 
+
+## Changelog
+- 2023-09-06 12:34:16 - 

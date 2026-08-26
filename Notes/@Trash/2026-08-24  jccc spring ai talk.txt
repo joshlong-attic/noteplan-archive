@@ -1,0 +1,18 @@
+# 2026-08-24 | jccc spring ai talk
+
+- speak slowly!
+- my name is josh long 
+- mit: amazing opportunity 
+- [start.spring.io](http://start.spring.io) 
+- jdbc + pgvector + devtools + graalvm + opentelemetry + web + actuator + ollama + 
+- why ollama or anything else
+- require config in properties 
+- chat client 
+- generic. We want it to have information that we give it 
+- skills
+- [skillsjars.com](http://skillsjars.com) 
+- it needs a system prompt 
+- 
+
+## Changelog
+- 2026-08-24 11:14:57 - 

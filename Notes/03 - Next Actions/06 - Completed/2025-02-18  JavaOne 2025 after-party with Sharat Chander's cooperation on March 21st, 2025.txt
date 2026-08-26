@@ -1,0 +1,48 @@
+# 2025-03-13 | JavaOne 2025 after-party with Sharat Chander's cooperation on March 21st, 2025
+
+This is going to be an amazing year!
+
+JavaOne is happening. There’s a jcp event Monday evening but it wraps up around 9. That means we
+Could get the place for 2 glorious hours. Or more. 
+
+---
+ 
+## todo 
+Bert bates replied saying we should maybe setup something for remote viewing. Iiiiiinteresting. 
+
+
+--- 
+There's a java luminary's meeting on monday at Redwood City so I should at least invite the following folks to the thing
+abien@adam-bien.com, admin@asgteach.com, brayanmnzv@gmail.com, brian@brianvermeer.nl, brjavaman@gmail.com, cay@horstmann.com, Chad Arimura <chad.arimura@oracle.com>, dan.vega@broadcom.com, donraab@gmail.com, f.ant.pena@gmail.com, Frank Greco <fgreco@javasig.com>, freddy.guime@seajug.org, gail.anderson@asgteach.com, Henri Tremblay <henri.tremblay@gmail.com>, ian@darwinsys.com, Ivar Grimstad <ivar.grimstad@gmail.com>, jagodevreede@gmail.com, Baruch Sadogursky <jbaruch@sadogursky.com>, Jim Grisanzio <jim.grisanzio@oracle.com>, jonathan.eidsness@gmail.com, jonathan.vila@gmail.com, Kris Woyna <kwoyna@gmail.com>, marcus.hirt@datadoghq.com, Marcus Hellberg <marcus@vaadin.com>, Marit van Dijk <marit.van.dijk@jetbrains.com>, Mattias Karlsson <mattias.g.karlsson@gmail.com>, mcaliskan@atlassian.com, mike@redlich.net, mpredli@gmail.com, murat@muratyener.com, Nathaniel Schutta <ntschutta@gmail.com>, nyjeanne@gmail.com, paul@asgteach.com, Paul Bakker <pbakker@netflix.com>, r.fichtner@xdev-software.de, richard@fichtner.dev, sakatakoichi@gmail.com, sevarac@gmail.com, Sharat Chander <sharat.chander@oracle.com>, simon@martinelli.ch, tanimoto.shin@gmail.com, Venkat Subramaniam <venkats@agiledeveloper.com>, Vincent Mayers <vince.mayers@gmail.com>, yuichi.sakuraba@gmail.com
+
+
+
+
+**MARCH 17TH**
+- Location: Oracle's Redwood Shores Campus in Building 500
+- Address: 500 Oracle Pkwy, Redwood City, CA 94065
+- Room assignment: Room 104
+- Map: [Click here](https://maps.app.goo.gl/E3eNVNhgY52nQ7PJ9)
+- Start time: 12:00pm PT
+- End time: 5:00pm PT
+
+**IMPORTANT**
+- Please bring your government issued ID with you
+- Your name will be on a list, which building security will check against your ID
+- We'll have someone to escort you into room 104
+
+
+
+
+
+
+
+
+
+ 2 Attachments  •  Scanned by Gmail
+
+## Changelog
+- 2025-02-18 14:32:50 - 
+- 2025-02-18 14:33:31 - reached out to Tony in grand salon for confirmation
+- 2025-03-01 21:1:44 - I told Tony, after talking to heather, to book Monday the week of Javaone 
+- 2025-03-13 17:47:22 - got 38 rsvp's so far!

@@ -1,0 +1,11 @@
+# 2022-04-23 | @SpringCentral
+
+## Changelog
+- 2022-03-14 18:4:38 - Figure out with marissa walker how to help with the @SpringCentral username/password
+- 2022-03-24 15:57:49 - im dealing with Jon croteau who says that theyve set my email to be @pivotal.io. we tried some tests it doesnt quite work. workign with him to resolve
+- 2022-03-25 18:18:48 - Worked with jon croteau and he had it briefly setup, so he said, but it didnt work. So then he suggested we engage Ben Wilcocks who is now in the company.
+- 2022-04-08 11:48:17 - everything should be lined up now: I should be able to both send and receive from bwilcock@pivotal.io with the following credentials I https://login.microsoft.com   / bwilcock@pivotal.io  / )bsP&6$9uShg6VwR5yGx
+- 2022-04-20 13:41:36 - im still working with them. the last twitter support thread fizzled out and I got an automated 'are you still having issues' yesterday, to which I responded in details. grr.
+- 2022-04-21 16:19:32 - the old flow dead-ended and now im tryig to convey to them that I cant login
+- 2022-04-23 13:6:48 - we got access!! The password is in my lastpass! I sent it to Marissa walker via slack, too. Still need to setup the backup email but mysteriously my @vmware email is already configured for that 
+- 2022-04-23 13:33:24 - I setup tasha for the delegated access account

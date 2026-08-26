@@ -1,0 +1,28 @@
+# 2022-04-25 | Plan Europe conference may 2022 
+
+- Devoxx uk (I speak Wednesday the 11th of may so I need to have landed the night before) 
+- Paris for Paris JUG (maybe?) sunix@parisjug.org 
+- customer meetings in Spain (David Caron)
+- Dublin Java User Group team@dubjug.org 
+- Spring IO 
+- JNation
+- SpringOne Tour Toronto 
+- J-Spring 2022 by NLJUG
+## i bought a vueling flight 
+![file](2022-04-25%20%20Plan%20Europe%20conference%20may%202022_attachments/Vueling.pdf)
+### Customer visits
+- David Caron 
+- chris Hurtford 
+
+## other considerations 
+Popo and Tammie 
+
+## Changelog
+- 2022-04-25 13:4:9 - this trip is getting crazy and I need to plan accordingly
+
+## United Spec’d Out Flights 
+
+- SF to London: UA 930 on the 9th of May leaving at 19:40 getting in at 14:10 the next day the 10th 
+- Lisbon to Toronto via IAD (Washington DC) UA 943 leaving at 12:20 ; arrives Toronto 18:41 same day of the 7th 
+- Tell Amex to book me in a W-class or higher (i am first in queue to get upgraded on both outbound and inbound flights) 
+- Toronto to SF: UA 8037 on the 10th of June. United operated by Air Canada. Gotta see if i can get upgraded on that. Or should i just fly right back to Berlin and chill out there for We Are Developers in Berlin? 

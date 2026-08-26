@@ -1,0 +1,25 @@
+# 2023-10-12 | multi module builds
+
+## intro
+- Hi spring fans 
+- I sometimes cheat. A lot of times I show people how to build things that work well in isolation. Sometimes I'll even build a bunch of modules, and just sort of leave them adjacent to each other. I can open each of them in their own INtelliJ IDEA window and that works fine because ive got a machine that can run Slack, Docker, Kubernetes, and Microsoft Teams all at the same time, so a handful of IntelliJ IDEA windows for a demo app that ill throw away as soon as the camera has stopped recording is _fine_. 
+- but sometimes, especially for larger systems where there's interplay between components - between services, modules, clients, etc. - it's useful to see everything in a single place. Not to mention it's more efficient than spawning a whole bunch of different windows! 
+- Eclipse has always supported importing a bunch of disparate, otherwise unrelated projects into a single IDE window so you can see everything all at once. It's the default behavior, in fact, is to aggregate projects into a logical Eclipse 'workspace', even if they lived in different places. 
+- I think visual studio code can do this as well, though I confess I havent really tried it. 
+- IntelliJ has much improved here, too. You can say `idea .` in a directory and itll do the right thing, prompting and then loading all the maven or gradle projects underneath it. 
+- this is great during fast-and-dirty development, but it also means that ive got redundant information across my projects. If I want to move everything in lockstep from java 17 to java 21, for example, I need to visit all the modules and update them individually. Again, for a handful of projects, this isn't a big deal. But it can quickly get out of hand if you intend to work with a project for more than a day or two, in my experience. 
+- after all, redundant build information flies in the face of the DRY principle! Don't Repeat Yourself! We don't want redundant build configuration for things like plugins, Java and SDK configuration, dependencies, etc. There's got to be a logical way to centralize all this so that it can be updated and take effect in our builds.
+- In this video we're going to look at how to do this for both Apache Maven and Gradle. 
+- This is a concept I think a lot of folks struggle with. When, how, etc. to do all this. It turns out it's not super complicated, but it is a place where the experience u have in one of the two biggest build tools will _not_ translate at all to an analog in the other. So, in this video, we're going to explore the basics of setting up multi module builds for both. 
+- before we can get started, let
+
+## gradle 
+
+- setting up 
+
+## maven 
+
+## Changelog
+- 2023-10-08 18:11:17 - 
+- 2023-10-10 15:51:42 - i recorded this but now im editing it 
+- 2023-10-12 4:45:3 - i finished this and its scheduled to go out at 9am 

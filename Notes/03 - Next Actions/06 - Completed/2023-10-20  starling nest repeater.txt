@@ -1,0 +1,20 @@
+# 2023-10-29 | starling nest repeater
+- I bought this https://www.amazon.com/dp/B08QTXNWZ1?psc=1&ref=ppx_yo2ov_dt_b_product_details gigabit switch to extend the Eero 
+- https://support.eero.com/hc/en-us/articles/115005502286-How-do-I-add-more-Ethernet-ports-
+- https://www.tp-link.com/us/support/download/er605/
+- this has turned into a whole debacle. The TPLInk was not the right solution. Devices connected to it could not be accessed via WIFI. Only by plugging into the TPLINK itself. Ugh. 
+
+
+---
+## TPLINK ER-605 router gateway
+Information on the tp-link er605 
+
+To configure the er605 you'll need to plug a cat5 cable from the TPLink LAN port to a laptop, then you'll need to go to http://192.168.0.1/webpages/index.html
+
+### manuals 
+![file](2023-10-20%20%20starling%20nest%20repeater_attachments/ER605UN2.0_Datasheet.pdf)![file](2023-10-20%20%20starling%20nest%20repeater_attachments/7106509327_ER605_ER7206_IG.pdf)![file](2023-10-20%20%20starling%20nest%20repeater_attachments/1910013510_ER605UN_UG.pdf)![file](2023-10-20%20%20starling%20nest%20repeater_attachments/1910013378_ER605UN2.0_CLI.pdf)
+
+## Changelog
+- 2023-10-20 15:32:50 - 
+- 2023-10-29 21:5:8 - I bought a tp-link er605 to expand the number of ethernet ports on my eero network
+- 2023-10-29 22:50:51 - I sent an email to support@eero.com asking how to add ports to my network 

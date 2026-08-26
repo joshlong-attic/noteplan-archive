@@ -1,0 +1,21 @@
+# 2023-11-02 | Thomas Wuerthinger on a bootiful podcast
+
+## title 
+GraalVM founder and Oracle vice president Thomas Wuerthinger
+
+## description 
+Hi, Spring fans! In this installment Josh Long talks to Oracle vice president Thomas Wuerthinger about the project he created and leads, GraalVM. This was recorded live from Devoxx Belgium 2023!
+<iframe title="GraalVM founder and Oracle vice president Thomas Wuerthinger" allowtransparency="true" height="150" width="100%" style="border: none; min-width: min(100%, 430px);height:150px;" scrolling="no" data-name="pb-iframe-player" src="https://www.podbean.com/player-v2/?i=pbhvy-14ea9c7-pb&from=pb6admin&share=1&download=1&rtl=0&fonts=Arial&skin=1&font-color=&logo_link=episode_page&btn-skin=7" loading="lazy"></iframe>
+
+- Hi, spring fans!
+- 
+- busy week; i'm working on trying to update the aot support for a number of different projects including mybatis, flowable, itext, spring modulates, and some more besides 
+- I just did an interview with itext creator bruno lowagie 
+- it all started with me trying to improve itext
+- I love the value of community and opensource
+- and all these efforts have one thing ins common: graalvm! I love graalvm  
+- I recoded this interview live from devoxx be 2023. 
+
+## Changelog
+- 2023-11-02 12:14:27 - gonna publish this on the podcast today
+- 2023-11-02 12:58:19 - published

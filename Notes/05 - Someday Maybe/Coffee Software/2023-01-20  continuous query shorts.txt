@@ -1,0 +1,108 @@
+# 2023-03-09 | cs  | the hollywood principle
+- https://deviq.com/principles/hollywood-principle/#:~:text=The%20Hollywood%20Principle%20states%2C%20%22Don,dictates%20the%20flow%20of%20control.
+
+## script 
+
+:: "ACTION!!" A director yells and a clapper for @coffeesoftware YouTube is shown, with me ::
+"Dont call us, we'll call you" - or the Hollywood principle - is not just a studio director's kiss of death signaling to some aspiring thespian that this was just *not* their audition,
+:: a picture of a reddit mad face super imposed on a person visibly upset:: 
+It's a great way to flip the "script"
+:: some sort of picture with the text asking when and if these Hollywood / studio related puns will end::
+on the more traditional form of programming in which one's own code dictates the flow of control. the Hollywood principle is often alternately called "inversion of control," or IoC. It's not uncommon to see Spring Framework referred to as an IoC container. 
+IoC simplifies things considerably by teasing apart your business logic, which changes from one application to another, from the redundant and boilerplate plumbing logic associated with the proper acquisition and cleanup of resources required for your business logic to work. IoC helps to avoid repetition; it promotes the DRY principle: do not repeat yourself.
+
+These principals are in play in lots of different possible applications of software! Let's look at some examples. 
+ 
+### dependency inversion and dependency injection 
+Dependency inversion or dependency injection separates the creation of an object from the consumption of that object.  
+So, rather than having java services create or lookup the resources on which they depend, they can in turn write code in terms of as generic an interface as possible for those resources and extract out the logic for creating those resources. The objects created in this fashion are immune to changes in implementation, and support unit testing, in which you plug in invariant implementations of collaborating objects to isolate the behavior of the object under test.
+Let's take a look at some examples. All three of the following implementations of the `CustomerService` contract share an implementation in `AbstractCustomerServuce`. 
+
+::show `CustomerService` and `AbstractCustomerService`. What will change from one implementation to another is how the implementation eventually gets a `JdbcTemplate`, which in turn needs a `DataSource`. Each of these three implementations will ultimately call the super constructor once the dependencies are valid. Each evolution is only doing a few things differently, but in so doing they open up whole worlds of possibilities that simply didn't exist there before.
+
+Here's the worst possible implementation. Dont do this at home unless, like me, you want to write code demonstrating what not to do. Here it is: `ManualDataSourceCustomerService` creates its own `DataSource` and its own `JdbcTemplate`.  This code is *hostile* to change. Suppose we want to vary the connection credentials for each environment  - production, development, integration, etc. we can't do that with this setup. Heck, we can't even unit test this. Every time we instantiate an instance of the class, the Datasource is created anew. This is problematic for a number of reasons, but one of them is that `DataSource`s are expensive! Theyre like Batmans: two is probably too many! We want to reuse that DataSource. Share it. 
+
+:: show a collage of the various batmans :: 
+
+A slightly less terribad implementation would extract and centralize the `Datasource` definition. Heres the `JndiCustomerService`. This is slightly better, but hostile to change and mocking. In order to test it, you still need to have a JDNI context up and running for every test. This is in effect still highly coupled to an application server. Nope. Not gonna do it. Remember kids: JNDI - not even once. 
+
+What we want is to write our code such that some higher level, centralized configuration mechanism - Spring, in this case - gives us a `DataSource`. Our code should not be concerned with where or how it got it. After all: our class should only do one thing. Creating the DataSource is somebody else's responsibility. So if we plug in a different implementation - a mock in a unit test or a beefier connection pool for a production environment  - things will still work. 
+
+Enter the `InvertedCustomerService` which is inverted in the sense that it's written in such a way that it doesn't care about either the lifecycle or the provenance of the `DataSource`. We've inverted the flow of control: the service doesnt control the DataSource, instead, something higher up controls both the service and the DataSource rendering the implementation markedly simpler. You can plugin mocks during tests (:: show InvertedCustomerServiceTest` ::), different implementations, differently configured instances, etc. Now I can practically hear the eyes in your head rolling back. JOSH. Why would I swap out databases. We already mentioned two: tests and environments. But I like to live in a little place called Hope, population you. I like to believe that, every day, people wake up, drink their coffee or tea, sit down at their computer, and they remember that, oh yah, MySQLs longtime default storage engine - MyIASM -  would treacherously and silently both accept DDL statements for foreign key constraints AND not enforce them, so maybe I should be using something else! I like to think that enough people look at that and say, "huh. Even Excel has constraints, and at least Excel ships with a handy UI!" And in this little place of Hope, I like to believe people switch to entirely different databases all the time. Either way, who are you to stomp on peoples dreams? Hmm. Write clean code! Remember: architecture is all about optionality. Optionality refers to what risks you're willing and unwilling to accept. This is one of those things where if you do it the right way, lots of doors open up, and even if you don't pass through any of those doors, you didn't have to really change your code all that much. Full decoupling *and* the implementation is simpler. *Win/Win.* 
+
+### framework 
+If you take the concepts of IoC and apply them to a whole application, you get a framework. A framework governs the lifecycle of the infrastructure in your application, while providing ample opportunities to override, customize, or contribute to the behavior of the final application. 
+Spring Boot is based on Spring Framework. Spring Framework provides 3 key dimensions: portable service abstractions (libraries), Aspect Oriented Programming (AOP), and dependency injection. Anybody here remember this diagram? This triangle predates Twitter, Youtube, Facebook, the Marvel Cinematic Universe, and more. It was a simpler time then. You could tell a whole story with a shape. Kids today just don't know how good they've got it. What I would've given for a rhombus as a kid! 
+:: show the Spring triangle diagram from days of yore :: 
+Anyway, Spring Boot builds on all of that, extending Spring Framework further with the concept of autoconfiguration, which lets you use the mere presence or non presence of types on the classpath as cues to the framework about your intention. Do you have H2 and the required JDBC depdencnies on the classpath? Great: Spring Boot will create an embedded H2 SQL DataSource for you, automatically! Have a Servlet container and Spring MVC on the classpath? Great: Spring Boot will standup an embedded web server with a fully REST/serer-side rendering ready web framework for you! 
+::show a photo of a waiter (who's head is a spring Boot logo) talking to a table of people (maybe with apache tomcat/spring framework, Jackson logos). Spring Framework says, "I would like a..." And the waiter interrupts. "I know what you want. It's already done. Here you are." Or maybe dont even have the "I would like a..." Just have a picture with the waiter unveiling the dish before it was even ordered. ::
+
+Spring Boot is a framework. We say that is is 'open for extension, but closed for modification.' Well actually, it's open source so you can fork it and change it to your hearts content, but the point is you don't NEED to. It's like an engine. Wanna change something? Just swap out the particular part! No need to get a new one just because the spark plug failed. 
+You have numerous opportunities to override the defaults. Spring Boot can automatically defer to your particularly configured beans  - objects of certain types managed by the framework  - if they override with beans of a common type provided out of the box by the framework. In addition, Spring Boot often exports customization hooks - beans whose class names usually end in `Customizer`. - in which you can configure various aspects of the runtime.    
+**:: Show a non finished building under construction and put a caption: all you have to do is decide on the wall coloring and countertop materials! ::**
+Many a framework have come and gone, and they become obsolete because they are too rigid. Usecases change, but the framework doesn't. Spring Boot avoids this trap with dependency injection: it has strong opinions about how things should stitch together, but theyre loosely held opinions. That is you can swap out any cog in the machine at any time thanks to dependency inversion. Spring will plug your implementation in and defer to it.
+Here's an example where spring boot has automatically created a RabbitMQ connection factory, but rather than providing a whole new ConnectionFactory, we customize the default by furnishing a bean of type `ConectionFactoryCuztomizer`. 
+
+::show the `ConnectionFactoryCustomizer` example in `FrameworkConfiguration`: :
+
+The framework is doing all sorts of things for me, and I may want to react to those various things. Spring provides an event bus, publishing events to all interested components, all the time. Here's a pretty trivial example in which im listening for an event - when the application is reedy - to do something In this case just print out a message. I dont worry about when that event occurs. The framework lets me know. 
+:: show `EventConfiguration` :: 
+
+### template methods and callbacks 
+Spring is a great framework and ships with a good many libraries which are objects hat you pull into your code and use as you need. You control their use and lifecycle. But even here, a good many of those libraries - we call them portable service abstractions - are designed to isolate the boilerplate from your business logic with 'template' methods, like ye 'ole `JdbcTemplate`. There are countless other examples, but it's the same basic approach. These `\*Template` methods were designed with callbacks in mind. Most of them were designed before the introduction of lambdas in Spring. They just happen to work splendidly out of the box with Java 8's functional lambda support, too! 
+
+Let's revisit the `AbstractCustomerService` from earlier and look at our data access implementation. Note that we are using Spring's ubiquitous `JdbcTemplate` to make short work of the data access layer. Remember, JDBC data access is tedious. You have to create a connection, a transaction, a prepare statement, issue the sql query, and then iterate over the results, one by one. And, u have to handle any and all exceptions, doing what you can to either handle the exception or rollback the transaction. Raw JDBC access is a nightmare. It's like 20:1 boilerplate code to your business logic. But with a template object, youre spared most of that and only involved in the lifecycle when absolutely required. Here, in the `Jdbctemplate`, we need only furnish the sql query itself and the `RowMapper<T>`  responsible for mapping the `ResultSet`s to a my domain type`Customer`. This resulting code is error free, robust, _and_ clearly understood! 
+:: show the `CustomerService` with `JdbcTemplate` :: 
+::chef's kiss:: 
+
+### network programming 
+That same sort of inversion of control is super useful working with messaging systems. I dont' want to sit there and wait for a new message. I have things to do! Like wait breathlessly for new episodes of _Last of Us_.    I dont want to spend time constantly polling the messaging system for some new request, whatever the nature of that request - http, rsocket, rabbitmq or kafka messaging, etc. 
+::show the `RabbitApplication`::
+Spring provides rich integrations with various messaging systems, both at the core level and going further up the abstraction stack in with Spring Integration and Spring Cloud Stream
+Spring Boot reconfiguring a  rabbitmq connection factory for us is a nice leap (or should I say "hop" 
+::show a rabbit hopping!::
+Forward, but you wouldn't believe all the crap that needs to be done when building http services. The distance between a client socket connecting to your server's socket on port 8080 and you doing something interesting to respond to the request is unquantifiable, like the distance between my videos and the concept of "quality"!  And this is just http. there is a similar distance when building rsocket, websocket, graphql, and other kinds of web services.
+Spring Boot handles all of this by standing up an embedded http web server; it has a default - apache tomcat - but it's pluggable. It then fields the request, unpacks the headers into domain objects, handles parsing the http method of the request, parsing request parameters, path variables, and handling content negotiation and conversion with content types. It also plugs in any required filters - such as those that handle authentication and compression - and - finally after all that, it invokes your controller handler method! All you had to do was annotate a method telling the container in which types of requests youre interested. 
+
+:: example showing a Spring MVC controller with request parameters, path variables, http method specifications, payload conversion, authenticated principals (an example of a filter), etc. :: 
+
+The framework does 90% of the work, leaving you free to think about the important business logic. 
+
+I think you can kinda see where we're going with this: writing code in terms of a single, well defined responsibility promotes cleaner code and more robust code.
+### plugins 
+Spring provides numerous hooks with which your business logic can participate in or inform the behavior of the framework. It's easy enough to get all beans of a given type in spring, and automatically involve them in some sort of processing. Did you know spring even has a plugin framework, called spring plugin, which you can use if you want to go further, providing the ability to query implementations by capability. Implementations need only define and produce implementations of the right interface and the Spring Plugin registry makes it trivial to pull those in as they're needed. 
+In this example we define a plugin interface,  an arbitrary one of our design - called `WriterPlugin`, with two implementations: `csv`  - which writes data out as css data and `txt` which writes data out as txt.
+Different providers can package up their implementations in Spring Boot auto configurations, put them on the classpath and they'll automatically be made available to our custom framework code. In the following example, we use Spring plugin to query for implementations supporting a particular capability and then using it to write out some data.  
+::show an example of using Spring Plugin to define a plugin interface whose implementors need implement but they an stay ignorant of the requirements beyond their scope::  https://github.com/spring-tips/spring-plugin/blob/main/src/main/java/com/example/springplugin/SpringPluginApplication.java 
+
+### conclusion 
+This application does millions of lines of things, and it does them well, but the code I needed to write fits on a single printed page. The logical extreme to this style of programming is something like serverless, where individual functions are registered as handlers to external events whose management and lifecycle is powered by whole warehouses of computers. Is this wasteful? Probably. Not if done at sufficient economies of scale. Or so Im told. 
+
+The more control is inverted, it seems, the harder it can be to rest control back from the engine and change things. Spring Boot is unique int his regard because it offers a wholistic framework and dependency injection. This makes it much easier to insert yourself in the right place to change things. But, to the detractors, it will seem a bit like looking through the periscope in a submarine in the ocean: it's just a glimpse of what's going on, not the full picture. 
+
+From where I sit, that limited exposure is a good thing that lets you stay productive and safe. Anymore exposure to the ocean, and we might drown!
+ 
+
+
+
+
+
+## conclusion, redux 
+
+Detractors will say that ioc hides from you some of the fundamentals of what's going on. And theyre right. But who cares? your average plane also hides the fundamentals of what's going on, and u shouldn't feel the need to understand every component in the machine before taking a vacation to Cancun. 
+Inversion of control is everywhere 
+It's a simplifying design pattern let u write code in terms of the task at hand, and leaving resource and control flow issues to another layer. You'll recognize it in web or network service programming with spring controllers, messaging code with spring's message listener containers, serverless and function-as-a-service environments with spring cloud function, and so on. 
+Inversion of control gives your software the red carpet experience it so richly deserves.   Hollywood creates captivating stories with twists and turns, and now you can create a beautifully structured codebase with the help of the Hollywood principle. 
+
+
+
+## 
+
+
+
+
+
+
+## Changelog
+- 2023-01-20 15:1:6 - continuous queries could be a topic; show reactive code in mongodb and Postgresql 
+- 2023-03-09 13:56:18 - need to update the script so it kinda wraps up nicely after having explained what a framework is. maybe I could suggest the other places where IoC happens, like tempate methods, network service programming, and plugins

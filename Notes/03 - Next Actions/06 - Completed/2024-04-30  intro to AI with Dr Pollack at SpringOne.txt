@@ -1,0 +1,7 @@
+# 2024-04-30 | intro to AI with Dr Pollack at SpringOne 
+Strawman proposal 
+
+Has Artificial Intelligence finally arrived? Has the search for good ol' fashioned regular Intelligence gone so poorly that they've moved on to the Artificial variety? If so, then what the heck is an Embedding? (And, more saliently, do we need to dust off our linear algebra textbooks?) And what the heck is vector database? Why are there so many of 'em? What's a cosine similarity?  (And, more saliently, do we need to dust off our geometry textbooks?) What is an LLM? What does it have to do with generative AI? What does it all *mean*, and why does everyone talking about it look like they've just touched the void of Python and desperately want their compilers and performance back? Well, have no fear, Spring fans, the doctor is in the house, and everything’s going to be fine! Join us, Spring AI lead Dr. Mark Pollack and his number one fan Spring Developer Advocate Josh Long, and we'll explore the brand new AI sensation sweeping nations, Spring AI, and see how it makes integrating AI into your application effortless and fun. 
+
+## Changelog
+- 2024-04-30 13:17:59 - 

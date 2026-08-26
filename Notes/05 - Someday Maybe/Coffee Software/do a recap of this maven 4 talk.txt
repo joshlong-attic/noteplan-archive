@@ -1,0 +1,8 @@
+# 2024-12-17 | ST | do a recap of this maven 4 talk 
+
+TLDR: u can import properties and plugin management from a BOM 
+
+[Link](https://youtu.be/P1nDlF2vg1I?si=DrdkT5qXAX04Lp7a)
+
+## Changelog
+- 2024-12-17 0:26:2 - 

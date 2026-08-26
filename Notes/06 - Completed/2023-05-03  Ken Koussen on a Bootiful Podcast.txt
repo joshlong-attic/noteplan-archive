@@ -1,0 +1,14 @@
+# 2023-05-03 | Ken Koussen on a Bootiful Podcast
+
+
+## intro 
+
+
+
+## description 
+Hi, Spring fans! In this installment Josh Long talks to Java Champion Ken Koussen, live from the Great International Developer Summit 2023 in beautiful Bangalore, India, about Gradle, the Kotlin DSL, Java, speaking, and so much more 
+
+## title 
+Java Champion Ken Koussen on Gradle, Java, Kotlin, Mockito, and more
+## Changelog
+- 2023-05-03 20:0:47 - this is the episode im going to publish tonight, but I need to download the episode from Streamyard first...

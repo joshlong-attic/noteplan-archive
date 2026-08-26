@@ -1,0 +1,12 @@
+# 2026-01-14 | my keychron v10 ergo keyboard manual and tips and tricks
+
+- [Keychron V10 User Guide](https://www.keychron.com/pages/keychron-v10-user-guide)
+
+Some useful key commands: 
+- If you wanna cycle through the various backlight configurations, use `fn` + `Q` (capital `q`) ; keep doing this to cycle through all of them
+- you can enable what looks to be proper function keys in the top row if you press the `fn` and `MO(1)` key; unfortunately you still have to hold `fn` to use the function keys. So, cmd + shift + F9 is already painful enough. But now it's `fn` + `cmd` + `shift` + `f9` ! Ugh. 
+
+
+## Changelog
+- 2023-11-10 1:5:23 - 
+- 2026-01-14 19:0:8 - ive since boought an ergo K-series. it's super small and efficient.

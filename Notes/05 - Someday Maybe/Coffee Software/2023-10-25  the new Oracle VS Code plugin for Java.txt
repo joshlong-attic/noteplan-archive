@@ -1,0 +1,6 @@
+# 2023-10-25 | CS | the new Oracle VS Code plugin for Java 
+
+Also maybe some sorta commentary on [Visual Studio Code is designed to fracture](https://ghuntley.com/fracture/) ?
+
+## Changelog
+- 2023-10-25 16:3:45 - I gotta show how to use this new ide plugin 

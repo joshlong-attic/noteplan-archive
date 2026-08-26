@@ -1,0 +1,8 @@
+# 2025-12-15 | spring cloud 2025.1
+
+there's so much to cover and obvicously i couldn't do all of them. 
+
+[Spring Cloud 2025.1 Release Notes · spring-cloud/spring-cloud-release Wiki · GitHub](https://github.com/spring-cloud/spring-cloud-release/wiki/Spring-Cloud-2025.1-Release-Notes)
+
+## Changelog
+- 2025-12-15 15:36:20 - 

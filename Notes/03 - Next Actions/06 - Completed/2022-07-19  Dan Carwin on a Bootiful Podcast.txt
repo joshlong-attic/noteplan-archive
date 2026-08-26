@@ -1,0 +1,23 @@
+# 2022-07-28 | Dan Carwin on a Bootiful Podcast
+
+## Introduction 
+
+Hi, Spring fans! In this installment Josh Long (@starbuxman) talks to a very busy rabbit-herder on the RabbitMQ team, Dan Carwin (@dcarwin)
+
+## Title 
+RabbitMQ rabbit-herder Dan Carwin 
+
+## Description 
+
+- hi Spring fans! 
+- by the time we talk next week, ill have reached a few milestones: one ill have crossed twelve years off at vmware on the spring team and two ive just been promoted to a P7 at vmware.
+- the twelve year thing is pretty crazy to think about. If youd asked me when I first joined, I would've said that I would _love_ to still be here twelve years on, but that I doubted that I'd cut it and be allowed to stay that long. I feared this would be the first job I'd get fired from. Especially since I was a pureplay engineer before. Not a developer advocate, which was a complete new role for me. So not only was I swimming in the deepest of ends, in the deepest of pools, by working with (and for!) the spring team, but I was doing so handicapped. I had to skill up in a completely new career path. Yah. There's no reason to think I'd endure 12 years. I still don't, if i'm honest, know how I survived. I still wake up every day wondering what I'll get to learn next. It's a very humbling experience 
+- i've talked about this before, but i'll just say that ive been blessed to have worked for some of the coolest, most patient and indulgent people in the business. I've never once had a person treat me poorly. Indeed, ive been pleasantly surprised, over and over, by just how insanely supportive and kind they've been to me. They go out of their way to support me. My first manager was Adam Fitzgerald, then Brian Dussault, then Andrew Clay Shafer, and now Tasha Isenberg. You get a chance to work for and with any of thees people? You take it. Trust me, you won't regret it, not once, not ever. Theyre the epitome of professionalism and generosity and I'd follow any of them into fire.
+- Tasha Isenberg is something else tho. Her star has risen because she works harder than anybody I know and she gives more. And her entire team knows that. We fight for her, she fights for us. Mostly she fights for us. It's kind of insane to think how much she's done, and given, to this team. And to me. 
+- shes been endlessly kind to me. And the latest example of that is, I was just promoted to a p7 at vmware. Im now a proud member of senior staff. I dont know how many people we have at vmware, but I imagine it's in the tens of thousands. There are a few hundred P7s, I was told. P7 is a level. So you can be a P7 in engineering or a P7 management or, whatever. The title's change across the columns, but the rank - the peg on the ladder - is normalized across the org, and these in turn map nicely to L7 or P7s in other large Silicon Valley companies. This promotion took some doing. Tasha had to gather testimonials from senior people (executives, super senior people (all of whom are my heroes), etc.) In support of this promotion. She kicked off this process more than a year ago. It's a long story, but Tasha went the extra 50 miles. She had to campaign to promote me into it. But it finally happened. I got the confirmation that it finally happened last week, effective 1 august. Im thrilled. 
+- thank you Tasha, Spring team, and VMware, for giving me the best years of my life. I so look forward to whatever comes next in my capacity as a member of senior staff.
+- and I also look forward to returning to the beach. I'm still on vacation in maui, hawaii, and the sun's out and my family - my partner and our daughter - are waiting for me to drive them to the beach, so let's press on with some equally amazing news: today's guest! Today's guest is my friend and the chief rabbit herder on the RabbitMQ team (though, I doubt he'd characterize himself as such), Dan Carwin. Dan's been a manager there for a long time and has seen the RabbitMQ project through some incredible revolutions and evolutions. Ive tried to get him on the show before but hes always so dang busy. Imagine my delight when he accepted my invite this time! As always, my friends, I hope you enjoy. 
+
+## Changelog
+- 2022-07-19 10:46:42 - starting recording  
+- 2022-07-28 11:43:25 - published

@@ -1,0 +1,5 @@
+# 2023-09-30 | work with vmware hr to clear out old expenses
+
+## Changelog
+- 2023-09-19 3:45:43 - tasha filed an issue for me. follow this issue https://help.vmware.com/ticket/TKT6731850/RITM7071777
+- 2023-09-30 20:30:20 - they got most of them done

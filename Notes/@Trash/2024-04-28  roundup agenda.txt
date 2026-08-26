@@ -1,0 +1,12 @@
+# 2024-04-28 | roundup agenda 
+(1)  FTCs new non-compete ruling 
+	* https://www.benefitnews.com/news/what-the-ftc-non-compete-ban-means-for-employers#:~:text=Following%20the%20FTC's%20ruling%20on,throughout%20C%2Dsuites%20this%20week.
+	* https://www.ftc.gov/news-events/news/press-releases/2024/04/ftc-announces-rule-banning-noncompetes
+	* finished by 22:28
+(2) We could talk about link match by Audioo. 
+(3) We could talk about Eleven Labs for clean audio. 
+(4) We could talk about this excellent article comparing vector databases and show their ease of use from spring AI https://superlinked.com/vector-db-com... . 
+(5) We could talk about the new features in Kotlin 2.0. we could look at Passkeys in Spring Security.
+
+## Changelog
+- 2024-04-28 13:27:49 - 

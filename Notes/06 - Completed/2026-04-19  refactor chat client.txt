@@ -1,0 +1,10 @@
+# 2026-05-21 | refactor chat client
+
+
+We don’t need two different tool concepts 
+
+
+
+## Changelog
+- 2026-04-19 22:2:3 - 
+- 2026-05-21 9:43:10 - just had a nice discussion with christian. hes gonna push the stuff down into the accessor contedt method and hes gonn consider renaming things

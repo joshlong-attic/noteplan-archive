@@ -1,0 +1,18 @@
+# 2026-05-12 | download Ollama 
+
+
+```
+#!/usr/bin/env bash
+
+for i in qwen3:30b gpt-oss:20b gemma4:26b ; do 
+ echo "this is $i  "
+ ollama pull $i 
+done
+```
+
+my understanding is that gemma supports tools, structured output, etc. and could be a good all-around replacement for ChatGPT or Bedrock in my demos. Id love to get that working with MCP, tools, skills, etc.
+
+
+
+## Changelog
+- 2026-05-12 21:26:48 - 

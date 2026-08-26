@@ -1,0 +1,13 @@
+# 2023-03-02 | Oleg Zhurakousky on a bootiful podcast
+
+## description 
+Hi Spring fans! Welcome to another installment of a bootiful podcast! in this installment, our pal Oleg Zhurakousky (https://twitter.com/z_oleg), lead of Spring Cloud Stream and Spring Cloud Function, rejoins the show to talk about the latest and greatest in stream processing. 
+
+## title 
+Spring Cloud Stream lead Oleg Zhurakousky 
+
+## intro
+
+## Changelog
+- 2023-03-02 13:38:52 - 
+- 2023-03-02 14:27:35 - published

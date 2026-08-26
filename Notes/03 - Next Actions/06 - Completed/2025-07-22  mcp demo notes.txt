@@ -1,0 +1,42 @@
+# 2025-07-22 | mcp demo notes
+---
+
+---
+
+i took a quick run at getting a google calendar mcp service working with claude
+
+i ended up going with [GitHub - nspady/google-calendar-mcp: MCP integration for Google Calendar to manage events.](https://github.com/nspady/google-calendar-mcp)
+
+i had to create Google OAuth credentials for my Google Cloud project. I put it in my ~/Downloads directory and named it `gcp-oauth.keys.json`, whcih seems to be the required standard 
+
+i put the file in `~/Downloads`, then i configured the claude config file `~/Library/Application\ Support/Claude/claude_desktop_config.json`
+```
+{
+  "mcpServers": {
+    "google-calendar": {
+      "command": "npx",
+      "args": ["@cocal/google-calendar-mcp"],
+      "env": {
+        "GOOGLE_OAUTH_CREDENTIALS": "/Users/jlong/Downloads/gcp-oauth.keys.json"
+      }
+    }
+  }
+}
+
+```
+ 
+I then launched Claude, and as soon as I did, it prompted me to give it access to josh@joshlong.com on google.com, which I did. 
+
+from there i could just ask it things like
+
+```
+send one to mark.pollack@broadcom.com with the subject 'test of the google calendar mcp server from josh' for 10 minutes from now
+```
+
+and it worked :) (you’ve got a calendar invite, too) 
+
+that was all end-to-end in claude desktop, but obviously itll be about the same with Spring AI’s ChatClient. Will revisit when i get back from the UBERCONF conference in Denver this friday 
+
+## Changelog
+- 2025-07-22 11:53:52 - 
+- 2025-07-22 13:38:30 - we have an e2e working demo in the github repo 

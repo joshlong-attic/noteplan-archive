@@ -1,0 +1,18 @@
+# 2022-12-08 | Marcus hellburg on a bootiful podcast
+## introduction 
+
+- hi spring fans 
+- meetings with friends and colleagues this week 
+- finding new use cases every today that work well with spring boot and aot 
+- just yesterday I watched the good dr. David syer turn a spring boot grpc application into a graalvm native image with spring's aot engine 
+- I put out a huge tutorial on this stuff a few weeks ago; it's long but well worth it 
+- jhipster , vaadin, hilla , axon, 
+
+## description 
+Hi, Spring fans! In this installment, Josh Long (@starbuxman) talks to Vaadin's Marcus Hellberg (@marcushellberg) about rich UIs, Vaadin Flow, the new Hilla Framework, GraalVM native image compilation, and so much more 
+
+## title 
+Vaadin's Marcus Hellberg on rich UIs, Spring Boot 3, GraalVM native images, and more 
+
+## Changelog
+- 2022-12-08 11:38:30 - publishing it now

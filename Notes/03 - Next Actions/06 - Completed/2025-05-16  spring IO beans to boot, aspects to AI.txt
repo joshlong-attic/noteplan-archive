@@ -1,0 +1,10 @@
+# 2025-05-16 | spring IO beans to boot, aspects to AI 
+
+Maybe I could generate a new project from the spring initializr and do everything weirdly forcing Rod and Juergen to pontificate 
+
+- Start spring io 
+- Jpa + web + aspectj + security + GraalVM + ai 
+- Start writing my first. Infix 
+
+## Changelog
+- 2025-05-16 11:35:23 - Starting some planning

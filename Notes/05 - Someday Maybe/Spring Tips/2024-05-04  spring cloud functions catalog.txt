@@ -1,0 +1,14 @@
+# 2024-05-04 | spring cloud functions catalog
+
+Look at this easy to understand example from Craig 
+
+[spring-ai-examples/vector-store-loader at main · habuma/spring-ai-examples · GitHub](https://github.com/habuma/spring-ai-examples/tree/main/vector-store-loader)
+
+There are many such functions 
+
+[Maven Repository: org.springframework.cloud.fn](https://mvnrepository.com/artifact/org.springframework.cloud.fn)
+
+
+
+## Changelog
+- 2024-05-04 16:26:10 - 

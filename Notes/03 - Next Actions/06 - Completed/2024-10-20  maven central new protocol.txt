@@ -1,0 +1,35 @@
+# 2024-10-22 | maven central new protocol
+
+
+Support
+Thu, Sep 26, 6:00 PM
+to me
+
+Hello Josh,
+ 
+ 
+We migrated your namespace as requested:
+user account joshlong on s01.oss.sonatype.com can no longer be used to create deployments for the com.joshlong namespace
+the account on central.sonatype.com associated with joshlong has been updated to include the com.joshlong namespace
+
+Please login to Central Portal and check that you can see com.joshlong verified under your list of namespaces. After this you could follow the publishing instructions in our documentation to publish your components.
+
+ 
+Regards,
+
+
+i logged into central.sonatype.org, went to the menu on the top right, where my name is. clicked `view account`, then clicked `generate user token`. got the following values.
+
+```
+<server>
+	<id>${server}</id>
+	<username>rOUBEhmg</username>
+	<password>dMYRXoUpCLUFyKv3xdvkjHpcFhemL9tr6CjFGmt5oG2N</password>
+</server>
+
+
+```
+
+## Changelog
+- 2024-10-20 17:20:30 - 
+- 2024-10-22 16:20:5 - thanks as always to andres who hooked up the details. my lucene-spring-boot-starter has a reprodicible script and build now.

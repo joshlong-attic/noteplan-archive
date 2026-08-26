@@ -1,0 +1,77 @@
+# 2023-11-30 | migrate gke clusters from pivotal/vmware/broadcom `pgtm-jlong` to `joshlong`  under my personal account
+
+
+I've got the following clusters / namespaces I need to migrate. These are in the order of priority
+* `this-week-in-spring`
+* [x] `bootiful-podcast`
+* `developer-advocacy` 
+* `spring-tips`
+
+Eventually, it would be nice to go through and turn as much of this into a monolithic application as possible. Could I use htmx? Could I use graalvm and aot? Spring moduliths? 
+
+## developer advocacy 
+* `social-hub`
+* `joshlong-site`
+* `blog-promoter-service`
+* `joshlong-authorization-api`
+* `joshlong-api`
+
+## bootiful podcast
+* [x] `studio`
+* [x] `api`
+* [x] `processor`
+* [x] `site`
+* [x] `configuration` 
+
+
+I need to get away from these repositories. 
+
+I need to shutdown the projects 
+
+![image](2023-11-29%20%20migrate%20gke%203_attachments/overview-networking.png)
+![image](2023-11-29%20%20migrate%20gke%203_attachments/k8s-workloads.png)
+![image](2023-11-29%20%20migrate%20gke%203_attachments/ip-addresses.png)
+
+
+
+
+---
+## gke can't pull images from gcr. Natch.
+
+Error from server (BadRequest): container "configuration" in pod "configuration-665cd55547-7fvfc" is waiting to start: trying and failing to pull image
+
+
+---
+For now the priorit7 has to be to get the podcast and the joshlong stuff up and running 
+
+But, couldn't I consolidate these things? Perhaps in the next version I just go the full monty and pull 'em all together? 
+
+- dont need the config server anymore. 
+- use auth service for everything. 
+---
+
+Ive got 
+- `developer-advocacy` 
+- `spring-tips`
+- `this-week-in-spring`
+- `bootiful-podcast`
+
+I need to get away from these repositories. 
+
+I need to shutdown the projects 
+
+![image](2023-11-29%20%20migrate%20gke%203_attachments/overview-top.png)
+![image](2023-11-29%20%20migrate%20gke%203_attachments/overview-security.png)
+![image](2023-11-29%20%20migrate%20gke%203_attachments/overview-networking.png)
+![image](2023-11-29%20%20migrate%20gke%203_attachments/k8s-workloads.png)
+![image](2023-11-29%20%20migrate%20gke%203_attachments/ip-addresses.png)
+
+![file](2023-11-29%20%20migrate%20gke%203_attachments/GCP%20-%20Projects%20Mapping.xlsx) here's the mapping for the projects - apparently my org in gke cost $4k in the last five months! Yiiikes! I need to heavily consolidate my shit 
+
+
+## Changelog
+- 2023-11-29 0:38:14 - im being told that they want us to shutdown everything on gke 
+- 2023-11-29 3:7:8 - I need to do something to let the gke cluster pull images from gcr. not sure what, or why this always sucks so badly. do I need to update the service account? 
+- 2023-11-29 0:38:14 - im being told that they want us to shutdown everything on gke 
+- 2023-11-29 14:46:37 - I need to make sure when I migrate something I change the k8s manifests to point to the new gcr repository for the images 
+- 2023-11-30 1:59:49 - just discovered that a fresh new gke cluster has a limit on ip addresses in use https://stackoverflow.com/questions/68123897/gke-quotas-in-use-ip-addresses-global-exceeded omegalol I had to go to gke console and look at `networking` → `service & ingress` and see the error there on the ingress in google cloud itself, _not_ the k8s objects.

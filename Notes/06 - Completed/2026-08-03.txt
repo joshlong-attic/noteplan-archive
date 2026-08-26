@@ -1,0 +1,9 @@
+# 2026-08-03 | font 
+This post has a nice font 
+[Manual reification on the JVM | farnoy.dev](https://farnoy.dev/posts/manual-reification-on-the-jvm)
+Can I use it somewhere? I installed the googl chrome `whatfont` extension and it told me the font was `monospace argon`. 
+
+Seems to come from [GitHub - githubnext/monaspace: An innovative superfamily of fonts for code · GitHub](https://github.com/githubnext/monaspace)
+
+## Changelog
+- 2026-08-03 23:54:18 - 

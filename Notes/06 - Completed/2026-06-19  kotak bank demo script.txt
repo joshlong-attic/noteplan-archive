@@ -1,0 +1,26 @@
+# 2026-06-19 | kotak bank demo script
+
+---
+Were doing like a 3h demo 
+---
+
+
+- boot 4.1 + cves
+- advisor 
+- adoptions 
+	- start.spring.io 
+	- java 25
+	- modulith
+	- integration 
+	- rabbitmq
+	- integration gateway
+- ai
+- production worthiness
+	- virtual threads
+	- graalvm (for scheduler, but make sure to switch to Spring AI 2.0.1)
+	- security 
+- production 
+	- cloudfoundry
+
+## Changelog
+- 2026-06-19 10:21:30 - 

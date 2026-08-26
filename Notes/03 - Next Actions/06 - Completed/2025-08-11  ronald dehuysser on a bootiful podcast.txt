@@ -1,0 +1,13 @@
+# 2025-08-11 | ronald dehuysser on a bootiful podcast
+
+- Who is Ronald
+- returning guest
+- what's jobrunr 
+- What's the background behind it?
+- What r the new features in version 8 
+- temporal ? quartz? cron? autosys? bmc?
+- integration with spring?
+- next steps? 
+
+## Changelog
+- 2025-08-11 10:57:13 - 

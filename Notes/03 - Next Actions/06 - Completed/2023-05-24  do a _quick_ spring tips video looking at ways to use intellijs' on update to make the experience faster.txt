@@ -1,0 +1,5 @@
+# 2023-05-24 | do a _quick_ spring tips video looking at ways to use intellijs' on update to make the experience faster
+ Try out my demo but configure IntelliJ to recompile on update or on focus; also look into gradle continuous build (-t option) for compile + Devtools. This could be a great (quick) spring tips video. Mention the stuff in this thread https://docs.gradle.org/current/userguide/command_line_interface.html and https://vmware.slack.com/archives/C055WU98P/p1684597547164599
+
+## Changelog
+- 2023-05-24 4:35:45 - 

@@ -1,0 +1,62 @@
+# 2023-04-06 | book travel for April/may 2023
+
+
+5/01/2023   SFO-ATH (purchased already)
+
+Devoxx GR
+5/4/2023
+I don't know when I will speak at Devoxx GR. I found my page, but it doesn't have the date/time information on the page: https://devoxx.gr/talk/?id=4604 also, my talk is not a Birds-of-a-Feather. Did I mistakenly submit it as one? Please change it to a regular talk so people aren't confused 
+5/6/2023
+
+5/?/2023   ATH-LHR
+
+Devoxx UK
+5/10/2023   https://www.devoxx.co.uk/talk/?id=11335  
+5/12/2023   https://www.devoxx.co.uk/talk/?id=17851 
+
+5/?/2023   LHR-BCN
+
+Spring IO
+5/18/2023   I assume but don't know, that I'll participate in the keynote. I'm not yet listed on the schedule.
+5/19/2023   I assume but don't know, that I'll do my Bootiful Spring Boot 3 talk. I'm not yet listed on the schedule.
+
+5/?/2023   BCN-ATH
+
+5/22/2023   ATH-SFO (purchased already)
+
+
+
+I still need help with the following: 
+- hotels for all the cities 
+- flights between the cities: ATH-LHR, LHR-BCN, BCN-ATH 
+
+
+### GIDs
+They offered $1500 but want me to do more talks and won’t cover hotels 
+Asir got Adib to cover my expenses; need to follow up with him
+
+### Call United and book ticket to Europe for Kotlin Conf using credit and then get Hadi to book hotels 
+
+### Devoxx France wont pay 
+Call AMEX travel for Devoxx France and Kotlin Conf and use United credit 
+
+### Devoxx UK / Devoxx GR / Spring IO 
+See what 1500 English pounds ($1799.26 USD) from mark hazel Devoxx UK buys me in terms of airfare to get to Devoxx UK/GR, Spring IO 
+
+
+![image](2023-02-27%20%20book%20travel_attachments/total.png)![image](2023-02-27%20%20book%20travel_attachments/ewr-sfo.png)![image](2023-02-27%20%20book%20travel_attachments/ath-ewr.png)![image](2023-02-27%20%20book%20travel_attachments/ewr-ath.png)![image](2023-02-27%20%20book%20travel_attachments/sfo-ewr.png)
+
+Devoxx GR 4 - 6 May 2023
+Devoxx UK 10 - 12 May 2023
+Spring IO - 18-19 may 2023 
+
+
+
+## Changelog
+- 2023-02-27 10:12:38 - 
+- 2023-03-06 17:28:48 - had bought the tickets for kotlin conf. Tasha said we can spend $1k for my 6 days there. That'll get me hotels in Amsterdam and Paris 
+- 2023-03-07 17:18:22 - im waiting for mark hazell to get back to me with the $1500 english pounds; i sent him an invoice
+- 2023-03-16 17:9:34 - Adib can maybe cover the costs? not sure
+- 2023-04-06 11:56:4 - gids is booked
+- 2023-04-06 11:56:25 - drvoxx fr and Kotlin Conf r booked
+- 2023-04-06 11:57:13 - devoxx uk booked my flights into/out of europe, but i need to get tickets in between greece/spain/uk

@@ -1,0 +1,6 @@
+# 2022-08-20 | do a Spring Tips video on TestContainers 
+
+I should do this when I get back into spring tips video production soon-ish 
+
+## Changelog
+- 2022-08-20 0:15:27 - this video shows that it's popular-ish https://www.youtube.com/watch?v=1PUshxvTbAc&t=1s

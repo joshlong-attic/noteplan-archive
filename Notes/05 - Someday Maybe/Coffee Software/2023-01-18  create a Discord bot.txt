@@ -1,0 +1,5 @@
+# 2023-01-18 | CS | create a Discord bot
+
+## Changelog
+- 2023-01-18 5:54:29 - I found a video that looks interesting, but it doesnt seem to use the reactive Reactor apis. I thought there was a way to do that with Reactor? https://youtu.be/W3iDlpZz4L0
+- 2023-01-18 5:59:2 - [Reactive (Reactor) Tutorial | Discord4J](https://docs.discord4j.com/reactive-reactor-tutorial/) here's a tutorial using Reactor 

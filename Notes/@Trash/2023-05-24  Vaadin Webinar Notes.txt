@@ -1,0 +1,10 @@
+# 2023-05-24 | Vaadin Webinar Notes 
+
+notes 
+
+- https://jsonplaceholder.typicode.com  and /posts
+- Post (String title, String body) 
+- vaadin.whitelisted-packages = com.vaadin,org.vaadin,dev.hilla,bootiful.vaadin
+- 
+## Changelog
+- 2023-05-24 8:16:29 - going to present in 45 mins 

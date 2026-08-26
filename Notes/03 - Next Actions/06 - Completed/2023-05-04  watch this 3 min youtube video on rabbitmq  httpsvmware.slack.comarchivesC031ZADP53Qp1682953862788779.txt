@@ -1,0 +1,4 @@
+# 2023-05-04 | watch this 3 min youtube video on rabbitmq  https://vmware.slack.com/archives/C031ZADP53Q/p1682953862788779
+
+## Changelog
+- 2023-05-04 22:59:51 - maybe I could turn this into a coffeesoftware thing? 

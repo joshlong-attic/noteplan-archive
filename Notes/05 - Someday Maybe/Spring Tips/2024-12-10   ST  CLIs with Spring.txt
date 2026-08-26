@@ -1,0 +1,10 @@
+# 2024-12-10 |  ST | CLIs with Spring
+
+There's a nice PicoCLI starter [picocli/picocli-spring-boot-starter at main · remkop/picocli · GitHub](https://github.com/remkop/picocli/tree/main/picocli-spring-boot-starter)
+
+And of course Spring Shell works nicely, too 
+
+(tho I haven't tested either with Spring Boot 3.4 or later...)
+
+## Changelog
+- 2024-12-10 10:17:27 - 

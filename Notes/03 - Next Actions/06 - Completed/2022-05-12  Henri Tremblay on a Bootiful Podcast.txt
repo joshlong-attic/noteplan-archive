@@ -1,0 +1,12 @@
+# 2022-05-18 | Henri Tremblay on a Bootiful Podcast
+
+
+## Title
+EasyMock contributor, Java Champion, and Java luminary Henri Tremblay 
+
+## Description 
+Hi, Spring fans! In this episode, Josh Long (@starbuxman) talks to fellow  Java Champion, EasyMock engineer, and Java luminary, JUG leader, and legend Henri Tremblay (@henri_tremblay)
+
+## Changelog
+- 2022-05-12 10:28:53 - I recorded this a few weeks ago. It's time for the episode to go out... 
+- 2022-05-12 1:34:39 - published

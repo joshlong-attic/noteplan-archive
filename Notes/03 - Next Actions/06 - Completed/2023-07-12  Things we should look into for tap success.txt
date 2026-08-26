@@ -1,0 +1,9 @@
+# 2023-07-12 | Things we should look into for tap success 
+
+- do we have business development for tap? 
+- Are we achieving industry certifications for industry? Telco? Banking? X runs on TAP?  Who do we approach to get these certifications/partnerships? 
+- Who would approach these orgs to get this? Murex for banking for example 
+- Some people r saying openshift ux is easier to use than TAP
+
+## Changelog
+- 2023-07-12 20:30:11 - 

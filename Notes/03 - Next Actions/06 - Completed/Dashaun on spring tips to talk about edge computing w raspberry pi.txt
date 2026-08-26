@@ -1,0 +1,8 @@
+# 2022-12-29 | Dashaun on spring tips to talk about edge computing w/ raspberry pi
+
+- He’s going to trey out using pi4j w/in a Docker image 
+- He’s going to try out using pi4j in a GraalVM native image 
+
+## Changelog
+- 2022-07-30 19:48:38 - this is a good idea and we should get it done in 2022
+ 

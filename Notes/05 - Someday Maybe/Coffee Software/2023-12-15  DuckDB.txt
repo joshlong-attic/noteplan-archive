@@ -1,0 +1,8 @@
+# 2023-12-15 | CS | DuckDB
+
+- i should try tog et michael simons on the show next week to talk up the new features 
+- [Free "DuckDB in Action" Book](https://motherduck.com/duckdb-book/)
+- [Why would a Neo4j person be so found of an embedded, relational database? – info.michael-simons.eu](https://info.michael-simons.eu/2023/10/05/why-would-a-neo4j-person-be-so-found-of-an-embedded-relational-database/)
+
+## Changelog
+- 2023-12-15 12:12:20 - 

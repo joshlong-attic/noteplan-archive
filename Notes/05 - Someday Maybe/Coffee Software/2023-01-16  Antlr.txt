@@ -1,0 +1,4 @@
+# 2023-01-16 | CS | Antlr 
+
+## Changelog
+- 2023-01-16 3:19:58 - maybe I could do a video on parsing with Antlr? Check out this awesome mega tutorial [The ANTLR Mega Tutorial](https://tomassetti.me/antlr-mega-tutorial/)

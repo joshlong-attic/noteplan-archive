@@ -1,0 +1,5 @@
+# 2022-03-01 | is this pdf compression useful for Bootiful asciidoctor ? 
+[Linux shell script to reduce PDF file size](https://bash.cyberciti.biz/file-management/linux-shell-script-to-reduce-pdf-file-size/)
+
+## Changelog
+- 2022-03-01 21:41:8 - 

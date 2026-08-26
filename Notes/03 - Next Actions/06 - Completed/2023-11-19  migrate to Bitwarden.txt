@@ -1,0 +1,12 @@
+# 2023-11-20 | migrate to Bitwarden
+
+I've just imported all my lastPass credentials into BitWarden, which is nice open source password manager. 
+
+Trouble is that the safari extension only works if the app in which it was delivered was aos installed on the apple App Store
+
+And the cli in Homebrew is deprecated, so I had to download the native binary and it to the PATH manually
+
+## Changelog
+- 2023-11-19 17:43:10 - for now the password im using is the same as the LastPass and the 
+- 2023-11-20 20:29:4 - migration was super easy. i uninstalled LastPass everywhere after migration. i also reworked some `direnv` scripts with bitwarden in mind
+- 2023-11-20 20:30:59 - I wrote this blog https://joshlong.com/jl/blogPost/direnv.html

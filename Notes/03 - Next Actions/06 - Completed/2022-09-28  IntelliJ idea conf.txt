@@ -1,0 +1,188 @@
+# 2022-09-29 | IntelliJ idea conf
+
+## login procedure 
+- go to tech check room first, then somebody will redirect me 
+- mala will send instructions 
+- my talk is 1h
+- 2-3 mins for introduction 
+- Q&A could be 5-10 mins. 
+- all -in plan for 45 mins or so 
+- I speak 9am on Thursday the 28th morning https://pages.jetbrains.com/intellij-idea-conf-2022/ 
+
+## asks 
+They (mala) want seed questions that they might ask in case there are no questions: 
+- when will spring boot 3 be available? 
+- how to handle observability in the world of AOT? 
+
+## presentation stipulations 
+- *Kubernetes Native Java*
+- 45 mins
+- 30pt front in presentation mode with middle resolution on studio display 
+
+## reactions 
+StreamYard logo
+IntelliJ IDEA Conf 2022 (day 1)
+
+Log in
+Sign up free
+
+
+
+
+LIVE 4:56:51
+Mic is muted
+
+Josh Long
+You're in the show!
+Everyone can see and hear you
+
+Having issues?
+
+
+Mårten Hernebring
+09:38 AM
+@Kammela Aradhan Gradle is Groovy/Kotlin-based while Maven is XML-based. If you need to used Java 19 I recommend Maven.
+
+Александр Спешилов
+09:39 AM
+Excellent demo.
+
+Kammela Aradhan
+09:41 AM
+ok thanks @Marteb Hernebring
+
+Marit van Dijk
+09:44 AM
+@Kammela Aradhan We have videos on this YouTube channel on working with both Gradle and Maven in IntelliJ IDEA
+
+Marit van Dijk
+09:44 AM
+Gradle: https://www.youtube.com/watch?v=6V6G3RyxEMk - Maven: https://www.youtube.com/watch?v=pt3uB0sd5kY
+
+dan1st
+09:44 AM
+Is there a known bug when using Spring Boot 3 with native-image compilation resulting in a ClassNotFoundException: application.mainpackage.MainClass__ApplicationContextInitializer?
+
+
+Gary Field
+09:47 AM
+What about Microprofile?
+
+Kammela Aradhan
+09:47 AM
+@Marit van Dijk ok mam thanks
+
+Andrés Felipe Pérez Bedoya
+09:51 AM
+Is amazing!
+
+Gustaf Andersson
+09:51 AM
+This is my fav presentation of the day.
+ 
+
+Mårten Hernebring
+09:52 AM
+How does Spring GraphQL produce schema?
+
+Kammela Aradhan
+09:53 AM
+Request for jetbrains and IntellijIdea team in future sessions please do provide certification for all registered ones attending conference it helps a lot and can also boost resume for all
+
+Mårten Hernebring
+09:53 AM
+He is doing it now
+
+Brian Van Grunsven
+09:54 AM
+This is an amazing presentation. Much appreciated.
+
+Kammela Aradhan
+09:54 AM
+@Marit van Dijk mam please address above request to jetbrains team thanks mam and jetbrains team and intellij idea for bringing this conference
+
+Mahesh Chaluvadi
+09:54 AM
+How does graphQL deal with one api responds but not the other
+
+Mahesh Chaluvadi
+09:54 AM
+Love the usage of Record
+
+
+StreamYard logo
+IntelliJ IDEA Conf 2022 (day 1)
+
+Log in
+Sign up free
+
+
+
+
+LIVE 4:58:53
+Mic is muted
+
+Josh Long
+You're in the show!
+Everyone can see and hear you
+
+Having issues?
+
+
+Brian Van Grunsven
+09:54 AM
+This is an amazing presentation. Much appreciated.
+
+Kammela Aradhan
+09:54 AM
+@Marit van Dijk mam please address above request to jetbrains team thanks mam and jetbrains team and intellij idea for bringing this conference
+
+Mahesh Chaluvadi
+09:54 AM
+How does graphQL deal with one api responds but not the other
+
+Mahesh Chaluvadi
+09:54 AM
+Love the usage of Record
+
+Mårten Hernebring
+09:58 AM
+Does Kubernetes Native Java support OpenApi/Swagger as well?
+
+Stefano Gioberti
+09:58 AM
+What an amazing and fast-paced presentation. Incredible
+
+Kammela Aradhan
+09:58 AM
+sir share ur social media details like username to follow u on latest updates
+
+Roger Jonsson
+09:58 AM
+Amazing coding by Josh, cudos
+ 
+
+dan1st
+09:58 AM
+I cannot wait until Spring Boot 6 is released.
+
+Daniel Kirsch
+09:59 AM
+So much info in this session - amazing!
+
+Prashant Sinha
+09:59 AM
+Amazing energy!!! really enjoyed the presentation.
+
+dan1st
+09:59 AM
+Spring Boot 3*
+ 
+Scott Mitchell
+09:59 AM
+great job on the presentation. so much to unpack there!
+
+
+## Changelog
+- 2022-09-28 0:0:52 - it's tomorrow 
+- 2022-09-29 10:6:39 - just finished. people liked it.

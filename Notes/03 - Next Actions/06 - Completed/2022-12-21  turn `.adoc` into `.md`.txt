@@ -1,0 +1,6 @@
+# 2022-12-21 | turn `.adoc` into `.md` 
+
+Dan Allen - a genius and a saint - has built an amazing asciidoctor to markdown utility called https://github.com/opendevise/downdoc/
+
+## Changelog
+- 2022-12-21 2:14:56 - 

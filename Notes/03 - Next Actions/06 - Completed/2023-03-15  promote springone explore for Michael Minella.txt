@@ -1,0 +1,8 @@
+# 2023-03-15 | promote springone explore for Michael Minella 
+
+I have two small requests for you:
+For This week in Spring, can we promote the CFP for SpringOne for the rest of this month?
+Can you write a blog post on why you’re excited about SpringOne at Explore? I don’t think we want to publish this yet, but we are going to have to put on a full court press to get both speakers and attendees to the even this year and bringing out the big guns (aka Josh Long) to drive people there would go a long way.
+
+## Changelog
+- 2023-03-15 17:48:46 - 

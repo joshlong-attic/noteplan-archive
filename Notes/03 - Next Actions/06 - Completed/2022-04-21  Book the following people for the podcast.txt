@@ -1,0 +1,11 @@
+# 2022-04-23 | Book the following people for the podcast
+
+- dr. Syer (sent out proposed time/date for April 26 at 1am) dsyer@vmware.com  x
+- mark fisher markfisher@vmware.com  x
+- Simon Ritter  sritter@azul.com x
+- Henri Tremblay henri.tremblay@gmail.com x
+- Chandra Guntur @guntur on twitter x
+- Rob Harrop @robertharrop x
+## Changelog
+- 2022-04-21 16:21:6 - this was all agreed to last week at devnexus. need to follow up 
+- 2022-04-23 12:16:59 - I sent out invites for all 3 let's see who confirms

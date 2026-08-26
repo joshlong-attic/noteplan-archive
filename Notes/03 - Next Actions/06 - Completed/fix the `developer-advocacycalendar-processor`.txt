@@ -1,0 +1,8 @@
+# 2022-09-05 | fix the `developer-advocacy/calendar-processor`
+
+For some reason, there's an invalid OAuth grant that needs to be remedied. https://github.com/developer-advocacy/calendar-processor/runs/7739142420?check_suite_focus=true#step:5:54
+
+## Changelog
+- 2022-08-11 13:19:17 - I need to look into this
+- 2022-08-16 3:49:39 - This would get better once we have apache skywalking deployed: see this other note [[2022-08-16 | deploy Apache Skywalking for developer advocacy]]]]
+- 2022-09-05 18:29:25 - this is now fixed. 

@@ -1,0 +1,9 @@
+# 2022-03-01 | figure out why the kubernetes-java-sample-controller breaks when I use com.joshlong:hints 
+
+the hints live in https://github.com/bootiful-spring-graalvm/hints 
+We need to figure out why the hints fail 
+
+Ryan baxter fixed the issue with the hints in the same, for now. But something's wrong.
+
+## Changelog
+- 2022-03-01 21:40:16 - 

@@ -1,0 +1,21 @@
+# 2025-08-10 | save files on steamos for lenovo legion go 
+
+
+![image](2025-08-10%20%20save%20files%20on%20steamos%20for%20lenovo%20legion%20go_attachments/IMG_5604.jpg.png)
+
+This thing is astonishing. So tldr: its possible in FROMSOFT games to be hacked, as we discovered this week. And apparently it’s been happening a lot this year. Fromsoft games - Dark Souls and Elden Ring included - have this exploit in multiplayer mode where, when they invade ur game - they can somehow change something about your spawn point. U end up dying and then falling through the game map endlessly, only to die, reboot, die again, reboot, etc. U can end up getting random shit adde to ur inventory and random accomplishments too because u end up in parts of the map u shouldn’t otherwise be, and the game implies u beat something or progressed something.
+It's fucked.
+On my ROG Ally X 7” I had windows and unbeknownst to me - and if u repeat this, I'll deny - it had an accidentally useful feature: it kept backups of my save data, which was on some sort of Windows roaming data something something folder.
+So I right-clicked on the folder and looked at the earlier versions. It had one from the night before! Perfect! I was sorted.
+But poor tammie was a different story. She and I have been playing this game - on and off - since we got back from 2 months on the road in the middle of June. Shes come along way! wed just opened up the DLC, in fact, and beaten rellana but this stupid hack infected her too so suddenly she had the FINAL AREAS OF THE GAME unlocked.
+She was playing on my old steamdeck 1.0 from ’23. It’s awesome, aside from the comparatively awful performance and visual fidelity. and, awkwardly, it didnt have backup revisions either. There was a cloud sync but the cloud sync itself was infected.
+So now we have these FUCKING FANTASTIC new Leonovo Legion things that I just bought. I love the one I bought so much I went back the next day and bought another for tammie. Weve got the ROG Ally, the OG steamdeck, and the Switch 1.0 on eBay as we speak 😊
+If I switch to desktop mode on these devices, they can drive !!! 5K !!! On my Apple Studio Display AND dual screen so I can move windows from my ASD to my handheld’s tiny screen. Its insane. They look as good as PS5 and better than Switch 2.
+And come to find out I was wrong the battery’s a lot better than I thought.
+Anyway, all that aside. Tammie had no save file. So I created a new character and put in 18 hours (im no Ginomachino lol - that guy starts a new character and gets the credits rolling in < 2h if he wants to) and got a fresh, pure uninfected save file back to roughly where she was, with the weapons she liked
+
+## backups
+There’s a program on steamos available as a flatpack called ludusavi, and it has a CLI. So I opened up the Discover app on SteamOS Desktop mode, installed Ludusavi, then configured it. It has the ability to create local backups and can be configured to sync to a cloud service like ftp, smb, google drive, or dropbox. So I configured it to save .zip files, 3 revisions, and to sync to her and my google drives for our respective accounts. Then I used the command line to script it. Then I went into steam app, on steamos desktop mode, added a non-steam ‘game’, pointed it to the backup.sh script, and bobs ur uncle, ti WORKS! and it works from Game Mode. God, I. Love. Linux!
+
+## Changelog
+- 2025-08-10 20:49:50 - i just got the backup solution sorted.

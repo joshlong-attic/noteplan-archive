@@ -1,0 +1,45 @@
+# 2025-03-27 | spring security talk for Desjardins
+
+## where we are (rob + his trusty sidekick josh)
+
+- introduce authentication in the abstract (call it `auth`)
+	- start.spring.io 
+	- jdbc, postgresql, web, authorization server, security, dev tools , testcontainers
+	- go to test main method, add `@RestartScope`
+	- security 101 + spring security 101 (authentication, authorization)
+	- introduce UserDetailsService for user management 
+	- great but this is a password and its in memory 
+	- ok switch to SQL DB with noop / sha pw
+	- add `schema.sql` and `data.sql`
+	- PasswordEncoderFactories.*
+	- it works 
+	- password migration
+		- uncomment `update ...` DDL in `data.sql`
+		-  setup a `JdbcUserDetailsManager` (make sure to return the concrete type from the `@Bean`)
+		- setup a `UserDetrailsPasswordService` bean that creates a new `User` and persists it using the `JdbcUserDetailsManager`
+		- confirm I works by running docker ps and getting the mapped port for `5432` and then doing `PGPASSWORD=test psql -U test -h localhost -p <MAPPED_PORT> test`
+			- NB: the passwords in the `user` table say `{sha256}`, then login and confirm the passwords show `{bcrypt}`
+	- one time tokens/magic links 
+	- passkeys + webauthn 
+	- this is great but its only one service, lets centralize 
+	- turn into a Spring Auth Server
+- stand up a trivial service resource server 
+	- `hello, rwinch!`
+- stand up a client  (oauth client)
+	- RestClient + token manually 
+	- RestClient + autoconfig 
+	- proxy with Spring Cloud Gateway + Oauth client 
+	- `/api/**` → `resource`
+	- `/**` → CDN with vue app
+
+## ++ (rob)
+- Testjars 
+- method security 
+
+## where we're going (rob)
+S
+## curtsy.
+
+## Changelog
+- 2025-03-26 12:11:51 - 
+- 2025-03-27 13:51:30 - Rob needs to add testjars 

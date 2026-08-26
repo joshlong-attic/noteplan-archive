@@ -1,0 +1,170 @@
+# 2026-06-27 | quote for 'the art of code' by Sandrine banas
+---
+![file](2026-06-27%20%20quote%20for%20'the%20art%20of%20code'%20by%20Sandrine%20banas_attachments/banas_TAoC_MEAP_v03%201.pdf)
+
+This is the book provided by bccq@manning.com
+
+Subject line: `Re: Invitation to review our new book - The Art of Code by Sandrine Banas`
+
+The email read: 
+
+> Hi Josh,
+> I'm thrilled to hear that you're going to read **Banas’s** book and share your thoughts with us. I’ve attached the ePDF. Just a quick heads-up: this is the galley version of the book; the content is complete, but we still have some copyediting and design layouts to do. 
+> In addition to the final 'galley' PDF, I have included a coupon code for the final eBook. Click on the [link](https://www.manning.com/books/the-art-of-code), follow the purchase process, and apply this coupon, AOC_BCC-0515, at checkout. 
+> Here you can see our liveBook version, which includes testing features, customer comments, and much more.
+> Please know that we appreciate your quote and confirmation of your name, company, and position whenever you are able to send your thoughts to us. You can share your quote whenever you're ready. Please note, we will be using your quote for social media promotions. 
+> We don't have a perfect formula or word count for book endorsements.  In case your quote is chosen for back cover copy endorsement, it may be annotated. Manning reserves the right to edit quotes for grammar or typos. We will use your review in full form when we can, and annotate it as the 'real estate' on the back cover is limited.  So feel free to share what you feel about the book, and we will adjust it accordingly. 
+> If you have any questions, please don't hesitate to reach out. I'm here to help.
+> Best regards,
+> Divya
+> -- 
+> **Divya Mudaliar**
+> Marketing Specialist
+> [Manning Publications](http://manning.com/)
+> [LinkedIn](https://www.linkedin.com/in/divya-aravind-873aa1178/)
+> Indian Standard time (GMT+5:30)
+
+---
+## my quote 
+We've all seen how easily code can drift towards structural and runtime anarchy; before AI slop, we had human slop. Sandrine Banas's *The Art of Code* is the cure for what ails you. Read this tome and you'll have a language to describe, and solutions to grapple with, the entropy affecting your code. It's a cliché, but I really do wish I could have read this when I first started my programming journey. I'm very glad I read it now. Thank you, Sandrine!
+
+We’ve all seen how easily code drifts toward absolute disorder—whether it’s human-made or an AI agent turning a codebase into a total, unmaintainable mess in under eight months. *The Art of Code* is a masterclass in fighting that chaos, demonstrating that things like functional purity, narrative structure, and elegant data modeling aren't academic luxuries; they are how we build highly scalable, carbon-efficient, and truly durable software. Sandrine beautifully highlights how structural empathy—from explicitly modeling absence to safeguarding public contracts—radically lowers cognitive load and honors the human craftsmanship at the core of our profession. It is a timely, urgent reminder that as the role of the developer evolves, our ultimate engineering superpower remains our judgment and creative problem-solving
+---
+My notes: 
+
+**Chapter 1: The aesthetics of code**
+- DHH's 'aesthetics is truth' seems germane here  [DHH’s new way of writing code](https://www.youtube.com/watch?v=JiWgKRgdgpI)  (tho far be it for me to give that man even one more unnecessary shoutout so please feel free to ignore :D)
+- "A computer can never be held accountable; therefore, a computer must never make a management decision." -IBM internal management training slide deck from 1979 [AI decision-making: Where do businesses draw the line? | IBM](https://www.ibm.com/think/insights/ai-decision-making-where-do-businesses-draw-the-line)
+- could you / would you please also mention the incredible effort behind JSpecify.dev (nullability restriction annotations present in the latest Spring Framework 7 that came out of a consortium of teams - Oracle, Meta, Broadcom (the Spring team), JetBrains (Kotlin, IntelliJ IDEA), Square, etc) - all working together to define a de-facto set of standard annotations to be used in Java. These annotations are natively understood in Kotlin code and there are Maven and Gradle build tools that'll enforce the specifications, effectively breaking the build if somebody attempts to pass a `null` reference where none is expected. :-) 
+	- in the same vein, you might want to mention _Project Valhalla_'s forthcoming (don't ask me when lol) support for nullability in Java itself. The _hope_ is that this lands sooner rather than later, but might still be many years yet, which is why JSpecify.dev is so prudent in the meantime
+
+**Chapter 2: Narrative code**
+- I _love_ this chapter 
+
+**Chapter 3: The complex art of simplicity**
+- I *love* the idea that simplicity is a deliberate check on the drift towards disorder and creeping complexity. brilliant! That drift happens whether you're a human or an agent. Did you see the Alibaba study that found that AI agents made code an unmaintainable mess after just 233 days? [Priyanka Vergadia on X: "🤯BREAKING: Alibaba just proved that AI Coding isn't taking your job, it's just writing the legacy code that will keep you employed fixing it for the next decade. 🤣 Passing a coding test once is easy. Maintaining that code for 8 months without it exploding? Apparently, it’s https://t.co/dFStxZliSm" / X](https://x.com/pvergadia/status/2033362617352556980?lang=en)
+
+**Chapter 4: Clarity of intent through elegant data modeling**
+- maybe you could also mention Scala `case` classes since, technically, it was first on the JVM to have the immutable data types like Java `records` :) 
+
+****Chapter 5: Expressiveness**
+- no notes.
+
+**Chapter 6: Embracing purity with functional programming**
+- there's also a tangential discussion around functional programming being valuable when doing reactive programming. I know reactive programming has lost some of its luster these days but the core idea was that we wanted to invert the way in which IO was done. Instead of clients _pulling_ data (`byte`s) out of a buffer, the system would _push_ the data to the user in callbacks that are composed in a functional way but only executed when data is available. Put another way: understanding functional programming makes it easier for the system to support scalability. 
+- I love this chapter 
+
+**Chapter 7: Handling failure with grace**
+- I love this chapter! I'd love it if you mentioned the retry/concurrency limit support in Spring Framework 7 and circuit breaker support in Spring Cloud (one implementation of which does indeed delegate to Resilience4j) but obviously I'm _super_ biased :) 
+
+**Chapter 8: Sustainability**
+- I _love_ this chapter!
+- maybe you could give a shout-out to JobRunr, a job scheduling engine that supports carbon-aware distributed job scheduling (eg, 'schedule this CRON job to run every Tuesday whenever its most carbon efficient to run it') or 'run this one time job in the next two days whenever its likely to be most carbon-efficient' ? They have an OSS Java version and its used to run tens of millions of jobs around the world and they could've put that feature in the paid-version, but chose to put it in the opensource one instead because at the scale the OSS one is used, it'll be a boon for the planet. 
+- super useful chapter!
+
+**Chapter 9: Durable by design**
+- I love this chapter 
+
+**Chapter 10: Creativity in code and problem-solving**
+- I love this chapter!! 
+
+
+---
+
+---
+Here's the AI generated summary based on the excerpted .pdf ive been given:
+
+Based on the provided book excerpt from *The Art of Code* by Sandrine Banas, here is a summary of the main takeaways from each chapter formatted as single sentences:
+**Chapter 1: The aesthetics of code**
+- Thinking of code as an art form rather than an aesthetic luxury provides profound practical benefits, such as raising the standards of the entire codebase and reducing the risk of bugs.
+- Defining beauty in code relies on higher-order intellectual structures and patterns—reminiscent of mathematics—rather than purely visual or sensory appeal.
+- The rosette model captures eight interacting dimensions of beautiful code: storytelling, simplicity, clarity of intent, expressiveness, purity, sustainability, durability, and central to them all, creativity.
+- Explicitly modeling the absence of values (such as using Java's `Optional` or Kotlin's null-safe operators) eliminates verbose defensive plumbing and makes code safer, clearer, and more expressive.
+- Relying blindly on AI agentic coding without human supervision can accumulate dangerous "comprehension debt," where code works but the team does not fully understand it or know how to safely evolve it.
+**Chapter 2: Narrative code**
+- Narrative code is a structured mental model that reframes established programming practices through the lens of storytelling to organize complexity into coherent, memorable sequences.
+- Most business logic in enterprise systems naturally falls into one of five recurring plot patterns: Delivering, Cleaning, Defense, Archiving, or Transformation.
+- Code typography, including consistent formatting and strict naming conventions, serves as the essential groundwork that shapes a comfortable reading experience.
+- Organizing code into separated methods hidden behind clear names aligns with the human brain's natural "chunking" process, which keeps working memory from becoming overwhelmed.
+- Narrative methods should be hierarchically structured into distinct levels consisting of individual actions, self-contained scenes, overarching chapters, and macro tables of contents.
+- Variables act as the characters of the story and must be cast with the correct data types, named with explicit domain-specific purpose, and restricted to the smallest possible scope.
+- A clean narrative conclusion requires outcomes to be defined as early as possible and demands that all loose threads, such as open technical resources, be explicitly tied up or closed.
+**Chapter 3: The complex art of simplicity**
+- Simplicity acts as a deliberate, steady discipline that counteracts software's natural thermodynamic drift toward disorder and creeping complexity.
+- While cyclomatic complexity quantifies independent execution paths to measure testability, cognitive complexity objectively measures a reader's mental effort by penalizing flow-breaking and nested control structures.
+- A framework of six practical levers can be leveraged to actively restore simplicity across a codebase: Prevent, Organize, Reduce, Hide, Investigate, and Endure.
+- Foundational habits like structured code reviews, commit clarity, living documentation, and early design reviews act as a team's primary preventative line of defense against code complications.
+- Cognitive complexity can be systematically reduced by rewriting logic to favor linear operations, early returns, flat declarative iterations, and isolated boolean expressions.
+- Hiding structural details behind well-chosen abstractions protects high-level logic, but developers must avoid overusing abstraction prematurely to prevent navigating a maze of needless interfaces.
+- Essential complexity that cannot be removed should be isolated inside designated quarantine methods, minimized through modularization, and clearly documented using compassionate comments.
+**Chapter 4: Clarity of intent through elegant data modeling**
+- Clarity of intent is achieved when code explicitly communicates why it is executing an action, what problem it solves, and how each piece inherently contributes to that purpose.
+- Mutable data invites subtle, hard-to-detect bugs when shared across an application, whereas immutable data provides absolute consistency and eliminates defensive replication concerns.
+- Traditional encapsulation practices often compromise data integrity by introducing massive mountains of boilerplate code that obscure structural meaning and become prime sources of defects.
+- Modern language features like Java records, Kotlin data classes, and Python dataclasses put the design focus back on data by serving as concise, native, and immutable data containers.
+- Compact constructors provide an elegant mechanism to normalize, sanitize, and validate incoming data properties right at the moment of object initialization.
+- Record pattern matching and switch expressions serve as powerful tools for seamlessly routing business execution flow based directly on structural data decisions.
+- Data modeling should prioritize replacing primitives with explicit domain types, utilizing enums for closed sets, flattening structures to avoid nested maps, and carefully avoiding over-modeling.
+**Chapter 5: Expressiveness**
+- Expressiveness is achieved when a programming language acts as a natural extension of thought, allowing logic to transform into clear, fluent code effortlessly.
+- True expressiveness lives strictly at the intersection of quality readability, simple structures, safety guarantees, and concise phrasing.
+- Unlike statement-oriented operations, modern expressive constructs utilize data structures directly within control flow to reveal ideas cleanly without syntax-twisting or intermediate detours.
+- Language mechanisms designed to compress syntax can backfire and obscure intent if they demand too much background knowledge or force a reader to mentally unpack dense logical steps.
+- Tailoring the level of expressiveness in AI prompts allows developers to maintain strategic control over whether code is generated using hyper-modern idioms, balanced readable features, or explicit conservative styles.
+**Chapter 6: Embracing purity with functional programming**
+- Purity means that code behavior remains completely isolated, exceptionally predictable, and entirely untouched by side effects or hidden state modifications.
+- Unlike imperative programming which dictates step-by-step instructions to mutate state, functional programming uses a declarative style to compose isolated transformations.
+- Pure functions possess referential transparency—meaning a call can always be replaced by its output value without surprises—which naturally ensures thread safety and seamless testability.
+- Lambda expressions act as first-class citizens that allow behavior to be concisely assigned to variables, stored in data structures, passed as parameters, or combined via function composition.
+- Functional pipelines reach their full expressive potential by chaining lazy intermediate operations (like `filter` and `map`) together before a single terminal operation materializes the final result.
+- Throwing technical exceptions inside a pipeline introduces disruptive side effects that break the pure function contract and frequently justify a return to readable imperative code.
+- Long, convoluted pipelines containing more than four to seven operations decline in readability and should be refactored by grouping logic, extracting methods, or storing intermediate steps.
+**Chapter 7: Handling failure with grace**
+- Resilient software architecture requires that proper failure management paths be designed with just as much care as successful paths right from the outset.
+- Software anomalies fall into four fundamental categories that dictate distinct handling strategies: business logic errors, technical issues, programming errors, and fatal errors.
+- Business logic errors are expected rule deviations that require guiding the user, whereas programming defects must be caught early and permanently eradicated from the code.
+- Technical and infrastructure issues must be thoughtfully logged for post-mortem analysis but caught before they leak raw implementation details or stack traces to callers and end users.
+- Fatal errors compromise runtime process stability and should be fast-failed rather than recovered in-process, utilizing low-level diagnostic tools to investigate their root causes.
+- Defensive boundary protection should immediately validate and sanitize incoming data to reject unauthorized or malformed requests as early as possible.
+- Catch blocks must remain as tightly grouped around explicit chunks as possible, avoiding generic, lazy catches that capture unintended bugs or compromise production monitoring.
+- Thoughtful logging statements must be persisted using dedicated libraries, feature context-rich messages that exclude sensitive data, unique identifiers, and zero internal method calls.
+- Comprehensive technical resilience should evaluate fallback techniques like retrying operations, utilizing circuit breakers to prevent overwhelming dependencies, or serving cached data.
+**Chapter 8: Sustainability**
+- Sustainable software optimization, or green coding, focuses on reducing a digital product's environmental and operational costs by minimizing resource usage and electricity consumption.
+- Information and communication technology accounts for up to 4% of global greenhouse gas emissions, a figure rising rapidly due to the growth of data-center demands from AI.
+- A line of code's actual carbon footprint varies heavily depending on the real-time energy mix of the specific country where the infrastructure workload executes.
+- Up to three-quarters of a digital device's lifetime carbon footprint consists of embodied emissions generated during raw manufacturing, making technological obsolescence caused by bloated software a massive environmental problem.
+- Efficiency serves as the strategic intersection of performance and sustainability, aiming to achieve an acceptable user response time while utilizing the minimum amount of hardware overhead.
+- The frugality pattern prevents digital waste by ensuring teams build only the minimal technical layers and essential functional features that deliver confirmed value to users.
+- The lean packaging and lean storage patterns maximize efficiency by stripping bloated direct dependencies, cleaning dead code paths, enforcing data retention rules, and purging operational waste on a schedule.
+- The lean communication pattern shrinks network traffic and bandwidth by designing consolidated API endpoints, implementing tiered caching layers, debouncing inputs, and compiling lightweight data payloads.
+- The efficient execution pattern optimizes backend algorithms, adopts native compilation toolchains, limits computational precision, and smooths workloads over time using message queues.
+- The memory efficiency pattern lowers hardware strain by processing data in chunks, using primitive arrays, controlling cache growth boundaries, and utilizing safe resource cleanup constructs.
+- The carbon-aware pattern leverages grid intensity APIs to intelligently time-shift intensive batch jobs to low-emission windows, location-shift computations to cleaner data centers, or shape demand downward.
+**Chapter 9: Durable by design**
+- Durability forms the common foundation supporting the whole rosette model by ensuring software can adapt to constant evolution and remain robust under load.
+- Over decades, the architectural history of software design has transitioned from tightly entangled "spaghetti code" to layered "lasagna code," modular "ravioli code," and finally concentric boundaries like hexagonal architecture.
+- Achieving a structural separation of concerns requires finding a balance that ensures loose coupling interactions between components alongside highly cohesive responsibilities within them.
+- Blindly applying the object-oriented SOLID principles can lead to over-engineered designs, whereas functional programming often lets these same core ideals emerge naturally through small, focused function types.
+- Formally codified design patterns provide elegant, reusable starting points to solve recurring design challenges while still leaving ample space for creative implementation.
+- Operational load regulation and resource containment patterns—including bulkheads, rate limiters, backpressure controls, and graceful degradation workflows—are vital to ensure service resilience.
+- Verification through automated testing enforces a healthy discipline of doubt that protects software from confirmation bias, controls late-stage financial bug costs, and acts as living documentation.
+- Well-crafted unit tests must follow structured setup patterns, maintain short layouts, reduce unnecessary duplication, and clearly cover both success and defensive failure paths.
+- Designing stable, public API contracts demands a minimal surface area that explicitly separates concerns, keeps parameters low-level, utilizes clear response models, and firmly isolates database entities from leaking.
+- Public interfaces must evolve without breaking external client systems by strictly communicating deprecation timelines via semantic versioning and maintaining backward-compatible URL versions or optional parameters.
+**Chapter 10: Creativity in code and problem-solving**
+- Creativity is a structured engineering process where a developer's mind actively draws on gathered knowledge to recognize new patterns and generate original, purposeful solutions.
+- Software craftsmanship relies on daily creative execution across three distinct pillars: managing complex algorithmic logic, investigating technical production bugs, and applying creative foresight.
+- Self-imposed or technical constraints do not hinder development; instead, they narrow the range of immediate options to force the brain to focus, spark innovation, and eliminate over-engineering.
+- The exact same transformation logic can lead to radically different implementations depending on whether a developer optimizes strictly for line limits, cognitive scores, memory footprints, concurrent performance, or maximum human readability.
+- The creative problem-solving methodology provides a structured loop consisting of four essential phases: clarifying the problem, investigating root causes, evaluating hypotheses, and implementing solutions.
+- CURIOUS technology tracking and active community engagement allow developers to continuously enrich the foundational knowledge necessary to nourish future creative investigations.
+- Clarifying vague problem context requires executing hot, live trail explorations to capture exact line faults or running post-mortem cold timeline reconstructions to identify environmental discrepancies.
+- Root-cause investigations are greatly accelerated by applying Sakichi Toyoda's "5 Whys" method alongside visual mind mapping or free-form sketchstorming to expose hidden architectural links.
+- Stepping away from an unyielding problem to allow a period of mental incubation lets the subconscious continue processing patterns until a breakthrough idea sprouts.
+- Completing a technical solution requires reflecting on design flaws, adding missing tests, and sharing the newly generalized patterns to turn raw troubleshooting into corporate innovation.
+- While generative AI can rapidly accelerate boilerplate text production, human developer creativity and engineering judgment remain solely responsible for balancing the overall maintainability, quality, and long-term architectural consequences of a system.
+---
+
+## Changelog
+- 2026-06-27 22:4:31 - 

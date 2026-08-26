@@ -1,0 +1,7 @@
+# Meeting Note Template
+---
+## Project X Meeting on [[{{date-as-YYYY-MM-DD}}]] with {{people list}}
+
+## Notes
+
+## Actions

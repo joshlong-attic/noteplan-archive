@@ -1,0 +1,118 @@
+# 2024-08-08 | Bootiful Spring Boot: A Dogumentary (2024 2nd half talk track)
+
+
+the code is here [bootiful-spring-boot-2024](https://github.com/joshlong/bootiful-spring-boot-2024)
+
+## outline 
+* make sure to get the Dogs DB up and running before strting to speak
+* wanted a good demo, thought we could do petclinic 
+* been done before. but everybody loves dogs. 
+* start.spring.io 
+* graalvm, pgvector, openai, web, modulith, data jdbc, 
+* weve already got a db. if we didnt we could use docker compose and postgres to have boot sstand up a db for us.
+* we need to build a data model for the app. records help with this. 
+* data oriented programming example
+* `Dog` - `record Dog(@Id Integer id, String name, String description, LocalDate dob, String owner) {}`
+* `interface DogRepository extends ListCrudRepository<Dog, Integer> {}`
+* adoption controller:
+```
+
+@Controller
+@ResponseBody
+@Transactional
+@RequestMapping("/adoptions")
+class AdoptionController {
+
+	private final DogRepository repository;
+
+	private final ApplicationEventPublisher publisher;
+
+	AdoptionController(DogRepository repository, ApplicationEventPublisher publisher) {
+		this.repository = repository;
+		this.publisher = publisher;
+	}
+
+	@PostMapping("/{id}")
+	void adopt(@PathVariable Integer id, @RequestBody Map<String, String> owner) {
+		this.repository.findById(id).ifPresent(dog -> {
+			var saved = this.repository.save(new Dog(id, dog.name(), dog.description(), dog.dob(), owner.get("name")));
+			this.publisher.publishEvent(new DogAdoptedEvent(dog.id(), dog.name()));
+			System.out.println("saved [" + saved + "]");
+		});
+
+	}
+
+}
+```
+
+* what do you mean by 'event driven'?  (fowler)
+* publish the event `public record DogAdoptedEvent(Integer id, String name) {}`
+* who listens to the event? the kennel service
+* what is modularity
+* show the spring modulith test
+* alright so we have the ability to find and adopt Prancer, but how would somebodfy find him in the first place? 
+* we need an assistant 
+* we use openai. specify the model and the api key.
+* add a configuration class. Define `ChatClient` and ask a question - `do you have any neurotic dogs?` - in an `ApplicationRunner`.
+* of course it doesn't know what the heck im talking about. 
+* give it a system prompt. 
+```
+	You are an AI powered assistant to help people adopt a dog from the adoption agency named Spring's Pet Emporium
+				with locations in Barcelona, Spain, and Madrid, Spain. If you don't know about the dogs housed at our particular
+				stores, then return a disappointed response suggesting we don't have anything.
+
+```
+* ask again. nice. its trying to help but it cant yet. it doesnt know. 
+* we need to connectg it to our data. write everyting to vector store.
+```
+	repository.findAll().forEach(dog -> {
+				var dogument = new Document("name: " + dog.name() + ", description: " + dog.description(),
+						Map.of("dogId", dog.id()));
+				vs.add(List.of(dogument));
+			});
+``` 
+* and dont forget to configure a `QuestionAnswerAdvisor`
+* // coment out the vector store init. also comment the properties which stand up the vector store.
+* much better! but the response is a string. how do i tie this to a data type we can use in our code? lets change the response to use an entity: `record DogAdoptionSuggestion(String name, String description) {}`
+* nice! now i want to make sure this service is ready for production. one thing i want to do is enable virtual threads. wh virtual threads? one of my favorite features in spring boot and java 21+ `spring.thrads.virtual.enabled=true`
+* show cora's demo of 
+
+```
+ @Bean
+    RestClient restClient(RestClient.Builder builder,
+                          @Value("http://httpbin.org/") String url) {
+        return builder
+                .baseUrl(url)
+                .build();
+    } 
+
+ @Bean
+    RouterFunction<ServerResponse> httpEndpoints(RestClient restClient) {
+        var log = LoggerFactory.getLogger(getClass());
+        return route()
+                .GET("/{seconds}", request -> {
+                    var seconds = request.pathVariable("seconds");
+                    var requestToHttpBin = restClient
+                            .get()
+                            .uri("/delay/" + seconds)
+                            .retrieve()
+                            .toEntity(String.class);
+                    log.info("{} on {}", requestToHttpBin.getStatusCode(),
+                            Thread.currentThread());
+
+                    return ServerResponse.ok().body(Map.of("done", true));
+                })
+                .build();
+    }
+
+```
+* test it with `hey -n 60 -c 20 localhost:8080/delay`
+* so now we can make those calls to the openai http endpoint with impunity 
+* i also want to turn this into a small binary for production 
+* graalvm 
+* long compilation times 
+* thank you! now we have a production worthy app in no time at all 
+
+
+## Changelog
+- 2024-08-08 9:55:39 - 

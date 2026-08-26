@@ -1,0 +1,11 @@
+# 2024-10-17 | ST | david cramer postgresql jdbc driver maintainer for decades
+
+
+@dave_cramer on twitter
+
+Well I'm sure you use a lot of people's work. Interesting statistic though. The pgjdbc driver gets 18M downloads a month from roughly 1M unique IP's
+3:24 PM
+Just checked 1.4M unique IP's per month!
+
+## Changelog
+- 2024-10-17 16:41:41 - 

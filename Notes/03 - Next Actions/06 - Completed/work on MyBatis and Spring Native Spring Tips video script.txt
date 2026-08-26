@@ -1,0 +1,124 @@
+# 2022-03-01 | st MyBatis & Spring Native Spring Tips video script
+
+actions:
+* [x] Make sure to use all the lighting  @done(2022-03-01 02:49)
+* [x] Write script  @done(2022-03-01 02:49)
+* [x] Record intro and code screencast  @done(2022-03-01 02:49)
+
+
+
+## Sequence Settings 
+
+Starting an export at 2:24am 
+
+
+
+## introduction 
+Hi, spring fans! welcome to another installment of Spring tips! This time, were looking at mybatis! Now, wait, ur eyes do not deceive u, were gonna revisit mybatis, which we covered waaaaaay back in 2017, but were gonna do so in terms of spring native. 
+
+You see, over the holidays I decided to start hacking on the spring and mybatis integration seeing if I couldn't provide a set of hints for spring native so that folks could use mybatis and spring boot together in a graalvm application. ive contributed to the spring boot autoconfiuguration for mybatis in the past, and was happy to have a chance to contribute again, especially if it meant that folks could use mybatis and spring boot in a graalvm native image. Now, those of u who have watched the show before know that graalvm is a drop in replacement for the hotspot just in time compiler, called hotspot. Hotspot greatly improves the speed and efficiency of your running java application. Hotspot turns frequently executed byte code into native code. Why not just compile the whole application into native code, if it so improves performance and memory efficiency ? you can do that too! Graalvm includes a native image compiler. That native image compiler compiles your application into an architecture and operating system specific binary that runs at incredible speeds and takes almost nothing in terms of memory footprint. 
+
+The only trouble is that, in order to do this, it sacrifices so much of the dynamic behavior that java is known for. you can have dynamic behavior, in a way, it just cant be random behavior. You need to tell graalvm about some of the dynamic things youre going to do at runtime like reflection, creating proxies, serialization, etc. no big deal. Spring native does a great job of providing this information for al the things that spring framework and spring boot themselves do. And in theory if ur only using spring boot with objects that themselves dont do any of this sort of thing, then youre in luck: it'll just work out of the box. The trouble comes when dealing with various ecosystem libraries and integrations that di the sort f thing. Hibernate, Jackson, mybatis, spring data, and a million other projects all do these sorts of things. And even there, for the classes those libraries use that dont change from one use to the other, those projects can ship static json configuration files that get picked up by the graalvm compiler and those work just fine too. The only place where you may yet encounter trouble is in the places where those integrations do dynamic things with YOUR code, that is, with the types that you provide it , and which it could not have possibly known about ahead of time. in this case u need something dynamic to discover those types and programmatically register the appropriate configuration. This is another of spring natives' wheel houses: it provides dynamic configuration for frameworks and third party frameworks can themselves build on this component model to ship their own integrations. Thats the nature of the exercise I was undertaking: I wanted to make it so u could use spring boot and mybatis, along with its declarative interface based mappers, and get a native image just by adding the relevant hints integration. 
+
+I put together a prototype that was far from complete and the mybatis team took notice and started working on it. I thought nothing more of it but then got this exciting news! Im so grateful mybatis team, and fellow spring team mate Stephan Nicoll, that we got this done. Its now trivial to use spring native and mybatis together, as well see. 
+
+Pretty cool, eh? Short and sweet. Bare in mind that this stuff is intended for Spring native, which is the best way to make spring boot 2.x and spring framework 5.x stuff work on graalvm. Spring framework 6 and spring boot 3 ship later this year and will include support for graalvm native images, largely based -  but not exactly based - on spring native. ideally, if we do our jobs well, then you - the developer using spring boot and mybatis - won't need to care whether ur using spring boot 2x and spring native or spring boot 3 by itself, the code u write t weird mybatis won't need to change. fingers crossed. If this not-yet-ga integration shows anything, its that theres no reason this couldn't work. 
+
+#### code 
+ 
+
+
+
+@SpringBootApplication
+public class MybatisNativeApplication {
+
+    public static void main(String[] args) {
+        SpringApplication.run(MybatisNativeApplication.class, args);
+    }
+
+    @Bean
+    ApplicationRunner runner(CustomerMapper mapper) {
+        return args -> {
+            var customer = new Customer(1, "JL", "jl@email.com");
+            mapper.insert(customer);
+            var result = mapper.findById(customer.getId());
+            System.out.println("the inserted customer: " + customer);
+            System.out.println("the resulting customer: " + result);
+        };
+    }
+}
+
+
+
+
+import org.apache.ibatis.annotations.Insert;
+import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Options;
+import org.apache.ibatis.annotations.Select;
+
+@Mapper
+public interface CustomerMapper {
+
+    @Insert("INSERT INTO customer (name, email ) VALUES(#{name}, #{email} )")
+    @Options(useGeneratedKeys = true, keyProperty = "id")
+    void insert(Customer customer);
+
+    @Select("SELECT id, name, email from customer WHERE id = #{id}")
+    Customer findById(long id);
+
+
+}
+ 
+
+
+
+@Data
+@RequiredArgsConstructor
+public class Customer {
+
+    private final Integer id;
+    private final String name;
+    private final String email;
+}
+
+
+
+     <dependency>
+            <groupId>org.mybatis.spring.boot</groupId>
+            <artifactId>mybatis-spring-boot-starter</artifactId>
+            <version>2.2.2</version>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.experimental</groupId>
+            <artifactId>spring-native</artifactId>
+            <version>${spring-native.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>com.h2database</groupId>
+            <artifactId>h2</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.mybatis.spring.boot</groupId>
+            <artifactId>mybatis-spring-boot-starter</artifactId>
+            <version>2.2.2</version>
+        </dependency>
+        <dependency>
+            <groupId>org.mybatis.spring.native</groupId>
+            <artifactId>mybatis-spring-native-core</artifactId>
+            <version>0.1.0-SNAPSHOT</version>
+        </dependency>
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <optional>true</optional>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+## Changelog
+- 2022-03-01 21:43:12 - 

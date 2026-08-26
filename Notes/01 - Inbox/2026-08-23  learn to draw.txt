@@ -1,0 +1,35 @@
+# 2026-08-23 | learn to draw
+
+I bought some pencils and sketchbooks and paper 
+I bought a book called keys of drawing 
+---
+Here's a script I wanna look at 
+![file](2026-08-23%20%20learn%20to%20draw_attachments/POWERSV21.doc)
+
+---
+
+
+Comics Experience Script Archive hosts dozens of published scripts from mainstream comics, featuring work by writers like Brian Michael Bendis, Neil Gaiman, Geoff Johns, Grant Morrison, Kelly Sue DeConnick, and Brian K. Vaughan. You can download the exact script text, compare it against the published issue, or draw your own completely original layouts from it.
+Where to Find Practice Scripts
+- **Published mainstream scripts:** Check out the **Comics Experience Archive** or **Scripts & Scribes**. You can pick up full scripts for *Y: The Last Man* #18, *Powers* #1, *DMZ*, or *The Invisibles*. [Scripts - Comics Experience](https://comicsexperience.com/scripts/)
+- **Short, original scripts:** Sites like **WritingBubbles.com** offer free 4-page self-contained scripts across multiple genres (sci-fi, horror, slice-of-life) specifically written for artists looking to build sample portfolio pages.
+- **Indie practice samples:** Writer Antony Johnston (*Wasteland*, *Julius*) hosts several free full-length graphic novel scripts on his site formatted specifically for artist practice.
+Standard Full-Script Layout
+Mainstream comic scripts generally follow a "full-script" standard, specifying page counts, panel breakdowns, visual descriptions, and dialogue/captions:
+**PAGE 1**
+**PANEL 1**
+Wide shot. A rain-slicked city alleyway at night. Neon signs reflect off puddle-filled asphalt. A solitary figure in an oversized coat stands beneath a buzzing streetlight, looking down at an envelope in their hands.
+**CHARACTER:**
+I knew the drop was going to be messy... but not like this.
+**PANEL 2**
+Close-up on the character’s hands opening the wax seal on the envelope.
+**SFX:**
+*CRACKLE*
+How to Approach Page Rendering
+1. **Break down the script:** Read the full page text before drawing anything to identify the key focal point of each panel.
+2. **Thumbnails first:** Draw small, loose 2x3-inch panel layouts on scrap paper to figure out camera angles, character placement, and eye movement across the page.
+3. **Pencil & Letter placement:** Block out where word balloons will go *before* committing to detailed drawing so the text doesn't cover up important artwork.
+4. **Inking & Tones:** Move to final inks, blacks, and shading once the underlying page composition is solid.
+
+## Changelog
+- 2026-08-23 18:33:51 - 

@@ -1,0 +1,43 @@
+# 2025-12-09 | how to setup Stripe for java developers
+
+[Stripe Login | Sign in to the Stripe Dashboard](https://dashboard.stripe.com/acct_1ScJCSQdw5joIjym/test/billing/setup)
+[Build a pre-built subscription page with Stripe Checkout | Stripe Documentation](https://docs.stripe.com/billing/quickstart?lang=java)
+
+here are some graalvm native image hints i got claude code to develop that, once ive got a working integration, i'll certainly need to revisit 
+
+
+![file](2025-12-09%20%20how%20to%20setup%20Stripe%20for%20java%20developers_attachments/StripeJavaRuntimeHints.java)
+
+here's the code: [Page not found · GitHub · GitHub](https://github.com/coffee-software-show/2025-12-09-stripe-integration) (it's private atm)
+
+---
+i need the `stripe` cli to test webhooks 
+
+[Install the Stripe CLI | Stripe Documentation](https://docs.stripe.com/stripe-cli/install)
+i did `stripe login` and got 
+
+```
+Your pairing code is: idol-neat-finer-winner
+This pairing code verifies your authentication with Stripe.
+Press Enter to open the browser or visit https://dashboard.stripe.com/stripecli/confirm_auth?t=JQajHI3tjOpgvfCvBBn4ZkcQ3MAZuinq (^C to quit)
+> Done! The Stripe CLI is configured for Josh Long sandbox with account id acct_1ScJCSQdw5joIjym
+
+Please note: this key will expire after 90 days, at which point you'll need to re-authenticate.
+```
+
+i did this on december 9th, 2025 
+
+now i can trigger webhooks 
+
+`stripe listen --forward-to localhost:4242/webhook`
+
+or 
+
+`stripe trigger payment_intent.succeeded` 
+
+---
+also, there's https://dashboard.stripe.com/webhooks 
+
+## Changelog
+- 2025-12-09 0:4:14 - i have a ton of resources for stripe, lets see if we can make 'em work 
+- 2025-12-09 9:1:16 - im trying to get a working implementation going. 

@@ -1,0 +1,26 @@
+# 2023-04-03 | send this to the lady on LinkedIn on behalf of vmware
+Hi Josh. hope you’re doing well.
+Quick update - Oscar Lopez is working on nailing down the dates with VW (in Berlin or Wolfsburg) and SEAT Code (Barcelona). I’ll let you know as soon as the dates are confirmed.
+And here’s the suggested note to send on LinkedIn  to https://www.linkedin.com/search/results/all/?fetchDeterministicClustersOnly=true&heroEntityKey=urn%3Ali%3Afsd_profile%3AACoAAADEAQoBeeJtwwmcizG_UOdrgyi9PvPeHQE&keywords=lynn%20longo&origin=RICH_QUERY_TYPEAHEAD_HISTORY&position=0&searchId=fda0a355-6d04-4f84-bc17-f4232c091140&sid=q1r. Feel free to adapt as you see fit:
+
+“Dear Lynn,
+
+I hope this message finds you well. My name is Josh Long, and I’m a SPRING Developer Advocate within VMware.
+
+I had the pleasure of exchanging messages with Oscar Lopez (https://www.linkedin.com/in/oscareduardolopezmedina/) who transitioned last year from the Volkswagen Group to the VMware Tanzu team. He’s still very impressed about the amazing journey full of challenges and success opportunities he had with the Volkswagen Group and also the great work you’re doing with CARIAD.
+
+I’ll be visiting Germany in mid-May and wanted to ask you if you’d like to meet. I’m already working with Oscar to present at a SPRING Advocate day with developers from the Software Developer Center in Wolfsburg/Ingolstadt/Berlin on May 15th or 16th. I’d be thrilled to visit CARIAD and exchange ideas about software development with you and your team.
+
+If you wonder why we should meet:
+SPRING, as you certainly know, is a widely-used Java-based framework that enables users to develop robust, scalable, and high-performing applications. With Spring, you can leverage existing Java knowledge to develop applications faster while taking advantage of a broad range of libraries and tools that help us create reliable, easy-to-maintain applications that are production-ready.
+
+In conjunction with our VMware Tanzu Portfolio, we have developed a powerful platform that assists us in managing the complete software development life cycle, from application building and testing to deployment and scalability.
+
+Thank you for your time. Looking forward to hear from you and connect with you
+Josh”
+
+Thank you!
+
+## Changelog
+- 2023-04-03 8:27:36 - 
+- 2023-04-03 11:58:14 - sent

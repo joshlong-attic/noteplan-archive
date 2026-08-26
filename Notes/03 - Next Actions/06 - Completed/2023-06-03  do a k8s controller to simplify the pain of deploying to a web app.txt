@@ -1,0 +1,8 @@
+# 2023-06-03 | do a k8s controller to simplify the pain of deploying to a web app
+
+Maybe it could be called `WebProcess` and another one for batch/background workloads called `Process`?
+
+I need to figure out how to get a static IP setup on GKE automatically. Is there an API I can use? A CRD? Id love to just have the code install the static Ip for me and then it's up to me to configure Gandi. Although, even therer, is there an API? 
+
+## Changelog
+- 2023-06-03 18:17:14 - 

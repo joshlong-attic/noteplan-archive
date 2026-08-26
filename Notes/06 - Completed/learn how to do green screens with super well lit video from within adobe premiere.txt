@@ -1,0 +1,17 @@
+# 2022-03-01 | learn how to do green screens (with super well lit video) from within adobe premiere.
+
+Perhaps then I can avoid needing to go to adobe after effects just for green screen and color correction?  
+
+
+
+Im so confused. 
+
+I deleted any gs footage and tried to re-export. Its now moving so quickly that its already halfway done. And this despite the fact that the pre-rendered video is like 135gb! Ive got another 4m to go. Its already been around 4m since the export started. 
+
+I did another export 
+
+
+The other possibility is that the export would go a lot faster, even with full adobe dynamic link, if I tried this on the Mac with the intel chip, because adobe after effects isn't yet native on M1 architecture. 
+
+## Changelog
+- 2022-03-01 21:41:30 - 

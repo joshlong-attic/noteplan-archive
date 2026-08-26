@@ -1,0 +1,7 @@
+# 2022-10-23 | Install plug-in to default maven
+
+[GitHub - maciejwalkowiak/start-spring-io-default-maven-extension: Chrome extension that switches default build tool to Maven at start.spring.io](https://github.com/maciejwalkowiak/start-spring-io-default-maven-extension)
+
+## Changelog
+- 2022-10-21 0:49:31 - this is gonna be an amazing addition to my talks 
+- 2022-10-23 14:37:7 - done

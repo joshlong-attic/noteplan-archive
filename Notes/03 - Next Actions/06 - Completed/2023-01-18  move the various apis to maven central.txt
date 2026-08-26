@@ -1,0 +1,7 @@
+# 2023-01-18 | publish the following dependencies to maven central 
+* [x] `com.joshlong`:`template-spring-boot-starter`  @done(2023-02-05 13:49)
+* [x] `com.joshlong`:`lucene-spring-boot-starter` @done(2023-02-05 15:19)
+Upgrade them to Boot 3.x and make sure to change their autoconfig declarations 
+
+## Changelog
+- 2023-01-18 17:24:4 - 

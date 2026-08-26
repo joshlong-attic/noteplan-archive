@@ -1,0 +1,27 @@
+# 2026-06-18 | CS | Spring for builders video 
+
+
+* Multitenancy
+	* [x] arconia + oauth
+	* dividing ur data (tenant per (db/schema/table/row))
+- MCP
+- GraalVM or Leyden 
+- Opentelemtry support talking to some nice third party SaaS like Honeycomb 
+- Spring session 
+- Spring cache
+- Okta
+- Pgvector 
+- Cloudfoundry 
+- Stripe 
+- Graalvm
+- multitenancy
+
+———————————————
+The Value & Growth Pick: Honeycomb
+If you want to actually use distributed tracing to solve hard bugs fast without breaking the bank, Honeycomb is the industry darling for startups.
+ Why it’s great for startups: They are entirely built around the concept of "high cardinality" (e.g., querying logs by a specific user ID, shopping cart ID, or code version). Their query engine is incredibly fast.
+ The Startup Perk: Honeycomb offers a notoriously generous free tier (up to 20 million events per month) and highly predictable pricing after that. Unlike older legacy tools, they don't punish you with complex feature add-ons; you pay for data volume.  
+ OTel Stance: 100% native. They encourage you to use the standard OpenTelemetry SDKs directly.
+ ———————————————
+## Changelog
+- 2026-06-18 0:46:21 - 

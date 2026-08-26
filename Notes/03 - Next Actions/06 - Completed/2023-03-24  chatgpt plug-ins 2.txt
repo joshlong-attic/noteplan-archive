@@ -1,0 +1,12 @@
+# 2023-03-24 | chatgpt plug-ins 
+
+Do a livestream that writes a plug-in for chat gpt https://youtu.be/mpnh1YTT66w https://openai.com/blog/chatgpt-plugins
+
+I signed up for chatgpt plus, enabling chatgpt 4 access. I registered for th wait list on both starbuxman@gmail.com and joshlong.com emails 
+Here 's a sample plugin from openai https://github.com/openai/chatgpt-retrieval-plugin.git 
+
+https://platform.openai.com/docs/plugins/introduction
+https://platform.openai.**com/docs/plugins/introduction**
+
+## Changelog
+- 2023-03-24 15:46:20 - 

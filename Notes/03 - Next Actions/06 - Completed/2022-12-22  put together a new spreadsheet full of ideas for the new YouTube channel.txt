@@ -1,0 +1,53 @@
+# 2022-12-30 | CS CoffeeSoftware YouTube channel launch
+
+Apparently I own this domain: https://www.youtube.com/@coffeesoftware which is mapped to josh@joshlong.com so lets just use that.
+
+Make sure to hook people into the videos within the first 30 seconds of the video: "in this video we're going to see how to turbocharge your Github Actions pipeline" 
+
+Or something like that.
+
+Mr Beast said something awesome: "it's _much easier_ to create one video that gets 5 million views than to create 500 that get 10,000 views." That is, quality over quantity. It matters.
+
+How Beluga grew his channel to 4 million in just 3 months [How Beluga Gained 4 Million Subscribers in 3 Months (Genius Strategy)](https://youtu.be/c5-3gotpgz8)
+	- Lots of great notes here
+	- The videos are short (less than five minutes) and quick and force people to stay engaged for th e while thing 
+	- Theyre so fast that people hae to rewind which improves their average viewing session duration (good for algorithm) 
+	- The thumbnails leave an unanswered question prompted (often with an imagined Discord conversation between someone and the protagonist.) 
+		- Could we achieve the same thing with Slack?? :) 
+		- The thumbnails also show things from the perspective of the audience (eg, a screen thats relatable in some app on the iPhone that weve all hit before) 
+
+## to develop 
+- I need an intro (let’s not do this)
+- I need music (ditto)
+- I need a font (MVB margin)
+- I need animations to set sections off (no; gonna go fast with these videos; dont want sections. Less than 10 mins)
+- I need like/subscribe animations (got it)
+- I need a masthead (got it)
+- I need a credits slide for closing out the episodes  (nope; they can just look at the yt channel)
+- i need a thumbnail motif 
+- I need an animation to convey the passage of time (nope; that’s just a cut)
+
+
+## social 
+- https://www.youtube.com/@coffeesoftware
+- ive got the coffeesoftware.com domain and ive got the following email josh@coffeesoftware.com (proton mail) 
+- I own the following github org: https://github.com/coffee-software-show/ 
+- I need to setup a site; for now ill build something to look at the yt channel and post to joshlong.com and to my @coffee_software twitter handle 
+
+## courses 
+- intro to messaging with spring 
+- kubernetes native java 
+- 
+
+## ideas 
+ https://docs.google.com/spreadsheets/d/1wwS8DIThGDwkwGtsQYtbFjNmBZlxDgCk_evLSbxJ9Wg/edit#gid=0
+
+## key things 
+- I wont worry about green screens 
+- i dont need to continue wearing the same spring t-shirt, necessarily , but I can
+- I need to design new design language (like popups, intro animation, a closing title card, etc.) see a typical episode of Linus Tech Tips.
+- I need to register a Youtube channel and come up with a name! 
+
+## Changelog
+- 2022-12-22 1:13:42 - I want this to start jan 1 2023
+- 2022-12-30 2:22:19 - there's a discussion around shorts, in particular [[2022-12-29 |  strategies for making effective Youtube shorts]]

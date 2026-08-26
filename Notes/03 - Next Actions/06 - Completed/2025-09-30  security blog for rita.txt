@@ -1,0 +1,23 @@
+# 2025-09-30 | security blog for rita
+
+
+### passes r for asses
+or:
+### secure and easy: pick both with spring security 
+
+
+* passwords are a common thing 
+* but theyre not necessarily a good thing
+* in fact in some jurisdictions theyre considered harmful (EU, USA, etc)
+* in this post were going to look at how, if u must, to handle and deploy passwords 
+* then were going to look at ways to avoiud them all together 
+* but first, lets look at a simple spring security application 
+* hit the spring initializr, choose spring auth server, web, and graalvm
+* hit generate and then open the proejct in ur favorite IDE
+* here's teh code for a trivial starter application. (include inMemoryUserDetailsManager, a single user, an httpauthorization rules locking down everything, httpbasic, forms, and of course a simple httpcontroller we want to access using '/')
+* start the program (if nothing else, u can use `mvn spring-boot:run`)
+* hit localhost:8080/, enter josh/pw. voila! ur authenticated. 
+* but obvioisly this uses usre/pws. u dont want passwords in ur source code, and u certainly dont want plaintext passwords. 
+
+## Changelog
+- 2025-09-30 21:24:29 - rita asked me to write something for the ol blog and/or maybe do a video. she even suggested a listacle. maybe i could do a listacle but i dont wanna. can i just do a blog? 

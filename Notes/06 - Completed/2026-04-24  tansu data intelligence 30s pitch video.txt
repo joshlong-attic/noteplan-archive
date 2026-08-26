@@ -1,0 +1,20 @@
+# 2026-05-01 | tansu data intelligence 30s pitch video
+
+---
+for context, here is the email from burt about theTDI pitch:Data is critical to our success.  It’s a fundamental pillar of Tanzu’s AI story, working hand in hand with Tanzu Platform and applications. While we have a thriving data business (a third of our revenue, and quite sticky), the full scope of its value is currently internalized by only a few people, and even then, many lack the complete Tanzu Data Initiative narrative.To get us all “data literate”, I’d like everyone to create their own 30-second TDI elevator pitch.  Here’s how:
+- [Watch Ivan’s presentation](https://broadcom.zoom.us/rec/share/re_La6uk0GgOqsqXXIn83zeRaINDq81ha1Ffm_5gz5SRtLt757ZNdDCYQCW1Keng.mdlBMeeSB2wGoW_R), where he explains TDI in detail to the core sales team
+- Password: w8KEBh^m
+- Record a zoom presentation
+- Send it to your manager.
+Deadline is end of Q2 (May 1).  You are welcome (encouraged) to use AI, but don’t skip on watching the main upfront parts (40 mins) of Ivan’s presentation and internalizing TDI.  Internalization is the whole point, not the actual pitch recording.
+---
+![image](2026-04-24%20%20tansu%20data%20intelligence%2030s%20pitch%20video_attachments/Screenshot%202026-04-30%20at%2012.18.55.png)
+
+
+
+
+---
+
+## Changelog
+- 2026-04-24 12:4:8 - this is due **May 1 2026**! 
+- 2026-05-01 14:17:19 - done

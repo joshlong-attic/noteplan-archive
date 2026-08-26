@@ -1,0 +1,15 @@
+# 2023-02-08 | CS | rest vs graphql
+
+## rest
+- built for the long term 
+- content negotiation 
+- hypermedia
+- filters (proxies) 
+
+## graphql 
+- everything is json anyway might as well default it
+- schema 
+- simple verbs
+
+## Changelog
+- 2023-02-08 21:38:32 - talking to kumarsen about his use cases 

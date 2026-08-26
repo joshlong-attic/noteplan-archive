@@ -1,0 +1,8 @@
+# 2026-06-18 | CS | 2026 spring boot tutorial 
+
+The code is [GitHub - coffee-software-show/2026-tutorial: Hi Spring fans! In this installment we look at _everything_! · GitHub](https://github.com/coffee-software-show/2026-tutorial)
+
+I want to do basics, security, then in each focused thing ill take it to secure 
+
+## Changelog
+- 2026-06-18 0:53:39 - 

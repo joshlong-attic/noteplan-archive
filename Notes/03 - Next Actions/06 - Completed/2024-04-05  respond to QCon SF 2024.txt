@@ -1,0 +1,110 @@
+# 2024-04-05 | respond to QCon SF 2024 
+
+
+## outline 
+
+
+### start.spring.io 
+- Incepting a new project 
+- Git-Clone-Run with Docker Compose
+- Data-Oriented Programming
+- Data 
+- HTTP
+
+###  Extending Spring Boot
+- Auto-configuration 
+- building out a starter
+
+### Modular Monoliths 
+- Simplicity Scales 
+- Decoupling with Events
+- External Events
+
+### Microservices
+- Messaging
+- Security with the Spring Authorization Server  
+- Spring Cloud Gateway to introduce a UI
+
+### Production Ready Features
+- the Spring Boot Actuator
+- Virtual Threads
+- GraalVM 
+
+
+## here's what they sent me
+
+Hi Josh, 
+
+Hope all is well! 
+
+Sorry for the delayed response - things got a bit hectic with QCon London. 
+
+I will update the website with your picture and bio from the website provided early next week, for a full-day training session. As soon as you have a working title/abstract, we can add that as well. We can change the information at any time before the conference, so if you have a base before next week, we can add that as well. 
+
+Thanks for your patience and look forward to working with you on QCon SF!
+
+All the best, 
+
+---
+
+Danny Latimer <danny@c4media.com>
+
+
+Hi Josh, 
+
+I hope all is well! 
+
+Dio mentioned that he reached out to you on March 15th about the workshop as well and said you were interested. I just wanted to touch base and see if there have been any developments or progress regarding the proposal of a title and abstract. Would you be able to send in a picture/bio as well? 
+
+To give a bit more info on the sessions: 
+
+For a full-day training session, we would provide the following. This is per session, so if there are two speakers, the conditions are the same as if there were only one speaker. We would be able to provide a travel stipend and hotel for one speaker. If you have any other questions, please let me know and I’d be happy to answer as soon as possible. 
+
+C4Media’s Commitment to a Training Session
+
+Honorarium: 
+QCon will pay a guaranteed flat fee for each training session (1): 
+A guaranteed $550 stipend for a Half-Day Training Session
+A guaranteed $1100 stipend for a Full-Day Training Session
+
+Bonus: 
+In addition to the guaranteed fee, QCon offers a variable bonus based on performance, Criteria to meet before the performance bonus is paid (BOTH criteria a. & b. must be met to be eligible):
+Quantity: minimum average attendance of 20 or more in the training session (2)
+Quality: minimum average green ratings 80% or higher (3) 
+Bonus Amount:
+Half-day training session bonus: $35 per paying attendee for any attendee over the minimum of 20 attendees (The bonus pays from attendee # 21 > X)
+Full-day training session bonus: $70 per paying attendee for any attendee over the minimum of 20 attendees (The bonus pays from attendee # 21 > X)
+Hotel & Travel: 
+A flat travel stipend (depending upon region) will be provided to help cover the cost of travel for 1 speaker (you book your own travel and we will pay you the stipend within 2 weeks after the conference). Morgan, our Program Manager, will be in contact to provide an exact amount based on location.
+For Speakers traveling outside of the Bay Area, 2 hotel nights paid for by us & booked by us at Hyatt Regency San Francisco - 5 Embarcadero Center, San Francisco, California, USA, 94111 (the hotel nights that we are paying for have to be on the nights directly before/after your presentation. QCon only covers standard room & tax).
+Extra Value:
+Invitation to a pre-conference speaker training webinar.
+3-Day conference pass to QCon San Francisco 2024, allowing full 3-day access. A $3,190 value.
+Class Supplies:
+Software & Platforms: 
+Should your Training Session depend on the use of fee-based licenses that must be purchased for each student as a prerequisite of class participation, please contact us for approval prior to confirming your Training Session.
+If attendees need to download any software or programs for the session, this needs to be communicated no less than 2 weeks before the conference. Everything must be fully downloaded at home or at work during the days before the conference starts. Hotel WiFi cannot not support large downloads and a Speaker depending on participants to download large files at the beginning of the workshop will set the workshop up for failure.
+QCon will cover up to $50 of custom supplies per class (including but not limited to post-it notes, pens, markers, handouts, photocopies, etc)
+If QCon is requested to purchase those class supplies, orders have to be submitted no later than 30 days before the start of the conference (by October 21, 2024).
+QCon’s standard room set-up includes: projector & screen, lectern & microphone, flipchart with paper & markers.
+
+
+Notes for all Training Sessions:
+The fee that QCon pays for a Training Session is “per Training Session”. For co-presented Training Sessions, QCon only pays one Training Session fee and only covers the agreed-upon hotel and travel for one speaker (please check with the QCon speaker manager if you need clarification)
+The attendance count in a half-day Training Session is the number of paying attendees who are physically present in the room in the morning. The average attendance in a full-day Training Session is calculated as the average of paying attendees physically present in the morning and afternoon.
+Ratings are determined via a Post-Training Session survey
+Training Session room sizes (which vary) are assigned by the QCon organizers based on attendee demand. Room size will limit the maximum number of attendees that can sign up for any specific Training Session. Please contact the speaker manager for details.
+
+Work Permit
+
+Speaker hereby confirms that they are legally allowed to work in the USA (this requires Speaker to be either a citizen or have a valid work permit for the USA and that Speaker is hence allowed to accept the above-mentioned Training Session fee under the laws of the USA.
+
+If this works for you, please let me know and we can continue with the logistics of the Workshop and onboarding process. 
+
+All the best, 
+
+.danny 
+danny@c4media.com
+
+## Changelog
+- 2024-04-05 15:23:50 - they want me to submit an abstract; got this in my starbuxman@gmail.com addy

@@ -1,0 +1,11 @@
+# 2023-01-18 | upgrade `developer-advocacy/joshlong-api ` to Spring Boot 3
+
+There are several trivial things you'll need to do: 
+
+- Upgrade the starters that I built that in turn need to support Spring Boot 3 (why I'm at it, I may as well publish everything to Maven Central) 
+- upgrade the Kubernetes `ingress.yml` and `certififact.yml` (see what I just finished doing to `joshlong-site` and its K8s resources 
+
+At this point everything should continue to work on the JRE. It might be worth investigating whether I could use GraalVM native images, however. 
+
+## Changelog
+- 2023-01-18 18:11:43 - it's using Spring Boot 2.7

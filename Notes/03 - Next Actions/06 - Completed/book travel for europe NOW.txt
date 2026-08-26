@@ -1,0 +1,39 @@
+# 2023-01-06 | book travel for early 2023
+* [x] jfokus 
+- kotlin conf / devoxx france / utrecht jug [[2023-01-05 | Book travel for Kotlin Conf see speaker email]]
+- bulgaria show 
+- France jug tour with Laurent 
+- India trip with Asir 
+- Denver jug in june (see tweet thread with Raible and ward) 
+
+## note from kotlin conf about booking travel that theyll reimburse 
+raveller invitation for KotlinConf 2023
+We would like to invite you to book travel for KotlinConf 2023 by clicking here.
+
+For KotlinConf this year, we are using a self-service booking system for making travel arrangements. Please use the link above to find your preferred flight! We kindly ask you to book your tickets well ahead of time to guarantee a reasonable price.
+
+Unless you have a separate agreement, KotlinConf is happy to cover travel expenses in economy class:
+
+For speakers from Europe – up to €600.
+
+For speakers outside of Europe – up to €1,500.
+
+If you’re hosting a workshop, we recommend arriving in Amsterdam by April 11. Otherwise, you may arrive any time before the Speakers’ Dinner, which starts at 6:30 pm on April 12.
+
+Please note: We can ONLY cover flights that have been booked via Speaker.Travel – flights booked outside of this system cannot be reimbursed.
+
+Accommodation
+
+KotlinConf covers up to 3 nights at the speakers’ hotel if you’re giving a talk and up to 4 nights at the speakers’ hotel if you’re hosting a workshop. If you wish to stay longer, additional nights can be booked through this form but at your own expense. The rate is €355.00 per night, including breakfast and taxes. Please note that rates and taxes may be subject to change at the time of KotlinConf. If you wish to find alternative accommodations for any extra nights, you’re welcome to do so.
+
+Please fill out the form even if you do not need a hotel room!
+Click here to open Questionnaire 
+The speakers' hotel is the DoubleTree by Hilton Amsterdam Centraal Station.
+If you have any concerns or questions, please contact us at speakers@kotlinconf.com.
+Super-simple conference speaker flight booking. Copyright © SpeakerTravel (Caribou) - All rights reserved.
+
+![file](book%20travel%20for%20europe%20NOW_attachments/KOTLINCONF2023-XDUNN-1-pdf.pdf)
+
+## Changelog
+- 2023-01-06 1:27:8 - 
+- 2023-01-06 1:51:40 - got a speaker email from kotlin conf with some details

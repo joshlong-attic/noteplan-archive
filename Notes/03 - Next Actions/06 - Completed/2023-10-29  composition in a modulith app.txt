@@ -1,0 +1,14 @@
+# 2023-10-29 | composition in a modulith app
+
+There are different options depending on context and the relationship of the modules:
+
+- If both aggregates live in the same module or the referred to one lives in an upstream module, one could simply resolve the related one via provided Java API. An order with line items could resolve product details via a catalog, create a view specific model (simple records often do the trick) and render that.
+- If you have that, you could also think about duplicating data that you’d need to look up later into the source aggregate. For example, the product description could be copied into the line item when the latter is added to the order, so that you don’t have to look up the product aggregate when showing the order. Often this even correlates with other requirements of the model. A “late resolution” of the product details will resolve in a change of the product description to leak into the display of the order, which might be unintended. Same goes for prices.
+- If the module relationship is inverted things get more complicated: let’s say the inventory knows about products but we want to show the current stock on the product details page. We cannot look up the current stock from the product module as that would introduce a cyclic dependency. The approach I usually see is that the UI / API of the catalog includes a link to the stock (/inventory/{productId}) in their responses and the client then resolves those asynchronously. In an HTMX application the template could be rendered with an hx-get="…" hx-trigger="load" to then resolve the stock via a separate request, which the inventory could answer with an HTML snippet being inluded in the web page then.
+- A third option would be to create a third module that depends on the other two, resolves the aggregates and creates a composed view / JSON response.
+
+All that said, I get this question often and I think it‘s slightly misguided. Naturally, trying to decompose a system and “being able to arbitrarily query across different aggregates” are opposing forces. Also, while the latter is a great tool when designing applications that flexibility is not needed at runtime as the set of views is basically fixed by the developers implementing particular views. Just as you don’t need the full power of SQL at runtime, but actually primarily fire an established set of queries over and over again. If that flexibility was needed, we‘d probably ship our customers a phpMyAdmin. Or a Java port of that to not be legally liable for cruelty.
+
+## Changelog
+- 2023-10-30 0:5:8 - 
+- 2023-10-29 17:47:2 - i got a great response from oliver on, basically, how do i depend one thing on the other. 

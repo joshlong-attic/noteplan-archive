@@ -1,0 +1,10 @@
+# 2026-07-12 | home network setup 
+
+Download **Eero** to administer the WiFi. For some reason it’s not tied to my Starbuxman@coffeesoftware.com Amazon account. So sign in using phone number - 818 422 0276 
+
+Once that’s all done u need to download the **Starling Home Hub** which connects google nest to Apple home 
+
+Make sure you authenticate with google (starbuxman@gmail.com)
+
+## Changelog
+- 2026-07-12 13:3:0 - writing it all down for posterity

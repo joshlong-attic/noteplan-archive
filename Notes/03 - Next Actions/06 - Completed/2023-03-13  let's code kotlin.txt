@@ -1,0 +1,8 @@
+# 2023-03-13 | let's code: kotlin
+
+## coroutines 
+- great example from _Programming Kotlin_: "In general, we can eat and listen in parallel, but we eat and speak concurrently."
+- 
+
+## Changelog
+- 2023-03-13 0:32:4 - I need to figure out a nice way to think about coroutines 

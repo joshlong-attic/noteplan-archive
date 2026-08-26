@@ -1,0 +1,4 @@
+# 2022-02-09  | bday party at 6pm Sunday the 6th of February 
+
+action: go to my birthday party 
+outcome: inebriation 

@@ -1,0 +1,14 @@
+# 2022-10-12 | Meeting on South East Asia Trip 2022
+
+## Kuala Lumpur, Malaysia 
+Theyre worried the polling data might land too close to the 11/11 date I was supposed to speak there. So maybe the Bangkok date is transposed with the MY date? 
+
+
+## Bangkok , Thailand 
+- community even at evening 6-8 pm 
+- meeting with a customer to talk about Spring Cloud Gateway; they're using Apigee 
+- they want to show basic Azure Spring Apps stuff 
+
+
+## Changelog
+- 2022-10-12 17:16:26 - im on a call with folks re: Bangkok : Heikal (guest), Hope Chaiwattanayon, Ivan Wong, Yong Keong Lim

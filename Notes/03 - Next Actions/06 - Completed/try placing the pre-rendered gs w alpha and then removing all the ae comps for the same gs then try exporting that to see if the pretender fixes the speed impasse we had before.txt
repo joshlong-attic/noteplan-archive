@@ -1,0 +1,40 @@
+# 2022-03-01 | try placing the pre-rendered gs w/ alpha and then removing all the ae comps for the same gs then try exporting that to see if the pretender fixes the speed impasse we had before 
+
+
+TLDR: After Effects isn't optimized for M1. So, either use pre-rendered videos OR do the effects in Premiere Pro. I did the green screen on the same 135gb video and it exported in 13m! All 45m! It had all the other AE animations. Just not the green screen. It even had the introduction greenscreen! 
+
+---
+
+Latest : doesn't work. The only way around this problem is to do the green screen from within Adobe Premiere or to pre-render it 
+
+im trying to export the original video with all adobe dynamic link AE compositions in place and no changes but im running on the intel machine. I started the export 2022-02-12 @ 3:49 lets see if its completed by the time I wake up. but it would be very good news to know that I could ge tit to render within a reasonable amount of time. I dont mind waiting all night if it means it'll get done and I can keep my adobe dynamic link! 
+
+Its like 5% after 7m and it says there's 3h32m left to encode. Who knows tho. It might turn around sooner than it thinks 
+
+2022-02-12 04:20 - its 37m into it and has 1h20m to go. Its chugging right along on the intel. So, next time, if im doing AE, im exporting on the intel.  
+
+2022-02-12 0441 - its 58m in and theres 1h56m left 
+
+2022-02-12-0452 - I started an export from my M1 Mac of the original premiere pro project, but running on apple m1 not intel. If premiere pro beta and ae beta are to be believed, this should be done rendering on my M1 in 33m (05:26)
+
+Deleted the AE comp from the premiere pro project. It should not exist at all. 
+
+Ok I kicked off an export 2022-02-12 02:56, lets see how long it takes to complete (or if it completes).  
+It worked. It took <8m to export the entire damn video! The only problem was that I had the green screen for 1h! but if I used the pre-rendered bit with an alpha channel that it took 8m! Not even breaking a sweat! For a 47 min long video! Wtf!!  
+
+Im rerunning the export with the green screen done IN adobe premiere instead of adobe after effects and so far its sailing. So I think the cure is going to be to just either using the intel for AE or simply avoid AE for hours-long special effects things like that  
+
+
+
+
+Im so confused. 
+
+I deleted any gs footage and tried to re-export. Its now moving so quickly that its already halfway done. And this despite the fact that the pre-rendered video is like 135gb! Ive got another 4m to go. Its already been around 4m since the export started. 
+
+I did another export 
+
+
+The other possibility is that the export would go a lot faster, even with full adobe dynamic link, if I tried this on the Mac with the intel chip, because adobe after effects isn't yet native on M1 architecture. 
+
+## Changelog
+- 2022-03-01 21:37:9 - 

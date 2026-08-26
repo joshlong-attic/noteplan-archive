@@ -1,0 +1,70 @@
+# 2024-05-26 | Italian language refresher 
+
+In Italian, pronouns are divided into several categories: personal, possessive, demonstrative, interrogative, relative, reflexive, and indefinite pronouns. Here are the main types with their pronunciations:
+
+### Personal Pronouns
+**Subject Pronouns:**
+1. **io** (I) - pronounced [ˈi.o]
+2. **tu** (you - singular informal) - pronounced [tu]
+3. **lui/lei/Lei** (he/she/you - singular formal) - pronounced [lui/lei/ˈlɛi]
+4. **noi** (we) - pronounced [noi]
+5. **voi** (you - plural) - pronounced [voi]
+6. **loro** (they) - pronounced [ˈlo.ro]
+
+**Direct Object Pronouns:**
+1. **mi** (me) - pronounced [mi]
+2. **ti** (you) - pronounced [ti]
+3. **lo/la** (him/her/it) - pronounced [lo/la]
+4. **ci** (us) - pronounced [tʃi]
+5. **vi** (you - plural) - pronounced [vi]
+6. **li/le** (them) - pronounced [li/le]
+
+**Indirect Object Pronouns:**
+1. **mi** (to me) - pronounced [mi]
+2. **ti** (to you) - pronounced [ti]
+3. **gli/le/Le** (to him/to her/to you formal) - pronounced [ʎi/le/ˈlɛi]
+4. **ci** (to us) - pronounced [tʃi]
+5. **vi** (to you - plural) - pronounced [vi]
+6. **gli** (to them) - pronounced [ʎi]
+
+### Possessive Pronouns
+1. **mio/mia/miei/mie** (my/mine) - pronounced [ˈmi.o/ˈmi.a/ˈmjɛi/ˈmjɛ]
+2. **tuo/tua/tuoi/tue** (your/yours) - pronounced [ˈtu.o/ˈtu.a/ˈtwɔi/ˈtwɛ]
+3. **suo/sua/suoi/sue** (his/her/its) - pronounced [ˈsu.o/ˈsu.a/ˈswɔi/ˈswɛ]
+4. **nostro/nostra/nostri/nostre** (our/ours) - pronounced [ˈnɔ.stro/ˈnɔ.stra/ˈnɔ.stri/ˈnɔ.stre]
+5. **vostro/vostra/vostri/vostre** (your/yours) - pronounced [ˈvɔ.stro/ˈvɔ.stra/ˈvɔ.stri/ˈvɔ.stre]
+6. **loro** (their/theirs) - pronounced [ˈlo.ro]
+
+### Demonstrative Pronouns
+1. **questo/questa/questi/queste** (this/these) - pronounced [ˈkwɛ.sto/ˈkwɛ.sta/ˈkwɛ.sti/ˈkwɛ.ste]
+2. **quello/quella/quelli/quelle** (that/those) - pronounced [ˈkwɛl.lo/ˈkwɛl.la/ˈkwɛl.li/ˈkwɛl.le]
+
+### Interrogative Pronouns
+1. **chi** (who) - pronounced [ki]
+2. **che/cosa** (what) - pronounced [ke/ˈko.za]
+3. **quale** (which) - pronounced [ˈkwa.le]
+4. **quanto/quanta/quanti/quante** (how much/how many) - pronounced [ˈkwan.to/ˈkwan.ta/ˈkwan.ti/ˈkwan.te]
+
+### Relative Pronouns
+1. **che** (that, which, who) - pronounced [ke]
+2. **cui** (whom) - pronounced [kui]
+3. **il quale/la quale/i quali/le quali** (which) - pronounced [il ˈkwa.le/la ˈkwa.le/i ˈkwa.li/le ˈkwa.li]
+
+### Reflexive Pronouns
+1. **mi** (myself) - pronounced [mi]
+2. **ti** (yourself) - pronounced [ti]
+3. **si** (himself/herself/itself/themselves) - pronounced [si]
+4. **ci** (ourselves) - pronounced [tʃi]
+5. **vi** (yourselves) - pronounced [vi]
+
+### Indefinite Pronouns
+1. **qualcuno** (someone) - pronounced [kwalˈku.no]
+2. **nessuno** (no one) - pronounced [nesˈsu.no]
+3. **tutti** (everyone) - pronounced [ˈtut.ti]
+4. **niente** (nothing) - pronounced [ˈnjɛn.te]
+5. **qualcosa** (something) - pronounced [kwalˈko.za]
+
+These pronouns are essential in everyday Italian conversation and understanding their pronunciation helps in effective communication.
+
+## Changelog
+- 2024-05-26 14:43:44 - 

@@ -1,0 +1,21 @@
+# 2022-06-09 |  bootiful podcast with Cora Iberkleid
+
+Follow up with her here https://vmware.slack.com/archives/DCFKYNZB8/p1653970538511879 
+
+## Introduction 
+
+- Springone Tour Toronto 
+- we are developers Berlin 
+- lost luggage 
+- Luke Shannon 
+- ms marvel 
+
+## Title 
+Kubernetes legend and friend Cora Iberkleid on Tanzu, Cartographer, and more 
+
+## Description 
+Hi, Spring fans! In this installment, Josh Long (@starbuxman) talks to Kubernetes legend and fellow Tanzu Developer Advocate Cora Iberkleid (@ciberkleid) about Kubernetes and Cartographer supply chains
+
+## Changelog
+- 2022-05-30 21:6:49 - she agreed while we were at Spring IO
+- 2022-06-08 10:28:3 - we recorded today

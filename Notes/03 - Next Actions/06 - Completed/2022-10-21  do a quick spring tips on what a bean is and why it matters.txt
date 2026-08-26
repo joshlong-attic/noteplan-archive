@@ -1,0 +1,9 @@
+# 2024-06-16 | do a quick spring tips on what a bean is and why it matters
+
+Javabeans, factorybeans, beans, beandefinitions, etc 
+
+Maybe I could show the original 
+
+## Changelog
+- 2022-10-21 19:4:52 - had this idea last night 
+- 2024-06-16 20:25:14 - This came out a few months ago 

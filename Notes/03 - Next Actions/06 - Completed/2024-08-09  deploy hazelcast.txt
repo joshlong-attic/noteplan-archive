@@ -1,0 +1,22 @@
+# 2024-08-20 | deploy hazelcast
+
+i need to test that i can use it as an offload cache for the `Map`-cached data in `mogul`.  https://docs.hazelcast.com/hazelcast/5.5/clients/java#using-map-with-java-client
+
+i need to support more granular read throughs going to hazelcast first and then postgres second. also, i need to purge the cache of data in a more granular. i shouldnt have to reload the world just because one podcast was deleted.
+
+you can easily deploy to Kubernetes: https://docs.hazelcast.com/hazelcast/5.5/tutorials/kubernetes 
+
+heres an example of running an embedded hazlecast from a long time ago https://hazelcast.com/blog/how-to-use-embedded-hazelcast-on-kubernetes/
+
+surely this is better? 
+https://hazelcast.com/resources/caching-spring-boot-microservices-kubernetes/
+
+does the client - work in graalvm? looks like it might work: https://www.graalvm.org/native-image/libraries-and-frameworks/#footnote-1
+
+https://docs.hazelcast.com/hazelcast/5.5/clients/java
+
+![file](2024-08-09%20%20deploy%20hazelcast_attachments/Caching_SpringBoot_Microservices_with_Hazelcast_in_Kubernetes.pdf.html)
+
+## Changelog
+- 2024-08-09 0:11:4 - 
+- 2024-08-20 11:40:47 - nevermind; if there's an issue it can be fixed with redis.

@@ -1,0 +1,18 @@
+# 2023-01-02 | CS | programming the pipeline with JGit and the official Kubernetes CLI 
+
+Show how to build programs using these apis to react to externalities (and maybe each other) efficiently 
+
+Use spring boot 
+
+Use graalvm native images with spring boot 3 aot and the native hints support 
+
+Maybe I could show the custom hints I wrote for kubernetes 
+Maybe I could show the JGit GitTemplate I built? Not sure if it'd really add much for folks though 
+
+Are there opportunities for these things to work together?  
+
+I could show using AWS lambda + graalvm native app to respond to events on github and do something interesting, eg, maybe build a k8s controller that also listens for github web hooks and then spins up something on kubernetes (a discord server?) 
+
+
+## Changelog
+- 2023-01-02 21:47:12 - 

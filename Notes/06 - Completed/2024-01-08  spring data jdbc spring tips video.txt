@@ -1,0 +1,7 @@
+# 2024-01-08 | spring data jdbc spring tips video
+
+## Spring Tips: Spring Data JDBC
+Hi, Spring fans! In this installment, Josh Long looks at the fantastic Spring Data JDBC project, which is one of the easiest and most powerful ways to leverage JDBC in a Spring Boot application. #postgresql #java #springboot #jdbc #architecture #code #java21 
+
+## Changelog
+- 2024-01-08 19:19:16 - i finished editing it; but now i've got to get it uploaded

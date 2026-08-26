@@ -1,0 +1,25 @@
+# 2022-08-15 | look into timescaledb
+
+It’s a TSDB on top of Postgresql (what’s not to love?)
+
+Gonna hack w Christoph (Noctarius ) on the 15th. He just joined them as their DA. We’re gonna do a podcast and write some code together and prep for a spring tips video 
+
+---
+gcndqdfp0k7d5q6k
+postgres://tsdbadmin@ertggpz677.c67293xe7l.tsdb.cloud.timescale.com:38515/tsdb?sslmode=require 
+
+Look into Postgres materialized views 
+---
+
+What if I want to use Micrometer to send metrics to Timescale?  Use Promscale https://timescale.com/promscale  
+
+---
+What is the PostgreSQL `with ... as ` construct in PostgreSQL?  
+
+
+
+## Changelog
+- 2022-08-08 9:22:17 - Christophe just joined this company 
+- 2022-08-15 0:12:53 - talking to christoph
+- 2022-08-15 2:12:10 - error had to disconnect ! It froze and so I need to go back and make sure to clean out the end of the second half of the penultimate recording 
+- 2022-08-15 2:42:3 - chris engelbert gave me an introduction tonight. it looks amazing

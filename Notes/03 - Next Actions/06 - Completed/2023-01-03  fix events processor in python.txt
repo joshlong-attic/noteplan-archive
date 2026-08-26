@@ -1,0 +1,11 @@
+# 2023-01-03 | fix events processor in python
+
+https://github.com/developer-advocacy/appearances-processor
+
+First, get it working for 2023. *done* 
+
+Then, get it working on Kubernetes (some other day) 
+
+## Changelog
+- 2023-01-03 12:52:35 - it needs to read from the new spreadsheet https://docs.google.com/spreadsheets/d/1yDncpc9Yoscj28tWsGcuMWH50oIEGIG0JfC2O9RQA7U/edit#gid=1846618081
+- 2023-01-03 14:31:9 - it's live!

@@ -1,0 +1,10 @@
+# 2022-09-29 | reach out to `kubernetes-client/java` team about boot 3 aot
+
+on github and suggest a new AOT module using Boot 3 to make working w/ k8s easier in a GraalVM situation 
+This is the repo https://github.com/kubernetes-client/java 
+
+Let's see what they say
+
+## Changelog
+- 2022-09-29 0:9:19 - i should prototype AOT hints for their existing autoconfig. Maybe would provide an AOT `*-starter` or something? 
+- 2022-09-29 12:16:19 - I filed an issue https://github.com/kubernetes-client/java/issues/2398

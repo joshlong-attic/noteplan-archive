@@ -1,0 +1,13 @@
+# 2023-06-03 | spring bites needs to be migrated
+
+Im going to move this all to my custom domain springtips.io. the problem is that right now that domain is hosted on godaddy and I want it on gandi.net so heres the authorization code from goddady that I need to use in gandi.net: `H/7VV#p1p9$,(15F` . godaddy also adds: if need help with your transfer, call us at `1-480-505-8877`.
+
+For now just to get things going ill use springtips.com 
+
+
+
+
+
+## Changelog
+- 2023-06-02 16:43:14 - 
+- 2023-06-03 15:8:45 - this is done but right now everything is at mini.springtipslive.com

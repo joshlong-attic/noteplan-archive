@@ -1,0 +1,38 @@
+# 2022-03-17 | Bootiful Podcast : Elastic's Felix Barnsteiner 
+
+- elastic 
+- add Felix’s elastic link to show notes for his episode
+*****
+- Thanks for the chat, Josh. Do you know when this will be published? Afterwards I noticed that I forgot to tell you about https://www.elastic.co/guide/en/ecs-logging/overview/current/intro.html which makes log onboarding easier and https://www.elastic.co/blog/from-distributed-tracing-to-distributed-profiling-with-elastic-apm to get slow methods to show up in the trace. 
+- add https://aka.ms/ads/JoshLong 
+
+
+*****
+## opening 
+
+- Hi, Spring fans! 
+- Eldin Ring 
+- nice day by the bay 
+- spring time is here between now and the next time we talk! 
+- https://www.lisenbyretirement.com/the-main/quick-answer-when-does-spring-officially-start.html <-- see this for info about when spring starts astronomically and meteorologically 
+- timezones! The us senate just voted to dismiss the nightmare fuel that is timezones! Heres hoping things get better asap  
+*****
+## text 
+
+https://elastic.co/
+
+### Elastic's Felix Barnsteiner on APM for Spring Developers 
+
+Hi, Spring fans! In this installment, Josh Long (@starbuxman) talks to [Elastic](https://www.elastic.co/)'s [Felix Barnsteiner](https://www.elastic.co/blog/author/felix-barnsteiner) about APM for Spring developers. Thank you Microsoft for sponsoring [the hosting for the show](https://www.microsoft.com/en-us/dev-community/Event/Register?eventId=JoshLongspodcast_FfDAe4gp4U1x&ocid=aid3038567)
+- [make log onboarding easier. Start here.](https://www.elastic.co/guide/en/ecs-logging/overview/current/intro.html )
+- [use this to make slow methods show up in traces](https://www.elastic.co/blog/from-distributed-tracing-to-distributed-profiling-with-elastic-apm) 
+
+# add Felix’s elastic link to show notes for his episode
+
+Thanks for the chat, Josh. Do you know when this will be published?
+Afterwards I noticed that I forgot to tell you about  and https://www.elastic.co/blog/from-distributed-tracing-to-distributed-profiling-with-elastic-apm to get slow methods to show up in the trace. 
+
+ 
+
+## Changelog
+- 2022-03-17 14:39:15 - publishing the episode today 

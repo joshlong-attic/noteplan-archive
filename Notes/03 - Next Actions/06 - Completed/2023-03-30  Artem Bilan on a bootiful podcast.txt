@@ -1,0 +1,17 @@
+# 2023-03-30 | Artem Bilan on a bootiful podcast
+
+## title 
+
+Spring Integration lead Artem Bilan on the latest-and-greatest in Spring Integration 
+## description 
+
+Hi, Spring fans! In this installment Josh Long (@starbuxman) talks to Spring Integration lead Artem Bilan (@artem_bilan) about the latest and greatest in Spring Integration. Spring Integration makes it easier to connect an increasingly larger ecosystem of disparate services and systems. 
+
+SHOW NOTES:
+- I wrote an e-book on AOT and GraalVM support in Spring Boot 3 https://bit.ly/springboot3-graalvm-ebook
+- did u see that Spring Tips video I did last week on Vaadin? https://www.youtube.com/watch?v=nyR-qzj7O3w&list=PLgGXSWYM2FpPw8rV0tZoMiJYSCiLhPnOc&index=1
+- Check out this roving 1 hour tour of Spring Boot 3 over on the Jetbrains channel https://www.youtube.com/watch?v=Y2gZz8-yK7Y
+- I did a 6m video looking at Spring Boot for the impatient on my channel https://www.youtube.com/watch?v=WJutdzX9hl0
+
+## Changelog
+- 2023-03-30 10:17:28 - 

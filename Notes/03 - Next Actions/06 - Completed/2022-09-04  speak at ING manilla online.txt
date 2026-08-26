@@ -1,0 +1,23 @@
+# 2022-09-04 | speak at ING manilla online
+Hi Josh,
+
+As discussed here is the draft agenda for ING Tech Meetup @Manilla, Ph; I hope you can make the below date and time, is the below topic for you to present online to Engineers?
+
+Tech Meetup @Manilla, Philippines, 22nd Sept 2022
+
+Pizza/Drinks (20 minutes)              17:30 :18:00
+Welcome from ING                          18:00: 18:05
+Speaker ING - Sanjay Chandak      18:05: 18:35
+Topic - What’s new in Java 17 	
+Speaker from Spring - Josh Long  18:40: 19:30
+Topic - Kubernetes Native Java 	
+Quiz and prizes                                19:30: 20:00
+Drinks                                                20:00: 20:30
+
+Thanks, and waiting for your confirmation on the above tentative agenda.
+
+Thanks
+Sanjay Chandak
+
+## Changelog
+- 2022-09-04 13:26:0 - 

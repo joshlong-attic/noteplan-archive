@@ -1,0 +1,7 @@
+# 2024-05-04 | submit expense report for devoxx france 2024 to broadcom
+
+i created a folder under `~/Drive/todo-submit-expense-report-for-devoxx-fr-2024` with expense receipts and the hotel folio 
+
+## Changelog
+- 2024-04-21 14:5:38 - the problem is that i can't submit it untiil they open up the new expense reporting system. sadness.
+- 2024-05-04 15:36:15 - I’m adding all expenses incurred this month to the list 

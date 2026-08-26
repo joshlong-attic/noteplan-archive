@@ -1,0 +1,16 @@
+# 2023-11-08 | respond to Arnaud heritier about setting up a meeting
+
+## things I could show them 
+
+- java 21
+- data oriented programming 
+- testcontainers 
+- postgresql
+- spring moduliths 
+- spring ai  
+- 
+
+## Changelog
+- 2023-10-31 14:3:46 - 
+- 2023-11-07 21:9:29 - we're meeting tonight at 23:30 hurray 
+- 2023-11-08 23:18:57 - We did this last night at 11:30 pm California time

@@ -1,0 +1,419 @@
+# 2024-02-06 | Spring Boot Testjars demo script
+
+* https://github.com/spring-projects-experimental/spring-boot-testjars/tree/main/samples
+* https://raw.githubusercontent.com/spring-projects-experimental/spring-boot-testjars/main/samples/oauth2-login/src/test/resources/testjars/authorizationServer/application.yml
+
+## demo 
+- use a web app to show a message with thymeleaf
+- add another microservce to return a message and then render that in the thymelea app with `restclient`
+- use testjars to avoid having to manulaly starting the service up
+- what about security? what about spring authorization server
+- add that and then configure openid connect 
+- then we realize our rest service isnt protected as a resource server 
+- then add that. 
+- point auth server to the 
+
+## messages-webapp 
+- start.spring.io (web, and thymeleaf, and gradle, and java 21)
+```
+package com.example.messageswebapp;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+
+import java.util.Map;
+
+@Controller
+@SpringBootApplication
+public class MessagesWebappApplication {
+
+    @GetMapping("/")
+    String index(Map<String, Object> attrs) {
+        attrs.put("message", "Hello Spring Boot");
+        return "index";
+    }
+
+    public static void main(String[] args) {
+        SpringApplication.run(MessagesWebappApplication.class, args);
+    }
+
+}
+
+
+``` 
+
+and add a `src/main/resources/templates/index.html`
+
+```
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:text="${message}">
+   a message which will never render
+</div>
+</body>
+</html>
+
+```
+
+run this. it works. great. but things are getting complicated. lets refactor out to a microservice. hello `messages-api`
+
+## messages-api 
+- new spring boot project using just `web` 
+- add 
+```
+package com.example.messagesapi;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ResponseBody;
+
+import java.util.Map;
+
+
+@Controller
+@ResponseBody
+@SpringBootApplication
+public class MessagesApiApplication {
+
+    @GetMapping("/hello")
+    Map<String, String> hello() {
+        return Map.of("message", "hello, Spring Boot!");
+    }
+
+    public static void main(String[] args) {
+        SpringApplication.run(MessagesApiApplication.class, args);
+    }
+
+}
+
+```
+
+
+Note that we will have a problem because we didn't specify a port! We know we should correct this, but we don't. It'll make people miserable just watching me drive off a cliff. 
+
+## messages-webapp
+back to the lab again:
+refactor the code as follows to introduce a RestClient dependency on the new messages-api 
+
+```
+package com.example.messageswebapp;
+
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.core.ParameterizedTypeReference;
+import org.springframework.http.client.JdkClientHttpRequestFactory;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.client.RestClient;
+
+import java.net.URI;
+import java.util.Map;
+import java.util.Objects;
+
+@SpringBootApplication
+public class MessagesWebappApplication {
+
+
+    public static void main(String[] args) {
+        SpringApplication.run(MessagesWebappApplication.class, args);
+    }
+
+}
+
+
+@Controller
+class WebappController {
+
+
+    private final RestClient http = RestClient.builder()
+            .requestFactory(new JdkClientHttpRequestFactory())
+            .build();
+
+    private final URI uri;
+
+    public WebappController(@Value("${messages-api.url}") URI uri) {
+        this.uri = uri;
+    }
+
+    @GetMapping("/")
+    String index(Map<String, Object> attrs) {
+
+        var messageFromApi = Objects.requireNonNull(this.http
+                        .get()
+                        .uri(this.uri)
+                        .retrieve()
+                        .toEntity(new ParameterizedTypeReference<Map<String, String>>() {
+                        })
+                        .getBody())
+                .get("message");
+        
+        attrs.put("message", messageFromApi);
+        return "index";
+    }
+
+
+}
+```
+
+add the following to the build: 
+```
+testImplementation 'org.springframework.experimental.boot:spring-boot-testjars:0.0.1'
+
+``` 
+
+add a new property for the url in `application.yml` (*not* `application.properties`!)
+```
+messages-api:
+  url: 'http://localhost:9090/hello'
+
+```
+
+
+
+this is the default value but we may want to change it dynamically as we spin this up. (foreshadow)
+
+Then create a test-main method  à la Testcontainers: 
+
+```
+package com.example.messageswebapp;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.test.context.TestConfiguration;
+import org.springframework.context.annotation.Bean;
+import org.springframework.experimental.boot.server.exec.CommonsExecWebServerFactoryBean;
+import org.springframework.experimental.boot.test.context.DynamicProperty;
+import org.springframework.experimental.boot.test.context.EnableDynamicProperty;
+
+@TestConfiguration(proxyBeanMethods = false)
+@EnableDynamicProperty
+public class TestMessagesWebappApplication {
+
+    @Bean
+    @DynamicProperty(name = "messages-api.url", 
+         value = "'http://localhost:'+port +'/hello'" )
+    static CommonsExecWebServerFactoryBean messagesApi() {
+        return CommonsExecWebServerFactoryBean
+                .builder()
+                .mainClass("org.springframework.boot.loader.launch.JarLauncher")
+                .classpath(classpath -> classpath.files("../messages-api/build/libs/messages-api-0.0.1-SNAPSHOT.jar"));
+    }
+
+    public static void main(String[] args) {
+        SpringApplication
+                .from(MessagesWebappApplication::main)
+                .with(TestMessagesWebappApplication.class)
+                .run(args);
+
+    }
+}
+
+```
+
+
+so now run the test main method and marvel at the fact that there are now not one but _two_ tomcats running in the same process space. sacrilege! nb: we have a random port! 
+also: nb that we're using a relative path. this demo assumes all code is in the same folder adjacent to each other. 
+
+
+## messages-webapp as oauth client
+
+lets change the app to be an oauth client 
+
+
+```
+	implementation 'org.springframework.boot:spring-boot-starter-oauth2-client'
+```
+ 
+change the `src/main/resources/application.yml` to be:
+
+
+```
+messages-api:
+  url: 'http://localhost:9090/hello'
+
+spring:
+  security:
+    oauth2:
+      client:
+        registration:
+          spring:
+            scope: openid,profile
+            client-id: spring
+            client-secret: secret
+        provider:
+          spring:
+            issuer-uri: http://127.0.0.1:9000
+```
+
+
+- let's now add the spring authorization server to the testjar main method 
+```
+
+    @Bean
+    @OAuth2ClientProviderIssuerUri
+    //@DynamicProperty(name = "messages-api.url", value = "'http://localhost:'+port +'/hello'" )
+    static CommonsExecWebServerFactoryBean authorizationServer() {
+        return CommonsExecWebServerFactoryBean
+                .builder()
+                .defaultSpringBootApplicationMain()
+                // nb: this ultimately creates a maven dependency and syncs the dependency with the spring-boot version on the classpath
+                .classpath(classpath -> classpath.entries(springBootStarter("oauth2-authorization-server")));
+    }
+
+```
+NB: the bean name is `authorizationServer`. so add a folder and file in the messages-webapp called `src/test/resources/testjars/authorizationServer/application.yml` (why yaml or whyAML?)
+
+this is the configuration for the auth server itself! Nb: were _not_ creating a standalone spring authorization server jar. no need anymore. just a simple classpath depdendency. if u wanna be more robust, you could do what we did with the mesages api and configure that. 
+
+```yaml
+spring:
+  security:
+    user:
+      password: password
+    oauth2:
+      authorizationserver:
+        client:
+          oidc-client:
+            registration:
+              client-id: "spring"
+              client-secret: "{noop}secret"
+              client-authentication-methods:
+                - "client_secret_basic"
+              authorization-grant-types:
+                - "authorization_code"
+                - "refresh_token"
+              redirect-uris:
+                - "http://localhost:8080/login/oauth2/code/spring"
+              scopes:
+                - "openid"
+                - "profile"
+```
+
+ONE last thing: _add_  (in addition to the existing testjars dependency, which you should totally not remove)
+
+```
+testImplementation ('org.springframework.experimental.boot:spring-boot-testjars:0.0.1') {
+        capabilities {
+            requireCapability("org.springframework.experimental.boot:spring-boot-testjars-maven")
+        }
+    }
+
+```
+
+run this and itll protect the webapp but the resource server is still naked and afraid. need to turn it into a resoruce server. 
+
+## messages-api
+- add `implementation 'org.springframework.boot:spring-boot-starter-oauth2-resource-server'` to the classpath for `messages-api`
+- Refactor Java code to use the `Principal`: 
+```
+
+package com.example.messagesapi;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ResponseBody;
+
+import java.security.Principal;
+import java.util.Map;
+
+
+@Controller
+@ResponseBody
+@SpringBootApplication
+public class MessagesApiApplication {
+
+    @GetMapping("/hello")
+    Map<String, String> hello(Principal principal) {
+        return Map.of("message", "hello, " + principal.getName() + "!");
+    }
+
+    public static void main(String[] args) {
+        SpringApplication.run(MessagesApiApplication.class, args);
+    }
+
+}
+
+
+```
+
+
+## messages-webapp
+
+now we need to tell messages-webapp the issuer-uri for the resource server (the api) that we're standing up 
+
+refactor the `messagesApi` bean thusly:
+
+```java
+
+    @Bean
+    @DynamicProperty(name = "messages-api.url", value = "'http://localhost:'+port +'/hello'" )
+    static CommonsExecWebServerFactoryBean messagesApi(@Qualifier("authorizationServer") CommonsExecWebServerFactoryBean authorizationServer) throws Exception {
+        var authzPort = authorizationServer.getObject().getPort();
+        var map = Map.of("spring.security.oauth2.resourceserver.jwt.issuer-uri", "http://127.0.0.1:" + authzPort);
+        return CommonsExecWebServerFactoryBean
+                .builder()
+                .addSystemProperties(map)
+                .mainClass("org.springframework.boot.loader.launch.JarLauncher")
+                .classpath(classpath -> classpath.files("../messages-api/build/libs/messages-api-0.0.1-SNAPSHOT.jar"));
+    }
+
+
+```
+
+lets refactor the oauth client code to use the injected oauth access token to make the call to the oauth resource server 
+
+```java
+
+@Controller
+class WebappController {
+
+    private final RestClient http = RestClient.builder()
+            .requestFactory(new JdkClientHttpRequestFactory())
+            .build();
+
+    private final URI uri;
+
+    public WebappController(@Value("${messages-api.url}") URI uri) {
+        this.uri = uri;
+    }
+
+    @GetMapping("/")
+    String index(Map<String, Object> attrs, @RegisteredOAuth2AuthorizedClient("spring") OAuth2AuthorizedClient client) {
+
+        var token = client.getAccessToken().getTokenValue();
+
+        var messageFromApi = Objects.requireNonNull(this.http
+                        .get()
+                        .uri(this.uri)
+                        .headers(h -> h.setBearerAuth(token))
+                        .retrieve()
+                        .toEntity(new ParameterizedTypeReference<Map<String, String>>() {})
+                        .getBody())
+                .get("message");
+
+        attrs.put("message", messageFromApi);
+        return "index";
+    }
+
+
+}
+```
+
+## Extra 
+
+We are doing the authorization server to make it easier. 
+You could of course use Thea same mechanism as we did for the messages-api jar.
+Theyre going to add support for downloading the message-api from maven repositories as opposed to just resolving the local jar 
+Even if ur just using Okta or something u can treat SAS as a test dependency like folks treat H2 
+
+
+
+## Changelog
+- 2024-02-06 10:54:13 - 

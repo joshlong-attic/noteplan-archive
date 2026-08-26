@@ -1,0 +1,87 @@
+# 2024-05-03 | spring tips: virtual threads demystified 
+
+in this demo im going to steal from other people, shamelessly. i want to talk about virtual threads a bit. 
+thank you cora iberkleid! im stealing, shamelessly, from here. 
+
+## jose paumard demo
+first, i will steal from José Paumard.
+
+i can do this one blindfolded 
+
+## cora's demo 
+then I will steal from Cora Iberkleid, who works on the same team as I do and is one of my top 2 favorite people on the team, excluding myself. just, an all time legendary presenter and mind and teacher and engineer and person.
+
+she presented this as part of a keynote for springone 2023
+### start.spring.io
+* this relies on https://httpbingo.org which we need to synthesize waiting. were going to use /delay/{n}
+* add `actuator`, add `web`, add `testcontainers`
+
+*production code*
+```
+
+    private final Logger log = LoggerFactory.getLogger(getClass());
+
+    @Bean
+    RestClient restClient(RestClient.Builder builder, @Value("${httpbin.url}") String url) {
+        return builder.baseUrl(url).build();
+    }
+
+    @Bean
+    RouterFunction<ServerResponse> routerFunction(RestClient restClient) {
+        return route()
+                .GET("/{seconds}", request -> ok()
+                        .body(request(restClient, "/delay/" + request.pathVariable("seconds")))
+                )
+                .build();
+    }
+
+
+    private Map<String, Object> request(RestClient restClient, String resolvedUrl) {
+        log.debug("resolved url: {}", resolvedUrl);
+        var result = restClient
+                .get()
+                .uri(resolvedUrl)
+                .retrieve()
+                .toEntity(String.class);
+        log.debug("{} on {}", result.getStatusCode(), Thread.currentThread());
+        return Map.of("done", true);
+    }
+
+```
+
+*test code*
+```
+ 	
+    static void runBootApplication(boolean virtualThreadsEnabled) throws Exception {
+        var port = 8080;
+        var httpbin = new GenericContainer<>("mccutchen/go-httpbin")
+                .withAccessToHost(true)
+                .withExposedPorts(port)
+                .waitingFor(new WaitAllStrategy());
+        httpbin.start();
+
+        //
+        var threads = Integer.toString(Runtime.getRuntime().availableProcessors());
+        System.setProperty("server.tomcat.threads.max", threads);
+        System.setProperty("jdk.virtualThreadScheduler.maxPoolSize", threads);
+
+        //
+        System.setProperty("spring.threads.virtual.enabled", Boolean.toString(virtualThreadsEnabled));
+        //
+        var url = "http://" + httpbin.getHost() + ":" + httpbin.getMappedPort(port);
+        System.setProperty("httpbin.url", url);
+        SpringApplication.run(DemoApplication.class);
+    }
+
+    public static void main(String[] args) throws Exception {
+        runBootApplication(true);
+    }
+
+```
+
+*demo script*
+on the command line 
+`oha -c 20 -n 60 --no-tui http://localhost:90980/3`
+
+## Changelog
+- 2024-05-03 11:39:43 - 

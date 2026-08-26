@@ -1,0 +1,35 @@
+# 2025-09-08 | write "Just Use PostgreSQL" foreword
+
+
+![file](2025-08-27%20%20write%20Just%20Use%20PostgreSQL%20foreword_attachments/v6.md)
+
+---
+![file](2025-08-27%20%20write%20Just%20Use%20PostgreSQL%20foreword_attachments/just-use-postgresql-v3.docx)![file](2025-08-27%20%20write%20Just%20Use%20PostgreSQL%20foreword_attachments/just-use-postgresql.docx)
+
+
+----
+
+
+- this is a weird book for me to write since im mostly known for my jvm programming languages (java, kotlin) and spring work, _not_ postgresql! im a developer. 
+- ive written a zillion apps against postgresql, but never had to manage/deploy it. the last time i wore a pager for a SQL database was before 2010, and it was primarily for MySQL.
+- ive never deployed and managed my own postgresql for any sort of scale. dont get me wrong. i bet i could do it. im pretty handy with a kubernetes operator these days. im sure i could find the right recipe that would let me run the thing just so to handle small to medium scale. if i needed ot. 
+- but i _don't_ need to. thats the thing. 2010, u may have noticed, is about when the cottage industries around cloud stuff started blooming. 
+- thats when i started noticing all these other big bets on cloud one level removed from AWS. sure, they built on AWS, but they werent AWS.. And yet they weres till successful. it started to become pretty convenient to find hosts or SaaS offerings that would scale and manage a postgresql database for me.
+- todo: find timelines for heroku, cloudfoundry (PG was one of the first data services there) , yugabyte, heroku postgresql, google cloud, aws rds for postgresql, supabase, nova, etc. 
+- nowawdays there a ton of different ways to run postgresql. for the entire time ive wanted to run PostgresQL, i could do so without having to actually run it. im a big believer that u should never build or run that for which you cant charge. im not in the business of selling postgresql.
+- and there are a ton of different ways to run postgresql _at scale_ too! noaways, there are entire teams dedicated rto preserving what people love about postgresql while rebuilding on cloud layer primitives that give it bottomless size, horizontal scalability, partitioning, etc.
+- would i build the next google on it? eh. probably not. but i might with some of the postgresql variants, like yugabyte built by the same people who built apache cassandra and hbase! 
+- one of the reasons people have laways loved Postgresql is tha its an extraordinarily well decomposed engine. there are different frontends, backends, programmign langauages, etc. not to mention countless plugins and modules. postgresql can do ANYTHING. 
+- its one of the best SQL databases, but - and you probably already know this if ur holding this book in ur grubby hands - its also a very fine graph database, timeseries database, message queue,  graphql server, geospatial database, JSON document and XML database, etc. its a veritable swiss army knife! why hasnt somebody bult a corkscrew plugin tho? how cool woudl that be? 
+- postgresql is a one-stop show for almost all of mya pplications state. i said 'almost' just as a hedge ahainst the haters, "well akshually.." dont `pg notify` me! 
+- it's catnip for a developer like me. its got everything! 
+- i love postgrsql and have always loved it. ever since i realized MySQL went 4 versions shipping the MyIASM DB engine by default and that it quietly both accepted DDL specifying constrants and foreign keys and all that but completed ignored it, i knew there had to be something better.
+- to be fair, i knew it even before that. i just couldnt really play with it. postgresql is one of the main reasons i learned to daily drive a linux distro. in the begining, there was no windwos build of postgresql. not until version 8. when it finally shipped it meant that tons of folks could easily get started with it 
+- 
+- postgres 8 and windows was a turning point for developers. 
+- then docker came along and it almost didn't matter.
+
+## Changelog
+- 2025-08-27 19:45:18 - just use postgres preface
+- 2025-09-08 18:13:36 - the latest is v6.md 
+- 2025-09-08 18:30:8 - sent to Denis 

@@ -1,0 +1,7 @@
+# 2023-02-04 | CS | blaze persistence 
+
+https://persistence.blazebit.com/documentation/1.6/core/manual/en_US/#getting-started
+https://twitter.com/piotr_minkowski/status/1612476870993350656?s=46&t=0UdQe5R8Qbe1bNzy3zog8g
+
+## Changelog
+- 2023-02-04 2:14:45 - looks to be an awesome wrapper around JPA complete with an awesome fluid DSL and projection mapping

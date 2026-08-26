@@ -1,0 +1,12 @@
+# 2023-11-28 | could I finally delver that all-in-one experience for this-week-in, by integrating AI
+
+## To Do 
+ * AI composition 
+ * Boot 3.2
+ * Tags 
+ * Integration with my new blog pub hub
+
+## Changelog
+- 2023-11-28 4:36:5 - image u login, it has ur bullet points. U click ‘compose’ and it fills in the markdown template, letting u edit. Once ur done, paste the result in the text box and then click analyze to have AI rewrite/smooth over/grammar check your changes. It could even propose a summary and then a tweet
+- 2023-11-28 4:37:56 - This is delivered as a suite of services on k8s, but what if we exposed an optinal support for the blog hub thing ijm gonna build. Thus configured, the contents would get published automatically to whatever blog we configure in the hub.
+- 2023-11-28 12:43:24 - ive added all of this to gitub issues for the projects; will move this to archives. Can't do anythign with it now

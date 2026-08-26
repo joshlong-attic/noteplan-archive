@@ -1,0 +1,18 @@
+# 2026-02-11 | record spring for builders 
+
+- OAuth with okta 
+- Stripe 
+- Spring session 
+- Graphql or rest
+- Crunchydb for postgresql
+- Other OAuth like Wordpress 
+- Cloudfoundry for deployments and SSL 
+- Actuator otel dynatrace or something 
+- Elastic for search 
+- Devtools 
+- mcp + oauth (does okta support dynamic client registration?) [Dynamic Client Registration - Auth0 Docs](https://auth0.com/docs/get-started/applications/dynamic-client-registration)
+
+
+
+## Changelog
+- 2026-02-11 13:6:19 - 

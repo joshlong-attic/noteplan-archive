@@ -1,0 +1,4 @@
+# 2023-01-15 | turn the maven/gradle dependency management BS into a Coffee Software video 
+
+## Changelog
+- 

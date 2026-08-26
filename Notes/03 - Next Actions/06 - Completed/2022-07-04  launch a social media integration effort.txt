@@ -1,0 +1,14 @@
+# 2022-08-03 | ingest YouTube videos
+
+- we need to do a lot of different things related to social media 
+- I want to start with the Spring Tips videos and their presence on YouTube, Twitter, LinkedIn
+	- (X) build a Spring Batch thing to periodically pull in all the new Spring Tip entries in the spreadsheet (via their exposed endpoint in GraphQL under api.joshlong.com/graphql ) to then write it all to a DB table. If there are _new_ records, publish a message over RabbitMQ and then trigger a batch job to....
+	- (X) ...periodically poll the YouTube API to get the likes/views for all the Spring Tips videos and then enrich the aforementioned tables 
+	- ...then build a bot to analyze the most liked / commented on videos and then schedule them for promotion on Twitter/LinkedIn 
+	- ...also, build a bot to find the least liked / commented on videos 
+- Ideally, this bot would find all the stats for _all_ the spring.io/video YouTube videos, and to keep track of in which playlist they appear
+
+## Changelog
+- 2022-07-04 19:34:57 - I want to launch this 
+- 2022-07-04 23:38:8 - I found some useful samples to learn how to use the YouTube API https://github.com/googleapis/google-api-java-client-services 
+- 2022-08-03 20:25:24 - This is done

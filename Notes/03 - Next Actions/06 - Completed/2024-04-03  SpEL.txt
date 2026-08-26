@@ -1,0 +1,43 @@
+# 2024-04-03 | SpEL
+
+the spring expression language  is riven by the genius of andy clement https://github.com/spring-projects/spring-framework/commits/main/?author=aclement
+
+see this change when he removed antlr https://github.com/spring-projects/spring-framework/commit/886739f1d83bd82e3e68074c45b8b6514f36bcdc but it was subversion
+
+
+## some of the basics
+- history:
+	- ognl 
+	- jsp el
+	- jsf el 
+	- jboss el 
+	- spel in 2009 / spring framework 3 
+	- 
+- where it's used 
+	- spring integration messaging headers
+	- spring security 
+	- in `@Value("#{}")` expressions
+- what it can do
+	- evaluate expresssions given a context
+	- call methods
+	- literal expressions (math)
+	- access properties, arrays, lists, and maps
+	- create literal arrays, lists, maps 
+	- do relational conditionals 
+	- do logical operations
+	- string operations
+	- assignment 
+	- type expressions( ?) 
+	- ternary, elvis, and safe-navigation operators 
+	- collection projection
+	- collection selection
+- advanced 
+	- it can be compiled 
+	- it can be compiled and instrumented for graalvm 
+	- 
+##
+
+
+## Changelog
+- 2024-04-03 9:9:17 - 
+- 2024-04-03 9:11:55  - the canonical reference is here https://docs.spring.io/spring-framework/reference/core/expressions.html

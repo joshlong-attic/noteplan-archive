@@ -1,0 +1,15 @@
+# 2022-10-20 | Asir Selvasingh on a Bootiful Podcast
+
+I record the episode here [[2022-09-30 | podcast with Asir Selvasingh]]
+
+## title 
+Microsoft's Asir Selvasingh on Azure Spring Apps, Java at Microsoft, application security, and more 
+
+## description 
+Hi, Spring fans! In this installment, Josh Long (@starbuxma) talks to his friend, Microsoft's Asir Selvasingh (@asirselvasingh) about Azure Spring Apps, Java at Microsoft, Spring, application security and more 
+
+## introduction 
+I just winged it 
+
+## Changelog
+- 2022-10-20 11:52:8 - I need to publish this episode today

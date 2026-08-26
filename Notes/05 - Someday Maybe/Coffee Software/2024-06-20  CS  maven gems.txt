@@ -1,0 +1,14 @@
+# 2024-06-20 | CS | maven gems 
+
+I got this from spring cloud Marcin who got it from Devoxx PL 2024 
+
+Maven hidden gems
+
+`fr.jcgay.maven:maven-profiler` for profiling 
+
+`dependency:analyze` to find unused deps (ignoredUnusedDependency)
+
+Build cache for maven - `maven-build-cache-extension`
+
+## Changelog
+- 2024-06-20 15:51:37 - Some maven gems

@@ -1,0 +1,14 @@
+# 2023-01-29 | use linkfree
+
+[LinkFree - connect to your audience with a single link](https://linkfree.eddiehub.io)
+
+Here's the QuickStart 
+
+https://linkfree.eddiehub.io/docs/quickstart
+
+linkfree.eddiehub.io/joshlong
+
+## Changelog
+- 2023-01-27 9:15:0 - 
+- 2023-01-28 17:5:37 - I sent this for their consideration; need a review https://github.com/EddieHubCommunity/LinkFree/pull/4184
+- 2023-01-29 9:58:7 - it's live! https://linkfree.eddiehub.io/joshlong

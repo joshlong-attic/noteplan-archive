@@ -1,0 +1,21 @@
+# 2024-04-21 | workshop outline for qcon 2024
+
+---
+Hi Josh, 
+
+Hope all is well! 
+
+Sorry for the delayed response - things got a bit hectic with QCon London. 
+
+I will update the website with your picture and bio from the website provided early next week, for a full-day training session. As soon as you have a working title/abstract, we can add that as well. We can change the information at any time before the conference, so if you have a base before next week, we can add that as well. 
+
+Thanks for your patience and look forward to working with you on QCon SF!
+
+All the best, 
+
+---
+
+Danny Latimer <danny@c4media.com>
+
+## Changelog
+- 2024-04-21 14:20:45 - i need to get a more fullsome outline to danny 

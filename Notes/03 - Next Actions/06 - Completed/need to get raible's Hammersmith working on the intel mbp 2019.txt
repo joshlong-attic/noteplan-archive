@@ -1,0 +1,6 @@
+# 2023-11-07 | need to get raible's Hammerpoon working on the intel mbp 2019
+
+Hammer spoon can be an alternative to shiftit as a window manager 
+
+## Changelog
+- 2023-11-07 21:11:48 - coming back to this almost two years later: I detailed how to fix it here [joshlong-site](https://joshlong.com/jl/blogPost/hammerspoon-shiftit-matt-raible-and-me.html)
